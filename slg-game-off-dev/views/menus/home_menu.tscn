@@ -2,49 +2,16 @@
 
 [ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://views/menus/home_menu.gd" id="2_script"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/dial-complete.png" id="3_dial"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/home/background.png" id="3_bg"]
 [ext_resource type="Texture2D" path="res://assets/art/map/port_preview.png" id="4_surface"]
-[ext_resource type="Texture2D" path="res://assets/map/inner_map.png" id="5_inner"]
-[ext_resource type="Texture2D" path="res://assets/map/inner_buildings.png" id="7_inner_buildings"]
-[ext_resource type="FontFile" path="res://assets/art/ui/hy-pixel-title.ttf" id="8_title"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/home/inner_preview.png" id="5_inner"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/home/shift_title.png" id="6_title"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/home/divider.png" id="7_divider"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/home/menu_panel.png" id="8_panel"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/home/map_backplate.png" id="9_plate"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/home/map_frame.png" id="10_frame"]
 
-[sub_resource type="StyleBoxFlat" id="MenuFrame"]
-bg_color = Color(0.18, 0.126, 0.093, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.44, 0.316, 0.205, 1)
-
-[sub_resource type="StyleBoxFlat" id="MapFrame"]
-bg_color = Color(0.14, 0.099, 0.078, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.67, 0.487, 0.285, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_left = 3
-corner_radius_bottom_right = 3
-shadow_color = Color(0.076, 0.051, 0.039, 0.75)
-shadow_size = 4
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="AtlasTexture" id="InnerMapHalf"]
-atlas = ExtResource("5_inner")
-region = Rect2(320, 0, 320, 360)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Workshop"]
-atlas = ExtResource("7_inner_buildings")
-region = Rect2(48, 0, 48, 48)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Shop"]
-atlas = ExtResource("7_inner_buildings")
-region = Rect2(160, 0, 64, 48)
-filter_clip = true
+[ext_resource type="PackedScene" path="res://views/ui/confirmation_panel.tscn" id="11_confirm"]
 
 [node name="HomeMenu" type="Control"]
 layout_mode = 3
@@ -56,15 +23,14 @@ grow_vertical = 2
 theme = ExtResource("1_theme")
 script = ExtResource("2_script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
-color = Color(0.112, 0.084, 0.071, 1)
+texture = ExtResource("3_bg")
+expand_mode = 1
 
 [node name="Layout" type="Control" parent="."]
 layout_mode = 1
@@ -79,45 +45,33 @@ offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
 
-[node name="MenuFrame" type="Panel" parent="Layout"]
+[node name="MenuFrame" type="TextureRect" parent="Layout"]
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 236.0
 offset_bottom = 344.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("MenuFrame")
+texture = ExtResource("8_panel")
+expand_mode = 1
 
-[node name="Dial" type="TextureRect" parent="Layout/MenuFrame"]
-texture_filter = 1
-offset_left = 17.0
-offset_top = 12.0
-offset_right = 72.0
-offset_bottom = 67.0
+[node name="Title" type="TextureRect" parent="Layout/MenuFrame"]
+offset_left = 11.0
+offset_top = 54.0
+offset_right = 209.0
+offset_bottom = 127.0
 mouse_filter = 2
-texture = ExtResource("3_dial")
+texture = ExtResource("6_title")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Title" type="Label" parent="Layout/MenuFrame"]
-offset_left = 17.0
-offset_top = 68.0
-offset_right = 203.0
-offset_bottom = 134.0
-theme_override_colors/font_color = Color(0.995, 0.884, 0.629, 1)
-theme_override_colors/font_shadow_color = Color(0.07, 0.049, 0.03, 1)
-theme_override_constants/shadow_offset_y = 3
-theme_override_fonts/font = ExtResource("8_title")
-theme_override_font_sizes/font_size = 53
-text = "SHIFT"
-vertical_alignment = 1
-
-[node name="Rule" type="ColorRect" parent="Layout/MenuFrame"]
+[node name="Rule" type="TextureRect" parent="Layout/MenuFrame"]
 offset_left = 18.0
-offset_top = 143.0
+offset_top = 144.0
 offset_right = 202.0
-offset_bottom = 144.0
+offset_bottom = 155.0
 mouse_filter = 2
-color = Color(0.59, 0.415, 0.263, 1)
+texture = ExtResource("7_divider")
+expand_mode = 1
 
 [node name="Buttons" type="VBoxContainer" parent="Layout/MenuFrame"]
 offset_left = 18.0
@@ -157,75 +111,42 @@ theme_override_colors/font_color = Color(0.98, 0.755, 0.55, 1)
 theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
-[node name="WorldPreview" type="Panel" parent="Layout"]
+[node name="WorldPreview" type="TextureRect" parent="Layout"]
 texture_filter = 1
 offset_left = 248.0
 offset_top = 50.0
 offset_right = 624.0
 offset_bottom = 306.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("MapFrame")
+texture = ExtResource("9_plate")
+expand_mode = 1
 
 [node name="Surface" type="TextureRect" parent="Layout/WorldPreview"]
-offset_left = 8.0
-offset_top = 28.0
-offset_right = 188.0
-offset_bottom = 231.0
+offset_left = 13.0
+offset_top = 35.0
+offset_right = 185.0
+offset_bottom = 217.0
 mouse_filter = 2
 texture = ExtResource("4_surface")
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Inner" type="TextureRect" parent="Layout/WorldPreview"]
-offset_left = 188.0
-offset_top = 28.0
-offset_right = 368.0
-offset_bottom = 231.0
+offset_left = 191.0
+offset_top = 35.0
+offset_right = 363.0
+offset_bottom = 217.0
 mouse_filter = 2
-texture = SubResource("InnerMapHalf")
+texture = ExtResource("5_inner")
 expand_mode = 1
+stretch_mode = 6
 
-[node name="Workshop" type="TextureRect" parent="Layout/WorldPreview/Inner"]
-offset_left = 54.0
-offset_top = 57.0
-offset_right = 108.0
-offset_bottom = 111.0
+[node name="Frame" type="TextureRect" parent="Layout/WorldPreview"]
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
-texture = SubResource("Workshop")
+texture = ExtResource("10_frame")
 expand_mode = 1
-
-[node name="Shop" type="TextureRect" parent="Layout/WorldPreview/Inner"]
-offset_left = 45.0
-offset_top = 137.0
-offset_right = 117.0
-offset_bottom = 191.0
-mouse_filter = 2
-texture = SubResource("Shop")
-expand_mode = 1
-
-[node name="Divider" type="ColorRect" parent="Layout/WorldPreview"]
-offset_left = 187.0
-offset_top = 28.0
-offset_right = 189.0
-offset_bottom = 231.0
-mouse_filter = 2
-color = Color(0.73, 0.553, 0.338, 1)
-
-[node name="TopRule" type="ColorRect" parent="Layout/WorldPreview"]
-offset_left = 8.0
-offset_top = 27.0
-offset_right = 368.0
-offset_bottom = 28.0
-mouse_filter = 2
-color = Color(0.56, 0.4, 0.25, 1)
-
-[node name="BottomRule" type="ColorRect" parent="Layout/WorldPreview"]
-offset_left = 8.0
-offset_top = 231.0
-offset_right = 368.0
-offset_bottom = 232.0
-mouse_filter = 2
-color = Color(0.56, 0.4, 0.25, 1)
 
 [node name="Location" type="Label" parent="Layout/WorldPreview"]
 offset_left = 9.0
@@ -260,12 +181,5 @@ text = "里世界"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ReplaceSave" type="ConfirmationDialog" parent="."]
+[node name="ReplaceSave" parent="." instance=ExtResource("11_confirm")]
 unique_name_in_owner = true
-title = "开始新游戏"
-size = Vector2i(324, 110)
-exclusive = true
-theme = ExtResource("1_theme")
-ok_button_text = "开始新游戏"
-dialog_text = "新游戏的手动存档和章节存档会覆盖原有进度。"
-cancel_button_text = "取消"

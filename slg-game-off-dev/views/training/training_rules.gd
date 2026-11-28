@@ -15,8 +15,8 @@ const LESSONS := {
 		"inspect": "扇叶有一道凹痕，转起来会撞击外壳。扇叶由六角螺母固定。",
 		"action": "检修",
 		"options": [
-			{"id": "part", "label": "替换零件", "choices": ["新扇叶", "皮带", "轴承"]},
-			{"id": "tool", "label": "维修工具", "choices": ["开口扳手", "木槌", "油壶"]},
+			{"id": "part", "label": "替换零件", "choices": ["新扇叶", "齿轮", "垫圈"]},
+			{"id": "tool", "label": "维修工具", "choices": ["开口扳手", "木槌", "起子"]},
 		],
 	},
 	&"meal": {
@@ -25,8 +25,8 @@ const LESSONS := {
 		"brief": "“船上颠了一路，胃里难受得很。有没有什么热乎又清淡的东西？”",
 		"action": "上菜",
 		"options": [
-			{"id": "dish", "label": "主菜", "choices": ["热蔬菜汤", "烤肉", "冷面"]},
-			{"id": "seasoning", "label": "佐料", "choices": ["葱花", "辣油", "浓酱"]},
+			{"id": "dish", "label": "主菜", "choices": ["清炖热汤", "炙烤", "凉拌", "热汤面"]},
+			{"id": "seasoning", "label": "佐料", "choices": ["海盐", "辣油", "香醋", "不加调味"]},
 		],
 	},
 	&"ritual": {
@@ -44,9 +44,9 @@ const LESSONS := {
 		"brief": "叶片沾满铁锈。搭配材料，让光点落在浅绿色的目标区。",
 		"action": "炼成",
 		"options": [
-			{"id": "base", "label": "基底药材", "choices": ["露苔", "月叶", "炭根"]},
-			{"id": "sample", "label": "表之质（可选）", "choices": ["不添加", "金属屑", "煤烟残渣"]},
-			{"id": "catalyst", "label": "调和辅料", "choices": ["清露", "盐晶", "温灰"]},
+			{"id": "base", "label": "基底药材", "choices": ["雾铃花", "安神草", "雾露草"]},
+			{"id": "sample", "label": "表之质（可选）", "choices": ["不添加", "黑水样本", "星莓样本"]},
+			{"id": "catalyst", "label": "调和辅料", "choices": ["苦胆汁", "月伞菇", "霜棱晶"]},
 		],
 	},
 }
@@ -70,19 +70,19 @@ static func evaluate(exercise: StringName, draft: Dictionary) -> String:
 	match exercise:
 		&"repair":
 			if draft["part"] == 1:
-				return "换了皮带后风机仍有撞击声，扇叶边缘的凹痕还在。"
+				return "齿轮咬合正常，但风机仍有撞击声，扇叶边缘的凹痕还在。"
 			if draft["part"] == 2:
-				return "轴承转动更顺畅了，但每转一圈仍会刮到外壳。"
+				return "垫圈装稳了，扇叶每转一圈仍会刮到外壳。"
 			if draft["tool"] == 1:
 				return "敲击后机壳发出闷响，固定扇叶的六角螺母没有松动。"
 			if draft["tool"] == 2:
-				return "油让转轴更顺滑，变形的扇叶却还是会撞上外壳。"
+				return "起子拧不开固定扇叶的六角螺母，变形的扇叶仍然卡在原处。"
 		&"meal":
 			if draft["dish"] == 1:
 				return "船员：这肉倒是热的，可有些油腻。能来点清淡的吗？"
 			if draft["dish"] == 2:
 				return "船员：这碗太凉了。我的胃不太舒服，想吃点热的。"
-			if draft["seasoning"] != 0:
+			if draft["seasoning"] not in [0, 3]:
 				return "船员：汤是热的，可这个味道太重了。清淡一些就好。"
 		&"alchemy":
 			var point := spectrum(draft)

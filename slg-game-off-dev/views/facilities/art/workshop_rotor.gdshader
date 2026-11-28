@@ -10,8 +10,8 @@ void vertex() {
 
 void fragment() {
 	// The rotor face is a disk viewed obliquely, behind the fixed shaft and casing.
-	const vec2 axle = vec2(133.0, 42.5);
-	const mat2 projection = mat2(vec2(14.0, 4.5), vec2(-4.5, 22.0));
+	const vec2 axle = vec2(120.0, 150.0);
+	const mat2 projection = mat2(vec2(8.2, 4.0), vec2(-2.2, 14.5));
 	vec2 face = inverse(projection) * (local_position - axle);
 	float radius = length(face);
 	float angle = atan(face.y, face.x);

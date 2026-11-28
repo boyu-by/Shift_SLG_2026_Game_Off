@@ -1,9 +1,11 @@
 extends Node
 
-const PAUSE_MENU := preload("res://views/menus/pause_menu.tscn")
-const SETTINGS_MENU := preload("res://views/menus/settings_menu.tscn")
-const DAY_TITLE := preload("res://views/menus/day_title.tscn")
-const SHIFT_THEME := preload("res://views/hud/shift_theme.tres")
+const PAUSE_MENU_PATH := "res://views/menus/pause_menu.tscn"
+const SETTINGS_MENU_PATH := "res://views/menus/settings_menu.tscn"
+const DAY_TITLE_PATH := "res://views/menus/day_title.tscn"
+const Art := preload("res://views/ui/ui_art.gd")
+const ConfirmationPanel := preload("res://views/ui/confirmation_panel.gd")
+const CONFIRMATION_PATH := "res://views/ui/confirmation_panel.tscn"
 const GameSettings := preload("res://app/game_settings.gd")
 const SettingsMenu := preload("res://views/menus/settings_menu.gd")
 
@@ -14,7 +16,8 @@ var _focus_before_pause: Control
 var _focus_before_settings: Control
 var _returning_home := false
 var _day_title: Control
-var _day_end_confirmation: ConfirmationDialog
+var _day_end_confirmation: ConfirmationPanel
+var _day_end_focus: Control
 var _settings := GameSettings.new()
 
 
@@ -35,11 +38,11 @@ func open_settings(source_menu: Control) -> void:
 	_focus_before_settings = get_viewport().gui_get_focus_owner()
 	_menu_before_settings = source_menu
 	source_menu.hide()
-	_settings_menu = SETTINGS_MENU.instantiate() as SettingsMenu
+	_settings_menu = (load(SETTINGS_MENU_PATH) as PackedScene).instantiate() as SettingsMenu
 	_settings_menu.process_mode = Node.PROCESS_MODE_ALWAYS
 	_settings_menu.closed.connect(_close_settings)
 	UIManager.mount_modal(_settings_menu, Callable())
-	_settings_menu.setup(_settings)
+	_settings_menu.setup(_settings, SceneRouter.current_world == SceneRouter.World.INNER and SceneRouter.is_in_game())
 
 
 func open_pause() -> void:
@@ -52,25 +55,49 @@ func open_pause() -> void:
 func open_day_end() -> void:
 	if get_tree().paused or UIManager.has_modal() or SceneRouter.is_changing_scene() or not SceneRouter.is_in_game():
 		return
-	if GameSession.training_stage() != &"return":
-		GameSession.show_feedback("今天的站务还没有全部收尾。请先安排妥当，再结束今天吧。", true)
+	var task_id: StringName = GameSession.day_end_task()
+	if task_id == &"":
+		GameSession.show_feedback("今天还有必做事务。完成后再结束今天。", true)
 		return
 
-	if _day_end_confirmation == null:
-		_day_end_confirmation = ConfirmationDialog.new()
-		_day_end_confirmation.name = "DayEndConfirmation"
-		_day_end_confirmation.title = "结束当天"
-		_day_end_confirmation.theme = SHIFT_THEME
-		_day_end_confirmation.dialog_text = "确定要结束今天吗？\n确认后回空港站房复命。"
-		_day_end_confirmation.ok_button_text = "回站房复命"
-		_day_end_confirmation.cancel_button_text = "返回处理"
-		_day_end_confirmation.confirmed.connect(GameSession.open_task.bind(&"ch2_return"))
-		add_child(_day_end_confirmation)
-	_day_end_confirmation.popup_centered(Vector2i(310, 116))
+	var optional := GameSession.task_entries().any(func(entry: Dictionary) -> bool:
+		return not entry.get("required", false) and entry["group"] != "settled"
+	)
+	var destination: String = GameSession.day_end_location()
+	var message := "确认结束今天？" if destination.is_empty() else "确认后前往%s。" % destination
+	if optional:
+		message = "今天还有未完成的可选事务。\n" + message
+	_day_end_focus = get_viewport().gui_get_focus_owner()
+	_day_end_confirmation = (load(CONFIRMATION_PATH) as PackedScene).instantiate() as ConfirmationPanel
+	_day_end_confirmation.cancelled.connect(_close_day_end)
+	_day_end_confirmation.confirmed.connect(_confirm_day_end.bind(task_id))
+	UIManager.mount_modal(_day_end_confirmation, _day_end_input)
+	_day_end_confirmation.present(SceneRouter.current_world == SceneRouter.World.INNER,
+		"结束当天", message, "继续结束", "返回处理")
+
+
+func _close_day_end() -> void:
+	UIManager.unmount_modal(_day_end_confirmation)
+	_day_end_confirmation.queue_free()
+	_day_end_confirmation = null
+	_restore_focus(_day_end_focus)
+	_day_end_focus = null
+
+
+func _confirm_day_end(task_id: StringName) -> void:
+	_close_day_end()
+	GameSession.open_task(task_id)
+
+
+func _day_end_input(event: InputEvent) -> bool:
+	if event.is_action_pressed(&"ui_cancel"):
+		_close_day_end()
+		return true
+	return event.is_action(&"shift_world")
 
 
 func show_day_titles(titles: Array[String]) -> void:
-	_day_title = DAY_TITLE.instantiate() as Control
+	_day_title = (load(DAY_TITLE_PATH) as PackedScene).instantiate() as Control
 	UIManager.mount_modal(_day_title, func(_event: InputEvent) -> bool: return true)
 	var heading: Label = _day_title.get_node("%DayHeading")
 	for title in titles:
@@ -87,19 +114,15 @@ func _input(event: InputEvent) -> void:
 
 	if _returning_home or SceneRouter.is_changing_scene() or _day_title != null:
 		get_viewport().set_input_as_handled()
-	elif is_instance_valid(_day_end_confirmation) and _day_end_confirmation.visible:
-		get_viewport().set_input_as_handled()
-		_day_end_confirmation.hide()
 	elif _settings_menu != null:
 		get_viewport().set_input_as_handled()
 		if not _settings_menu.close_resolution_list():
 			_close_settings()
 	elif _pause_menu != null:
-		var confirm_home: ConfirmationDialog = _pause_menu.get_node("%ConfirmHome")
+		var confirm_home: ConfirmationPanel = _pause_menu.get_node("%ConfirmHome")
 		if confirm_home.visible:
 			get_viewport().set_input_as_handled()
-			confirm_home.hide()
-			_pause_menu.get_node("%ReturnHome").grab_focus()
+			_close_home_confirmation()
 			return
 		get_viewport().set_input_as_handled()
 		_resume_game()
@@ -114,8 +137,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _open_pause_menu() -> void:
 	_focus_before_pause = get_viewport().gui_get_focus_owner()
 	get_tree().paused = true
-	_pause_menu = PAUSE_MENU.instantiate() as Control
+	_pause_menu = (load(PAUSE_MENU_PATH) as PackedScene).instantiate() as Control
 	_pause_menu.process_mode = Node.PROCESS_MODE_ALWAYS
+	_skin_pause_menu()
 	var resume_button: Button = _pause_menu.get_node("%ResumeGame")
 	var settings_button: Button = _pause_menu.get_node("%Settings")
 	var home_button: Button = _pause_menu.get_node("%ReturnHome")
@@ -130,11 +154,31 @@ func _open_pause_menu() -> void:
 	settings_button.pressed.connect(open_settings.bind(_pause_menu))
 	save_button.pressed.connect(_save_game)
 	load_button.pressed.connect(_load_game)
-	var confirm_home: ConfirmationDialog = _pause_menu.get_node("%ConfirmHome")
+	var confirm_home: ConfirmationPanel = _pause_menu.get_node("%ConfirmHome")
 	home_button.pressed.connect(_request_return_home)
+	confirm_home.cancelled.connect(_close_home_confirmation)
 	confirm_home.confirmed.connect(_return_to_home)
 	UIManager.mount_modal(_pause_menu, Callable())
 	resume_button.grab_focus()
+
+
+func _skin_pause_menu() -> void:
+	var inner := SceneRouter.current_world == SceneRouter.World.INNER
+	var folder := "pause/" + Art.world_folder(inner) + "/"
+	var panel: PanelContainer = _pause_menu.get_node("Center/Panel")
+	Art.panel(panel, folder + "pause_panel", 12, Vector4(12, 9, 12, 12))
+	var title_image: TextureRect = _pause_menu.get_node("Center/Panel/Contents/Title")
+	title_image.texture = Art.texture(folder + "pause_title")
+	for entry in [
+		["%ResumeGame", "wide", "resume", Vector2(57, 14)],
+		["%Settings", "wide", "settings", Vector2(29, 14)],
+		["%SaveButton", "half", "save", Vector2(29, 15)],
+		["%LoadButton", "half", "load", Vector2(28, 14)],
+		["%ReturnHome", "wide", "home", Vector2(57, 14)],
+	]:
+		var button: Button = _pause_menu.get_node(entry[0])
+		Art.button_family(button, folder + "button_" + entry[1] + "_")
+		Art.caption(button, folder + "label_" + entry[2], entry[3])
 
 
 func _save_game() -> void:
@@ -187,8 +231,14 @@ func _request_return_home() -> void:
 	if GameSession.is_current_progress_saved():
 		_return_to_home()
 	else:
-		var confirm_home: ConfirmationDialog = _pause_menu.get_node("%ConfirmHome")
-		confirm_home.popup_centered(Vector2i(332, 120))
+		var confirm_home: ConfirmationPanel = _pause_menu.get_node("%ConfirmHome")
+		confirm_home.present(SceneRouter.current_world == SceneRouter.World.INNER, "返回首页",
+			"未保存的进度将丢失。可在聚落地图的暂停菜单保存。", "返回首页", "继续游戏")
+
+
+func _close_home_confirmation() -> void:
+	_pause_menu.get_node("%ConfirmHome").hide()
+	_pause_menu.get_node("%ReturnHome").grab_focus()
 
 
 func _return_to_home() -> void:
@@ -196,6 +246,7 @@ func _return_to_home() -> void:
 		return
 
 	_returning_home = true
+	_pause_menu.get_node("%ConfirmHome").hide()
 	if await SceneRouter.open_home():
 		DialogueSystem.close()
 		_close_pause_menu()

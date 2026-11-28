@@ -20,6 +20,9 @@ func _open_escort() -> void:
 
 
 func _open_training() -> void:
+	if GameSession.is_chapter_three():
+		GameSession.open_task(&"ch3_08")
+		return
 	var task := &"ch2_return" if GameSession.training_stage() == &"return" else &"ch2_briefing"
 	GameSession.open_task(task)
 
@@ -29,4 +32,11 @@ func _refresh_actors() -> void:
 	_researcher.visible = present
 	_escort.visible = present
 	if _mechanical_maiden != null:
-		_mechanical_maiden.visible = GameSession.is_chapter_two() and GameSession.training_stage() in [&"briefing", &"return"]
+		if GameSession.is_chapter_three():
+			_mechanical_maiden.visible = (
+				world == SceneRouter.World.SURFACE
+				and GameSession.chapter_three_event() == &"ch3_08"
+				and not GameSession.is_game_complete()
+			)
+		else:
+			_mechanical_maiden.visible = GameSession.training_stage() in [&"briefing", &"return"]

@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://views/facilities/mirror/mirror_room.gd" id="1_room"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/library.png" id="2_wall"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence.png" id="3_opposite"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/resident_sheet.png" id="4_reflection"]
+[ext_resource type="Texture2D" path="res://assets/chapter3/librarian_sprite.tres" id="5_actor"]
+[ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="6_actor"]
+[ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="7_hud"]
+[ext_resource type="Shader" path="res://views/facilities/mirror/mirror_glass.gdshader" id="8_glass"]
+
+[sub_resource type="ShaderMaterial" id="MirrorMaterial"]
+shader = ExtResource("8_glass")
+shader_parameter/opposite_room = ExtResource("3_opposite")
+shader_parameter/opposite_actor = ExtResource("4_reflection")
+shader_parameter/window_in_opposite_room = Vector4(0.25, 0.27, 0.32, 0.57)
+shader_parameter/oval = false
+
+[sub_resource type="StyleBoxFlat" id="MirrorFocus"]
+bg_color = Color(0.72, 0.87, 1, 0.04)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.83, 0.54, 0.8)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+
+[sub_resource type="StyleBoxEmpty" id="MirrorPlain"]
+
+[node name="Library" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_room")
+facility_id = &"mirror"
+world = 0
+
+[node name="RoomArt" type="TextureRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("2_wall")
+expand_mode = 1
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="MirrorGlass" type="ColorRect" parent="Interface"]
+visible = false
+material = SubResource("MirrorMaterial")
+offset_left = 502.0
+offset_top = 101.0
+offset_right = 564.0
+offset_bottom = 199.0
+mouse_filter = 2
+
+[node name="InspectMirror" type="Button" parent="Interface"]
+offset_left = 496.0
+offset_top = 95.0
+offset_right = 570.0
+offset_bottom = 205.0
+mouse_default_cursor_shape = 2
+tooltip_text = "查看镜面"
+theme_override_styles/normal = SubResource("MirrorPlain")
+theme_override_styles/hover = SubResource("MirrorFocus")
+theme_override_styles/pressed = SubResource("MirrorFocus")
+theme_override_styles/focus = SubResource("MirrorFocus")
+
+[node name="Resident" parent="Interface" instance=ExtResource("6_actor")]
+offset_left = 220.0
+offset_top = 209.0
+offset_right = 284.0
+offset_bottom = 273.0
+texture_filter = 1
+texture = ExtResource("5_actor")
+display_name = "图书管理员"
+
+[node name="FacilityHUD" parent="Interface" instance=ExtResource("7_hud")]
+facility_title = "图书馆"
+feedback_at_top = true

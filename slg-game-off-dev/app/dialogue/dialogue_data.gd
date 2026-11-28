@@ -128,7 +128,11 @@ static func _prepare_block(block: Variant, blocks: Dictionary, conditions: Dicti
 		if not target is String or target.is_empty() or not blocks.has(target):
 			push_error("%s.next must name an existing block." % choice_location)
 			return {}
-		choices.append({"text": text, "next": target})
+		var refusal: Variant = choice.get("refusal", false)
+		if not refusal is bool:
+			push_error("%s.refusal must be a boolean." % choice_location)
+			return {}
+		choices.append({"text": text, "next": target, "refusal": refusal})
 	return {"lines": lines, "choices": choices, "next": next}
 
 

@@ -34,6 +34,15 @@ func resume_at(previous: RefCounted) -> void:
 	_line_index = previous.get("_line_index")
 
 
+func current_line_index() -> int:
+	return _line_index
+
+
+func seek_line(index: int) -> void:
+	var lines: Array[Dictionary] = _blocks[_block_id]["lines"]
+	_line_index = clampi(index, 0, lines.size() - 1)
+
+
 func current_text() -> String:
 	return _current_line()["text"]
 
@@ -51,6 +60,15 @@ func option_labels() -> Array[String]:
 	for choice in _choices():
 		labels.append(choice["text"])
 	return labels
+
+
+func refusal_indices() -> Array[int]:
+	var choices := _choices()
+	var indices: Array[int] = []
+	for index in choices.size():
+		if choices[index].get("refusal", false):
+			indices.append(index)
+	return indices
 
 
 func has_choices() -> bool:

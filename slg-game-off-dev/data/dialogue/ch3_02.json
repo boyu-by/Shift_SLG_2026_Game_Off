@@ -1,0 +1,263 @@
+{
+  "id": "ch3_02",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "resident": {
+      "name": {
+        "zh_CN": "妇人"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/resident_portrait.png",
+        "inner": "res://assets/art/characters/resident_portrait.png"
+      }
+    },
+    "librarian": {
+      "name": {
+        "zh_CN": "图书管理员"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/librarian_portrait.png",
+        "inner": "res://assets/art/characters/librarian_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "傍晚，图书馆即将闭馆。最后一位客人离开后，管理员整理完文件，伸了个懒腰。「呼……总算忙完了。」",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "傍晚，妇人收拾屋子。她拿起早餐时挪开的镜子，打算把它放回原来的位置。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "经过墙边的镜子时，他停下了脚步。「哎哟，衣领怎么又歪了。」他走过去整理衣服。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "妇人发现镜子里的景象似乎有些奇怪。「……嗯？」她不由得把镜子拿近了些。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "一抬头，镜中没有自己的身影，只有一间陌生的屋子，桌上还有一副餐具。「……嗯？」",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "镜子里出现了一排排陌生的书架。书架之间，站着一名中年男人。「这是什么？」"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "「这是……什么情况？」他左右看了看，伸手碰了碰镜面。镜面依然冰凉，镜中的景象没有消失。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "妇人怔了一下。镜中的男人也朝镜子靠了过来，他的动作和她并不一样。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "一位妇人走进镜中的房间。管理员愣住了。「……不会吧。」",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "那人站在镜子另一端。妇人把镜子举得更近，想看清他的脸。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两个人就这样隔着镜面，四目相对。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "……"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "……你？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……是你吗？"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "你怎么会在这里？！"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "我还想问你呢！"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "你不是已经……"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "她突然停住了。管理员也沉默下来。两人望着彼此。那是他们曾经朝夕相处了十余年，却已经许久没有见过的面孔。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……我该不会是在做梦吧？"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "你问我，我问谁去！"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哈哈哈……也是。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "你还笑！"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "没什么，只是……"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "他的声音渐渐低了下去。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "好久没听见你这么说话了。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妇人愣了一下。随后，她也笑了起来。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "……笨蛋。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哈哈哈，还是这句话。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "谁让你总是这么笨！"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "管理员伸出手，轻轻触碰镜面。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "妇人看见管理员伸出手，轻轻触碰了他那边的镜子。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妇人也抬起手。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "她也抬起手。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两个人的手掌隔着镜子重合在一起。然而，他们能够触碰到的只有冰凉的镜面。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "……这到底是什么东西？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "我也不知道。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "不会是什么奇怪的魔法吧？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "魔法？"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "怎么了？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……没什么。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两人又一次沉默。过了一会儿，管理员轻声开口。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……这些年，你过得还好吗？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妇人看着他。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "……还不错。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "你呢？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "我也挺好的。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "那就好。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两人相视而笑。那天傍晚，他们隔着镜子聊了很久。直到窗外的天色彻底暗下来。"
+        }
+      ]
+    }
+  },
+  "parallel_world_text": true
+}

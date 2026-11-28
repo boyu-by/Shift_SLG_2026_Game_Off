@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://views/dialogue/player_reply.tscn" id="2_reply"]
 [ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="3_theme"]
 
+[ext_resource type="PackedScene" path="res://views/ui/confirmation_panel.tscn" id="4_confirm"]
+
 [node name="DialogueBox" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -85,6 +87,7 @@ theme_override_colors/font_color = Color(0.227, 0.157, 0.105, 1)
 theme_override_font_sizes/font_size = 14
 theme_override_constants/line_spacing = 3
 autowrap_mode = 3
+visible_characters_behavior = 1
 
 [node name="PlayerReply" parent="." instance=ExtResource("2_reply")]
 
@@ -247,7 +250,7 @@ layout_mode = 2
 theme_type_variation = &"InkLabel"
 theme_override_colors/font_color = Color(0.227, 0.157, 0.105, 1)
 theme_override_font_sizes/font_size = 17
-text = "切换世界可能影响剧情体验"
+text = "在对话中切换世界？"
 
 [node name="ShiftMessage" type="Label" parent="ShiftPrompt/PromptPanel/Content"]
 unique_name_in_owner = true
@@ -255,7 +258,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"InkLabel"
 theme_override_colors/font_color = Color(0.227, 0.157, 0.105, 1)
-text = "当前正处于对话过程中，此时切换世界会影响剧情体验。确定要继续切换吗？"
+text = "两个世界里的说法可能不同。确定要切换吗？"
 autowrap_mode = 3
 
 [node name="Buttons" type="HBoxContainer" parent="ShiftPrompt/PromptPanel/Content"]
@@ -269,7 +272,7 @@ custom_minimum_size = Vector2(95, 28)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DialogueAction"
-text = "否"
+text = "留在当前世界"
 
 [node name="ConfirmShift" type="Button" parent="ShiftPrompt/PromptPanel/Content/Buttons"]
 unique_name_in_owner = true
@@ -277,61 +280,7 @@ custom_minimum_size = Vector2(95, 28)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DialogueAction"
-text = "是"
+text = "切换世界"
 
-[node name="ExitPrompt" type="ColorRect" parent="."]
+[node name="ExitPrompt" parent="." instance=ExtResource("4_confirm")]
 unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
-color = Color(0.075, 0.05, 0.031, 0.6)
-
-[node name="Card" type="PanelContainer" parent="ExitPrompt"]
-layout_mode = 1
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -159.0
-offset_top = -70.0
-offset_right = 159.0
-offset_bottom = 70.0
-theme_type_variation = &"DialoguePaper"
-
-[node name="Content" type="VBoxContainer" parent="ExitPrompt/Card"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Title" type="Label" parent="ExitPrompt/Card/Content"]
-layout_mode = 2
-theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 17
-text = "退出对话？"
-
-[node name="Message" type="Label" parent="ExitPrompt/Card/Content"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_type_variation = &"InkLabel"
-text = "退出后不保留当前对话进度。"
-autowrap_mode = 3
-
-[node name="Buttons" type="HBoxContainer" parent="ExitPrompt/Card/Content"]
-layout_mode = 2
-alignment = 2
-
-[node name="CancelExit" type="Button" parent="ExitPrompt/Card/Content/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(95, 28)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_type_variation = &"DialogueAction"
-text = "继续对话"
-
-[node name="ConfirmExit" type="Button" parent="ExitPrompt/Card/Content/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(95, 28)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_type_variation = &"DialogueAction"
-text = "确认退出"

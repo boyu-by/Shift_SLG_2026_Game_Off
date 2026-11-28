@@ -3,6 +3,7 @@ render_mode unshaded;
 
 uniform float progress : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 curtain_color : source_color = vec4(0.027, 0.035, 0.059, 1.0);
+uniform vec4 edge_color : source_color = vec4(0.9, 0.69, 0.4, 1.0);
 
 float edge_side(vec2 point, vec2 start, vec2 end) {
 	vec2 edge = end - start;
@@ -26,5 +27,8 @@ void fragment() {
 	float silhouette = min(face, min(left_ear, right_ear));
 
 	float covered = progress >= 1.0 ? 1.0 : step(0.0, silhouette);
-	COLOR = vec4(curtain_color.rgb, covered);
+	float rim_width = 1.45 / max(radius, 1.0);
+	float rim = (1.0 - smoothstep(0.0, rim_width, silhouette)) * covered;
+	rim *= smoothstep(0.08, 0.24, progress) * (1.0 - smoothstep(0.86, 1.0, progress));
+	COLOR = vec4(mix(curtain_color.rgb, edge_color.rgb, rim * 0.68), covered);
 }

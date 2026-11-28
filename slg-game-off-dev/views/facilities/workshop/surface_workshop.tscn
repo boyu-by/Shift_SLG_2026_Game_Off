@@ -20,7 +20,7 @@ filter_clip = true
 
 [sub_resource type="AtlasTexture" id="CompressorSilhouette"]
 atlas = ExtResource("art_equipment")
-region = Rect2(222, 51, 384, 282)
+region = Rect2(81, 125, 114, 66)
 filter_clip = true
 
 [sub_resource type="ShaderMaterial" id="RotorMaterial"]
@@ -64,35 +64,27 @@ mouse_filter = 2
 color = Color(0.112, 0.119, 0.118, 1)
 
 [node name="RoomArt" type="Node2D" parent="."]
-
+position = Vector2(126, 9)
+scale = Vector2(1.5, 1.5)
 
 [node name="FloorAndWalls" type="Sprite2D" parent="RoomArt"]
-position = Vector2(167, 29)
-scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("art_base")
 centered = false
 
 [node name="WallTools" type="Sprite2D" parent="RoomArt"]
-position = Vector2(193, 99)
-scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("art_rear")
 centered = false
 
 [node name="Equipment" type="Sprite2D" parent="RoomArt"]
-position = Vector2(178, 174)
-scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("art_equipment")
 centered = false
 
 [node name="Rotor" type="Polygon2D" parent="RoomArt"]
 visible = false
 material = SubResource("RotorMaterial")
-position = Vector2(178, 190)
-polygon = PackedVector2Array(125, 25, 131, 21, 139, 22, 144, 25, 146, 30, 145, 37, 141, 39, 137, 36, 132, 34, 128, 36, 125, 42, 125, 54, 120, 51, 119, 43, 120, 33)
+polygon = PackedVector2Array(113, 141, 117.5, 136.5, 121.8, 136.75, 125.75, 140.25, 127.25, 144, 126.75, 148.5, 124.75, 147.25, 120.75, 146.75, 118.25, 150, 116.75, 155.75, 113.75, 154.75, 112, 151.75, 111.75, 146.5)
 
 [node name="Workbenches" type="Sprite2D" parent="RoomArt"]
-position = Vector2(187, 144)
-scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("art_front")
 centered = false
 
@@ -116,10 +108,10 @@ display_name = "机修师 · 检修稳流器"
 unique_name_in_owner = true
 visible = false
 self_modulate = Color(1, 1, 1, 0)
-offset_left = 252.0
-offset_top = 191.0
-offset_right = 380.0
-offset_bottom = 285.0
+offset_left = 247.5
+offset_top = 196.5
+offset_right = 418.5
+offset_bottom = 295.5
 texture = SubResource("CompressorSilhouette")
 display_name = "通风机"
 tooltip_text = "通风机"
@@ -134,10 +126,10 @@ mouse_filter = 2
 
 [node name="MechanicalMaiden" parent="Interface/TrainingActors" instance=ExtResource("4_actor")]
 unique_name_in_owner = true
-offset_left = 294.0
-offset_top = 257.0
-offset_right = 342.0
-offset_bottom = 305.0
+offset_left = 299.0
+offset_top = 263.0
+offset_right = 347.0
+offset_bottom = 311.0
 texture = ExtResource("maiden")
 display_name = "机械姬"
 

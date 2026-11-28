@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="3_hud"]
 [ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="4_theme"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="5_actor"]
-[ext_resource type="Texture2D" path="res://assets/chapter2/mechanical_sprite.tres" id="6_maiden"]
+[ext_resource type="Texture2D" path="res://assets/chapter2/automaton_sprite.tres" id="6_maiden"]
 [ext_resource type="PackedScene" path="res://views/facilities/training_device.tscn" id="7_device"]
 
 [node name="InnerWorkshop" type="Node2D"]

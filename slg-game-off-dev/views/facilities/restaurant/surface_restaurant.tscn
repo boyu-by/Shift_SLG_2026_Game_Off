@@ -6,12 +6,20 @@
 [ext_resource type="Texture2D" path="res://assets/chapter2/mechanical_sprite.tres" id="maiden"]
 [ext_resource type="PackedScene" path="res://views/facilities/art/room_art_hotspot.tscn" id="hotspot"]
 [ext_resource type="Texture2D" path="res://assets/chapter2/sailor_sprite.tres" id="sailor"]
-[ext_resource type="SpriteFrames" path="res://assets/art/rooms/restaurant/hearth.tres" id="hearth"]
+[ext_resource type="Shader" path="res://views/facilities/art/restaurant_hearth.gdshader" id="hearth"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/restaurant/base.png" id="art_base"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/restaurant/rear.png" id="art_rear"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/restaurant/counter.png" id="art_counter"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/restaurant/front.png" id="art_front"]
 [ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="HearthMaterial"]
+shader = ExtResource("hearth")
+
+[sub_resource type="AtlasTexture" id="CounterSilhouette"]
+atlas = ExtResource("art_counter")
+region = Rect2(88, 120, 115, 73)
+filter_clip = true
 
 [node name="SurfaceRestaurant" type="Node2D"]
 texture_filter = 1
@@ -27,38 +35,23 @@ mouse_filter = 2
 color = Color(0.126, 0.098, 0.087, 1)
 
 [node name="RoomArt" type="Node2D" parent="."]
-
+position = Vector2(128, -14)
+scale = Vector2(1.5, 1.5)
 
 [node name="FloorAndWalls" type="Sprite2D" parent="RoomArt"]
-position = Vector2(136, 36)
-scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("art_base")
 centered = false
 
-
 [node name="Shelves" type="Sprite2D" parent="RoomArt"]
-position = Vector2(151, 69)
-scale = Vector2(0.33333334, 0.33333334)
+material = SubResource("HearthMaterial")
 texture = ExtResource("art_rear")
 centered = false
 
-[node name="Hearth" type="AnimatedSprite2D" parent="RoomArt"]
-position = Vector2(268, 131)
-scale = Vector2(0.33333334, 0.33333334)
-sprite_frames = ExtResource("hearth")
-animation = &"hearth"
-autoplay = "hearth"
-centered = false
-
 [node name="Counter" type="Sprite2D" parent="RoomArt"]
-position = Vector2(277, 165)
-scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("art_counter")
 centered = false
 
 [node name="Tables" type="Sprite2D" parent="RoomArt"]
-position = Vector2(157, 197)
-scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("art_front")
 centered = false
 
@@ -68,11 +61,11 @@ centered = false
 unique_name_in_owner = true
 visible = false
 self_modulate = Color(1, 1, 1, 0)
-offset_left = 277.0
-offset_top = 165.0
-offset_right = 463.0
-offset_bottom = 255.0
-texture = ExtResource("art_counter")
+offset_left = 260.0
+offset_top = 166.0
+offset_right = 432.5
+offset_bottom = 275.5
+texture = SubResource("CounterSilhouette")
 display_name = "柜台 · 上菜"
 tooltip_text = "柜台 · 上菜"
 
@@ -86,20 +79,20 @@ mouse_filter = 2
 
 [node name="MechanicalMaiden" parent="Interface/TrainingActors" instance=ExtResource("4_actor")]
 unique_name_in_owner = true
-offset_left = 218.0
-offset_top = 202.0
-offset_right = 266.0
-offset_bottom = 250.0
+offset_left = 230.0
+offset_top = 238.0
+offset_right = 278.0
+offset_bottom = 286.0
 texture = ExtResource("maiden")
 display_name = "机械姬"
 
 
 [node name="Sailor" parent="Interface/TrainingActors" instance=ExtResource("4_actor")]
 unique_name_in_owner = true
-offset_left = 368.0
-offset_top = 232.0
-offset_right = 404.0
-offset_bottom = 268.0
+offset_left = 396.0
+offset_top = 237.0
+offset_right = 432.0
+offset_bottom = 273.0
 texture = ExtResource("sailor")
 display_name = "船员"
 

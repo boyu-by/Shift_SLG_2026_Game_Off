@@ -2,9 +2,11 @@ extends Control
 
 signal closed
 
+const Art := preload("res://views/ui/ui_art.gd")
 const GameSettings := preload("res://app/game_settings.gd")
 
 var _settings: GameSettings
+var _art_folder := ""
 
 @onready var _volume: HSlider = %MasterVolume
 @onready var _volume_value: Label = %VolumeValue
@@ -15,8 +17,10 @@ var _settings: GameSettings
 @onready var _back: Button = %Back
 
 
-func setup(settings: GameSettings) -> void:
+func setup(settings: GameSettings, inner := false) -> void:
 	_settings = settings
+	_art_folder = "settings/" + Art.world_folder(inner) + "/"
+	_skin_settings(inner)
 	_volume.set_value_no_signal(_settings.master_volume)
 	_update_volume_label(_settings.master_volume)
 	_fullscreen.disabled = not _settings.can_change_display()
@@ -28,6 +32,58 @@ func setup(settings: GameSettings) -> void:
 	get_window().size_changed.connect(_refresh_display)
 	_back.pressed.connect(closed.emit)
 	_volume.grab_focus()
+
+
+func _skin_settings(inner: bool) -> void:
+	var contents := $Center/Panel/Contents
+	var text_colour := Art.INNER_LIGHT if inner else Art.INK
+	Art.panel($Center/Panel, _art_folder + "settings_panel", 12, Vector4(15, 10, 15, 10))
+	var title_image: TextureRect = contents.get_node("Title")
+	var volume_image: TextureRect = contents.get_node("Volume/VolumeHeading/VolumeLabel")
+	title_image.texture = Art.texture(_art_folder + "label_settings")
+	volume_image.texture = Art.texture(_art_folder + "label_volume")
+	volume_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+	for label: Label in [_volume_value, _output, _display_hint, contents.get_node("Display/WindowResolutionRow/WindowResolutionLabel")]:
+		label.add_theme_color_override(&"font_color", text_colour)
+	var volume_pad := Vector4(0, 3, 0, 3)
+	_volume.add_theme_stylebox_override(&"slider", Art.frame(_art_folder + "volume_track", 3, volume_pad))
+	_volume.add_theme_stylebox_override(&"grabber_area", Art.frame(_art_folder + "volume_fill", 1, Vector4(0, 2, 0, 2)))
+	_volume.add_theme_stylebox_override(&"grabber_area_highlight", Art.frame(_art_folder + "volume_fill", 1, Vector4(0, 2, 0, 2)))
+	_volume.add_theme_icon_override(&"grabber", Art.texture(_art_folder + "volume_knob_normal"))
+	_volume.add_theme_icon_override(&"grabber_highlight", Art.texture(_art_folder + "volume_knob_hover"))
+	_volume.add_theme_icon_override(&"grabber_disabled", Art.texture(_art_folder + "volume_knob_disabled"))
+	_volume.drag_started.connect(func() -> void:
+		_volume.add_theme_icon_override(&"grabber_highlight", Art.texture(_art_folder + "volume_knob_pressed"))
+	)
+	_volume.drag_ended.connect(func(_changed: bool) -> void:
+		_volume.add_theme_icon_override(&"grabber_highlight", Art.texture(_art_folder + "volume_knob_hover"))
+	)
+	Art.button_family(_resolution, "info/" + Art.world_folder(inner) + "/button_")
+	Art.button_text(_resolution, text_colour)
+	Art.button_family(_back, _art_folder + "return_")
+	Art.caption(_back, _art_folder + "label_return", Vector2(28, 13))
+	Art.button(_fullscreen, [_art_folder + "fullscreen_row"], 4, Vector4(9, 3, 9, 3))
+	var caption := TextureRect.new()
+	caption.texture = Art.texture(_art_folder + "label_fullscreen")
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fullscreen.add_child(caption)
+	caption.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
+	caption.offset_left = 10
+	caption.offset_top = -6
+	_fullscreen.tooltip_text = "全屏显示"
+	_fullscreen.text = ""
+	_fullscreen.mouse_entered.connect(_refresh_toggle_art.bind("hover"))
+	_fullscreen.mouse_exited.connect(_refresh_toggle_art.bind("normal"))
+	_fullscreen.button_down.connect(_refresh_toggle_art.bind("pressed"))
+	_fullscreen.button_up.connect(_refresh_toggle_art.bind("hover"))
+
+
+func _refresh_toggle_art(state := "normal") -> void:
+	if _fullscreen.disabled:
+		state = "disabled"
+	for slot in [&"checked", &"unchecked", &"checked_disabled", &"unchecked_disabled"]:
+		var state_key := "on" if String(slot).begins_with("checked") else "off"
+		_fullscreen.add_theme_icon_override(slot, Art.texture(_art_folder + "toggle_" + state_key + "_" + state))
 
 
 func close_resolution_list() -> bool:
@@ -62,6 +118,7 @@ func _refresh_display() -> void:
 	var fullscreen := _settings.is_fullscreen()
 	var managed := _settings.can_change_display()
 	_fullscreen.set_pressed_no_signal(fullscreen)
+	_refresh_toggle_art()
 	_resolution.disabled = not managed or fullscreen
 	_resolution.clear()
 

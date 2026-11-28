@@ -1,0 +1,259 @@
+{
+  "id": "ch3_03",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "librarian": {
+      "name": {
+        "zh_CN": "图书管理员"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/librarian_portrait.png",
+        "inner": "res://assets/art/characters/librarian_portrait.png"
+      }
+    },
+    "resident": {
+      "name": {
+        "zh_CN": "妇人"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/resident_portrait.png",
+        "inner": "res://assets/art/characters/resident_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "第二天，管理员又来到了镜子前。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "第二天，妇人做完家务，从桌边经过。镜子仍然沉寂着。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "他整理好衣领，看着镜面，迟疑了一会儿。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "镜子里传来断断续续的声音，像是管理员在那头迟疑地试探。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……喂？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "镜子没有反应。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "她转过身，以为自己听错了。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "听得见吗？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "仍然没有反应。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "她走近一点，声音变得清楚了。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……不会只有昨天能用吧。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "他正准备离开，镜面忽然泛起一阵轻微的波动。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "她赶在那声音消失之前拿起镜子，镜面泛起一阵轻微的波动。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "熟悉的房间再次出现在镜中。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "镜里又出现了书架和那个有点发愁的人。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "喂！喊什么呢！"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哎哟！"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "吓我一跳！"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哈哈哈，不好意思不好意思。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "你就不能小点声？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "我还以为今天见不到你了呢。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "我又不是整天守着镜子等你。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "那你今天过得怎么样？"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "老样子，打扫打扫屋子，下午去了一趟集市。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "那挺好。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "你呢？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "也是老样子。整理书，接待客人，喝喝茶。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "……等等。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "怎么了？"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "你刚才说，你在整理书？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "是啊。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "你现在做什么工作？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "图书管理员。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妇人愣了一下。随后，她忽然笑了起来。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……有这么好笑吗？"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "哈哈哈！你？图书管理员？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "怎么了嘛！"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "以前让你看两页书，你就开始打瞌睡！"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "那是以前嘛。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "哈哈哈，还真是什么事都有可能发生。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "人总会变的嘛。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "也是。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "她笑着摇了摇头。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "不过你倒是没怎么变。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哪方面？"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "一样的粗心，一样的爱贫嘴。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……这算夸我吗？"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "你猜？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两人笑了起来。"
+        }
+      ]
+    }
+  },
+  "parallel_world_text": true
+}

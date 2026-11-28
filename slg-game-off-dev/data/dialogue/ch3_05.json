@@ -1,0 +1,327 @@
+{
+  "id": "ch3_05",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "librarian": {
+      "name": {
+        "zh_CN": "图书管理员"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/librarian_portrait.png",
+        "inner": "res://assets/art/characters/librarian_portrait.png"
+      }
+    },
+    "resident": {
+      "name": {
+        "zh_CN": "妇人"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/resident_portrait.png",
+        "inner": "res://assets/art/characters/resident_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "又过了几日。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "又过了几日，妇人照常在家中与管理员聊天。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角因为工作上的事情，再次来到图书馆。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "镜子另一头，图书馆似乎来了一位客人。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "推开大门时，他发现管理员似乎正在和什么人说话。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "妇人听见开门声，管理员还在笑着听她说集市上的趣事。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哈哈哈，那后来呢？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "一个陌生的女人声音从书架另一边传来。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "妇人接着说下去，书架后的人停下了脚步。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "后来？后来我就告诉他，要是再敢这么干，以后就别想从我这儿借东西了！"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哈哈哈！还真像你会说的话！"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角走了过去。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "管理员正站在镜子前。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "镜面映出了图书馆。有人慢慢走到管理员身边。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "镜子里不是图书馆，而是一间陌生的住宅。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "妇人看见来人探过头，好奇地望着她的房间。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "一个妇人正站在镜子的另一端，与管理员说笑。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "她停下故事，先等管理员招呼客人。"
+            }
+          ]
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……您在跟谁说话？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "啊，是你啊！"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "来来来，给你看个有意思的东西！"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角走近镜子。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "里面的妇人也注意到了他。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "妇人这才看清了镜里的人。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "咦？这位是谁？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "图书馆的客人，之前来借过书。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……您好。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "哎呀，你好。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "这面镜子……"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "奇怪吧？我第一次见的时候也吓了一跳。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "您知道它是怎么回事吗？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "不知道。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "不过好像也没什么坏处。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "你倒是挺想得开。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哈哈哈，不然怎么办？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角看着镜子里的景象。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "妇人看见客人安静地打量着镜面。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "陌生的家具、不同的建筑风格，还有那位妇人的衣着。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "他的目光从她的家具移到窗和墙，又回到她身上。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "这些东西，与他曾经见过的里世界非常相似。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "他似乎已经明白了些什么。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "这个人看上去有点惊讶，又像是认出了什么。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "说起来，你今天来找什么书？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……啊，对。我来找之前借过的那一类资料。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哦，等我找找。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "喂，人家来办正事，你就先去忙吧。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "好好好。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "还有，别又把东西放错地方了！"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哈哈哈，知道啦！"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "管理员转身走向书架。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角又看了一眼镜子。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "妇人看见客人再次望来，向他点了点头。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妇人正微笑着向他点头。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "这位客人也礼貌地回应了她。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "他没有继续询问。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "虽然不清楚这面镜子为什么能够连接两个世界，但他能够看得出来，两个人似乎都很珍惜这段重新获得的联系。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "妇人也想过镜子为什么会有这样的变化。眼下，她只想珍惜这段重新获得的联系。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "parallel_world_text": true
+}

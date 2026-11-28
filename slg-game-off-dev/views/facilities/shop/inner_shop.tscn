@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://views/facilities/training_room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="3_hud"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="4_actor"]
-[ext_resource type="Texture2D" path="res://assets/chapter2/mechanical_sprite.tres" id="5_maiden"]
+[ext_resource type="Texture2D" path="res://assets/chapter2/automaton_sprite.tres" id="5_maiden"]
 [ext_resource type="PackedScene" path="res://views/facilities/training_device.tscn" id="6_device"]
 
 [node name="InnerShop" type="Node2D"]

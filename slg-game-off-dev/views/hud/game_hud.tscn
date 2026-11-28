@@ -6,8 +6,8 @@
 [ext_resource type="PackedScene" path="res://views/hud/task_drawer.tscn" id="4_tasks"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/dial-hand.png" id="5_hand"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/dial-pin.png" id="6_pin"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/task-notification.png" id="7_pending"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/notification.png" id="8_notice"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/info/surface/info_status_marker.png" id="9_world"]
 
 [node name="GameHUD" type="Control"]
 layout_mode = 3
@@ -91,15 +91,14 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="World" type="Label" parent="Location/Lines/Status"]
+[node name="World" type="TextureRect" parent="Location/Lines/Status"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
 mouse_filter = 2
-theme_type_variation = &"HUDLabel"
-theme_override_colors/font_color = Color(1, 0.941, 0.765, 1)
-theme_override_font_sizes/font_size = 11
-text = "表世界"
-vertical_alignment = 1
+texture = ExtResource("9_world")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Weather" type="Label" parent="Location/Lines/Status"]
 unique_name_in_owner = true
@@ -155,17 +154,15 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"TaskBadge"
 tooltip_text = "查看任务班表"
 
-[node name="TaskDot" type="TextureRect" parent="QuestToggle"]
+[node name="TaskDot" type="Panel" parent="QuestToggle"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-offset_left = -10.0
-offset_top = 4.0
+offset_left = -8.0
+offset_top = 8.0
 offset_right = -2.0
-offset_bottom = 22.0
+offset_bottom = 14.0
 mouse_filter = 2
-texture = ExtResource("7_pending")
-expand_mode = 1
 
 [node name="QuestDrawer" parent="." instance=ExtResource("4_tasks")]
 unique_name_in_owner = true

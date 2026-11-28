@@ -1,0 +1,243 @@
+{
+  "id": "ch3_04",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "resident": {
+      "name": {
+        "zh_CN": "妇人"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/resident_portrait.png",
+        "inner": "res://assets/art/characters/resident_portrait.png"
+      }
+    },
+    "librarian": {
+      "name": {
+        "zh_CN": "图书管理员"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/librarian_portrait.png",
+        "inner": "res://assets/art/characters/librarian_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "这样的交流渐渐成为了两人生活的一部分。每天忙完自己的事情后，他们都会抽出一些时间，在镜子前聊聊天。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "有时谈论当天发生的趣事，有时抱怨生活里的小麻烦。当然，也会偶尔提起过去。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "某天，妇人正在整理桌上的东西。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "某天，妇人一边收拾餐桌，一边想起过去的一次旅行。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "说起来，你还记得以前那次旅行吗？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哪次？"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "就是我们去了很远的地方，结果你把行李忘在旅店里的那次。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……啊？"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "你不会又忘了吧？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "不是，我是说……我们去过那儿吗？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妇人愣了一下。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "……你真不记得？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "好像没有。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "奇怪……"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "她沉默片刻。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "那么，那场事故呢？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "管理员的神情稍微变了。",
+          "variants": [
+            {
+              "when": {
+                "world": "inner"
+              },
+              "zh_CN": "妇人隔着镜面，看见那人的神情稍微变了。"
+            }
+          ]
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……记得。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "……"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "我一直都记得。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "可是……"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "在我的记忆里，你为了救我……"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "她没有继续说下去。管理员沉默了一会儿。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……在我的记忆里，死去的人是你。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "……"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "那之后，我一个人过了很多年。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "我也是。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两人安静了片刻。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……看来，我们两个记得的事情不太一样啊。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "是啊。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "说起来，也挺奇怪的。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "什么？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "明明有很多事情不一样，可看到你的时候，却还是觉得很熟悉。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妇人看了看他。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "……我也是。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "不过，仔细想想，你好像确实不是我认识的那个她。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "你也不是我认识的那个他。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……那怎么办？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妇人看着他，忽然笑了。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "什么怎么办？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "啊？"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "不一样就不一样呗。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "反正我们现在不是认识了吗？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "管理员愣了一下。随后也笑了起来。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哈哈哈！说得也是！"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "真是的，这么大岁数的人了，还要我教你。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "那以后还请多多关照啊。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "哼，看你表现吧！"
+        }
+      ]
+    }
+  },
+  "parallel_world_text": true
+}

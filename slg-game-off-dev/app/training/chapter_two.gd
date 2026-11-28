@@ -51,7 +51,7 @@ static func task_entries(progress: Dictionary) -> Array[Dictionary]:
 			"id": StringName("ch2_" + String(stage)),
 			"title": lesson[2],
 			"issuer": lesson[3],
-			"summary": lesson[4],
+			"summary": lesson[4] if active or not reached else "",
 			"required": true,
 			"group": ("active" if active else "offered") if reached else "settled",
 			"available": reached,

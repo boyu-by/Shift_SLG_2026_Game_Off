@@ -3,7 +3,7 @@ extends Node
 const DialogueSession := preload("res://app/dialogue/dialogue_session.gd")
 const DialogueData := preload("res://app/dialogue/dialogue_data.gd")
 const DialogueBox := preload("res://views/dialogue/dialogue_box.gd")
-const BOX_SCENE := preload("res://views/dialogue/dialogue_box.tscn")
+const BOX_SCENE_PATH := "res://views/dialogue/dialogue_box.tscn"
 
 var _session: DialogueSession
 var _box: DialogueBox
@@ -14,11 +14,16 @@ var _facts: Dictionary
 var _locale: String
 var _on_finished: Callable
 var _shift_ends_dialogue := false
+var _allow_shift := true
+var _instant_shift := false
+var _on_line: Callable
+var _on_cancel: Callable
 
 
 func start(
 	dialogue_id: StringName, facility_id: StringName, world: int,
 	facts: Dictionary = {}, on_finished := Callable(), shift_ends_dialogue := false,
+	options: Dictionary = {},
 ) -> bool:
 	if UIManager.has_modal() or SceneRouter.is_changing_scene():
 		return false
@@ -26,6 +31,9 @@ func start(
 	var locale := TranslationServer.get_locale()
 	var session := DialogueData.load_session(dialogue_id, world, facts, locale)
 	if session == null:
+		return false
+	var box_scene := load(BOX_SCENE_PATH) as PackedScene
+	if box_scene == null:
 		return false
 
 	_session = session
@@ -36,13 +44,21 @@ func start(
 	_locale = locale
 	_on_finished = on_finished
 	_shift_ends_dialogue = shift_ends_dialogue
-	_box = BOX_SCENE.instantiate() as DialogueBox
+	_allow_shift = options.get("allow_shift", true)
+	_instant_shift = options.get("instant_shift", false)
+	_on_line = options.get("on_line", Callable())
+	_on_cancel = options.get("on_cancel", Callable())
+	session.seek_line(options.get("line", 0))
+	_box = box_scene.instantiate() as DialogueBox
 	_box.advance_requested.connect(_advance)
 	_box.choice_selected.connect(_choose)
 	_box.shift_confirmed.connect(_shift_during_dialogue)
-	_box.close_requested.connect(close)
+	_box.close_requested.connect(_cancel_dialogue)
 	UIManager.mount_modal(_box, _handle_modal_input)
 	_box.set_shift_ends_dialogue(_shift_ends_dialogue)
+	_box.set_shift_available(_allow_shift)
+	if facility_id == &"mirror":
+		_box.reserve_mirror_space()
 	_show_line()
 	return true
 
@@ -60,11 +76,22 @@ func close() -> void:
 	_session = null
 	_facts = {}
 	_on_finished = Callable()
+	_on_line = Callable()
+	_on_cancel = Callable()
 	UIManager.unmount_modal(box)
 	box.queue_free()
 
 
+func _cancel_dialogue() -> void:
+	var cancelled := _on_cancel
+	close()
+	if cancelled.is_valid():
+		cancelled.call()
+
+
 func _show_line(refresh_current := false) -> void:
+	if _on_line.is_valid():
+		_on_line.call(_world, _session.current_line_index())
 	_box.set_speaker(_session.current_speaker_name())
 	_box.set_portrait(_session.portrait_for(_world))
 	_box.show_line(
@@ -72,7 +99,7 @@ func _show_line(refresh_current := false) -> void:
 		_session.is_player_line(),
 		_session.option_labels(),
 		_session.has_next_line(),
-		[],
+		_session.refusal_indices(),
 		refresh_current,
 	)
 
@@ -93,8 +120,12 @@ func _choose(index: int) -> void:
 
 
 func _handle_modal_input(event: InputEvent) -> bool:
+	if SceneRouter.is_changing_scene():
+		return true
 	if event.is_action_pressed(&"ui_cancel"):
 		return _box.dismiss_overlay()
+	if event is InputEventKey and _box.handle_choice_shortcut(event):
+		return true
 	if event.is_action_pressed(&"ui_accept"):
 		var focus := _box.get_viewport().gui_get_focus_owner()
 		if focus is BaseButton and _box.is_ancestor_of(focus) and not focus.disabled:
@@ -103,12 +134,18 @@ func _handle_modal_input(event: InputEvent) -> bool:
 	if not event.is_action(&"shift_world"):
 		return false
 
-	if event.is_action_pressed(&"shift_world") and not SceneRouter.is_changing_scene():
-		_box.show_shift_prompt()
+	if _allow_shift and event.is_action_pressed(&"shift_world"):
+		if _instant_shift:
+			if not _box.dismiss_overlay():
+				_shift_during_dialogue()
+		else:
+			_box.show_shift_prompt()
 	return true
 
 
 func _shift_during_dialogue() -> void:
+	if not _allow_shift or SceneRouter.is_changing_scene():
+		return
 	var box := _box
 	await SceneRouter.shift_facility(_facility_id, _world)
 	# A scene change can outlive the dialogue that requested it.

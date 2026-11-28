@@ -1,0 +1,189 @@
+{
+  "id": "ch3_01_surface",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "librarian": {
+      "name": {
+        "zh_CN": "图书管理员"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/librarian_portrait.png",
+        "inner": "res://assets/art/characters/librarian_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "飞空港的一天又开始了。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "随着太阳升起，黄铜管道中的蒸汽再次流动起来。巨大的飞空艇穿过云层，满载货物与旅客，在各个飞空港之间往来。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "在这座日夜运转的工业城市中，也有一些相对安静的地方。图书馆便是其中之一。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "图书馆位于飞空港的商业区内。这里没有巨大的锅炉，也没有震耳欲聋的机械轰鸣，只有整齐排列的书架和微微泛黄的书页。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "一位中年男人正在整理书籍。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "嗯……历史类的应该放在这里……"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "他将一本书放回书架，又转头看向桌上的另一摞书。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "……哎哟，这不是昨天就整理过了吗？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "男人挠了挠头。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "算了，再看看吧。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "就在这时，图书馆的门被推开。主角走了进来。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "欢迎欢迎！想找些什么书？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "您好，我来还书。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哦，是你啊。上次借的那本看完了？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "看完了。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "怎么样？还挺有意思吧？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "嗯，里面有不少以前不知道的事情。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哈哈哈，那就好。书这东西嘛，总得有人看才有意思。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "管理员接过书，翻开登记簿。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "等等……我把笔放哪了？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "他在桌上翻找了一阵。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……在您耳朵上。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "啊？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "管理员抬起手，从耳边取下了铅笔。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "哈哈哈！瞧我这记性！"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "您平时也这样吗？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "差不多吧。以前家里那位总说我丢三落四的。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "家里那位？"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "我爱人。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "他笑了笑。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "不过，她已经走了有些年头了。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……抱歉。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "嗨，没什么好抱歉的。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "人嘛，总得往前看。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "他合上登记簿。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "再说，我现在过得也挺好的。每天看看书，跟客人聊聊天，偶尔还能偷个闲。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "听起来不错。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "那当然。"
+        },
+        {
+          "speaker_id": "librarian",
+          "zh_CN": "不过要是她还在，估计又该说我偷懒了。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "管理员笑了起来。主角也跟着笑了笑。窗外，飞空艇的汽笛声从远处传来。一切都与往常没有什么不同。"
+        }
+      ]
+    }
+  }
+}

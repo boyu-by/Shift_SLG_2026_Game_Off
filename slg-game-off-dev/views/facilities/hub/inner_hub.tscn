@@ -5,12 +5,7 @@
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="3_hud"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="4_actor"]
 [ext_resource type="Texture2D" path="res://assets/chapter1/apprentice_sprite.tres" id="5_researcher"]
-[ext_resource type="Texture2D" path="res://assets/chapter1/detective_sprite.png" id="6_escort"]
-
-[sub_resource type="AtlasTexture" id="EscortIdle"]
-atlas = ExtResource("6_escort")
-region = Rect2(0, 0, 16, 16)
-filter_clip = true
+[ext_resource type="Texture2D" path="res://assets/chapter1/detective_sprite.tres" id="6_escort"]
 
 [node name="InnerHub" type="Node2D"]
 texture_filter = 1
@@ -500,7 +495,7 @@ offset_left = 327.0
 offset_top = 243.0
 offset_right = 375.0
 offset_bottom = 291.0
-texture = SubResource("EscortIdle")
+texture = ExtResource("6_escort")
 display_name = "侦探"
 
 [node name="FacilityHUD" parent="Interface" instance=ExtResource("3_hud")]

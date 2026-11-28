@@ -1,0 +1,118 @@
+{
+  "id": "ch3_01_inner",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "resident": {
+      "name": {
+        "zh_CN": "妇人"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/resident_portrait.png",
+        "inner": "res://assets/art/characters/resident_portrait.png"
+      }
+    },
+    "neighbor": {
+      "name": {
+        "zh_CN": "邻居"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "与蒸汽驱动的表世界不同，里世界的人们依靠魔法与术式维持着城市的运转。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "清晨，街道两旁的商铺陆续开门，远处的魔法灯渐渐熄灭。在一栋普通的住宅里，一位中年妇人正在准备早餐。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "哎呀，怎么又煮多了。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "她看着锅里的食物，有些无奈地摇了摇头。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "明明就一个人吃……"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妇人把早餐盛进碗里，端到桌前。桌上放着一面小镜子，镜框已经有些旧了。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "她顺手把镜子挪到一旁，腾出摆放餐具的位置。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "真是的，东西怎么越收拾越多。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "她坐下来，开始吃饭。窗外传来邻居的声音。"
+        },
+        {
+          "speaker_id": "neighbor",
+          "zh_CN": "早上好啊！"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "早上好！"
+        },
+        {
+          "speaker_id": "neighbor",
+          "zh_CN": "今天天气不错，下午要不要一起去集市？"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "好啊！反正我下午也没什么事。"
+        },
+        {
+          "speaker_id": "neighbor",
+          "zh_CN": "那就说好了！"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "知道啦！"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妇人笑着回应。她的生活平凡而充实。每天打理家务，与邻居闲聊，偶尔去集市购买生活用品。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "几年前，她在一场意外中失去了丈夫。当时丈夫为了救她，牺牲了自己。那些日子已经过去很久。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "如今，她已经学会独自生活。只是有时候，在收拾房间或准备饭菜时，仍然会不自觉地想起那个人。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "……要是你还在，肯定又要嫌我做得太多了。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "她看着桌上的早餐，轻轻笑了一下。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "算了，吃饭吧。"
+        }
+      ]
+    }
+  }
+}

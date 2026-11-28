@@ -1,0 +1,97 @@
+{
+  "id": "ch3_08",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "maiden": {
+      "name": {
+        "zh_CN": "机械姬"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_living_portrait.png",
+        "inner": "res://assets/art/characters/mechanical_living_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角从图书馆离开，回到空港站房。机械姬正在整理当天的工作文件。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "欢迎回来，前辈。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "嗯，我回来了。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "今日的工作已经基本完成。剩余事项可以安排在明天处理。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那可真是个好消息。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角坐在窗边，看着远处的飞空港。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "说起来，今天遇到了一件挺奇妙的事情。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "是什么事情？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "有两个人，原本以为再也见不到对方了。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "结果现在又见面了。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "……是吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "嗯。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "而且看起来，他们还挺高兴的。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "机械姬思考片刻。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "那应该是一件好事。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "我也是这么想的。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角笑了笑。窗外，远处的钟楼敲响了晚钟。"
+        }
+      ]
+    }
+  }
+}

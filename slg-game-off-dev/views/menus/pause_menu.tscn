@@ -2,6 +2,8 @@
 
 [ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="1_theme"]
 
+[ext_resource type="PackedScene" path="res://views/ui/confirmation_panel.tscn" id="11_confirm"]
+
 [node name="PauseMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -38,12 +40,12 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Title" type="Label" parent="Center/Panel/Contents"]
+[node name="Title" type="TextureRect" parent="Center/Panel/Contents"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.995, 0.884, 0.629, 1)
-theme_override_font_sizes/font_size = 24
-text = "游戏暂停"
-horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 33)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Rule" type="ColorRect" parent="Center/Panel/Contents"]
 custom_minimum_size = Vector2(0, 1)
@@ -109,12 +111,5 @@ theme_override_colors/font_color = Color(0.98, 0.67, 0.55, 1)
 text = "无法返回首页，请重试。"
 horizontal_alignment = 1
 
-[node name="ConfirmHome" type="ConfirmationDialog" parent="."]
+[node name="ConfirmHome" parent="." instance=ExtResource("11_confirm")]
 unique_name_in_owner = true
-title = "返回首页"
-size = Vector2i(332, 120)
-exclusive = true
-theme = ExtResource("1_theme")
-ok_button_text = "返回首页"
-cancel_button_text = "继续游戏"
-dialog_text = "未保存的进度将丢失。可在聚落地图的暂停菜单保存。"

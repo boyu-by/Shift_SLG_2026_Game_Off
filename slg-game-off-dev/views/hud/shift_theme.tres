@@ -1,333 +1,262 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://d2837u3l4nm8r"]
 
-[ext_resource type="Texture2D" path="res://assets/art/ui/shift-idle.png" id="art_ShiftIdle"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/shift-hover.png" id="art_ShiftHover"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/tasks-idle.png" id="art_TasksIdle"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/tasks-open.png" id="art_TasksOpen"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/settings-idle.png" id="art_GearIdle"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/settings-hover.png" id="art_GearHover"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/end-day-idle.png" id="art_EndDayIdle"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/end-day-hover.png" id="art_EndDayHover"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/close-idle.png" id="art_CloseIdle"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/close-hover.png" id="art_CloseHover"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/history-idle.png" id="art_HistoryIdle"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/history-hover.png" id="art_HistoryHover"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/dialogue-close.png" id="art_DialogueClose"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/dialogue-button-idle.png" id="art_DialogueActionIdle"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/dialogue-button-hover.png" id="art_DialogueActionHover"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/dialogue-button-dim.png" id="art_DialogueActionDim"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/dialogue-button-paper.png" id="art_DialogueActionLight"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/chip-idle.png" id="art_GroupIdle"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/chip-hover.png" id="art_GroupHover"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/chip-active.png" id="art_NoticeIdle"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/chip-active-hover.png" id="art_NoticeHover"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/location-plate.png" id="art_LocationPlate"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/gold-plate.png" id="art_GoldPlate"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/task-paper.png" id="art_TaskPaper"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/task-entry.png" id="art_TaskCard"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/dialogue-paper.png" id="art_DialoguePaper"]
-[ext_resource type="FontFile" path="res://assets/art/ui/hy-pixel-ui.ttf" id="UIFont"]
-[ext_resource type="FontFile" path="res://assets/art/ui/hy-pixel-hud.ttf" id="HUDFont"]
-[ext_resource type="FontFile" path="res://assets/art/ui/aa-dream-display.ttf" id="DisplayFont"]
-[ext_resource type="FontFile" path="res://assets/art/ui/aa-dotted-date.ttf" id="DateFont"]
+[ext_resource type="Texture2D" uid="uid://mw0k0badl6uj" path="res://assets/art/ui/close-hover.png" id="art_CloseHover"]
+[ext_resource type="Texture2D" uid="uid://cn2ryol1kmtoe" path="res://assets/art/ui/close-idle.png" id="art_CloseIdle"]
+[ext_resource type="Texture2D" uid="uid://djebx0ye5ua6q" path="res://assets/art/ui/dialogue-button-dim.png" id="art_DialogueActionDim"]
+[ext_resource type="Texture2D" uid="uid://dd26rjswatyu6" path="res://assets/art/ui/dialogue-button-hover.png" id="art_DialogueActionHover"]
+[ext_resource type="Texture2D" uid="uid://b1d3mtajswhvo" path="res://assets/art/ui/dialogue-button-idle.png" id="art_DialogueActionIdle"]
+[ext_resource type="Texture2D" uid="uid://c81nb0hykutp5" path="res://assets/art/ui/dialogue-button-paper.png" id="art_DialogueActionLight"]
+[ext_resource type="Texture2D" uid="uid://dckvjuxdm1fsu" path="res://assets/art/ui/dialogue-close.png" id="art_DialogueClose"]
+[ext_resource type="Texture2D" uid="uid://trj55lk0ili5" path="res://assets/art/ui/dialogue-paper.png" id="art_DialoguePaper"]
+[ext_resource type="Texture2D" uid="uid://bygmjwg18p0ci" path="res://assets/art/ui/end-day-hover.png" id="art_EndDayHover"]
+[ext_resource type="Texture2D" uid="uid://y4h0kx2221as" path="res://assets/art/ui/end-day-idle.png" id="art_EndDayIdle"]
+[ext_resource type="Texture2D" uid="uid://d0rjjk77650q7" path="res://assets/art/ui/settings-hover.png" id="art_GearHover"]
+[ext_resource type="Texture2D" uid="uid://de1yihx3kr3fm" path="res://assets/art/ui/settings-idle.png" id="art_GearIdle"]
+[ext_resource type="Texture2D" uid="uid://dabctrk48rind" path="res://assets/art/ui/gold-plate.png" id="art_GoldPlate"]
+[ext_resource type="Texture2D" uid="uid://dctxg5bcvl3u0" path="res://assets/art/ui/chip-hover.png" id="art_GroupHover"]
+[ext_resource type="Texture2D" uid="uid://bxqvqhcte7bp0" path="res://assets/art/ui/chip-idle.png" id="art_GroupIdle"]
+[ext_resource type="Texture2D" uid="uid://8r573l3b5fdp" path="res://assets/art/ui/history-hover.png" id="art_HistoryHover"]
+[ext_resource type="Texture2D" uid="uid://cusbeproffpp7" path="res://assets/art/ui/history-idle.png" id="art_HistoryIdle"]
+[ext_resource type="Texture2D" uid="uid://bkqcexau301s1" path="res://assets/art/ui/location-plate.png" id="art_LocationPlate"]
+[ext_resource type="Texture2D" uid="uid://cnf8xp23o34y8" path="res://assets/art/ui/chip-active-hover.png" id="art_NoticeHover"]
+[ext_resource type="Texture2D" uid="uid://b54wcjr8wjvsj" path="res://assets/art/ui/chip-active.png" id="art_NoticeIdle"]
+[ext_resource type="Texture2D" uid="uid://dm4pw6hor5sei" path="res://assets/art/ui/shift-hover.png" id="art_ShiftHover"]
+[ext_resource type="Texture2D" uid="uid://dnnwegj8fpuyc" path="res://assets/art/ui/shift-idle.png" id="art_ShiftIdle"]
+[ext_resource type="Texture2D" uid="uid://p1qevnu0vru0" path="res://assets/art/ui/task-entry.png" id="art_TaskCard"]
+[ext_resource type="Texture2D" uid="uid://dwckhdmgt6sth" path="res://assets/art/ui/task-paper.png" id="art_TaskPaper"]
+[ext_resource type="Texture2D" uid="uid://dx2uc4c23f065" path="res://assets/art/ui/tasks-idle.png" id="art_TasksIdle"]
+[ext_resource type="Texture2D" uid="uid://bdxv7k3rrwnbg" path="res://assets/art/ui/tasks-open.png" id="art_TasksOpen"]
+[ext_resource type="FontFile" uid="uid://pti42qnvgbi" path="res://assets/art/ui/aa-dotted-date.ttf" id="DateFont"]
+[ext_resource type="FontFile" uid="uid://ddrrd183oaxww" path="res://assets/art/ui/aa-dream-display.ttf" id="DisplayFont"]
+[ext_resource type="FontFile" uid="uid://wc6dgbnoldrq" path="res://assets/art/ui/hy-pixel-hud.ttf" id="HUDFont"]
+[ext_resource type="FontFile" uid="uid://dhy66fd6n577k" path="res://assets/art/ui/hy-pixel-ui.ttf" id="UIFont"]
 
-[sub_resource type="StyleBoxTexture" id="ShiftIdle"]
-texture = ExtResource("art_ShiftIdle")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
+[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
+bg_color = Color(0.176, 0.14, 0.117, 1)
+border_width_bottom = 1
+border_color = Color(0.4, 0.313, 0.237, 1)
+anti_aliasing = false
 
-[sub_resource type="StyleBoxTexture" id="ShiftHover"]
-texture = ExtResource("art_ShiftHover")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.848, 0.61, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
 
-[sub_resource type="StyleBoxTexture" id="TasksIdle"]
-texture = ExtResource("art_TasksIdle")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+bg_color = Color(0.359, 0.254, 0.162, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.96, 0.71, 0.412, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
 
-[sub_resource type="StyleBoxTexture" id="TasksOpen"]
-texture = ExtResource("art_TasksOpen")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
+[sub_resource type="StyleBoxFlat" id="BrassButton"]
+content_margin_left = 9.0
+content_margin_top = 3.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
+bg_color = Color(0.243, 0.176, 0.13, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.675, 0.494, 0.316, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
 
-[sub_resource type="StyleBoxTexture" id="GearIdle"]
-texture = ExtResource("art_GearIdle")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-
-[sub_resource type="StyleBoxTexture" id="GearHover"]
-texture = ExtResource("art_GearHover")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-
-[sub_resource type="StyleBoxTexture" id="EndDayIdle"]
-texture = ExtResource("art_EndDayIdle")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-
-[sub_resource type="StyleBoxTexture" id="EndDayHover"]
-texture = ExtResource("art_EndDayHover")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+bg_color = Color(0.51, 0.354, 0.207, 1)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.91, 0.664, 0.38, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
 
 [sub_resource type="StyleBoxTexture" id="CloseIdle"]
-texture = ExtResource("art_CloseIdle")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
+texture = ExtResource("art_CloseIdle")
 
 [sub_resource type="StyleBoxTexture" id="CloseHover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
 texture = ExtResource("art_CloseHover")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-
-[sub_resource type="StyleBoxTexture" id="HistoryIdle"]
-texture = ExtResource("art_HistoryIdle")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-
-[sub_resource type="StyleBoxTexture" id="HistoryHover"]
-texture = ExtResource("art_HistoryHover")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-
-[sub_resource type="StyleBoxTexture" id="DialogueClose"]
-texture = ExtResource("art_DialogueClose")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-
-[sub_resource type="StyleBoxTexture" id="DialogueCloseHover"]
-texture = ExtResource("art_DialogueClose")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-modulate_color = Color(1.16, 1.12, 1.08, 1)
-
-[sub_resource type="StyleBoxTexture" id="DialogueActionIdle"]
-texture = ExtResource("art_DialogueActionIdle")
-texture_margin_left = 5.0
-texture_margin_top = 5.0
-texture_margin_right = 5.0
-texture_margin_bottom = 5.0
-content_margin_left = 9.0
-content_margin_top = 4.0
-content_margin_right = 9.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="DialogueActionHover"]
-texture = ExtResource("art_DialogueActionHover")
-texture_margin_left = 5.0
-texture_margin_top = 5.0
-texture_margin_right = 5.0
-texture_margin_bottom = 5.0
-content_margin_left = 9.0
-content_margin_top = 4.0
-content_margin_right = 9.0
-content_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxTexture" id="DialogueActionDim"]
+content_margin_left = 9.0
+content_margin_top = 4.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
 texture = ExtResource("art_DialogueActionDim")
 texture_margin_left = 5.0
 texture_margin_top = 5.0
 texture_margin_right = 5.0
 texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="DialogueActionHover"]
 content_margin_left = 9.0
 content_margin_top = 4.0
 content_margin_right = 9.0
 content_margin_bottom = 4.0
+texture = ExtResource("art_DialogueActionHover")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxTexture" id="DialogueActionLight"]
+content_margin_left = 9.0
+content_margin_top = 4.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
 texture = ExtResource("art_DialogueActionLight")
 texture_margin_left = 5.0
 texture_margin_top = 5.0
 texture_margin_right = 5.0
 texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="DialogueActionIdle"]
 content_margin_left = 9.0
 content_margin_top = 4.0
 content_margin_right = 9.0
 content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="GroupIdle"]
-texture = ExtResource("art_GroupIdle")
-texture_margin_left = 7.0
-texture_margin_top = 7.0
-texture_margin_right = 14.0
+texture = ExtResource("art_DialogueActionIdle")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
 texture_margin_bottom = 5.0
-content_margin_left = 11.0
-content_margin_top = 6.0
-content_margin_right = 15.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="GroupHover"]
-texture = ExtResource("art_GroupHover")
-texture_margin_left = 7.0
-texture_margin_top = 7.0
-texture_margin_right = 14.0
-texture_margin_bottom = 5.0
-content_margin_left = 11.0
-content_margin_top = 6.0
-content_margin_right = 15.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="NoticeIdle"]
-texture = ExtResource("art_NoticeIdle")
-texture_margin_left = 7.0
-texture_margin_top = 7.0
-texture_margin_right = 14.0
-texture_margin_bottom = 5.0
-content_margin_left = 11.0
-content_margin_top = 6.0
-content_margin_right = 15.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="NoticeHover"]
-texture = ExtResource("art_NoticeHover")
-texture_margin_left = 7.0
-texture_margin_top = 7.0
-texture_margin_right = 14.0
-texture_margin_bottom = 5.0
-content_margin_left = 11.0
-content_margin_top = 6.0
-content_margin_right = 15.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="LocationPlate"]
-texture = ExtResource("art_LocationPlate")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 48.0
-content_margin_top = 12.0
-content_margin_right = 10.0
-content_margin_bottom = 11.0
-
-[sub_resource type="StyleBoxTexture" id="GoldPlate"]
-texture = ExtResource("art_GoldPlate")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-content_margin_left = 39.0
-content_margin_top = 7.0
-content_margin_right = 6.0
-content_margin_bottom = 3.0
-
-[sub_resource type="StyleBoxTexture" id="TaskPaper"]
-texture = ExtResource("art_TaskPaper")
-texture_margin_left = 28.0
-texture_margin_top = 25.0
-texture_margin_right = 28.0
-texture_margin_bottom = 29.0
-content_margin_left = 15.0
-content_margin_top = 18.0
-content_margin_right = 17.0
-content_margin_bottom = 22.0
-
-[sub_resource type="StyleBoxTexture" id="TaskCard"]
-texture = ExtResource("art_TaskCard")
-texture_margin_left = 29.0
-texture_margin_top = 8.0
-texture_margin_right = 7.0
-texture_margin_bottom = 7.0
-content_margin_left = 34.0
-content_margin_top = 5.0
-content_margin_right = 9.0
-content_margin_bottom = 7.0
 
 [sub_resource type="StyleBoxTexture" id="DialoguePaper"]
+content_margin_left = 28.0
+content_margin_top = 27.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
 texture = ExtResource("art_DialoguePaper")
 texture_margin_left = 23.0
 texture_margin_top = 28.0
 texture_margin_right = 34.0
 texture_margin_bottom = 33.0
-content_margin_left = 28.0
-content_margin_top = 27.0
-content_margin_right = 24.0
-content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="DialogueClose"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("art_DialogueClose")
+
+[sub_resource type="StyleBoxTexture" id="DialogueCloseHover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("art_DialogueClose")
+modulate_color = Color(1.16, 1.12, 1.08, 1)
+
+[sub_resource type="StyleBoxTexture" id="EndDayIdle"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("art_EndDayIdle")
+
+[sub_resource type="StyleBoxTexture" id="EndDayHover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("art_EndDayHover")
+
+[sub_resource type="StyleBoxTexture" id="GearIdle"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("art_GearIdle")
+
+[sub_resource type="StyleBoxTexture" id="GearHover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("art_GearHover")
+
+[sub_resource type="StyleBoxTexture" id="GoldPlate"]
+content_margin_left = 39.0
+content_margin_top = 7.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+texture = ExtResource("art_GoldPlate")
+
+[sub_resource type="StyleBoxLine" id="PaperRule"]
+color = Color(0.509, 0.349, 0.197, 0.64)
+
+[sub_resource type="StyleBoxTexture" id="HistoryIdle"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("art_HistoryIdle")
+
+[sub_resource type="StyleBoxTexture" id="HistoryHover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("art_HistoryHover")
+
+[sub_resource type="StyleBoxTexture" id="LocationPlate"]
+content_margin_left = 48.0
+content_margin_top = 12.0
+content_margin_right = 10.0
+content_margin_bottom = 11.0
+texture = ExtResource("art_LocationPlate")
+
+[sub_resource type="StyleBoxTexture" id="NoticeHover"]
+content_margin_left = 11.0
+content_margin_top = 6.0
+content_margin_right = 15.0
+content_margin_bottom = 4.0
+texture = ExtResource("art_NoticeHover")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 14.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="NoticeIdle"]
+content_margin_left = 11.0
+content_margin_top = 6.0
+content_margin_right = 15.0
+content_margin_bottom = 4.0
+texture = ExtResource("art_NoticeIdle")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 14.0
+texture_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxFlat" id="BrassPanel"]
 content_margin_left = 10.0
@@ -349,62 +278,17 @@ shadow_size = 3
 shadow_offset = Vector2(0, 2)
 anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="BrassButton"]
+[sub_resource type="StyleBoxFlat" id="PaperButton"]
 content_margin_left = 9.0
 content_margin_top = 3.0
 content_margin_right = 9.0
 content_margin_bottom = 4.0
-bg_color = Color(0.243, 0.176, 0.13, 1)
+bg_color = Color(0.851, 0.74, 0.557, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 2
-border_color = Color(0.675, 0.494, 0.316, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="ButtonHover"]
-bg_color = Color(0.359, 0.254, 0.162, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(0.96, 0.71, 0.412, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
-bg_color = Color(0.51, 0.354, 0.207, 1)
-border_width_left = 1
-border_width_top = 2
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.91, 0.664, 0.38, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
-bg_color = Color(0.176, 0.14, 0.117, 1)
-border_width_bottom = 1
-border_color = Color(0.4, 0.313, 0.237, 1)
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
-draw_center = false
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0.848, 0.61, 1)
+border_color = Color(0.509, 0.349, 0.197, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -431,28 +315,85 @@ shadow_size = 2
 shadow_offset = Vector2(0, 2)
 anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="PaperButton"]
-content_margin_left = 9.0
-content_margin_top = 3.0
-content_margin_right = 9.0
-content_margin_bottom = 4.0
-bg_color = Color(0.851, 0.74, 0.557, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(0.509, 0.349, 0.197, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-anti_aliasing = false
+[sub_resource type="StyleBoxTexture" id="ShiftIdle"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("art_ShiftIdle")
 
-[sub_resource type="StyleBoxFlat" id="ScrollTrack"]
-content_margin_left = 2.0
-content_margin_right = 2.0
-bg_color = Color(0.47, 0.32, 0.2, 0.26)
-anti_aliasing = false
+[sub_resource type="StyleBoxTexture" id="ShiftHover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("art_ShiftHover")
+
+[sub_resource type="StyleBoxTexture" id="TasksIdle"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("art_TasksIdle")
+
+[sub_resource type="StyleBoxTexture" id="TasksIdleHover"]
+texture = ExtResource("art_TasksIdle")
+modulate_color = Color(1, 0.89, 0.69, 1)
+
+[sub_resource type="StyleBoxTexture" id="TasksOpen"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("art_TasksOpen")
+
+[sub_resource type="StyleBoxTexture" id="TasksOpenHover"]
+texture = ExtResource("art_TasksOpen")
+modulate_color = Color(1, 0.89, 0.69, 1)
+
+[sub_resource type="StyleBoxTexture" id="TaskCard"]
+content_margin_left = 34.0
+content_margin_top = 5.0
+content_margin_right = 9.0
+content_margin_bottom = 7.0
+texture = ExtResource("art_TaskCard")
+texture_margin_left = 29.0
+texture_margin_top = 8.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="GroupHover"]
+content_margin_left = 11.0
+content_margin_top = 6.0
+content_margin_right = 15.0
+content_margin_bottom = 4.0
+texture = ExtResource("art_GroupHover")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 14.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="GroupIdle"]
+content_margin_left = 11.0
+content_margin_top = 6.0
+content_margin_right = 15.0
+content_margin_bottom = 4.0
+texture = ExtResource("art_GroupIdle")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 14.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="TaskPaper"]
+content_margin_left = 15.0
+content_margin_top = 18.0
+content_margin_right = 17.0
+content_margin_bottom = 22.0
+texture = ExtResource("art_TaskPaper")
+texture_margin_left = 28.0
+texture_margin_top = 25.0
+texture_margin_right = 28.0
+texture_margin_bottom = 29.0
 
 [sub_resource type="StyleBoxFlat" id="ScrollHandle"]
 content_margin_left = 2.0
@@ -466,9 +407,11 @@ content_margin_right = 2.0
 bg_color = Color(0.69, 0.477, 0.268, 1)
 anti_aliasing = false
 
-[sub_resource type="StyleBoxLine" id="PaperRule"]
-color = Color(0.509, 0.349, 0.197, 0.64)
-thickness = 1
+[sub_resource type="StyleBoxFlat" id="ScrollTrack"]
+content_margin_left = 2.0
+content_margin_right = 2.0
+bg_color = Color(0.47, 0.32, 0.2, 0.26)
+anti_aliasing = false
 
 [resource]
 default_font = ExtResource("UIFont")
@@ -483,107 +426,107 @@ Button/styles/focus = SubResource("ButtonFocus")
 Button/styles/hover = SubResource("ButtonHover")
 Button/styles/normal = SubResource("BrassButton")
 Button/styles/pressed = SubResource("ButtonPressed")
-Label/colors/font_color = Color(0.976, 0.896, 0.742, 1)
-Panel/styles/panel = SubResource("BrassPanel")
-PanelContainer/styles/panel = SubResource("BrassPanel")
-PaperPanel/base_type = &"PanelContainer"
-PaperPanel/styles/panel = SubResource("Paper")
+CloseBadge/base_type = &"Button"
+CloseBadge/styles/disabled = SubResource("CloseIdle")
+CloseBadge/styles/hover = SubResource("CloseHover")
+CloseBadge/styles/hover_pressed = SubResource("CloseHover")
+CloseBadge/styles/normal = SubResource("CloseIdle")
+CloseBadge/styles/pressed = SubResource("CloseHover")
+DateLabel/base_type = &"Label"
+DateLabel/fonts/font = ExtResource("DateFont")
+DialogueAction/base_type = &"Button"
+DialogueAction/colors/font_color = Color(0.208, 0.114, 0.075, 1)
+DialogueAction/colors/font_disabled_color = Color(0.359, 0.282, 0.203, 1)
+DialogueAction/colors/font_focus_color = Color(0.208, 0.114, 0.075, 1)
+DialogueAction/colors/font_hover_color = Color(0.208, 0.114, 0.075, 1)
+DialogueAction/colors/font_pressed_color = Color(0.208, 0.114, 0.075, 1)
+DialogueAction/styles/disabled = SubResource("DialogueActionDim")
+DialogueAction/styles/hover = SubResource("DialogueActionHover")
+DialogueAction/styles/normal = SubResource("DialogueActionLight")
+DialogueAction/styles/pressed = SubResource("DialogueActionIdle")
+DialogueBackdrop/base_type = &"Panel"
+DialogueBackdrop/styles/panel = SubResource("DialoguePaper")
+DialogueCloseBadge/base_type = &"Button"
+DialogueCloseBadge/styles/disabled = SubResource("DialogueClose")
+DialogueCloseBadge/styles/hover = SubResource("DialogueCloseHover")
+DialogueCloseBadge/styles/hover_pressed = SubResource("DialogueCloseHover")
+DialogueCloseBadge/styles/normal = SubResource("DialogueClose")
+DialogueCloseBadge/styles/pressed = SubResource("DialogueCloseHover")
+DialoguePaper/base_type = &"PanelContainer"
+DialoguePaper/styles/panel = SubResource("DialoguePaper")
+DisplayLabel/base_type = &"Label"
+DisplayLabel/fonts/font = ExtResource("DisplayFont")
+EndDayBadge/base_type = &"Button"
+EndDayBadge/styles/disabled = SubResource("EndDayIdle")
+EndDayBadge/styles/hover = SubResource("EndDayHover")
+EndDayBadge/styles/hover_pressed = SubResource("EndDayHover")
+EndDayBadge/styles/normal = SubResource("EndDayIdle")
+EndDayBadge/styles/pressed = SubResource("EndDayHover")
+GearBadge/base_type = &"Button"
+GearBadge/styles/disabled = SubResource("GearIdle")
+GearBadge/styles/hover = SubResource("GearHover")
+GearBadge/styles/hover_pressed = SubResource("GearHover")
+GearBadge/styles/normal = SubResource("GearIdle")
+GearBadge/styles/pressed = SubResource("GearHover")
+GoldPlate/base_type = &"PanelContainer"
+GoldPlate/styles/panel = SubResource("GoldPlate")
+HBoxContainer/constants/separation = 6
+HSeparator/styles/separator = SubResource("PaperRule")
+HUDLabel/base_type = &"Label"
+HUDLabel/fonts/font = ExtResource("HUDFont")
+HistoryBadge/base_type = &"Button"
+HistoryBadge/styles/disabled = SubResource("HistoryIdle")
+HistoryBadge/styles/hover = SubResource("HistoryHover")
+HistoryBadge/styles/hover_pressed = SubResource("HistoryHover")
+HistoryBadge/styles/normal = SubResource("HistoryIdle")
+HistoryBadge/styles/pressed = SubResource("HistoryHover")
 InkLabel/base_type = &"Label"
 InkLabel/colors/font_color = Color(0.228, 0.147, 0.084, 1)
+Label/colors/font_color = Color(0.976, 0.896, 0.742, 1)
+LocationPlate/base_type = &"PanelContainer"
+LocationPlate/styles/panel = SubResource("LocationPlate")
+NoticeBadge/base_type = &"Button"
+NoticeBadge/styles/hover = SubResource("NoticeHover")
+NoticeBadge/styles/normal = SubResource("NoticeIdle")
+NoticeBadge/styles/pressed = SubResource("NoticeHover")
+Panel/styles/panel = SubResource("BrassPanel")
+PanelContainer/styles/panel = SubResource("BrassPanel")
 PaperButton/base_type = &"Button"
 PaperButton/colors/font_color = Color(0.228, 0.147, 0.084, 1)
 PaperButton/colors/font_focus_color = Color(0.278, 0.166, 0.088, 1)
 PaperButton/styles/normal = SubResource("PaperButton")
-VScrollBar/styles/scroll = SubResource("ScrollTrack")
+PaperPanel/base_type = &"PanelContainer"
+PaperPanel/styles/panel = SubResource("Paper")
+ShiftBadge/base_type = &"Button"
+ShiftBadge/styles/disabled = SubResource("ShiftIdle")
+ShiftBadge/styles/hover = SubResource("ShiftHover")
+ShiftBadge/styles/hover_pressed = SubResource("ShiftHover")
+ShiftBadge/styles/normal = SubResource("ShiftIdle")
+ShiftBadge/styles/pressed = SubResource("ShiftHover")
+TaskBadge/base_type = &"Button"
+TaskBadge/styles/disabled = SubResource("TasksIdle")
+TaskBadge/styles/hover = SubResource("TasksIdleHover")
+TaskBadge/styles/hover_pressed = SubResource("TasksIdleHover")
+TaskBadge/styles/normal = SubResource("TasksIdle")
+TaskBadge/styles/pressed = SubResource("TasksIdleHover")
+TaskBadgeOpen/base_type = &"Button"
+TaskBadgeOpen/styles/disabled = SubResource("TasksOpen")
+TaskBadgeOpen/styles/hover = SubResource("TasksOpenHover")
+TaskBadgeOpen/styles/hover_pressed = SubResource("TasksOpenHover")
+TaskBadgeOpen/styles/normal = SubResource("TasksOpen")
+TaskBadgeOpen/styles/pressed = SubResource("TasksOpenHover")
+TaskCard/base_type = &"PanelContainer"
+TaskCard/styles/panel = SubResource("TaskCard")
+TaskGroup/base_type = &"Button"
+TaskGroup/colors/font_color = Color(0.99, 0.942, 0.816, 1)
+TaskGroup/styles/hover = SubResource("GroupHover")
+TaskGroup/styles/hover_pressed = SubResource("GroupIdle")
+TaskGroup/styles/normal = SubResource("GroupIdle")
+TaskGroup/styles/pressed = SubResource("GroupHover")
+TaskPaper/base_type = &"PanelContainer"
+TaskPaper/styles/panel = SubResource("TaskPaper")
+VBoxContainer/constants/separation = 6
 VScrollBar/styles/grabber = SubResource("ScrollHandle")
 VScrollBar/styles/grabber_highlight = SubResource("ScrollHandleHover")
 VScrollBar/styles/grabber_pressed = SubResource("ScrollHandleHover")
-HSeparator/styles/separator = SubResource("PaperRule")
-VBoxContainer/constants/separation = 6
-HBoxContainer/constants/separation = 6
-ShiftBadge/base_type = &"Button"
-ShiftBadge/styles/normal = SubResource("ShiftIdle")
-ShiftBadge/styles/hover = SubResource("ShiftHover")
-ShiftBadge/styles/pressed = SubResource("ShiftHover")
-ShiftBadge/styles/hover_pressed = SubResource("ShiftHover")
-ShiftBadge/styles/disabled = SubResource("ShiftIdle")
-TaskBadge/base_type = &"Button"
-TaskBadge/styles/normal = SubResource("TasksIdle")
-TaskBadge/styles/hover = SubResource("TasksOpen")
-TaskBadge/styles/pressed = SubResource("TasksOpen")
-TaskBadge/styles/hover_pressed = SubResource("TasksOpen")
-TaskBadge/styles/disabled = SubResource("TasksIdle")
-TaskBadgeOpen/base_type = &"Button"
-TaskBadgeOpen/styles/normal = SubResource("TasksOpen")
-TaskBadgeOpen/styles/hover = SubResource("TasksIdle")
-TaskBadgeOpen/styles/pressed = SubResource("TasksIdle")
-TaskBadgeOpen/styles/hover_pressed = SubResource("TasksIdle")
-TaskBadgeOpen/styles/disabled = SubResource("TasksOpen")
-GearBadge/base_type = &"Button"
-GearBadge/styles/normal = SubResource("GearIdle")
-GearBadge/styles/hover = SubResource("GearHover")
-GearBadge/styles/pressed = SubResource("GearHover")
-GearBadge/styles/hover_pressed = SubResource("GearHover")
-GearBadge/styles/disabled = SubResource("GearIdle")
-EndDayBadge/base_type = &"Button"
-EndDayBadge/styles/normal = SubResource("EndDayIdle")
-EndDayBadge/styles/hover = SubResource("EndDayHover")
-EndDayBadge/styles/pressed = SubResource("EndDayHover")
-EndDayBadge/styles/hover_pressed = SubResource("EndDayHover")
-EndDayBadge/styles/disabled = SubResource("EndDayIdle")
-CloseBadge/base_type = &"Button"
-CloseBadge/styles/normal = SubResource("CloseIdle")
-CloseBadge/styles/hover = SubResource("CloseHover")
-CloseBadge/styles/pressed = SubResource("CloseHover")
-CloseBadge/styles/hover_pressed = SubResource("CloseHover")
-CloseBadge/styles/disabled = SubResource("CloseIdle")
-HistoryBadge/base_type = &"Button"
-HistoryBadge/styles/normal = SubResource("HistoryIdle")
-HistoryBadge/styles/hover = SubResource("HistoryHover")
-HistoryBadge/styles/pressed = SubResource("HistoryHover")
-HistoryBadge/styles/hover_pressed = SubResource("HistoryHover")
-HistoryBadge/styles/disabled = SubResource("HistoryIdle")
-DialogueCloseBadge/base_type = &"Button"
-DialogueCloseBadge/styles/normal = SubResource("DialogueClose")
-DialogueCloseBadge/styles/hover = SubResource("DialogueCloseHover")
-DialogueCloseBadge/styles/pressed = SubResource("DialogueCloseHover")
-DialogueCloseBadge/styles/hover_pressed = SubResource("DialogueCloseHover")
-DialogueCloseBadge/styles/disabled = SubResource("DialogueClose")
-TaskGroup/base_type = &"Button"
-TaskGroup/styles/normal = SubResource("GroupIdle")
-TaskGroup/styles/hover = SubResource("GroupHover")
-TaskGroup/styles/pressed = SubResource("GroupHover")
-TaskGroup/styles/hover_pressed = SubResource("GroupIdle")
-TaskGroup/colors/font_color = Color(0.99, 0.942, 0.816, 1)
-NoticeBadge/base_type = &"Button"
-NoticeBadge/styles/normal = SubResource("NoticeIdle")
-NoticeBadge/styles/hover = SubResource("NoticeHover")
-NoticeBadge/styles/pressed = SubResource("NoticeHover")
-DialogueAction/base_type = &"Button"
-DialogueAction/styles/normal = SubResource("DialogueActionLight")
-DialogueAction/styles/hover = SubResource("DialogueActionHover")
-DialogueAction/styles/pressed = SubResource("DialogueActionIdle")
-DialogueAction/styles/disabled = SubResource("DialogueActionDim")
-DialogueAction/colors/font_color = Color(0.208, 0.114, 0.075, 1)
-DialogueAction/colors/font_hover_color = Color(0.208, 0.114, 0.075, 1)
-DialogueAction/colors/font_pressed_color = Color(0.208, 0.114, 0.075, 1)
-DialogueAction/colors/font_focus_color = Color(0.208, 0.114, 0.075, 1)
-DialogueAction/colors/font_disabled_color = Color(0.359, 0.282, 0.203, 1)
-LocationPlate/base_type = &"PanelContainer"
-LocationPlate/styles/panel = SubResource("LocationPlate")
-GoldPlate/base_type = &"PanelContainer"
-GoldPlate/styles/panel = SubResource("GoldPlate")
-TaskPaper/base_type = &"PanelContainer"
-TaskPaper/styles/panel = SubResource("TaskPaper")
-TaskCard/base_type = &"PanelContainer"
-TaskCard/styles/panel = SubResource("TaskCard")
-DialoguePaper/base_type = &"PanelContainer"
-DialoguePaper/styles/panel = SubResource("DialoguePaper")
-DialogueBackdrop/base_type = &"Panel"
-DialogueBackdrop/styles/panel = SubResource("DialoguePaper")
-DisplayLabel/base_type = &"Label"
-DisplayLabel/fonts/font = ExtResource("DisplayFont")
-DateLabel/base_type = &"Label"
-DateLabel/fonts/font = ExtResource("DateFont")
-HUDLabel/base_type = &"Label"
-HUDLabel/fonts/font = ExtResource("HUDFont")
+VScrollBar/styles/scroll = SubResource("ScrollTrack")

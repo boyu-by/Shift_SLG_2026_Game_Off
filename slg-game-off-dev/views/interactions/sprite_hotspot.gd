@@ -15,6 +15,7 @@ signal activated
 var _hit_mask := BitMap.new()
 var _hovered := false
 var _clickable := true
+var _pressed := false
 
 
 func _ready() -> void:
@@ -37,6 +38,7 @@ func _rebuild_hotspot_mask() -> void:
 		push_warning("Sprite hotspot '%s' needs a readable texture." % name)
 		return
 
+	_hit_mask = BitMap.new()
 	_hit_mask.create_from_image_alpha(sprite_image)
 	outline.texture = _make_outline(_hit_mask)
 	_update_outline_size()
@@ -46,6 +48,7 @@ func set_clickable(clickable: bool) -> void:
 	_clickable = clickable
 	mouse_default_cursor_shape = CURSOR_POINTING_HAND if clickable else CURSOR_ARROW
 	if not clickable:
+		_set_pressed(false)
 		release_focus()
 
 
@@ -62,14 +65,30 @@ func _has_point(point: Vector2) -> bool:
 func _gui_input(event: InputEvent) -> void:
 	if not _clickable:
 		return
-	if event is InputEventMouseButton:
-		if event.button_index != MOUSE_BUTTON_LEFT or not event.pressed or not _has_point(event.position):
-			return
-	elif not event.is_action_pressed(&"ui_accept"):
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed and _has_point(event.position):
+			_set_pressed(true)
+			accept_event()
+		elif not event.pressed and _pressed:
+			_set_pressed(false)
+			accept_event()
+			if _has_point(event.position):
+				activated.emit()
 		return
+	if event.is_action_pressed(&"ui_accept"):
+		accept_event()
+		activated.emit()
 
-	accept_event()
-	activated.emit()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_PAUSED:
+		_set_pressed(false)
+
+
+func _set_pressed(pressed: bool) -> void:
+	_pressed = pressed
+	if is_node_ready():
+		outline.modulate = Color(1.0, 0.83, 0.57) if pressed else Color.WHITE
 
 
 func _make_outline(mask: BitMap) -> ImageTexture:
@@ -101,6 +120,8 @@ func _update_outline_size() -> void:
 
 func _set_hovered(hovered: bool) -> void:
 	_hovered = hovered
+	if not hovered:
+		_set_pressed(false)
 	_update_highlight()
 
 

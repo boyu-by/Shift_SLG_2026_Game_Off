@@ -1,0 +1,69 @@
+{
+  "id": "ch3_08_after",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "maiden": {
+      "name": {
+        "zh_CN": "机械姬"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_living_portrait.png",
+        "inner": "res://assets/art/characters/mechanical_living_portrait.png"
+      }
+    },
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "……嗯？"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "怎么了，前辈？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "没什么。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角再次看向钟楼。指针依旧平稳地走着，仿佛刚才什么都没有发生。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……可能是我看错了吧。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "需要我安排人员检查钟楼吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "暂时不用。明天再看看吧。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "明白。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "夜幕渐渐降临。飞空港的灯光依次亮起，巨大的蒸汽机仍然驱动着这座城市。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "在城市的一角，两个人正隔着镜子，分享着各自平凡的一天。而远处的钟楼，依旧静静地矗立在那里。"
+        }
+      ]
+    }
+  }
+}

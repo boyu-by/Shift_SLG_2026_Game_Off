@@ -1,39 +1,32 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://74jx8grwvxlw"]
 
-[ext_resource type="Script" path="res://views/map/map_view.gd" id="1_map"]
+[ext_resource type="Script" uid="uid://dko8u0pomkwtg" path="res://views/map/map_view.gd" id="1_map"]
 [ext_resource type="PackedScene" path="res://views/map/facility_hotspot.tscn" id="2_hotspot"]
-[ext_resource type="Texture2D" path="res://assets/art/map/shop_legacy.png" id="3_shop"]
-[ext_resource type="Texture2D" path="res://assets/art/map/sky.png" id="4_surface_map"]
-[ext_resource type="Texture2D" path="res://assets/map/inner_map.png" id="5_inner_map"]
-[ext_resource type="Texture2D" path="res://assets/map/inner_buildings.png" id="6_inner_buildings"]
+[ext_resource type="Texture2D" uid="uid://dhvddfgee4lrw" path="res://assets/art/map/shop_stall.png" id="3_shop"]
+[ext_resource type="Texture2D" uid="uid://sun1sxbouk53" path="res://assets/art/map/sky.png" id="4_surface_map"]
+[ext_resource type="Texture2D" path="res://assets/art/map/inner_sky.png" id="5_inner_sky"]
+[ext_resource type="Texture2D" path="res://assets/art/map/inner_island.png" id="6_inner_island"]
 [ext_resource type="PackedScene" path="res://views/hud/game_hud.tscn" id="7_hud"]
-[ext_resource type="VideoStream" path="res://assets/art/map/sky.ogv" id="8_sky"]
+[ext_resource type="VideoStream" uid="uid://cevswp7edm8er" path="res://assets/art/map/sky.ogv" id="8_sky"]
 [ext_resource type="PackedScene" path="res://views/map/surface_port.tscn" id="9_port"]
-[ext_resource type="Texture2D" path="res://assets/art/map/clock.png" id="10_clock"]
-[ext_resource type="Texture2D" path="res://assets/art/map/workshop.png" id="11_workshop"]
-[ext_resource type="Texture2D" path="res://assets/art/map/restaurant.png" id="12_restaurant"]
+[ext_resource type="Texture2D" uid="uid://e7elet55a0na" path="res://assets/art/map/clock.png" id="10_clock"]
+[ext_resource type="Texture2D" uid="uid://nd2q02mn2o6r" path="res://assets/art/map/workshop.png" id="11_workshop"]
+[ext_resource type="Texture2D" uid="uid://disjm36s2gm8k" path="res://assets/art/map/restaurant.png" id="12_restaurant"]
+[ext_resource type="Shader" uid="uid://cs8hscqr3hgmb" path="res://views/map/surface_sky.gdshader" id="13_sky_grade"]
+[ext_resource type="Texture2D" path="res://assets/art/map/inner_shop.png" id="14_inner_shop"]
+[ext_resource type="Texture2D" path="res://assets/art/map/inner_workshop.png" id="15_inner_workshop"]
+[ext_resource type="Texture2D" path="res://assets/art/map/inner_restaurant.png" id="16_inner_restaurant"]
+[ext_resource type="Script" path="res://views/map/map_pedestrians.gd" id="17_pedestrians"]
+[ext_resource type="Texture2D" path="res://assets/art/map/pedestrian_03.png" id="18_left_walker"]
+[ext_resource type="Texture2D" path="res://assets/art/map/pedestrian_05.png" id="19_tower_walker"]
+[ext_resource type="Texture2D" path="res://assets/art/map/pedestrian_07.png" id="20_right_walker"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_inner_station"]
-atlas = ExtResource("6_inner_buildings")
-region = Rect2(0, 0, 48, 48)
-filter_clip = true
+[ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="21_theme"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_inner_workshop"]
-atlas = ExtResource("6_inner_buildings")
-region = Rect2(48, 0, 48, 48)
-filter_clip = true
+[sub_resource type="ShaderMaterial" id="SurfaceSkyGrade"]
+shader = ExtResource("13_sky_grade")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_inner_restaurant"]
-atlas = ExtResource("6_inner_buildings")
-region = Rect2(96, 0, 64, 48)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_inner_shop"]
-atlas = ExtResource("6_inner_buildings")
-region = Rect2(160, 0, 64, 48)
-filter_clip = true
-
-[node name="Main" type="Control"]
+[node name="Main" type="Control" unique_id=569068000]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,7 +34,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MapView" type="Control" parent="."]
+[node name="MapView" type="Control" parent="." unique_id=604764059]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -51,9 +44,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_map")
-inner_background = ExtResource("5_inner_map")
 
-[node name="Background" type="TextureRect" parent="MapView"]
+[node name="SurfaceBackground" type="TextureRect" parent="MapView" unique_id=942189373]
+material = SubResource("SurfaceSkyGrade")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -64,7 +57,9 @@ mouse_filter = 2
 texture = ExtResource("4_surface_map")
 expand_mode = 1
 
-[node name="SurfaceSky" type="VideoStreamPlayer" parent="MapView"]
+[node name="SurfaceSky" type="VideoStreamPlayer" parent="MapView" unique_id=324342050]
+texture_filter = 2
+material = SubResource("SurfaceSkyGrade")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -72,79 +67,158 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture_filter = 2
 stream = ExtResource("8_sky")
 expand = true
 loop = true
 
-[node name="SurfacePort" parent="MapView" instance=ExtResource("9_port")]
+[node name="SurfacePort" parent="MapView" unique_id=782459433 instance=ExtResource("9_port")]
 
-[node name="Facilities" type="Control" parent="MapView"]
+[node name="InnerSky" type="TextureRect" parent="MapView"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.18, 1.18)
+mouse_filter = 2
+texture = ExtResource("5_inner_sky")
+expand_mode = 1
+
+[node name="InnerIsland" type="TextureRect" parent="MapView"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_inner_island")
+expand_mode = 1
+
+[node name="Pedestrians" type="Node2D" parent="MapView/InnerIsland"]
+modulate = Color(0.82, 0.86, 1, 1)
+scale = Vector2(0.8333333, 0.8333333)
+script = ExtResource("17_pedestrians")
+
+[node name="LeftWalker" type="Sprite2D" parent="MapView/InnerIsland/Pedestrians"]
+position = Vector2(385.2, 213.6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_left_walker")
+metadata/walk_travel = Vector2(13, 5)
+
+[node name="TowerWalker" type="Sprite2D" parent="MapView/InnerIsland/Pedestrians"]
+position = Vector2(463.8, 237)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("19_tower_walker")
+
+[node name="RightWalker" type="Sprite2D" parent="MapView/InnerIsland/Pedestrians"]
+position = Vector2(558.6, 204.6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("20_right_walker")
+metadata/walk_travel = Vector2(12, -4)
+
+[node name="Facilities" type="Control" parent="MapView" unique_id=1902587189]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
-[node name="Shop" parent="MapView/Facilities" instance=ExtResource("2_hotspot")]
+[node name="Shop" parent="MapView/Facilities" unique_id=22044678 instance=ExtResource("2_hotspot")]
 layout_mode = 0
-offset_left = 400.0
-offset_top = 244.0
-offset_right = 528.0
-offset_bottom = 340.0
+offset_left = 326.667
+offset_top = 86.667
+offset_right = 367.5
+offset_bottom = 121.167
 texture = ExtResource("3_shop")
 facility_id = &"shop"
-display_name = "商店"
 inner_display_name = "炼药工房"
-inner_texture = SubResource("AtlasTexture_inner_shop")
-surface_rect = Rect2(338.0, 89.5, 38.0, 28.5)
+inner_texture = ExtResource("14_inner_shop")
+ground_inset = 2.0
+display_name = "商店"
 
-[node name="Station" parent="MapView/Facilities" instance=ExtResource("2_hotspot")]
+[node name="Station" parent="MapView/Facilities" unique_id=451429897 instance=ExtResource("2_hotspot")]
 layout_mode = 0
-offset_left = 123.0
-offset_top = 101.0
-offset_right = 219.0
-offset_bottom = 197.0
+offset_left = 350.625
+offset_top = 85.833
+offset_right = 401.042
+offset_bottom = 197.5
 texture = ExtResource("10_clock")
 facility_id = &"hub"
-display_name = "空港站房"
 inner_display_name = "驿站"
-inner_texture = SubResource("AtlasTexture_inner_station")
-surface_rect = Rect2(350.625, 85.833, 50.417, 111.667)
-surface_ground_inset = 3.5
+inner_tint = Color(0.77, 0.83, 0.98, 1)
+ground_inset = 3.5
+display_name = "空港站房"
 
-[node name="Workshop" parent="MapView/Facilities" instance=ExtResource("2_hotspot")]
+[node name="Workshop" parent="MapView/Facilities" unique_id=481314716 instance=ExtResource("2_hotspot")]
 layout_mode = 0
-offset_left = 416.0
-offset_top = 101.0
-offset_right = 512.0
-offset_bottom = 197.0
+offset_left = 259.167
+offset_top = 96.667
+offset_right = 342.5
+offset_bottom = 179.167
 texture = ExtResource("11_workshop")
 facility_id = &"workshop"
-display_name = "机修所"
 inner_display_name = "术式工坊"
-inner_texture = SubResource("AtlasTexture_inner_workshop")
-surface_rect = Rect2(259.167, 96.667, 83.333, 82.5)
-surface_ground_inset = 4.0
+inner_texture = ExtResource("15_inner_workshop")
+ground_inset = 4.0
+display_name = "机修所"
 
-[node name="Restaurant" parent="MapView/Facilities" instance=ExtResource("2_hotspot")]
+[node name="Restaurant" parent="MapView/Facilities" unique_id=1106546053 instance=ExtResource("2_hotspot")]
 layout_mode = 0
-offset_left = 107.0
-offset_top = 244.0
-offset_right = 235.0
-offset_bottom = 340.0
+offset_left = 400.833
+offset_top = 99.583
+offset_right = 480.833
+offset_bottom = 156.666
 texture = ExtResource("12_restaurant")
 facility_id = &"restaurant"
-display_name = "餐馆"
 inner_display_name = "月灯食堂"
-inner_texture = SubResource("AtlasTexture_inner_restaurant")
-surface_rect = Rect2(400.833, 99.583, 80.0, 57.083)
-surface_ground_inset = 2.0
+inner_texture = ExtResource("16_inner_restaurant")
+ground_inset = 2.0
+display_name = "餐馆"
 
-[node name="GameHUD" parent="MapView" instance=ExtResource("7_hud")]
+[node name="ChapterThreeEntrance" type="Button" parent="MapView/Facilities"]
+visible = false
+z_index = 2047
+layout_mode = 0
+offset_left = 412.0
+offset_top = 174.0
+offset_right = 472.0
+offset_bottom = 197.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("21_theme")
+theme_override_font_sizes/font_size = 12
+text = "图书馆"
+
+[node name="GameHUD" parent="MapView" unique_id=1642828216 instance=ExtResource("7_hud")]
 layout_mode = 1
 
+[node name="MapControls" type="Label" parent="MapView" unique_id=1442598976]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -90.0
+offset_top = -24.0
+offset_right = 90.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.98, 0.92, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.13, 0.16, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 11
+text = "右键拖动  ·  Home 复位"
+horizontal_alignment = 1
+
+[connection signal="facility_selected" from="MapView/Facilities/Shop" to="MapView" method="_on_facility_selected"]
 [connection signal="facility_selected" from="MapView/Facilities/Station" to="MapView" method="_on_facility_selected"]
 [connection signal="facility_selected" from="MapView/Facilities/Workshop" to="MapView" method="_on_facility_selected"]
 [connection signal="facility_selected" from="MapView/Facilities/Restaurant" to="MapView" method="_on_facility_selected"]
-[connection signal="facility_selected" from="MapView/Facilities/Shop" to="MapView" method="_on_facility_selected"]

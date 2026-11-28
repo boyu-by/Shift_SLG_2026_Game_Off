@@ -3,12 +3,18 @@ extends Node
 signal world_changed(world: int)
 
 enum World { SURFACE, INNER }
+enum Motion { IMMEDIATE, SHIFT, TRAVEL }
 
 const MAP_SCENE := "res://app/main.tscn"
 const HOME_SCENE := "res://views/menus/home_menu.tscn"
 const CHAPTER_ENDING_SCENE := "res://views/menus/chapter_ending.tscn"
 const WORLD_TRANSITION := preload("res://views/transitions/world_transition.tscn")
+const DEFAULT_MAP_VIEW := Vector3(0, 0, 1)
 const FACILITY_SCENES := {
+	&"mirror": {
+		World.SURFACE: "res://views/facilities/mirror/library.tscn",
+		World.INNER: "res://views/facilities/mirror/residence.tscn",
+	},
 	&"hub": {
 		World.SURFACE: "res://views/facilities/hub/surface_hub.tscn",
 		World.INNER: "res://views/facilities/hub/inner_hub.tscn",
@@ -28,6 +34,7 @@ const FACILITY_SCENES := {
 }
 
 var current_world: int = World.SURFACE
+var map_view := DEFAULT_MAP_VIEW
 var _changing_scene := false
 
 @onready var _transition := WORLD_TRANSITION.instantiate() as WorldTransition
@@ -44,7 +51,7 @@ func open_facility(facility_id: StringName, world := -1) -> void:
 
 func shift_map_world() -> void:
 	# An empty scene path updates the loaded map without reloading it.
-	_change_scene("", _other_world(current_world), true)
+	_change_scene("", _other_world(current_world), Motion.SHIFT)
 
 
 func shift_facility(facility_id: StringName, source_world: int) -> void:
@@ -52,11 +59,16 @@ func shift_facility(facility_id: StringName, source_world: int) -> void:
 
 
 func return_to_map(world: int) -> void:
-	await _change_scene("" if is_on_map() else MAP_SCENE, world)
+	var already_on_map := is_on_map()
+	var motion := Motion.TRAVEL if is_in_game() and not already_on_map else Motion.IMMEDIATE
+	await _change_scene("" if already_on_map else MAP_SCENE, world, motion)
 
 
 func open_home() -> bool:
-	return await _change_scene(HOME_SCENE, current_world)
+	var opened := await _change_scene(HOME_SCENE, current_world)
+	if opened:
+		map_view = DEFAULT_MAP_VIEW
+	return opened
 
 
 func open_chapter_ending(world: int) -> bool:
@@ -105,17 +117,21 @@ func _other_world(world: int) -> int:
 func _open_facility_in_world(facility_id: StringName, world: int, play_shift := false) -> void:
 	var scenes: Dictionary = FACILITY_SCENES.get(facility_id, {})
 	var scene_path: String = scenes.get(world, "")
-	if not scene_path.is_empty():
-		await _change_scene(scene_path, world, play_shift)
+	if scene_path.is_empty():
+		return
+	var motion := Motion.TRAVEL if is_on_map() else Motion.IMMEDIATE
+	await _change_scene(scene_path, world, Motion.SHIFT if play_shift else motion)
 
 
-func _change_scene(scene_path: String, world: int, play_shift := false) -> bool:
+func _change_scene(scene_path: String, world: int, motion := Motion.IMMEDIATE) -> bool:
 	if _changing_scene:
 		return false
 
 	_changing_scene = true
-	if play_shift:
-		await _transition.cover()
+	var animate := motion != Motion.IMMEDIATE
+	var shift := motion == Motion.SHIFT
+	if animate:
+		await _transition.cover(shift, world == World.INNER)
 
 	var previous_world := current_world
 	if scene_path.is_empty():
@@ -128,15 +144,15 @@ func _change_scene(scene_path: String, world: int, play_shift := false) -> bool:
 			await tree.scene_changed
 		else:
 			push_error("Could not open scene '%s': %s" % [scene_path, error_string(result)])
-			if play_shift:
-				await _transition.reveal()
+			if animate:
+				await _transition.reveal(shift)
 			_changing_scene = false
 			return false
 
 	if previous_world != current_world:
 		world_changed.emit(current_world)
 
-	if play_shift:
-		await _transition.reveal()
+	if animate:
+		await _transition.reveal(shift)
 	_changing_scene = false
 	return true

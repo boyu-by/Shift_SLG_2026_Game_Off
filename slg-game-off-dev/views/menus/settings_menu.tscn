@@ -71,11 +71,12 @@ theme_type_variation = &"PaperPanel"
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="Center/Panel/Contents"]
+[node name="Title" type="TextureRect" parent="Center/Panel/Contents"]
 layout_mode = 2
-theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 23
-text = "设置"
+custom_minimum_size = Vector2(0, 27)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Rule" type="ColorRect" parent="Center/Panel/Contents"]
 custom_minimum_size = Vector2(0, 1)
@@ -90,11 +91,12 @@ theme_override_constants/separation = 5
 [node name="VolumeHeading" type="HBoxContainer" parent="Center/Panel/Contents/Volume"]
 layout_mode = 2
 
-[node name="VolumeLabel" type="Label" parent="Center/Panel/Contents/Volume/VolumeHeading"]
+[node name="VolumeLabel" type="TextureRect" parent="Center/Panel/Contents/Volume/VolumeHeading"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"InkLabel"
-text = "主音量"
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="VolumeValue" type="Label" parent="Center/Panel/Contents/Volume/VolumeHeading"]
 unique_name_in_owner = true

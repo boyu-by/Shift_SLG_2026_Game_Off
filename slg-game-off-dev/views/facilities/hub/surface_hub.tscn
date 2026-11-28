@@ -8,13 +8,19 @@
 [ext_resource type="Texture2D" path="res://assets/chapter1/operator_sprite.tres" id="researcher"]
 [ext_resource type="Texture2D" path="res://assets/chapter1/police_sprite.tres" id="escort"]
 [ext_resource type="Script" path="res://views/facilities/art/tower_bell.gd" id="bell_script"]
-[ext_resource type="SpriteFrames" path="res://assets/art/rooms/tower/ring.tres" id="ring"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/tower/base.png" id="art_base"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/tower/gears.png" id="art_gears"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/tower/railings.png" id="art_railings"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/tower/bell.png" id="art_bell"]
-[ext_resource type="Texture2D" path="res://assets/art/rooms/tower/rope.png" id="art_rope"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/tower/shaft.png" id="art_shaft"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/tower/bell_frame.png" id="art_frame"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/tower/railings_upper.png" id="art_railings_upper"]
 [ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="backdrop"]
+
+[sub_resource type="AtlasTexture" id="BellSprite"]
+atlas = ExtResource("art_bell")
+region = Rect2(97, 130, 26, 29)
+filter_clip = true
 
 [node name="SurfaceHub" type="Node2D"]
 texture_filter = 1
@@ -29,23 +35,37 @@ mouse_filter = 2
 color = Color(0.093, 0.118, 0.138, 1)
 
 [node name="RoomArt" type="Node2D" parent="."]
-
+position = Vector2(183, 13)
+scale = Vector2(1.25, 1.25)
 
 [node name="Tower" type="Sprite2D" parent="RoomArt"]
-position = Vector2(245, 19)
-scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("art_base")
 centered = false
 
+[node name="TransmissionShaft" type="Sprite2D" parent="RoomArt"]
+texture = ExtResource("art_shaft")
+centered = false
+
 [node name="Gears" type="Sprite2D" parent="RoomArt"]
-position = Vector2(274, 53)
-scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("art_gears")
 centered = false
 
-[node name="Railings" type="Sprite2D" parent="RoomArt"]
-position = Vector2(257, 108)
-scale = Vector2(0.33333334, 0.33333334)
+[node name="BellSprite" type="Sprite2D" parent="RoomArt"]
+unique_name_in_owner = true
+position = Vector2(110, 130)
+texture = SubResource("BellSprite")
+centered = false
+offset = Vector2(-13, 0)
+
+[node name="BellFrame" type="Sprite2D" parent="RoomArt"]
+texture = ExtResource("art_frame")
+centered = false
+
+[node name="UpperRailings" type="Sprite2D" parent="RoomArt"]
+texture = ExtResource("art_railings_upper")
+centered = false
+
+[node name="LowerRailings" type="Sprite2D" parent="RoomArt"]
 texture = ExtResource("art_railings")
 centered = false
 
@@ -53,44 +73,32 @@ centered = false
 
 [node name="TowerBell" parent="Interface" instance=ExtResource("hotspot")]
 unique_name_in_owner = true
-offset_left = 291.0
-offset_top = 149.0
-offset_right = 353.0
-offset_bottom = 219.0
-texture = ExtResource("art_bell")
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 304.25
+offset_top = 175.5
+offset_right = 336.75
+offset_bottom = 211.75
+texture = SubResource("BellSprite")
 display_name = "敲钟"
 tooltip_text = "敲钟"
 script = ExtResource("bell_script")
 
-[node name="Motion" type="AnimatedSprite2D" parent="Interface/TowerBell"]
-visible = false
-scale = Vector2(0.33333334, 0.33333334)
-sprite_frames = ExtResource("ring")
-animation = &"ring"
-centered = false
-
-[node name="Rope" type="Sprite2D" parent="Interface"]
-position = Vector2(272, 148)
-scale = Vector2(0.33333334, 0.33333334)
-texture = ExtResource("art_rope")
-centered = false
-
 [node name="Researcher" parent="Interface" instance=ExtResource("4_actor")]
 unique_name_in_owner = true
-offset_left = 271.0
-offset_top = 247.0
-offset_right = 319.0
-offset_bottom = 295.0
+offset_left = 269.0
+offset_top = 257.0
+offset_right = 317.0
+offset_bottom = 305.0
 texture = ExtResource("researcher")
 display_name = "差分机操作员"
 
 
 [node name="Escort" parent="Interface" instance=ExtResource("4_actor")]
 unique_name_in_owner = true
-offset_left = 318.0
-offset_top = 246.0
-offset_right = 366.0
-offset_bottom = 294.0
+offset_left = 317.0
+offset_top = 257.0
+offset_right = 365.0
+offset_bottom = 305.0
 texture = ExtResource("escort")
 display_name = "警察"
 
@@ -98,10 +106,10 @@ display_name = "警察"
 [node name="MechanicalMaiden" parent="Interface" instance=ExtResource("4_actor")]
 unique_name_in_owner = true
 visible = false
-offset_left = 296.0
-offset_top = 251.0
-offset_right = 344.0
-offset_bottom = 299.0
+offset_left = 295.0
+offset_top = 262.0
+offset_right = 343.0
+offset_bottom = 310.0
 texture = ExtResource("maiden")
 display_name = "机械姬"
 
