@@ -10,7 +10,7 @@ const CLOCK_CUTAWAY := preload("res://views/facilities/mirror/clock_cutaway.gd")
 const TRAINING_PANEL_PATH := "res://views/training/training_panel.tscn"
 const SAFE_FLIGHT := &"safe_flight"
 const CHAPTER_ESCORT := &"chapter1_escort"
-const CHAPTER_LOCATION := &"hub"
+const CHAPTER_LOCATION := SceneRouter.STATION
 const SAVE_VERSION := 1
 const WORLD_IDS := {
 	SceneRouter.World.SURFACE: "surface",
@@ -105,7 +105,7 @@ func day_end_task() -> StringName:
 
 
 func day_end_location() -> String:
-	return "空港站房"
+	return "空港站房门前"
 
 
 func is_training_solved(stage: StringName) -> bool:
@@ -153,6 +153,24 @@ func open_task(task_id: StringName) -> void:
 	_opening_task = false
 
 
+func open_surface_station() -> void:
+	if not SceneRouter.is_at_location(CHAPTER_LOCATION, SceneRouter.World.SURFACE):
+		return
+	if SceneRouter.is_changing_scene() or UIManager.has_modal() or get_tree().paused:
+		return
+
+	var task := day_end_task()
+	if not is_chapter_complete():
+		task = CHAPTER_ESCORT
+	elif training_stage() == &"briefing":
+		task = &"ch2_briefing"
+
+	if task == &"":
+		show_feedback("空港站房现在没有待办事务。")
+	else:
+		await open_task(task)
+
+
 func _open_current_training_task(task_id: StringName) -> void:
 	var stage := training_stage()
 	if task_id == StringName("ch2_" + String(stage)):
@@ -163,9 +181,9 @@ func _open_current_training_task(task_id: StringName) -> void:
 
 func _open_escort() -> void:
 	var world := SceneRouter.current_world
-	if not SceneRouter.is_in_facility(CHAPTER_LOCATION, world):
-		await SceneRouter.open_facility(CHAPTER_LOCATION)
-	if not SceneRouter.is_in_facility(CHAPTER_LOCATION, world):
+	if not SceneRouter.is_at_location(CHAPTER_LOCATION, world):
+		await SceneRouter.open_facility(CHAPTER_LOCATION, world)
+	if not SceneRouter.is_at_location(CHAPTER_LOCATION, world):
 		return
 	if DialogueSystem.start(CHAPTER_ESCORT, CHAPTER_LOCATION, world, {}, _finish_escort):
 		_state["chapter1"]["phase"] = "active"
@@ -205,9 +223,9 @@ func _open_training_task(stage: StringName) -> void:
 	var lesson: Array = ChapterTwo.LESSONS[stage]
 	var facility: StringName = lesson[0]
 	var world: int = lesson[1]
-	if not SceneRouter.is_in_facility(facility, world):
+	if not SceneRouter.is_at_location(facility, world):
 		await SceneRouter.open_facility(facility, world)
-	if not SceneRouter.is_in_facility(facility, world):
+	if not SceneRouter.is_at_location(facility, world):
 		return
 
 	var progress: Dictionary = _state["chapter2"]
@@ -233,10 +251,11 @@ func _finish_training_part(stage: StringName, step: String) -> void:
 		return
 	var next: StringName = ChapterTwo.ORDER[ChapterTwo.ORDER.find(stage) + 1]
 	_state["chapter2"] = {"stage": String(next), "step": "intro", "draft": {}, "started": false}
-	state_changed.emit()
 	if next == &"complete":
 		_state["chapter3"] = ChapterThree.initial_state()
 		_state["day_id"] = "day_03"
+	state_changed.emit()
+	if next == &"complete":
 		await SceneRouter.return_to_map(SceneRouter.World.SURFACE)
 		var checkpoint := _write_snapshot()
 		await MenuSystem.show_day_titles(["第 2 天结束", "第 3 天 · 镜中故人"])
@@ -262,11 +281,11 @@ func _open_chapter_three_task(event: StringName) -> void:
 		world = int(WORLD_IDS.find_key(ChapterThree.intro_world(progress, WORLD_IDS[world])))
 	elif event == ChapterThree.FINALE:
 		world = SceneRouter.World.SURFACE
-		location = &"hub"
+		location = CHAPTER_LOCATION
 
-	if not SceneRouter.is_in_facility(location, world):
+	if not SceneRouter.is_at_location(location, world):
 		await SceneRouter.open_facility(location, world)
-	if not SceneRouter.is_in_facility(location, world):
+	if not SceneRouter.is_at_location(location, world):
 		return
 
 	var dialogue := event

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="4_actor"]
 [ext_resource type="Texture2D" path="res://assets/chapter1/apprentice_sprite.tres" id="5_researcher"]
 [ext_resource type="Texture2D" path="res://assets/chapter1/detective_sprite.tres" id="6_escort"]
+[ext_resource type="Texture2D" path="res://assets/chapter1/detective_sprite.tres" id="patrol_ambient_texture"]
 
 [node name="InnerHub" type="Node2D"]
 texture_filter = 1
@@ -488,6 +489,9 @@ offset_right = 312.0
 offset_bottom = 294.0
 texture = ExtResource("5_researcher")
 display_name = "术式学徒"
+patrol_offsets = PackedVector2Array(0, 0, -20, -7, -5, -15, 17, -8)
+patrol_speed = 17.0
+patrol_start_delay = 0.35
 
 [node name="Escort" parent="Interface" instance=ExtResource("4_actor")]
 unique_name_in_owner = true
@@ -497,6 +501,26 @@ offset_right = 375.0
 offset_bottom = 291.0
 texture = ExtResource("6_escort")
 display_name = "侦探"
+patrol_offsets = PackedVector2Array(0, 0, 23, -4, 13, -16, -9, -10)
+patrol_speed = 18.0
+patrol_start_delay = 0.9
+
+[node name="AmbientActors" type="Control" parent="Interface"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Walker" parent="Interface/AmbientActors" instance=ExtResource("4_actor")]
+offset_left = 296.0
+offset_top = 242.0
+offset_right = 344.0
+offset_bottom = 290.0
+texture = ExtResource("patrol_ambient_texture")
+display_name = "候站旅人"
+decorative = true
+patrol_offsets = PackedVector2Array(0, 0, 45, -9, 55, 5, 23, 15)
+patrol_speed = 20.0
+patrol_start_delay = 0.4
 
 [node name="FacilityHUD" parent="Interface" instance=ExtResource("3_hud")]
 facility_title = "驿站"

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5q5k3tlxnxhn"
-path="res://.godot/imported/pedestrian_01.png-4aa4adb4e2371b67a7afe260bdeea4ff.ctex"
+uid="uid://cyleiny2rypy"
+path="res://.godot/imported/ritual_arch.png-183381cf4f1b76f5e337db550feb94fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/map/pedestrian_01.png"
-dest_files=["res://.godot/imported/pedestrian_01.png-4aa4adb4e2371b67a7afe260bdeea4ff.ctex"]
+source_file="res://assets/art/rooms/inner_forge/ritual_arch.png"
+dest_files=["res://.godot/imported/ritual_arch.png-183381cf4f1b76f5e337db550feb94fe.ctex"]
 
 [params]
 

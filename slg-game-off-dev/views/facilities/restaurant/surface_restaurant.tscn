@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/rooms/restaurant/counter.png" id="art_counter"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/restaurant/front.png" id="art_front"]
 [ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="backdrop"]
+[ext_resource type="Texture2D" path="res://assets/chapter3/resident_sprite.tres" id="patrol_ambient_texture"]
 
 [sub_resource type="ShaderMaterial" id="HearthMaterial"]
 shader = ExtResource("hearth")
@@ -85,7 +86,9 @@ offset_right = 278.0
 offset_bottom = 286.0
 texture = ExtResource("maiden")
 display_name = "机械姬"
-
+patrol_offsets = PackedVector2Array(0, 0, -20, 7, -33, -2, -12, 13, 14, 14)
+patrol_speed = 19.0
+patrol_start_delay = 0.3
 
 [node name="Sailor" parent="Interface/TrainingActors" instance=ExtResource("4_actor")]
 unique_name_in_owner = true
@@ -95,6 +98,26 @@ offset_right = 432.0
 offset_bottom = 273.0
 texture = ExtResource("sailor")
 display_name = "船员"
+patrol_offsets = PackedVector2Array(0, 0, 17, -11, 31, -18, 33, -14, 12, -1, -17, 8)
+patrol_speed = 22.0
+patrol_start_delay = 0.85
+
+[node name="AmbientActors" type="Control" parent="Interface"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Walker" parent="Interface/AmbientActors" instance=ExtResource("4_actor")]
+offset_left = 393.0
+offset_top = 233.0
+offset_right = 435.0
+offset_bottom = 275.0
+texture = ExtResource("patrol_ambient_texture")
+display_name = "餐馆客人"
+decorative = true
+patrol_offsets = PackedVector2Array(0, 0, 19, -12, 35, -20, 42, -18, 13, -1, -17, 7)
+patrol_speed = 19.0
+patrol_start_delay = 0.35
 
 [node name="FacilityHUD" parent="Interface" instance=ExtResource("3_hud")]
 facility_title = "餐馆"

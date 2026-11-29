@@ -3,7 +3,7 @@ extends Control
 const GameHUD := preload("res://views/hud/game_hud.gd")
 const SurfacePort := preload("res://views/map/surface_port.gd")
 const FacilityHotspot := preload("res://views/map/facility_hotspot.gd")
-const PORT_COORDINATE_SCALE := 640.0 / 768.0
+const INNER_PEDESTRIAN_SCALE := 640.0 / 768.0
 const MAX_ZOOM := 1.65
 const ZOOM_STEP := 0.16
 const DECK_LAYER := -2048
@@ -15,13 +15,14 @@ const GROUND_DEPTH_STEPS := 4.0
 @onready var _inner_sky: TextureRect = $InnerSky
 @onready var _inner_island: TextureRect = $InnerIsland
 @onready var _inner_pedestrians: Node2D = $InnerIsland/Pedestrians
+@onready var _inner_walkers := _inner_pedestrians.get_children()
 @onready var _facilities: Control = $Facilities
 @onready var _hud: GameHUD = $GameHUD
 @onready var _map_controls: Label = $MapControls
+@onready var _inner_station: Button = $Facilities/InnerStation
 @onready var _chapter_three_entrance: Button = $Facilities/ChapterThreeEntrance
 @onready var _hotspots := _facilities.get_children().filter(func(child: Node) -> bool: return child is FacilityHotspot)
 
-var _walkers: Array[Node]
 var _map_zoom := 1.0
 var _zoom_goal := 1.0
 var _map_offset := Vector2.ZERO
@@ -39,10 +40,8 @@ func _ready() -> void:
 	_inner_sky.z_index = DECK_LAYER - 1
 	_inner_island.z_index = DECK_LAYER
 	_facilities.z_index = DECK_LAYER
-	for prop: Sprite2D in _port.get_node("Dressing").get_children():
-		prop.z_index = _ground_depth(_sprite_ground_y(prop))
 	for hotspot: FacilityHotspot in _hotspots:
-		hotspot.z_index = _ground_depth(hotspot.ground_y() / PORT_COORDINATE_SCALE)
+		hotspot.z_index = _ground_depth(hotspot.ground_y() / INNER_PEDESTRIAN_SCALE)
 		# Keep the name above the depth-sorted art and below the HUD.
 		hotspot.name_tag.z_as_relative = false
 		hotspot.name_tag.z_index = -1
@@ -51,8 +50,10 @@ func _ready() -> void:
 	process_priority = 1
 	SceneRouter.world_changed.connect(_apply_world)
 	GameSession.state_changed.connect(_refresh_chapter_three_entrance)
+	_inner_station.pressed.connect(_on_facility_selected.bind(SceneRouter.STATION, ""))
 	_chapter_three_entrance.pressed.connect(_on_facility_selected.bind(&"mirror", ""))
 	_hud.shift_requested.connect(SceneRouter.shift_map_world)
+	_port.facility_selected.connect(_on_facility_selected.bind(""))
 	_apply_map_transform(SceneRouter.map_view)
 	_zoom_goal = _map_zoom
 	_apply_world(SceneRouter.current_world)
@@ -63,9 +64,9 @@ func _process(_delta: float) -> void:
 		_sky_presented = true
 		_sky_fade = create_tween()
 		_sky_fade.tween_property(_surface_sky, "modulate:a", 1.0, 0.14)
-	for walker: Sprite2D in _walkers:
-		var planted_y := _sprite_ground_y(walker) - walker.offset.y * walker.scale.y
-		walker.z_index = _ground_depth(planted_y)
+	if _inner_island.visible:
+		for walker: Sprite2D in _inner_walkers:
+			walker.z_index = _ground_depth(walker.position.y)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -161,8 +162,8 @@ func _apply_world(world: int) -> void:
 	_surface_sky.visible = not inner
 	_inner_sky.visible = inner
 	_inner_island.visible = inner
+	_inner_station.visible = inner
 	_inner_pedestrians.process_mode = Node.PROCESS_MODE_INHERIT if inner else Node.PROCESS_MODE_DISABLED
-	_walkers = _inner_pedestrians.get_children() if inner else _port.get_node("Pedestrians").get_children()
 	if _sky_fade:
 		_sky_fade.kill()
 	_sky_presented = false
@@ -174,13 +175,15 @@ func _apply_world(world: int) -> void:
 		_surface_sky.play()
 	_hud.set_location("空港聚落", inner, true)
 	for hotspot: FacilityHotspot in _hotspots:
-		hotspot.show_world(inner)
+		hotspot.visible = inner
 	_refresh_chapter_three_entrance()
 
 
 func _refresh_chapter_three_entrance() -> void:
 	_chapter_three_entrance.visible = GameSession.is_chapter_three() and not GameSession.is_game_complete()
-	_chapter_three_entrance.text = "住宅" if SceneRouter.current_world == SceneRouter.World.INNER else "图书馆"
+	var inner := SceneRouter.current_world == SceneRouter.World.INNER
+	_chapter_three_entrance.position = Vector2(412, 174) if inner else Vector2(477, 232)
+	_chapter_three_entrance.text = "住宅" if inner else "图书馆"
 
 
 func _match_facility_input_order() -> void:
@@ -191,10 +194,6 @@ func _match_facility_input_order() -> void:
 	)
 	for index in back_to_front.size():
 		_facilities.move_child(back_to_front[index], index)
-
-
-func _sprite_ground_y(sprite: Sprite2D) -> float:
-	return sprite.position.y + sprite.get_rect().end.y * sprite.scale.y
 
 
 func _ground_depth(ground_y: float) -> int:
@@ -225,7 +224,7 @@ func _apply_map_transform(view: Vector3) -> void:
 	SceneRouter.map_view = Vector3(_map_offset.x, _map_offset.y, _map_zoom)
 	var map_scale := Vector2.ONE * _map_zoom
 	_port.position = _map_offset
-	_port.scale = map_scale * PORT_COORDINATE_SCALE
+	_port.scale = map_scale
 	_inner_island.position = _map_offset
 	_inner_island.scale = map_scale
 	_facilities.position = _map_offset
@@ -234,5 +233,9 @@ func _apply_map_transform(view: Vector3) -> void:
 
 
 func _on_facility_selected(facility_id: StringName, _display_name: String) -> void:
-	if not UIManager.has_modal():
+	if UIManager.has_modal():
+		return
+	if facility_id == SceneRouter.STATION and SceneRouter.current_world == SceneRouter.World.SURFACE:
+		GameSession.open_surface_station()
+	else:
 		SceneRouter.open_facility(facility_id)

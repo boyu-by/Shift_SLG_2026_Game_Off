@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnvydstxxuaff"
-path="res://.godot/imported/pedestrian_04.png-2453e227edc92a0919594124bb4e457e.ctex"
+uid="uid://dby5bytv8xh4g"
+path="res://.godot/imported/shaft.png-6552c9c7fd356e268bd7cc2e636f3c70.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/map/pedestrian_04.png"
-dest_files=["res://.godot/imported/pedestrian_04.png-2453e227edc92a0919594124bb4e457e.ctex"]
+source_file="res://assets/art/rooms/tower/inner/shaft.png"
+dest_files=["res://.godot/imported/shaft.png-6552c9c7fd356e268bd7cc2e636f3c70.ctex"]
 
 [params]
 

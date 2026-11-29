@@ -1,7 +1,10 @@
 extends "res://views/facilities/facility_room.gd"
 
 @onready var _glass: ColorRect = $Interface/MirrorGlass
-@onready var _actor: SpriteHotspot = $Interface/Resident
+var _at_mirror := false
+var _patrol_placed := false
+
+@onready var _actor: FacilityActor = $Interface/Resident
 
 
 func _ready() -> void:
@@ -23,7 +26,30 @@ func _refresh_room() -> void:
 	elif not connected:
 		_glass.hide()
 
-	# Leave the books or table for the first visit, then stand by the glass.
+	_place_actor()
+
+
+func _place_actor() -> void:
+	# The daily routine starts by the books or kitchen. Later visits are near the mirror.
 	var beside_mirror := GameSession.chapter_three_event() != &"ch3_01"
-	var target_x := 437.0 if world == SceneRouter.World.SURFACE else 371.0
-	_actor.position.x = target_x if beside_mirror else (220.0 if world == SceneRouter.World.SURFACE else 156.0)
+	if _patrol_placed and _at_mirror == beside_mirror:
+		return
+	_patrol_placed = true
+	_at_mirror = beside_mirror
+	if world == SceneRouter.World.SURFACE:
+		if _at_mirror:
+			_actor.set_patrol(Vector2(429, 224), PackedVector2Array([
+				Vector2.ZERO, Vector2(35, -4), Vector2(27, 9), Vector2(-13, 11),
+			]))
+		else:
+			_actor.set_patrol(Vector2(220, 219), PackedVector2Array([
+				Vector2.ZERO, Vector2(63, 1), Vector2(87, 11), Vector2(31, 14),
+			]))
+	elif _at_mirror:
+		_actor.set_patrol(Vector2(370, 215), PackedVector2Array([
+			Vector2.ZERO, Vector2(32, -3), Vector2(36, 7), Vector2(-19, 12),
+		]))
+	else:
+		_actor.set_patrol(Vector2(175, 214), PackedVector2Array([
+			Vector2.ZERO, Vector2(56, 4), Vector2(79, 13), Vector2(30, 16),
+		]))

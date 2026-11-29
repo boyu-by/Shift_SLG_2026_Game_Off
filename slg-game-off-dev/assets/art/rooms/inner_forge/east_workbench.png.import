@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvn3hwymn50tl"
-path="res://.godot/imported/pedestrian_06.png-a012958307720d771952b5329cdd4f18.ctex"
+uid="uid://bxv61hnjinoaq"
+path="res://.godot/imported/east_workbench.png-de50917a19f8648b9f24ce80777e7758.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/map/pedestrian_06.png"
-dest_files=["res://.godot/imported/pedestrian_06.png-a012958307720d771952b5329cdd4f18.ctex"]
+source_file="res://assets/art/rooms/inner_forge/east_workbench.png"
+dest_files=["res://.godot/imported/east_workbench.png-de50917a19f8648b9f24ce80777e7758.ctex"]
 
 [params]
 
