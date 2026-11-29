@@ -26,8 +26,8 @@ static func initial_state() -> Dictionary:
 		"cursor": {},
 		"observed": {"surface": {}, "inner": {}},
 		"personal": {
-			"surface": {"read_intro": false, "remembers": "lost_wife"},
-			"inner": {"read_intro": false, "remembers": "lost_husband"},
+			"surface": {"read_intro": false, "remembers": "lost_husband"},
+			"inner": {"read_intro": false, "remembers": "lost_wife"},
 		},
 	}
 
@@ -45,11 +45,13 @@ static func is_valid(progress: Variant) -> bool:
 	var personal: Variant = progress.get("personal")
 	if not personal is Dictionary:
 		return false
+	var legacy_layout: bool = personal.get("surface") is Dictionary and personal["surface"].get("remembers") == "lost_wife"
 	for world: String in ["surface", "inner"]:
 		var character: Variant = personal.get(world)
 		if not character is Dictionary or not character.get("read_intro") is bool:
 			return false
-		if character.get("remembers") != ("lost_wife" if world == "surface" else "lost_husband"):
+		var remembers_wife := (world == "inner") != legacy_layout
+		if character.get("remembers") != ("lost_wife" if remembers_wife else "lost_husband"):
 			return false
 		if event != FIRST and not character["read_intro"]:
 			return false
@@ -75,6 +77,26 @@ static func _valid_line_number(value: Variant) -> bool:
 
 
 static func restore_progress(progress: Dictionary) -> void:
+	if progress["personal"]["surface"]["remembers"] == "lost_wife":
+		for key: String in ["personal", "cursor"]:
+			var values: Dictionary = progress[key]
+			var surface: Variant = values.get("surface")
+			var inner: Variant = values.get("inner")
+			values.erase("surface")
+			values.erase("inner")
+			if inner != null:
+				values["surface"] = inner
+			if surface != null:
+				values["inner"] = surface
+		# The station finale takes place in the surface world in both layouts.
+		var observed: Dictionary = progress["observed"]
+		var migrated := {"surface": {}, "inner": {}}
+		for world: String in migrated:
+			var other := "inner" if world == "surface" else "surface"
+			for id: String in observed[world]:
+				var target := world if id == String(FINALE) or id == "ch3_08_after" else other
+				migrated[target][id] = observed[world][id]
+		progress["observed"] = migrated
 	var cursor: Dictionary = progress["cursor"]
 	for key: String in cursor:
 		cursor[key] = int(cursor[key])
@@ -100,13 +122,13 @@ static func task_entries(progress: Dictionary, world: String) -> Array[Dictionar
 			break
 		var current := step == event
 		var target := intro_world(progress, world) if step == FIRST and current else world
-		var issuer := "妇人" if target == "inner" else "图书管理员"
-		var summary := "去里世界住宅，看看妇人的日常。" if target == "inner" else "去表世界图书馆，把借来的书还给管理员。"
+		var issuer := "图书管理员" if target == "inner" else "妇人"
+		var summary := "去里世界图书馆，把借来的书还给管理员。" if target == "inner" else "去表世界住宅，看看妇人的日常。"
 		if step != FIRST:
-			summary = "到%s查看镜面。" % ("里世界住宅" if target == "inner" else "表世界图书馆")
+			summary = "到%s查看镜面。" % ("里世界图书馆" if target == "inner" else "表世界住宅")
 		if step == FINALE:
 			issuer = "机械姬"
-			summary = "回表世界空港站房，与机械姬交谈。"
+			summary = "回表世界空港站房门前，与机械姬交谈。"
 		entries.append({
 			"id": step,
 			"title": TITLES[step],

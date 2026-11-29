@@ -34,23 +34,23 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "傍晚，飞空港。",
+          "zh_CN": "傍晚，里世界的城镇渐渐亮起了灯。",
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
-              "zh_CN": "傍晚，里世界的城镇渐渐亮起了灯。"
+              "zh_CN": "傍晚，飞空港的住宅区渐渐亮起了灯。"
             }
           ]
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "夕阳渐渐沉入云层，最后几艘飞空艇正在返回港口。",
+          "zh_CN": "夕阳渐渐沉入云层，街上的人也陆续回家。",
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人把从集市带回的菜放好，坐到桌边。"
             }
@@ -62,7 +62,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "桌上的镜面亮起来，另一端传来管理员的声音。"
             }
@@ -114,7 +114,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人透过镜面，看见管理员笑了。"
             }
@@ -150,7 +150,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "镜子另一端依稀传来汽笛声，港口已经到了收工的时候。"
             }

@@ -38,7 +38,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "又过了几日，妇人照常在家中与管理员聊天。"
             }
@@ -50,7 +50,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "镜子另一头，图书馆似乎来了一位客人。"
             }
@@ -62,7 +62,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人听见开门声，管理员还在笑着听她说集市上的趣事。"
             }
@@ -78,7 +78,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人接着说下去，书架后的人停下了脚步。"
             }
@@ -106,7 +106,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "镜面映出了图书馆。有人慢慢走到管理员身边。"
             }
@@ -118,7 +118,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人看见来人探过头，好奇地望着她的房间。"
             }
@@ -130,7 +130,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "她停下故事，先等管理员招呼客人。"
             }
@@ -158,7 +158,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人这才看清了镜里的人。"
             }
@@ -214,7 +214,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人看见客人安静地打量着镜面。"
             }
@@ -226,7 +226,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "他的目光从她的家具移到窗和墙，又回到她身上。"
             }
@@ -234,7 +234,7 @@
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "这些东西，与他曾经见过的里世界非常相似。"
+          "zh_CN": "这些东西，与他曾经见过的表世界非常相似。"
         },
         {
           "speaker_id": "narrator",
@@ -242,7 +242,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "这个人看上去有点惊讶，又像是认出了什么。"
             }
@@ -286,7 +286,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人看见客人再次望来，向他点了点头。"
             }
@@ -298,7 +298,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "这位客人也礼貌地回应了她。"
             }
@@ -314,7 +314,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人也想过镜子为什么会有这样的变化。眼下，她只想珍惜这段重新获得的联系。"
             }

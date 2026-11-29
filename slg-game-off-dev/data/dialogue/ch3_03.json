@@ -38,7 +38,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "第二天，妇人做完家务，从桌边经过。镜子仍然沉寂着。"
             }
@@ -50,7 +50,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "镜子里传来断断续续的声音，像是管理员在那头迟疑地试探。"
             }
@@ -66,7 +66,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "她转过身，以为自己听错了。"
             }
@@ -82,7 +82,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "她走近一点，声音变得清楚了。"
             }
@@ -98,7 +98,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "她赶在那声音消失之前拿起镜子，镜面泛起一阵轻微的波动。"
             }
@@ -110,7 +110,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "镜里又出现了书架和那个有点发愁的人。"
             }

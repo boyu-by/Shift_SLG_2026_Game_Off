@@ -10,13 +10,18 @@
         "zh_CN": "旁白"
       }
     },
-    "librarian": {
+    "resident": {
       "name": {
-        "zh_CN": "图书管理员"
+        "zh_CN": "妇人"
       },
       "portraits": {
-        "surface": "res://assets/art/characters/librarian_portrait.png",
-        "inner": "res://assets/art/characters/librarian_portrait.png"
+        "surface": "res://assets/art/characters/resident_portrait.png",
+        "inner": "res://assets/art/characters/resident_portrait.png"
+      }
+    },
+    "neighbor": {
+      "name": {
+        "zh_CN": "邻居"
       }
     }
   },
@@ -25,163 +30,87 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "飞空港的一天又开始了。"
+          "zh_CN": "飞空港的一天又开始了，黄铜管道中的蒸汽再次流动起来。"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "随着太阳升起，黄铜管道中的蒸汽再次流动起来。巨大的飞空艇穿过云层，满载货物与旅客，在各个飞空港之间往来。"
+          "zh_CN": "清晨，街道两旁的商铺陆续开门。一栋普通的住宅里，一位中年妇人正在准备早餐。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "哎呀，怎么又煮多了。"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "在这座日夜运转的工业城市中，也有一些相对安静的地方。图书馆便是其中之一。"
+          "zh_CN": "她看着锅里的食物，有些无奈地摇了摇头。"
+        },
+        {
+          "speaker_id": "resident",
+          "zh_CN": "明明就一个人吃……"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "图书馆位于飞空港的商业区内。这里没有巨大的锅炉，也没有震耳欲聋的机械轰鸣，只有整齐排列的书架和微微泛黄的书页。"
+          "zh_CN": "妇人把早餐盛进碗里，端到桌前。桌上放着一面小镜子，镜框已经有些旧了。"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "一位中年男人正在整理书籍。"
+          "zh_CN": "她顺手把镜子挪到一旁，腾出摆放餐具的位置。"
         },
         {
-          "speaker_id": "librarian",
-          "zh_CN": "嗯……历史类的应该放在这里……"
-        },
-        {
-          "speaker_id": "narrator",
-          "zh_CN": "他将一本书放回书架，又转头看向桌上的另一摞书。"
-        },
-        {
-          "speaker_id": "librarian",
-          "zh_CN": "……哎哟，这不是昨天就整理过了吗？"
+          "speaker_id": "resident",
+          "zh_CN": "真是的，东西怎么越收拾越多。"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "男人挠了挠头。"
+          "zh_CN": "她坐下来，开始吃饭。窗外传来邻居的声音。"
         },
         {
-          "speaker_id": "librarian",
-          "zh_CN": "算了，再看看吧。"
+          "speaker_id": "neighbor",
+          "zh_CN": "早上好啊！"
         },
         {
-          "speaker_id": "narrator",
-          "zh_CN": "就在这时，图书馆的门被推开。主角走了进来。"
+          "speaker_id": "resident",
+          "zh_CN": "早上好！"
         },
         {
-          "speaker_id": "librarian",
-          "zh_CN": "欢迎欢迎！想找些什么书？"
+          "speaker_id": "neighbor",
+          "zh_CN": "今天天气不错，下午要不要一起去集市？"
         },
         {
-          "speaker": "player",
-          "zh_CN": "您好，我来还书。"
+          "speaker_id": "resident",
+          "zh_CN": "好啊！反正我下午也没什么事。"
         },
         {
-          "speaker_id": "librarian",
-          "zh_CN": "哦，是你啊。上次借的那本看完了？"
+          "speaker_id": "neighbor",
+          "zh_CN": "那就说好了！"
         },
         {
-          "speaker": "player",
-          "zh_CN": "看完了。"
-        },
-        {
-          "speaker_id": "librarian",
-          "zh_CN": "怎么样？还挺有意思吧？"
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "嗯，里面有不少以前不知道的事情。"
-        },
-        {
-          "speaker_id": "librarian",
-          "zh_CN": "哈哈哈，那就好。书这东西嘛，总得有人看才有意思。"
+          "speaker_id": "resident",
+          "zh_CN": "知道啦！"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "管理员接过书，翻开登记簿。"
-        },
-        {
-          "speaker_id": "librarian",
-          "zh_CN": "等等……我把笔放哪了？"
+          "zh_CN": "妇人笑着回应。她的生活平凡而充实。每天打理家务，与邻居闲聊，偶尔去集市购买生活用品。"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "他在桌上翻找了一阵。"
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "……在您耳朵上。"
-        },
-        {
-          "speaker_id": "librarian",
-          "zh_CN": "啊？"
+          "zh_CN": "几年前，她在一场意外中失去了丈夫。当时丈夫为了救她，牺牲了自己。那些日子已经过去很久。"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "管理员抬起手，从耳边取下了铅笔。"
+          "zh_CN": "如今，她已经学会独自生活。只是有时候，在收拾房间或准备饭菜时，仍然会不自觉地想起那个人。"
         },
         {
-          "speaker_id": "librarian",
-          "zh_CN": "哈哈哈！瞧我这记性！"
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "您平时也这样吗？"
-        },
-        {
-          "speaker_id": "librarian",
-          "zh_CN": "差不多吧。以前家里那位总说我丢三落四的。"
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "家里那位？"
-        },
-        {
-          "speaker_id": "librarian",
-          "zh_CN": "我爱人。"
+          "speaker_id": "resident",
+          "zh_CN": "……要是你还在，肯定又要嫌我做得太多了。"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "他笑了笑。"
+          "zh_CN": "她看着桌上的早餐，轻轻笑了一下。"
         },
         {
-          "speaker_id": "librarian",
-          "zh_CN": "不过，她已经走了有些年头了。"
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "……抱歉。"
-        },
-        {
-          "speaker_id": "librarian",
-          "zh_CN": "嗨，没什么好抱歉的。"
-        },
-        {
-          "speaker_id": "librarian",
-          "zh_CN": "人嘛，总得往前看。"
-        },
-        {
-          "speaker_id": "narrator",
-          "zh_CN": "他合上登记簿。"
-        },
-        {
-          "speaker_id": "librarian",
-          "zh_CN": "再说，我现在过得也挺好的。每天看看书，跟客人聊聊天，偶尔还能偷个闲。"
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "听起来不错。"
-        },
-        {
-          "speaker_id": "librarian",
-          "zh_CN": "那当然。"
-        },
-        {
-          "speaker_id": "librarian",
-          "zh_CN": "不过要是她还在，估计又该说我偷懒了。"
-        },
-        {
-          "speaker_id": "narrator",
-          "zh_CN": "管理员笑了起来。主角也跟着笑了笑。窗外，飞空艇的汽笛声从远处传来。一切都与往常没有什么不同。"
+          "speaker_id": "resident",
+          "zh_CN": "算了，吃饭吧。"
         }
       ]
     }

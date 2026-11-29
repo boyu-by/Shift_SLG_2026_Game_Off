@@ -83,8 +83,17 @@ mouse_filter = 2
 texture = ExtResource("5_inner_sky")
 expand_mode = 1
 
-[node name="InnerIsland" type="TextureRect" parent="MapView"]
+[node name="InnerDeck" type="Control" parent="MapView"]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Island" type="TextureRect" parent="MapView/InnerDeck"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -95,13 +104,13 @@ mouse_filter = 2
 texture = ExtResource("6_inner_island")
 expand_mode = 1
 
-[node name="Pedestrians" type="Node2D" parent="MapView/InnerIsland"]
+[node name="Pedestrians" type="Node2D" parent="MapView/InnerDeck/Island"]
 modulate = Color(0.9, 0.93, 1, 1)
 texture_filter = 1
 scale = Vector2(0.8333333, 0.8333333)
 script = ExtResource("17_pedestrians")
 
-[node name="LeftWalker" type="Sprite2D" parent="MapView/InnerIsland/Pedestrians"]
+[node name="LeftWalker" type="Sprite2D" parent="MapView/InnerDeck/Island/Pedestrians"]
 position = Vector2(385.2, 222.6)
 scale = Vector2(0.42, 0.42)
 texture = ExtResource("18_left_walker")
@@ -111,7 +120,7 @@ vframes = 4
 frame = 1
 metadata/walk_travel = Vector2(13, 5)
 
-[node name="TowerWalker" type="Sprite2D" parent="MapView/InnerIsland/Pedestrians"]
+[node name="TowerWalker" type="Sprite2D" parent="MapView/InnerDeck/Island/Pedestrians"]
 position = Vector2(463.8, 246)
 scale = Vector2(0.42, 0.42)
 texture = ExtResource("19_tower_walker")
@@ -120,17 +129,21 @@ hframes = 3
 vframes = 4
 frame = 4
 
-[node name="RightWalker" type="Sprite2D" parent="MapView/InnerIsland/Pedestrians"]
+[node name="RightWalker" type="Sprite2D" parent="MapView/InnerDeck/Island/Pedestrians"]
 position = Vector2(558.6, 213.6)
 scale = Vector2(0.42, 0.42)
 texture = ExtResource("20_right_walker")
 offset = Vector2(0, -21)
 hframes = 3
 vframes = 4
-frame = 10
+frame = 7
 metadata/walk_travel = Vector2(12, -4)
+metadata/back_rows = Vector2i(3, 2)
 
-[node name="Facilities" type="Control" parent="MapView" unique_id=1902587189]
+[node name="Portal" type="Marker2D" parent="MapView/InnerDeck"]
+position = Vector2(416, 182)
+
+[node name="Facilities" type="Control" parent="MapView/InnerDeck" unique_id=1902587189]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -139,7 +152,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Shop" parent="MapView/Facilities" unique_id=22044678 instance=ExtResource("2_hotspot")]
+[node name="Shop" parent="MapView/InnerDeck/Facilities" unique_id=22044678 instance=ExtResource("2_hotspot")]
 layout_mode = 0
 offset_left = 326.667
 offset_top = 86.667
@@ -150,7 +163,7 @@ facility_id = &"shop"
 ground_inset = 2.0
 display_name = "魔药房"
 
-[node name="Tower" parent="MapView/Facilities" unique_id=451429897 instance=ExtResource("2_hotspot")]
+[node name="Tower" parent="MapView/InnerDeck/Facilities" unique_id=451429897 instance=ExtResource("2_hotspot")]
 layout_mode = 0
 offset_left = 350.625
 offset_top = 85.833
@@ -162,7 +175,7 @@ facility_id = &"tower"
 ground_inset = 3.5
 display_name = "钟楼"
 
-[node name="Workshop" parent="MapView/Facilities" unique_id=481314716 instance=ExtResource("2_hotspot")]
+[node name="Workshop" parent="MapView/InnerDeck/Facilities" unique_id=481314716 instance=ExtResource("2_hotspot")]
 layout_mode = 0
 offset_left = 259.167
 offset_top = 96.667
@@ -173,7 +186,7 @@ facility_id = &"workshop"
 ground_inset = 4.0
 display_name = "炼金工坊"
 
-[node name="Restaurant" parent="MapView/Facilities" unique_id=1106546053 instance=ExtResource("2_hotspot")]
+[node name="Restaurant" parent="MapView/InnerDeck/Facilities" unique_id=1106546053 instance=ExtResource("2_hotspot")]
 layout_mode = 0
 offset_left = 400.833
 offset_top = 99.583
@@ -184,8 +197,7 @@ facility_id = &"restaurant"
 ground_inset = 2.0
 display_name = "月灯食堂"
 
-[node name="InnerStation" type="Button" parent="MapView/Facilities"]
-visible = false
+[node name="InnerStation" type="Button" parent="MapView/InnerDeck/Facilities"]
 z_index = 2047
 layout_mode = 0
 offset_left = 297.0
@@ -197,14 +209,14 @@ theme = ExtResource("21_theme")
 theme_override_font_sizes/font_size = 11
 text = "驿站"
 
-[node name="ChapterThreeEntrance" type="Button" parent="MapView/Facilities"]
+[node name="ChapterThreeEntrance" type="Button" parent="MapView/InnerDeck/Facilities"]
 visible = false
 z_index = 2047
 layout_mode = 0
-offset_left = 412.0
-offset_top = 174.0
-offset_right = 472.0
-offset_bottom = 197.0
+offset_left = 482.0
+offset_top = 136.0
+offset_right = 542.0
+offset_bottom = 159.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("21_theme")
 theme_override_font_sizes/font_size = 12
@@ -234,7 +246,7 @@ theme_override_font_sizes/font_size = 11
 text = "右键拖动  ·  Home 复位"
 horizontal_alignment = 1
 
-[connection signal="facility_selected" from="MapView/Facilities/Shop" to="MapView" method="_on_facility_selected"]
-[connection signal="facility_selected" from="MapView/Facilities/Tower" to="MapView" method="_on_facility_selected"]
-[connection signal="facility_selected" from="MapView/Facilities/Workshop" to="MapView" method="_on_facility_selected"]
-[connection signal="facility_selected" from="MapView/Facilities/Restaurant" to="MapView" method="_on_facility_selected"]
+[connection signal="facility_selected" from="MapView/InnerDeck/Facilities/Shop" to="MapView" method="_on_facility_selected"]
+[connection signal="facility_selected" from="MapView/InnerDeck/Facilities/Tower" to="MapView" method="_on_facility_selected"]
+[connection signal="facility_selected" from="MapView/InnerDeck/Facilities/Workshop" to="MapView" method="_on_facility_selected"]
+[connection signal="facility_selected" from="MapView/InnerDeck/Facilities/Restaurant" to="MapView" method="_on_facility_selected"]

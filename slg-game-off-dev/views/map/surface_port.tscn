@@ -27,6 +27,7 @@ shader_parameter/tip_on_left = true
 [sub_resource type="ShaderMaterial" id="NearWingMaterial"]
 resource_local_to_scene = true
 shader = ExtResource("4_wing_shader")
+shader_parameter/bend_start = 0.57
 
 [sub_resource type="ShaderMaterial" id="WakeMaterial"]
 shader = ExtResource("5_airship_wake")
@@ -37,8 +38,8 @@ script = ExtResource("1_script")
 
 [node name="Airship" type="Node2D" parent="."]
 modulate = Color(0.94, 0.96, 0.99, 1)
-position = Vector2(51, 134)
-scale = Vector2(0.153, 0.153)
+position = Vector2(477, 60)
+scale = Vector2(0.26, 0.26)
 
 [node name="Airflow" type="Sprite2D" parent="Airship"]
 material = SubResource("WakeMaterial")
@@ -200,3 +201,12 @@ theme = ExtResource("harbor_theme")
 theme_override_font_sizes/font_size = 11
 text = "商店"
 metadata/facility_id = &"shop"
+
+[node name="Residence" parent="Entrances" instance=ExtResource("building_region")]
+offset_left = 235.0
+offset_top = 129.0
+offset_right = 330.0
+offset_bottom = 217.0
+display_name = "住宅"
+footprints = Array[PackedVector2Array]([PackedVector2Array(5, 37, 11, 36, 11, 30, 16, 26, 18, 24, 29, 18, 46, 10, 46, 5, 48, 1, 51, 0, 54, 3, 54, 10, 64, 16, 70, 18, 76, 24, 78, 31, 82, 35, 85, 52, 89, 58, 90, 69, 84, 75, 51, 84, 32, 79, 12, 72, 13, 57, 3, 54, 3, 44)])
+metadata/facility_id = &"mirror"

@@ -38,7 +38,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "几日后，妇人一边收拾房间，一边等管理员忙完馆里的事。"
             }
@@ -50,7 +50,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "镜子亮起来，管理员坐下，有些话似乎一直没有说出口。"
             }
@@ -98,7 +98,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人看见他挠了挠头，像是不好意思。"
             }

@@ -46,7 +46,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "某天，妇人一边收拾餐桌，一边想起过去的一次旅行。"
             }
@@ -106,7 +106,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人隔着镜面，看见那人的神情稍微变了。"
             }

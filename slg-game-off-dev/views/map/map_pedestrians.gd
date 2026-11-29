@@ -42,12 +42,13 @@ func _process(delta: float) -> void:
 		var column := STANDING_COLUMN
 		if fraction < 1.0:
 			column = STEP_FRAMES[floori(progress * distance / STEP_PIXELS) % STEP_FRAMES.size()]
-		_set_pose(person, index, _direction_row(travel if toward_end else -travel), column)
+		_set_pose(person, index, _direction_row(person, travel if toward_end else -travel), column)
 
 
-func _direction_row(direction: Vector2) -> int:
+func _direction_row(person: Sprite2D, direction: Vector2) -> int:
 	if direction.y < 0.0:
-		return 2 if direction.x < 0.0 else 3
+		var back_rows: Vector2i = person.get_meta(&"back_rows", Vector2i(2, 3))
+		return back_rows.x if direction.x < 0.0 else back_rows.y
 	return 1 if direction.x < 0.0 else 0
 
 
