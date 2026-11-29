@@ -85,7 +85,7 @@ theme_override_styles/panel = SubResource("SurfaceCard")
 [node name="SurfaceText" type="Label" parent="Center/Frame/Contents/Outcomes/Surface"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.16, 0.11, 1)
-text = "图书馆\n他们约好了，明天还是这个时候。"
+text = "住宅\n隔着镜面，他们仍能听见彼此。"
 
 [node name="Inner" type="PanelContainer" parent="Center/Frame/Contents/Outcomes"]
 layout_mode = 2
@@ -95,7 +95,7 @@ theme_override_styles/panel = SubResource("InnerCard")
 [node name="InnerText" type="Label" parent="Center/Frame/Contents/Outcomes/Inner"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.879, 0.818, 0.954, 1)
-text = "住宅\n隔着镜面，他们仍能听见彼此。"
+text = "图书馆\n他们约好了，明天还是这个时候。"
 
 [node name="Epilogue" type="Label" parent="Center/Frame/Contents"]
 layout_mode = 2

@@ -14,8 +14,8 @@ const STATION := &"hub"
 const TOWER := &"tower"
 const FACILITY_SCENES := {
 	&"mirror": {
-		World.SURFACE: "res://views/facilities/mirror/library.tscn",
-		World.INNER: "res://views/facilities/mirror/residence.tscn",
+		World.SURFACE: "res://views/facilities/mirror/residence.tscn",
+		World.INNER: "res://views/facilities/mirror/library.tscn",
 	},
 	STATION: {
 		World.INNER: "res://views/facilities/hub/inner_hub.tscn",

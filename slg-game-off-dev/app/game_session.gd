@@ -98,6 +98,10 @@ func is_game_complete() -> bool:
 	return chapter_three_event() == ChapterThree.COMPLETE
 
 
+func is_mirror_entrance_open() -> bool:
+	return is_chapter_three() and not is_game_complete()
+
+
 func day_end_task() -> StringName:
 	if is_chapter_three():
 		return ChapterThree.FINALE if chapter_three_event() == ChapterThree.FINALE else &""
@@ -266,7 +270,9 @@ func open_mirror_interaction() -> void:
 	var event := chapter_three_event()
 	if event == &"" or event == ChapterThree.COMPLETE or not SceneRouter.is_in_facility(&"mirror", SceneRouter.current_world):
 		return
-	if event == ChapterThree.FINALE:
+	if event == ChapterThree.FIRST and _state["chapter3"]["personal"][WORLD_IDS[SceneRouter.current_world]]["read_intro"]:
+		show_feedback("还有一段日常可查看。", true)
+	elif event == ChapterThree.FINALE:
 		# Visiting again before going back to the station leaves the mirror connected.
 		DialogueSystem.start(&"ch3_07", &"mirror", SceneRouter.current_world, {}, Callable(), false, {"instant_shift": true})
 	else:

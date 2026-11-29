@@ -38,7 +38,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "傍晚，妇人收拾屋子。她拿起早餐时挪开的镜子，打算把它放回原来的位置。"
             }
@@ -50,7 +50,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人发现镜子里的景象似乎有些奇怪。「……嗯？」她不由得把镜子拿近了些。"
             }
@@ -62,7 +62,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "镜子里出现了一排排陌生的书架。书架之间，站着一名中年男人。「这是什么？」"
             }
@@ -74,7 +74,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人怔了一下。镜中的男人也朝镜子靠了过来，他的动作和她并不一样。"
             }
@@ -86,7 +86,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "那人站在镜子另一端。妇人把镜子举得更近，想看清他的脸。"
             }
@@ -178,7 +178,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "妇人看见管理员伸出手，轻轻触碰了他那边的镜子。"
             }
@@ -190,7 +190,7 @@
           "variants": [
             {
               "when": {
-                "world": "inner"
+                "world": "surface"
               },
               "zh_CN": "她也抬起手。"
             }

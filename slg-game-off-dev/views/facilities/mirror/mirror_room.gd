@@ -36,7 +36,7 @@ func _place_actor() -> void:
 		return
 	_patrol_placed = true
 	_at_mirror = beside_mirror
-	if world == SceneRouter.World.SURFACE:
+	if world == SceneRouter.World.INNER:
 		if _at_mirror:
 			_actor.set_patrol(Vector2(429, 224), PackedVector2Array([
 				Vector2.ZERO, Vector2(35, -4), Vector2(27, 9), Vector2(-13, 11),

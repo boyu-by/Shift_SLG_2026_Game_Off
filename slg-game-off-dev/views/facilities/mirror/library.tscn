@@ -34,7 +34,7 @@ corner_radius_bottom_right = 18
 texture_filter = 1
 script = ExtResource("1_room")
 facility_id = &"mirror"
-world = 0
+world = 1
 
 [node name="RoomArt" type="TextureRect" parent="."]
 offset_right = 640.0
