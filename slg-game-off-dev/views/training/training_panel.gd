@@ -321,9 +321,10 @@ func _skin_choice(button: Button, field: String) -> void:
 			var art := "training/meal-slot-" if field == "dish" else "training/seasoning-slot-"
 			Art.button(button, [art + "idle"], 5, margins)
 			var region := Rect2(24, 9, 77, 78) if field == "dish" else Rect2(0, 103, 53, 53)
-			var selected := Art.frame(art + "selected", 5, margins, region)
-			button.add_theme_stylebox_override(&"pressed", selected)
-			button.add_theme_stylebox_override(&"hover_pressed", selected)
+			var unselected := Art.frame(art + "selected", 5, margins, region)
+			button.add_theme_stylebox_override(&"normal", unselected)
+			button.add_theme_stylebox_override(&"hover", unselected)
+			button.add_theme_stylebox_override(&"disabled", unselected)
 			Art.button_text(button, Art.TEXT_LIGHT)
 		&"alchemy":
 			Art.button(button, ["alchemy/material_normal", "alchemy/material_normal", "alchemy/material_selected", "alchemy/material_uncollected"], 4, margins)
