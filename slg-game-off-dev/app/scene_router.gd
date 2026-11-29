@@ -10,14 +10,19 @@ const HOME_SCENE := "res://views/menus/home_menu.tscn"
 const CHAPTER_ENDING_SCENE := "res://views/menus/chapter_ending.tscn"
 const WORLD_TRANSITION := preload("res://views/transitions/world_transition.tscn")
 const DEFAULT_MAP_VIEW := Vector3(0, 0, 1)
+const STATION := &"hub"
+const TOWER := &"tower"
 const FACILITY_SCENES := {
 	&"mirror": {
 		World.SURFACE: "res://views/facilities/mirror/library.tscn",
 		World.INNER: "res://views/facilities/mirror/residence.tscn",
 	},
-	&"hub": {
-		World.SURFACE: "res://views/facilities/hub/surface_hub.tscn",
+	STATION: {
 		World.INNER: "res://views/facilities/hub/inner_hub.tscn",
+	},
+	TOWER: {
+		World.SURFACE: "res://views/facilities/tower/surface_tower.tscn",
+		World.INNER: "res://views/facilities/tower/inner_tower.tscn",
 	},
 	&"workshop": {
 		World.SURFACE: "res://views/facilities/workshop/surface_workshop.tscn",
@@ -106,6 +111,14 @@ func is_in_facility(facility_id: StringName, world: int) -> bool:
 	return scene != null and scene.scene_file_path == paths.get(world, "")
 
 
+func is_at_location(facility_id: StringName, world: int) -> bool:
+	if current_world != world:
+		return false
+	if _is_surface_station(facility_id, world):
+		return is_on_map()
+	return is_in_facility(facility_id, world)
+
+
 func is_changing_scene() -> bool:
 	return _changing_scene
 
@@ -114,7 +127,20 @@ func _other_world(world: int) -> int:
 	return World.INNER if world == World.SURFACE else World.SURFACE
 
 
+func _is_surface_station(facility_id: StringName, world: int) -> bool:
+	return facility_id == STATION and world == World.SURFACE
+
+
 func _open_facility_in_world(facility_id: StringName, world: int, play_shift := false) -> void:
+	# Surface station dialogue takes place on the map. The inner inn still has a room.
+	if _is_surface_station(facility_id, world):
+		if not is_at_location(facility_id, world):
+			if play_shift:
+				await _change_scene("" if is_on_map() else MAP_SCENE, world, Motion.SHIFT)
+			else:
+				await return_to_map(world)
+		return
+
 	var scenes: Dictionary = FACILITY_SCENES.get(facility_id, {})
 	var scene_path: String = scenes.get(world, "")
 	if scene_path.is_empty():

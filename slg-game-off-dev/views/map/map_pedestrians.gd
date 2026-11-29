@@ -2,11 +2,15 @@ extends Node2D
 
 const WALK_SPEED := 6.4
 const WALK_PAUSE := 0.8
+const STEP_FRAMES := [1, 0, 1, 2]
+const STEP_PIXELS := 1.8
+const STANDING_COLUMN := 1
 
 var _elapsed := 0.0
 var _pedestrians: Array[Sprite2D] = []
 var _walk_origins: Array[Vector2] = []
 var _walk_travel: Array[Vector2] = []
+var _ground_offsets: Array[PackedFloat32Array] = []
 
 
 func _ready() -> void:
@@ -14,7 +18,9 @@ func _ready() -> void:
 		_pedestrians.append(person)
 		_walk_origins.append(person.position)
 		_walk_travel.append(person.get_meta(&"walk_travel", Vector2.ZERO))
+		_ground_offsets.append(_frame_ground_offsets(person))
 		_add_foot_shadow(person)
+		_set_pose(person, _pedestrians.size() - 1, person.frame_coords.y, STANDING_COLUMN)
 
 
 func _process(delta: float) -> void:
@@ -33,18 +39,39 @@ func _process(delta: float) -> void:
 		var fraction := clampf(walking_time / walk_time, 0.0, 1.0)
 		var progress := smoothstep(0.0, 1.0, fraction)
 		person.position = _walk_origins[index] + travel * (progress if toward_end else 1.0 - progress)
-		var footfall := absf(sin(progress * distance * 0.89))
-		person.offset.y = -footfall * sin(fraction * PI) * 1.15
-		person.flip_h = toward_end == (travel.x > 0.0)
+		var column := STANDING_COLUMN
+		if fraction < 1.0:
+			column = STEP_FRAMES[floori(progress * distance / STEP_PIXELS) % STEP_FRAMES.size()]
+		_set_pose(person, index, _direction_row(travel if toward_end else -travel), column)
+
+
+func _direction_row(direction: Vector2) -> int:
+	if direction.y < 0.0:
+		return 2 if direction.x < 0.0 else 3
+	return 1 if direction.x < 0.0 else 0
+
+
+func _set_pose(person: Sprite2D, index: int, row: int, column: int) -> void:
+	person.frame_coords = Vector2i(column, row)
+	person.offset.y = _ground_offsets[index][person.frame]
+
+
+func _frame_ground_offsets(person: Sprite2D) -> PackedFloat32Array:
+	var sheet := person.texture.get_image()
+	var frame_size := Vector2i(sheet.get_size()) / Vector2i(person.hframes, person.vframes)
+	var offsets := PackedFloat32Array()
+	for row in person.vframes:
+		for column in person.hframes:
+			var frame_rect := Rect2i(Vector2i(column, row) * frame_size, frame_size)
+			var frame := sheet.get_region(frame_rect)
+			offsets.append(frame_size.y * 0.5 - frame.get_used_rect().end.y)
+	return offsets
 
 
 func _add_foot_shadow(person: Sprite2D) -> void:
-	var feet := person.get_rect().end.y - 1.0
-	var half_width := clampf(person.get_rect().size.x * 0.43, 6.0, 8.0)
 	var footprint := PackedVector2Array()
 	for corner in 12:
-		var point := Vector2.from_angle(TAU * corner / 12.0) * Vector2(half_width, 2.8)
-		footprint.append(point + Vector2(0.0, feet))
+		footprint.append(Vector2.from_angle(TAU * corner / 12.0) * Vector2(9.0, 3.2))
 	var shadow := Polygon2D.new()
 	shadow.name = "ContactShadow"
 	shadow.polygon = footprint

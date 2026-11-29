@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://di4dfyjg6r5p2"
-path="res://.godot/imported/pedestrian_02.png-af4530289bcfa68062795da8a72a289b.ctex"
+uid="uid://chxw8y7el0paj"
+path="res://.godot/imported/base.png-d1406bd3785aaf77b48a4724122914ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/map/pedestrian_02.png"
-dest_files=["res://.godot/imported/pedestrian_02.png-af4530289bcfa68062795da8a72a289b.ctex"]
+source_file="res://assets/art/rooms/tower/inner/base.png"
+dest_files=["res://.godot/imported/base.png-d1406bd3785aaf77b48a4724122914ef.ctex"]
 
 [params]
 

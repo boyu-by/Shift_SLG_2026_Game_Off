@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://views/facilities/facility_room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="3_hud"]
+[ext_resource type="Texture2D" path="res://assets/chapter3/resident_sprite.tres" id="patrol_ambient_texture"]
+[ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="patrol_actor"]
 
 [node name="InnerRestaurant" type="Node2D"]
 texture_filter = 1
@@ -1457,6 +1459,23 @@ mouse_filter = 2
 color = Color(0.698039, 0.643137, 0.835294, 1)
 
 [node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="AmbientActors" type="Control" parent="Interface"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Walker" parent="Interface/AmbientActors" instance=ExtResource("patrol_actor")]
+offset_left = 196.0
+offset_top = 249.0
+offset_right = 239.0
+offset_bottom = 292.0
+texture = ExtResource("patrol_ambient_texture")
+display_name = "月灯食客"
+decorative = true
+patrol_offsets = PackedVector2Array(0, 0, 64, 10, 140, 8, 198, -3, 146, -6, 63, -4)
+patrol_speed = 24.0
+patrol_start_delay = 0.35
 
 [node name="FacilityHUD" parent="Interface" instance=ExtResource("3_hud")]
 facility_title = "月灯食堂"

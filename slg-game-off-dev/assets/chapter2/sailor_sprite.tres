@@ -6,3 +6,7 @@
 atlas = ExtResource("1_sheet")
 region = Rect2(0, 0, 16, 16)
 filter_clip = true
+metadata/facing_rows = Vector2i(2, 3)
+metadata/back_rows = Vector2i(1, 1)
+metadata/directions_in_columns = true
+metadata/step_frames = Vector2i(1, 3)

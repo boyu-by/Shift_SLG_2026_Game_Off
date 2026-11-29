@@ -1,12 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://views/facilities/hub/hub_room.gd" id="1_room"]
+[ext_resource type="Script" path="res://views/facilities/facility_room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="3_hud"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="4_actor"]
 [ext_resource type="PackedScene" path="res://views/facilities/art/room_art_hotspot.tscn" id="hotspot"]
-[ext_resource type="Texture2D" path="res://assets/chapter2/mechanical_sprite.tres" id="maiden"]
-[ext_resource type="Texture2D" path="res://assets/chapter1/operator_sprite.tres" id="researcher"]
-[ext_resource type="Texture2D" path="res://assets/chapter1/police_sprite.tres" id="escort"]
 [ext_resource type="Script" path="res://views/facilities/art/tower_bell.gd" id="bell_script"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/tower/base.png" id="art_base"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/tower/gears.png" id="art_gears"]
@@ -16,16 +13,17 @@
 [ext_resource type="Texture2D" path="res://assets/art/rooms/tower/bell_frame.png" id="art_frame"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/tower/railings_upper.png" id="art_railings_upper"]
 [ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="backdrop"]
+[ext_resource type="Texture2D" path="res://assets/chapter1/police_sprite.tres" id="patrol_ambient_texture"]
 
 [sub_resource type="AtlasTexture" id="BellSprite"]
 atlas = ExtResource("art_bell")
 region = Rect2(97, 130, 26, 29)
 filter_clip = true
 
-[node name="SurfaceHub" type="Node2D"]
+[node name="SurfaceTower" type="Node2D"]
 texture_filter = 1
 script = ExtResource("1_room")
-facility_id = &"hub"
+facility_id = &"tower"
 
 [node name="Backdrop" type="ColorRect" parent="."]
 material = ExtResource("backdrop")
@@ -83,37 +81,24 @@ display_name = "敲钟"
 tooltip_text = "敲钟"
 script = ExtResource("bell_script")
 
-[node name="Researcher" parent="Interface" instance=ExtResource("4_actor")]
-unique_name_in_owner = true
-offset_left = 269.0
-offset_top = 257.0
-offset_right = 317.0
+[node name="AmbientActors" type="Control" parent="Interface"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Walker" parent="Interface/AmbientActors" instance=ExtResource("4_actor")]
+offset_left = 288.0
+offset_top = 259.0
+offset_right = 334.0
 offset_bottom = 305.0
-texture = ExtResource("researcher")
-display_name = "差分机操作员"
-
-
-[node name="Escort" parent="Interface" instance=ExtResource("4_actor")]
-unique_name_in_owner = true
-offset_left = 317.0
-offset_top = 257.0
-offset_right = 365.0
-offset_bottom = 305.0
-texture = ExtResource("escort")
-display_name = "警察"
-
-
-[node name="MechanicalMaiden" parent="Interface" instance=ExtResource("4_actor")]
-unique_name_in_owner = true
-visible = false
-offset_left = 295.0
-offset_top = 262.0
-offset_right = 343.0
-offset_bottom = 310.0
-texture = ExtResource("maiden")
-display_name = "机械姬"
+texture = ExtResource("patrol_ambient_texture")
+display_name = "钟楼值勤员"
+decorative = true
+patrol_offsets = PackedVector2Array(0, 0, -19, -2, 9, 14, 46, 5)
+patrol_speed = 20.0
+patrol_start_delay = 0.35
 
 [node name="FacilityHUD" parent="Interface" instance=ExtResource("3_hud")]
-facility_title = "钟楼 · 空港站房"
+facility_title = "钟楼"
 title_color = Color(0.93333, 0.8549, 0.7098, 1)
 detail_color = Color(0.69412, 0.60392, 0.46275, 1)

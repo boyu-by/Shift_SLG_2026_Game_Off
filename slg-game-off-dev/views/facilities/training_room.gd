@@ -27,6 +27,7 @@ func _refresh_training() -> void:
 	var stage := GameSession.training_stage()
 	var training_available := GameSession.is_chapter_two() and stage != &"complete"
 	_actors.visible = training_available and stage == training_stage
+	_show_ambient_actors(not _actors.visible)
 	var solved := GameSession.is_training_solved(training_stage)
 	if _device != null:
 		_device.visible = training_available

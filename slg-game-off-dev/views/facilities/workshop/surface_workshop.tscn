@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/rooms/workshop/front.png" id="art_front"]
 [ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="backdrop"]
 [ext_resource type="Shader" path="res://views/facilities/art/workshop_rotor.gdshader" id="rotor"]
+[ext_resource type="Texture2D" path="res://assets/chapter1/operator_sprite.tres" id="patrol_ambient_texture"]
 
 [sub_resource type="AtlasTexture" id="MechanicIdle"]
 atlas = ExtResource("mechanic")
@@ -132,6 +133,26 @@ offset_right = 347.0
 offset_bottom = 311.0
 texture = ExtResource("maiden")
 display_name = "机械姬"
+patrol_offsets = PackedVector2Array(0, 0, -24, 8, -48, 2, -19, 11, 33, 6)
+patrol_speed = 20.0
+patrol_start_delay = 0.35
+
+[node name="AmbientActors" type="Control" parent="Interface"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Walker" parent="Interface/AmbientActors" instance=ExtResource("4_actor")]
+offset_left = 298.0
+offset_top = 270.0
+offset_right = 344.0
+offset_bottom = 316.0
+texture = ExtResource("patrol_ambient_texture")
+display_name = "机修工"
+decorative = true
+patrol_offsets = PackedVector2Array(0, 0, -26, 2, -36, -5, 6, 4, 38, 1)
+patrol_speed = 20.0
+patrol_start_delay = 0.36
 
 [node name="FacilityHUD" parent="Interface" instance=ExtResource("3_hud")]
 facility_title = "机修所"

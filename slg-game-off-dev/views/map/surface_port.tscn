@@ -2,51 +2,22 @@
 
 [ext_resource type="Script" path="res://views/map/surface_port.gd" id="1_script"]
 [ext_resource type="Script" path="res://views/map/propeller.gd" id="2_propeller"]
-[ext_resource type="Script" path="res://views/map/projected_rotor.gd" id="3_rotor"]
 [ext_resource type="Shader" path="res://views/map/wing_tip.gdshader" id="4_wing_shader"]
 [ext_resource type="Shader" path="res://views/map/airship_wake.gdshader" id="5_airship_wake"]
-[ext_resource type="Texture2D" path="res://assets/art/map/prop_01.png" id="tex_17"]
-[ext_resource type="Texture2D" path="res://assets/art/map/prop_02.png" id="tex_18"]
-[ext_resource type="Texture2D" path="res://assets/art/map/prop_03.png" id="tex_19"]
-[ext_resource type="Texture2D" path="res://assets/art/map/prop_06.png" id="tex_22"]
-[ext_resource type="Texture2D" path="res://assets/art/map/prop_08.png" id="tex_24"]
-[ext_resource type="Texture2D" path="res://assets/art/map/prop_16.png" id="tex_32"]
-[ext_resource type="Texture2D" path="res://assets/art/map/pedestrian_03.png" id="tex_35"]
-[ext_resource type="Texture2D" path="res://assets/art/map/pedestrian_05.png" id="tex_37"]
-[ext_resource type="Texture2D" path="res://assets/art/map/pedestrian_06.png" id="tex_38"]
-[ext_resource type="Texture2D" path="res://assets/art/map/pedestrian_07.png" id="tex_39"]
-[ext_resource type="Texture2D" path="res://assets/art/map/pedestrian_08.png" id="tex_40"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/police_sheet.png" id="tex_35"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/operator_sheet.png" id="tex_37"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/mechanical_sheet.png" id="tex_38"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/librarian_sheet.png" id="tex_39"]
 [ext_resource type="Texture2D" path="res://assets/art/map/airflow_frames.png" id="tex_41"]
 [ext_resource type="Texture2D" path="res://assets/art/map/airship.png" id="tex_42"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_rear_motor.png" id="art_mechanism_rear_motor"]
-[ext_resource type="Texture2D" path="res://assets/art/map/island_fan_blade.png" id="art_island_blade"]
-[ext_resource type="Texture2D" path="res://assets/art/map/island_fan_hub.png" id="art_island_hub"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_13.png" id="art_mechanism_13"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_13_hub.png" id="art_mechanism_13_hub"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_11.png" id="art_mechanism_11"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_11_hub.png" id="art_mechanism_11_hub"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_08.png" id="art_mechanism_08"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_08_hub.png" id="art_mechanism_08_hub"]
-[ext_resource type="Texture2D" path="res://assets/art/map/platform.png" id="art_platform"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_09.png" id="art_mechanism_09"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_15.png" id="art_mechanism_15"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_12.png" id="art_mechanism_12"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_04.png" id="art_mechanism_04"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_03.png" id="art_mechanism_03"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_07.png" id="art_mechanism_07"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_06.png" id="art_mechanism_06"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_05.png" id="art_mechanism_05"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_07_hub.png" id="art_mechanism_07_hub"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_06_hub.png" id="art_mechanism_06_hub"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_05_hub.png" id="art_mechanism_05_hub"]
-[ext_resource type="Texture2D" path="res://assets/art/map/mechanism_mounts.png" id="art_mechanism_mounts"]
-[ext_resource type="Texture2D" path="res://assets/art/map/fan_spindle.png" id="art_fan_spindle"]
-[ext_resource type="Texture2D" path="res://assets/art/map/deck_contacts.png" id="art_deck_contacts"]
 [ext_resource type="Texture2D" path="res://assets/art/map/airship_fan_blade.png" id="art_ship_blade"]
 [ext_resource type="Texture2D" path="res://assets/art/map/airship_fan_hub.png" id="art_ship_hub"]
 [ext_resource type="Texture2D" path="res://assets/art/map/airship_wing_far.png" id="art_wing_far"]
 [ext_resource type="Texture2D" path="res://assets/art/map/airship_wing_near.png" id="art_wing_near"]
 [ext_resource type="Script" path="res://views/map/map_pedestrians.gd" id="script_pedestrians"]
+[ext_resource type="Texture2D" path="res://assets/art/map/surface_harbor.png" id="harbor_art"]
+[ext_resource type="PackedScene" path="res://views/map/surface_facility_region.tscn" id="building_region"]
+[ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="harbor_theme"]
 
 [sub_resource type="ShaderMaterial" id="FarWingMaterial"]
 resource_local_to_scene = true
@@ -61,303 +32,13 @@ shader = ExtResource("4_wing_shader")
 shader = ExtResource("5_airship_wake")
 
 [node name="SurfacePort" type="Node2D"]
-script = ExtResource("1_script")
 texture_filter = 1
-
-[node name="RearMachinery" type="Node2D" parent="."]
-modulate = Color(0.79, 0.83, 0.87, 1)
-
-[node name="RightMotor" type="Sprite2D" parent="RearMachinery"]
-position = Vector2(575, 140)
-scale = Vector2(0.17, 0.17)
-texture = ExtResource("art_mechanism_rear_motor")
-centered = false
-
-[node name="Part10" type="Node2D" parent="RearMachinery"]
-texture_filter = 2
-position = Vector2(620, 171)
-script = ExtResource("2_propeller")
-blade = ExtResource("art_island_blade")
-hub = ExtResource("art_island_hub")
-hub_size = Vector2(12, 12)
-hub_offset = Vector2(1.5, 0)
-radius = 35.0
-plane_ratio = 0.76
-plane_tilt = -12.0
-turns_per_minute = -20.0
-start_degrees = 37.0
-
-[node name="Part14" type="Node2D" parent="RearMachinery"]
-texture_filter = 2
-position = Vector2(320, 237)
-script = ExtResource("2_propeller")
-blade = ExtResource("art_island_blade")
-hub = ExtResource("art_island_hub")
-hub_size = Vector2(14, 14)
-radius = 44.0
-plane_ratio = 0.74
-turns_per_minute = 18.0
-start_degrees = 55.0
-
-[node name="Part13" type="Node2D" parent="RearMachinery"]
-position = Vector2(325, 239)
-script = ExtResource("3_rotor")
-axis_tilt_degrees = -70
-plane_ratio = 0.83
-turns_per_minute = -6
-
-[node name="Face" type="Sprite2D" parent="RearMachinery/Part13"]
-texture_filter = 2
-position = Vector2(-45, -52)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("art_mechanism_13")
-centered = false
-
-[node name="Bearing" type="Sprite2D" parent="RearMachinery/Part13"]
-position = Vector2(-17, -20.5)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("art_mechanism_13_hub")
-centered = false
-
-[node name="Part11" type="Node2D" parent="RearMachinery"]
-position = Vector2(494, 327)
-script = ExtResource("3_rotor")
-axis_tilt_degrees = -70
-plane_ratio = 0.83
-turns_per_minute = -6
-
-[node name="Face" type="Sprite2D" parent="RearMachinery/Part11"]
-texture_filter = 2
-position = Vector2(-45, -52)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("art_mechanism_11")
-centered = false
-
-[node name="Bearing" type="Sprite2D" parent="RearMachinery/Part11"]
-position = Vector2(-17, -20.5)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("art_mechanism_11_hub")
-centered = false
-
-[node name="Part08" type="Node2D" parent="RearMachinery"]
-position = Vector2(566, 287)
-script = ExtResource("3_rotor")
-axis_tilt_degrees = -70
-plane_ratio = 0.83
-turns_per_minute = 6
-
-[node name="Face" type="Sprite2D" parent="RearMachinery/Part08"]
-texture_filter = 2
-position = Vector2(-45, -52)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("art_mechanism_08")
-centered = false
-
-[node name="Bearing" type="Sprite2D" parent="RearMachinery/Part08"]
-position = Vector2(-17, -20.5)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("art_mechanism_08_hub")
-centered = false
-
-[node name="Platform" type="Sprite2D" parent="."]
-position = Vector2(285.8, 112)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("art_platform")
-centered = false
-
-[node name="FrontMachinery" type="Node2D" parent="."]
-modulate = Color(0.96, 0.96, 0.95, 1)
-
-[node name="Mounts" type="Sprite2D" parent="FrontMachinery"]
-position = Vector2(300, 206)
-texture = ExtResource("art_mechanism_mounts")
-centered = false
-
-[node name="Part09" type="Sprite2D" parent="FrontMachinery"]
-position = Vector2(458, 332)
-scale = Vector2(0.195, 0.195)
-texture = ExtResource("art_mechanism_09")
-centered = false
-
-[node name="Part15" type="Sprite2D" parent="FrontMachinery"]
-position = Vector2(511.5, 333)
-scale = Vector2(0.16, 0.16)
-texture = ExtResource("art_mechanism_15")
-centered = false
-
-[node name="Part12" type="Sprite2D" parent="FrontMachinery"]
-position = Vector2(304.5, 309)
-scale = Vector2(0.18, 0.18)
-texture = ExtResource("art_mechanism_12")
-centered = false
-
-[node name="Part04" type="Sprite2D" parent="FrontMachinery"]
-position = Vector2(386.3, 329)
-scale = Vector2(0.21, 0.21)
-texture = ExtResource("art_mechanism_04")
-centered = false
-
-[node name="Part03" type="Sprite2D" parent="FrontMachinery"]
-position = Vector2(365, 273)
-scale = Vector2(0.222, 0.222)
-texture = ExtResource("art_mechanism_03")
-centered = false
-
-[node name="FanSpindle" type="Sprite2D" parent="FrontMachinery"]
-position = Vector2(366, 301)
-texture = ExtResource("art_fan_spindle")
-centered = false
-
-[node name="Part07" type="Node2D" parent="FrontMachinery"]
-position = Vector2(613, 296)
-script = ExtResource("3_rotor")
-axis_tilt_degrees = -65
-plane_ratio = 0.9
-turns_per_minute = 10
-
-[node name="Face" type="Sprite2D" parent="FrontMachinery/Part07"]
-texture_filter = 2
-position = Vector2(-12.3, -12.71)
-scale = Vector2(0.205, 0.205)
-texture = ExtResource("art_mechanism_07")
-centered = false
-
-[node name="Bearing" type="Sprite2D" parent="FrontMachinery/Part07"]
-position = Vector2(-12.3, -12.71)
-scale = Vector2(0.205, 0.205)
-texture = ExtResource("art_mechanism_07_hub")
-centered = false
-
-[node name="Part06" type="Node2D" parent="FrontMachinery"]
-position = Vector2(618, 222)
-script = ExtResource("3_rotor")
-axis_tilt_degrees = -82
-plane_ratio = 0.94
-turns_per_minute = -10
-
-[node name="Face" type="Sprite2D" parent="FrontMachinery/Part06"]
-texture_filter = 2
-position = Vector2(-14.44, -14.44)
-scale = Vector2(0.19, 0.19)
-texture = ExtResource("art_mechanism_06")
-centered = false
-
-[node name="Bearing" type="Sprite2D" parent="FrontMachinery/Part06"]
-position = Vector2(-14.44, -14.44)
-scale = Vector2(0.19, 0.19)
-texture = ExtResource("art_mechanism_06_hub")
-centered = false
-
-[node name="Part05" type="Node2D" parent="FrontMachinery"]
-position = Vector2(590, 257)
-script = ExtResource("3_rotor")
-axis_tilt_degrees = -72
-plane_ratio = 0.87
-turns_per_minute = 8
-
-[node name="Face" type="Sprite2D" parent="FrontMachinery/Part05"]
-texture_filter = 2
-position = Vector2(-27.9, -30.6)
-scale = Vector2(0.225, 0.225)
-texture = ExtResource("art_mechanism_05")
-centered = false
-
-[node name="Bearing" type="Sprite2D" parent="FrontMachinery/Part05"]
-position = Vector2(-27.9, -30.6)
-scale = Vector2(0.225, 0.225)
-texture = ExtResource("art_mechanism_05_hub")
-centered = false
-
-[node name="Part02" type="Node2D" parent="FrontMachinery"]
-texture_filter = 2
-position = Vector2(370, 313)
-script = ExtResource("2_propeller")
-blade = ExtResource("art_island_blade")
-hub = ExtResource("art_island_hub")
-hub_size = Vector2(16, 16)
-hub_offset = Vector2(-2, 1)
-radius = 49.0
-turns_per_minute = 21.0
-
-[node name="DeckContacts" type="Sprite2D" parent="."]
-position = Vector2(309, 124)
-scale = Vector2(0.333333, 0.333333)
-texture = ExtResource("art_deck_contacts")
-centered = false
-
-[node name="Dressing" type="Node2D" parent="."]
-
-[node name="Prop01" type="Sprite2D" parent="Dressing"]
-position = Vector2(397.0, 203.0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("tex_17")
-centered = false
-
-[node name="Prop02" type="Sprite2D" parent="Dressing"]
-position = Vector2(570.0, 205.0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("tex_18")
-centered = false
-
-[node name="Prop03" type="Sprite2D" parent="Dressing"]
-position = Vector2(523.0, 207.0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("tex_19")
-centered = false
-
-[node name="Prop06" type="Sprite2D" parent="Dressing"]
-position = Vector2(511.0, 204.0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("tex_22")
-centered = false
-
-[node name="Prop08" type="Sprite2D" parent="Dressing"]
-position = Vector2(553.5, 188.5)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("tex_24")
-centered = false
-
-[node name="Prop16" type="Sprite2D" parent="Dressing"]
-position = Vector2(398.0, 223.5)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("tex_32")
-centered = false
-
-[node name="Pedestrians" type="Node2D" parent="."]
-script = ExtResource("script_pedestrians")
-
-[node name="Walker03" type="Sprite2D" parent="Pedestrians"]
-position = Vector2(480, 188.0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("tex_35")
-metadata/walk_travel = Vector2(18, 6)
-
-[node name="Walker05" type="Sprite2D" parent="Pedestrians"]
-position = Vector2(348, 211.0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("tex_37")
-metadata/walk_travel = Vector2(16, 7)
-
-[node name="Walker06" type="Sprite2D" parent="Pedestrians"]
-position = Vector2(388, 209.0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("tex_38")
-
-[node name="Walker07" type="Sprite2D" parent="Pedestrians"]
-position = Vector2(469, 237.0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("tex_39")
-metadata/walk_travel = Vector2(22, -9)
-
-[node name="Walker08" type="Sprite2D" parent="Pedestrians"]
-position = Vector2(546, 199.0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("tex_40")
+script = ExtResource("1_script")
 
 [node name="Airship" type="Node2D" parent="."]
 modulate = Color(0.94, 0.96, 0.99, 1)
-position = Vector2(83, 166)
-scale = Vector2(0.198, 0.198)
+position = Vector2(51, 134)
+scale = Vector2(0.153, 0.153)
 
 [node name="Airflow" type="Sprite2D" parent="Airship"]
 material = SubResource("WakeMaterial")
@@ -402,3 +83,120 @@ position = Vector2(-34, -50)
 texture = ExtResource("art_wing_near")
 centered = false
 material = SubResource("NearWingMaterial")
+
+[node name="Harbor" type="TextureRect" parent="."]
+offset_left = 128.0
+offset_top = 45.0
+offset_right = 656.0
+offset_bottom = 379.0
+mouse_filter = 2
+texture = ExtResource("harbor_art")
+expand_mode = 1
+
+[node name="Pedestrians" type="Node2D" parent="."]
+position = Vector2(0, 14)
+texture_filter = 1
+script = ExtResource("script_pedestrians")
+
+[node name="PatrolOfficer" type="Sprite2D" parent="Pedestrians"]
+z_index = 1
+position = Vector2(326.25, 173.56)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("tex_35")
+hframes = 3
+vframes = 4
+frame = 1
+metadata/walk_travel = Vector2(16.26, 6.34)
+
+[node name="DeckWorker" type="Sprite2D" parent="Pedestrians"]
+z_index = 1
+position = Vector2(312.50, 225.75)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("tex_37")
+hframes = 3
+vframes = 4
+frame = 1
+metadata/walk_travel = Vector2(26.83, 9.51)
+
+[node name="WorkshopAssistant" type="Sprite2D" parent="Pedestrians"]
+z_index = 1
+position = Vector2(357.84, 238.83)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("tex_38")
+hframes = 3
+vframes = 4
+frame = 4
+
+[node name="PortVisitor" type="Sprite2D" parent="Pedestrians"]
+z_index = 1
+position = Vector2(459.73, 233.41)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("tex_39")
+hframes = 3
+vframes = 4
+frame = 10
+metadata/walk_travel = Vector2(27.89, -10.70)
+
+[node name="DockWorker" type="Sprite2D" parent="Pedestrians"]
+z_index = 1
+position = Vector2(533.75, 208.04)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("tex_37")
+hframes = 3
+vframes = 4
+frame = 4
+
+[node name="Entrances" type="Control" parent="."]
+z_index = 2
+offset_top = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+
+[node name="Station" parent="Entrances" instance=ExtResource("building_region")]
+offset_left = 308.0
+offset_top = 94.0
+offset_right = 453.0
+offset_bottom = 172.0
+display_name = "空港站房"
+name_offset = Vector2(57, 0)
+footprints = Array[PackedVector2Array]([PackedVector2Array(59.75, 20.76, 60.40, 29.60, 58.95, 35.20, 60.96, 43.55, 60.15, 52.90, 61.40, 59.40, 60.50, 72.37, 57.50, 76.65, 42.43, 77.44, 30.14, 75.20, 13.62, 73.35, 12.04, 64.36, 1.86, 62.65, 0.54, 45.73, 6.09, 34.77, 13.36, 31.73, 15.47, 18.91, 14.81, 15.08, 17.98, 12.18, 26.57, 12.31, 31.33, 15.74, 30.54, 33.45, 35.03, 20.90), PackedVector2Array(105.48, 0.81, 105.08, 19.97, 125.43, 19.84, 132.97, 26.05, 144.20, 42.70, 138.91, 45.07, 138.52, 59.87, 128.47, 65.82, 121.87, 69.25, 117.24, 62.12, 111.82, 62.38, 108.65, 65.69, 105.00, 63.95, 104.55, 58.90, 103.85, 47.80, 104.90, 40.05, 106.10, 33.20, 104.95, 25.50)])
+metadata/facility_id = &"hub"
+
+[node name="Tower" parent="Entrances" instance=ExtResource("building_region")]
+offset_left = 366.0
+offset_top = 38.0
+offset_right = 415.0
+offset_bottom = 167.0
+display_name = "钟楼"
+name_offset = Vector2(35, 40)
+footprints = Array[PackedVector2Array]([PackedVector2Array(23.95, 0.80, 26.86, 0.66, 28.45, 8.33, 33.20, 11.89, 33.07, 15.59, 28.71, 20.48, 28.31, 24.05, 33.60, 28.41, 36.24, 35.01, 41.79, 42.28, 44.83, 53.38, 47.48, 56.81, 46.95, 81.50, 48.10, 89.20, 46.90, 96.05, 45.85, 103.80, 46.55, 114.90, 47.00, 119.95, 42.06, 117.59, 33.34, 115.61, 13.51, 121.16, 8.49, 125.91, 2.50, 128.37, 3.40, 115.40, 2.15, 108.90, 2.96, 99.55, 0.95, 91.20, 2.40, 85.60, 1.75, 76.76, 2.54, 58.66, 5.18, 54.44, 7.17, 45.58, 12.45, 34.88, 15.23, 28.94, 19.85, 23.78, 20.25, 20.35, 15.63, 15.33, 15.49, 11.10, 21.04, 7.80)])
+metadata/facility_id = &"tower"
+
+[node name="Restaurant" parent="Entrances" instance=ExtResource("building_region")]
+offset_left = 430.0
+offset_top = 132.0
+offset_right = 523.0
+offset_bottom = 209.0
+display_name = "餐馆"
+footprints = Array[PackedVector2Array]([PackedVector2Array(0.66, 30.33, 7.53, 28.21, 14.40, 23.72, 24.05, 16.59, 34.23, 11.57, 44.93, 6.15, 49.03, 0.07, 52.20, 0.20, 56.56, 7.21, 67.67, 12.09, 71.90, 16.59, 75.73, 16.98, 76.52, 8.66, 80.62, 3.64, 84.45, 4.17, 87.62, 9.32, 87.09, 20.29, 91.85, 25.17, 92.25, 41.69, 91.72, 53.58, 89.87, 63.75, 76.79, 67.72, 65.95, 72.47, 49.96, 76.57, 38.33, 75.25, 28.02, 71.28, 16.52, 65.60, 7.27, 59.92, 5.94, 51.86, 2.24, 42.88)])
+metadata/facility_id = &"restaurant"
+
+[node name="Workshop" parent="Entrances" instance=ExtResource("building_region")]
+offset_left = 341.0
+offset_top = 153.0
+offset_right = 443.0
+offset_bottom = 248.0
+display_name = "机修所"
+footprints = Array[PackedVector2Array]([PackedVector2Array(3.22, 33.51, 9.17, 34.30, 9.17, 23.60, 16.57, 21.22, 23.84, 14.88, 33.49, 10.91, 38.51, 6.16, 58.34, 0.61, 67.06, 2.59, 75.65, 6.69, 78.82, 3.38, 84.11, 3.51, 88.73, 7.35, 85.83, 11.18, 91.24, 13.69, 90.32, 25.58, 93.76, 31.00, 92.30, 38.66, 96.13, 45.00, 96.27, 57.02, 95.21, 67.59, 101.16, 75.39, 100.89, 81.60, 89.13, 88.60, 68.51, 92.03, 49.88, 94.68, 33.22, 92.17, 17.10, 87.41, 5.73, 82.26, 7.45, 58.61, 3.35, 49.76, 0.98, 47.77, 0.98, 38.92)])
+metadata/facility_id = &"workshop"
+
+[node name="Shop" type="Button" parent="Entrances"]
+offset_left = 527.0
+offset_top = 187.0
+offset_right = 572.0
+offset_bottom = 207.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("harbor_theme")
+theme_override_font_sizes/font_size = 11
+text = "商店"
+metadata/facility_id = &"shop"

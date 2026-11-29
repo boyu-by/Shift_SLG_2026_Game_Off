@@ -1,5 +1,7 @@
 extends Node2D
 
+signal facility_selected(facility_id: StringName)
+
 const AIRFLOW_FPS := 20.0
 
 @onready var _airship: Node2D = $Airship
@@ -9,6 +11,11 @@ const AIRFLOW_FPS := 20.0
 @onready var _airship_origin := _airship.position
 
 var _elapsed := 0.0
+
+
+func _ready() -> void:
+	for entrance: BaseButton in $Entrances.get_children():
+		entrance.pressed.connect(facility_selected.emit.bind(entrance.get_meta(&"facility_id")))
 
 
 func set_active(active: bool) -> void:

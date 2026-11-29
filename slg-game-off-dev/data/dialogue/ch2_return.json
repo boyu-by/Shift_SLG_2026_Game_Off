@@ -32,11 +32,11 @@
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角回到表世界的空港站房。"
+          "zh_CN": "主角回到表世界的空港站房门前。"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "机械姬正在整理桌上的文件。"
+          "zh_CN": "机械姬正在整理手里的文件。"
         },
         {
           "speaker_id": "maiden",
@@ -68,7 +68,7 @@
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角坐在椅子上，看着窗外缓缓降落的飞空艇。"
+          "zh_CN": "主角在站房门前坐下，看着缓缓降落的飞空艇。"
         },
         {
           "speaker": "player",
@@ -136,7 +136,7 @@
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "窗外，黄铜管道中的蒸汽仍在流动。"
+          "zh_CN": "站房外，黄铜管道中的蒸汽仍在流动。"
         },
         {
           "speaker_id": "narrator",
