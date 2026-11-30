@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/portrait_frame_surface.png" id="1_surface_frame"]
+
+[sub_resource type="StyleBoxEmpty" id="EmptyFrame"]
+
+[sub_resource type="Gradient" id="GlassGradient"]
+colors = PackedColorArray(0.34, 0.48, 0.63, 1, 0.13, 0.22, 0.34, 1)
+
+[sub_resource type="GradientTexture2D" id="GlassTexture"]
+gradient = SubResource("GlassGradient")
+fill_to = Vector2(0.6, 1)
+
+[node name="PortraitMirror" type="Panel"]
+visible = false
+offset_right = 96.0
+offset_bottom = 176.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("EmptyFrame")
+
+[node name="Glass" type="TextureRect" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 6.0
+offset_right = -5.0
+offset_bottom = -6.0
+mouse_filter = 2
+texture = SubResource("GlassTexture")
+expand_mode = 1
+
+[node name="Glint" type="Polygon2D" parent="Glass"]
+color = Color(0.78, 0.89, 1, 0.19)
+polygon = PackedVector2Array(0, 78, 86, 23, 86, 31, 0, 86)
+
+[node name="Portrait" type="TextureRect" parent="Glass"]
+visible = false
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Frame" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -6.0
+offset_right = 4.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("1_surface_frame")
+expand_mode = 1

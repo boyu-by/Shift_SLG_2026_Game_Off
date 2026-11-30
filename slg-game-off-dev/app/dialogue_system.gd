@@ -1,5 +1,7 @@
 extends Node
 
+signal dialogue_visibility_changed
+
 const DialogueSession := preload("res://app/dialogue/dialogue_session.gd")
 const DialogueData := preload("res://app/dialogue/dialogue_data.gd")
 const DialogueBox := preload("res://views/dialogue/dialogue_box.gd")
@@ -60,11 +62,16 @@ func start(
 	if facility_id == &"mirror":
 		_box.reserve_mirror_space()
 	_show_line()
+	dialogue_visibility_changed.emit()
 	return true
 
 
 func is_open() -> bool:
 	return _box != null
+
+
+func is_open_for(facility_id: StringName) -> bool:
+	return is_open() and _facility_id == facility_id
 
 
 func close() -> void:
@@ -80,6 +87,7 @@ func close() -> void:
 	_on_cancel = Callable()
 	UIManager.unmount_modal(box)
 	box.queue_free()
+	dialogue_visibility_changed.emit()
 
 
 func _cancel_dialogue() -> void:

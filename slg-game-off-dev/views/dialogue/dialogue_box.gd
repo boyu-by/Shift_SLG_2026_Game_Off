@@ -15,6 +15,7 @@ const CHARACTER_INTERVAL := 1.0 / 44.0
 const PHRASE_BREAKS := "，、；：,;:"
 const SENTENCE_BREAKS := "。！？…!?\n"
 const MAX_NUMBERED_CHOICES := 9
+const MIRROR_PANEL_HALF_WIDTH := 193.0
 
 var _npc_name: String
 var _focus_before_overlay: Control
@@ -26,6 +27,7 @@ var _has_choices := false
 var _has_next := false
 var _shift_available := true
 var _inner_art := false
+var _mirror_layout := false
 var _recorded_line_variants: Array[String] = []
 
 @onready var _speaker: Label = %Speaker
@@ -99,8 +101,40 @@ func set_shift_available(available: bool) -> void:
 
 
 func reserve_mirror_space() -> void:
-	$Toolbar.offset_left -= 68.0
-	$Toolbar.offset_right -= 68.0
+	# Center the panel between the speaker portrait and the task column.
+	_mirror_layout = true
+	var panel := $Panel as Control
+	var top_shift := -125.0 - panel.offset_top
+	panel.anchor_left = 0.5
+	panel.anchor_right = 0.5
+	panel.offset_left = -MIRROR_PANEL_HALF_WIDTH
+	panel.offset_top += top_shift
+	panel.offset_right = MIRROR_PANEL_HALF_WIDTH
+
+	var speaker_plate := $SpeakerPlate as Control
+	var speaker_width := speaker_plate.size.x
+	speaker_plate.anchor_left = 0.5
+	speaker_plate.anchor_right = 0.5
+	speaker_plate.offset_left = panel.offset_left - 7.0
+	speaker_plate.offset_right = speaker_plate.offset_left + speaker_width
+	speaker_plate.offset_top += top_shift
+	speaker_plate.offset_bottom += top_shift
+
+	# Keep the usual portrait height and baseline, with room beside the panel.
+	$PortraitClip.offset_left = 2.0
+	$PortraitClip.offset_right = 124.0
+	var toolbar_inset: float = $Toolbar.offset_right - 408.0
+	$Toolbar.offset_left -= toolbar_inset
+	$Toolbar.offset_top += top_shift
+	$Toolbar.offset_right -= toolbar_inset
+	$Toolbar.offset_bottom += top_shift
+	_action_scroll.anchor_left = 0.5
+	_action_scroll.anchor_right = 0.5
+	_action_scroll.offset_right = panel.offset_right - 9.0
+	_line_scroll.offset_right = -16.0
+	_line.add_theme_constant_override(&"line_spacing", 1)
+	_skin_dialogue_panel()
+	_update_line_insets()
 
 
 func _skin_world(world: int) -> void:
@@ -125,27 +159,37 @@ func _skin_world(world: int) -> void:
 		Art.button_text(button, shift_text)
 	for label: Label in [$ShiftPrompt/PromptPanel/Content/Title, %ShiftMessage]:
 		label.add_theme_color_override(&"font_color", shift_text)
+	_skin_dialogue_panel()
 	if _inner_art:
-		Art.panel($Panel, "inner/dialogue-paper", 0, Vector4.ZERO)
 		Art.panel($SpeakerPlate, "inner/dialogue-long-idle", 0, Vector4(7, 4, 25, 4))
 		Art.button(_shift_button, ["inner/shift-idle", "inner/shift-hover"], 0, Vector4.ZERO)
 		Art.button(_history_button, ["inner/history-idle", "inner/history-hover"], 0, Vector4.ZERO)
 		Art.button(_close_button, ["inner/close-idle", "inner/close-hover"], 0, Vector4.ZERO)
 	else:
-		$Panel.remove_theme_stylebox_override(&"panel")
 		$SpeakerPlate.remove_theme_stylebox_override(&"panel")
 		for button: Button in [_shift_button, _history_button, _close_button]:
 			for state in Art.STATES:
 				button.remove_theme_stylebox_override(state)
-	_line_scroll.offset_left = 106.0 if _inner_art else 27.0
-	_line_scroll.offset_top = 32.0 if _inner_art else 27.0
-	_line_scroll.offset_bottom = _line_bottom(_has_choices)
+	_update_line_insets()
 	_line.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#3a281b"))
 	_speaker.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#fbe0ad"))
 	for action: Button in _actions.get_children():
 		_skin_action(action, action.get_meta(&"refusal", false))
 		if action.icon != null:
 			action.icon = _continue_icon()
+
+
+func _skin_dialogue_panel() -> void:
+	if not _inner_art:
+		$Panel.remove_theme_stylebox_override(&"panel")
+		return
+	var paper := Art.frame("inner/dialogue-paper", 0, Vector4.ZERO)
+	if _mirror_layout:
+		# Stretch the writing area while keeping the side ornaments in proportion.
+		paper = paper.duplicate() as StyleBoxTexture
+		paper.texture_margin_left = 88.0
+		paper.texture_margin_right = 16.0
+	$Panel.add_theme_stylebox_override(&"panel", paper)
 
 
 func _continue_icon() -> Texture2D:
@@ -386,9 +430,9 @@ func _append_history(speaker_name: String, text: String) -> void:
 
 
 func _layout_actions(has_choices: bool) -> void:
-	_action_scroll.offset_left = 251.0 if has_choices else 354.0
-	_action_scroll.offset_top = -310.0 if has_choices else -48.0
-	_action_scroll.offset_bottom = -202.0 if has_choices else -20.0
+	_action_scroll.offset_left = _action_scroll.offset_right - (250.0 if has_choices else 147.0)
+	_action_scroll.offset_top = -310.0 if has_choices else (-45.0 if _mirror_layout else -48.0)
+	_action_scroll.offset_bottom = -202.0 if has_choices else (-17.0 if _mirror_layout else -20.0)
 	_line_scroll.offset_bottom = _line_bottom(has_choices)
 	_action_scroll.scroll_vertical = 0
 
@@ -396,7 +440,19 @@ func _layout_actions(has_choices: bool) -> void:
 func _line_bottom(has_choices: bool) -> float:
 	if has_choices:
 		return -30.0 if _inner_art else -20.0
+	if _mirror_layout:
+		return -34.0
 	return -38.0
+
+
+func _update_line_insets() -> void:
+	if _mirror_layout:
+		_line_scroll.offset_left = 100.0 if _inner_art else 34.0
+		_line_scroll.offset_top = 16.0
+	else:
+		_line_scroll.offset_left = 106.0 if _inner_art else 27.0
+		_line_scroll.offset_top = 32.0 if _inner_art else 27.0
+	_line_scroll.offset_bottom = _line_bottom(_has_choices)
 
 
 func _add_action(caption: String, callback: Callable, refusal := false) -> void:

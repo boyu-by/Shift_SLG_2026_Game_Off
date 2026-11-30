@@ -4,12 +4,14 @@ signal facility_selected(facility_id: StringName, display_name: String)
 
 @export var facility_id: StringName
 @export var ground_inset := 0.0
+@export var name_offset := Vector2.ZERO
 
 static var _appearances: Dictionary = {}
 
 
 func _ready() -> void:
 	super._ready()
+	name_tag.position += name_offset
 	activated.connect(_select_facility)
 
 

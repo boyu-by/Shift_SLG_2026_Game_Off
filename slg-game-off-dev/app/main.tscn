@@ -8,17 +8,18 @@
 [ext_resource type="PackedScene" path="res://views/hud/game_hud.tscn" id="7_hud"]
 [ext_resource type="VideoStream" uid="uid://cevswp7edm8er" path="res://assets/art/map/sky.ogv" id="8_sky"]
 [ext_resource type="PackedScene" path="res://views/map/surface_port.tscn" id="9_port"]
-[ext_resource type="Texture2D" uid="uid://e7elet55a0na" path="res://assets/art/map/clock.png" id="10_clock"]
+[ext_resource type="Texture2D" path="res://assets/art/map/inner_tower.png" id="10_inner_tower"]
 [ext_resource type="Shader" uid="uid://cs8hscqr3hgmb" path="res://views/map/surface_sky.gdshader" id="13_sky_grade"]
-[ext_resource type="Texture2D" path="res://assets/art/map/inner_shop.png" id="14_inner_shop"]
+[ext_resource type="Texture2D" path="res://assets/art/map/inner_station.png" id="14_inner_station"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_workshop.png" id="15_inner_workshop"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_restaurant.png" id="16_inner_restaurant"]
 [ext_resource type="Script" path="res://views/map/map_pedestrians.gd" id="17_pedestrians"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/apprentice_sheet.png" id="18_left_walker"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/detective_sheet.png" id="19_tower_walker"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/resident_sheet.png" id="20_right_walker"]
-
-[ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="21_theme"]
+[ext_resource type="Texture2D" path="res://assets/art/map/inner_portal.png" id="21_portal"]
+[ext_resource type="Texture2D" path="res://assets/art/map/inner_library.png" id="22_library"]
+[ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="23_theme"]
 
 [sub_resource type="ShaderMaterial" id="SurfaceSkyGrade"]
 shader = ExtResource("13_sky_grade")
@@ -85,6 +86,7 @@ expand_mode = 1
 
 [node name="InnerDeck" type="Control" parent="MapView"]
 visible = false
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -104,6 +106,16 @@ mouse_filter = 2
 texture = ExtResource("6_inner_island")
 expand_mode = 1
 
+[node name="Portal" type="TextureRect" parent="MapView/InnerDeck/Island"]
+layout_mode = 0
+offset_left = 448.5
+offset_top = 104.0
+offset_right = 501.0
+offset_bottom = 182.5
+mouse_filter = 2
+texture = ExtResource("21_portal")
+expand_mode = 1
+
 [node name="Pedestrians" type="Node2D" parent="MapView/InnerDeck/Island"]
 modulate = Color(0.9, 0.93, 1, 1)
 texture_filter = 1
@@ -111,17 +123,17 @@ scale = Vector2(0.8333333, 0.8333333)
 script = ExtResource("17_pedestrians")
 
 [node name="LeftWalker" type="Sprite2D" parent="MapView/InnerDeck/Island/Pedestrians"]
-position = Vector2(385.2, 222.6)
+position = Vector2(379.3, 255.8)
 scale = Vector2(0.5082, 0.5082)
 texture = ExtResource("18_left_walker")
 offset = Vector2(0, -21)
 hframes = 3
 vframes = 4
 frame = 1
-metadata/walk_travel = Vector2(13, 5)
+metadata/walk_travel = Vector2(13, -5)
 
 [node name="TowerWalker" type="Sprite2D" parent="MapView/InnerDeck/Island/Pedestrians"]
-position = Vector2(463.8, 246)
+position = Vector2(512.6, 263.2)
 scale = Vector2(0.5082, 0.5082)
 texture = ExtResource("19_tower_walker")
 offset = Vector2(0, -21)
@@ -130,7 +142,7 @@ vframes = 4
 frame = 4
 
 [node name="RightWalker" type="Sprite2D" parent="MapView/InnerDeck/Island/Pedestrians"]
-position = Vector2(558.6, 213.6)
+position = Vector2(565.8, 252.2)
 scale = Vector2(0.5082, 0.5082)
 texture = ExtResource("20_right_walker")
 offset = Vector2(0, -21)
@@ -139,9 +151,6 @@ vframes = 4
 frame = 7
 metadata/walk_travel = Vector2(12, -4)
 metadata/back_rows = Vector2i(3, 2)
-
-[node name="Portal" type="Marker2D" parent="MapView/InnerDeck"]
-position = Vector2(416, 182)
 
 [node name="Facilities" type="Control" parent="MapView/InnerDeck" unique_id=1902587189]
 layout_mode = 1
@@ -152,35 +161,36 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Shop" parent="MapView/InnerDeck/Facilities" unique_id=22044678 instance=ExtResource("2_hotspot")]
+[node name="Shop" type="Button" parent="MapView/InnerDeck/Facilities" unique_id=22044678]
+z_index = 2047
 layout_mode = 0
-offset_left = 326.667
-offset_top = 86.667
-offset_right = 367.5
-offset_bottom = 121.167
-texture = ExtResource("14_inner_shop")
-facility_id = &"shop"
-ground_inset = 2.0
-display_name = "魔药房"
+offset_left = 484.25
+offset_top = 204.5
+offset_right = 530.25
+offset_bottom = 221.167
+mouse_default_cursor_shape = 2
+theme = ExtResource("23_theme")
+theme_override_font_sizes/font_size = 9
+text = "魔药房"
 
 [node name="Tower" parent="MapView/InnerDeck/Facilities" unique_id=451429897 instance=ExtResource("2_hotspot")]
 layout_mode = 0
-offset_left = 350.625
-offset_top = 85.833
-offset_right = 401.042
-offset_bottom = 197.5
-texture = ExtResource("10_clock")
-self_modulate = Color(0.77, 0.83, 0.98, 1)
+offset_left = 351.0
+offset_top = 85.5
+offset_right = 394.5
+offset_bottom = 176.5
+texture = ExtResource("10_inner_tower")
 facility_id = &"tower"
-ground_inset = 3.5
+ground_inset = -12.0
+name_offset = Vector2(39, 35)
 display_name = "钟楼"
 
 [node name="Workshop" parent="MapView/InnerDeck/Facilities" unique_id=481314716 instance=ExtResource("2_hotspot")]
 layout_mode = 0
-offset_left = 259.167
-offset_top = 96.667
-offset_right = 342.5
-offset_bottom = 179.167
+offset_left = 335.0
+offset_top = 169.0
+offset_right = 405.5
+offset_bottom = 241.5
 texture = ExtResource("15_inner_workshop")
 facility_id = &"workshop"
 ground_inset = 4.0
@@ -188,39 +198,37 @@ display_name = "炼金工坊"
 
 [node name="Restaurant" parent="MapView/InnerDeck/Facilities" unique_id=1106546053 instance=ExtResource("2_hotspot")]
 layout_mode = 0
-offset_left = 400.833
-offset_top = 99.583
-offset_right = 480.833
-offset_bottom = 156.666
+offset_left = 402.0
+offset_top = 154.0
+offset_right = 477.5
+offset_bottom = 218.0
 texture = ExtResource("16_inner_restaurant")
 facility_id = &"restaurant"
 ground_inset = 2.0
 display_name = "月灯食堂"
 
-[node name="InnerStation" type="Button" parent="MapView/InnerDeck/Facilities"]
-z_index = 2047
+[node name="InnerStation" parent="MapView/InnerDeck/Facilities" instance=ExtResource("2_hotspot")]
 layout_mode = 0
-offset_left = 297.0
-offset_top = 187.0
-offset_right = 344.0
-offset_bottom = 207.0
-mouse_default_cursor_shape = 2
-theme = ExtResource("21_theme")
-theme_override_font_sizes/font_size = 11
-text = "驿站"
+offset_left = 306.5
+offset_top = 116.5
+offset_right = 419.5
+offset_bottom = 188.5
+texture = ExtResource("14_inner_station")
+facility_id = &"hub"
+ground_inset = 2.0
+name_offset = Vector2(-38, 0)
+display_name = "驿站"
 
-[node name="ChapterThreeEntrance" type="Button" parent="MapView/InnerDeck/Facilities"]
-visible = false
-z_index = 2047
+[node name="ChapterThreeEntrance" parent="MapView/InnerDeck/Facilities" instance=ExtResource("2_hotspot")]
 layout_mode = 0
-offset_left = 482.0
-offset_top = 136.0
-offset_right = 542.0
-offset_bottom = 159.0
-mouse_default_cursor_shape = 2
-theme = ExtResource("21_theme")
-theme_override_font_sizes/font_size = 12
-text = "图书馆"
+offset_left = 263.5
+offset_top = 153.5
+offset_right = 336.0
+offset_bottom = 221.0
+texture = ExtResource("22_library")
+facility_id = &"mirror"
+ground_inset = 2.0
+display_name = "图书馆"
 
 [node name="GameHUD" parent="MapView" unique_id=1642828216 instance=ExtResource("7_hud")]
 layout_mode = 1
@@ -246,7 +254,8 @@ theme_override_font_sizes/font_size = 11
 text = "右键拖动  ·  Home 复位"
 horizontal_alignment = 1
 
-[connection signal="facility_selected" from="MapView/InnerDeck/Facilities/Shop" to="MapView" method="_on_facility_selected"]
 [connection signal="facility_selected" from="MapView/InnerDeck/Facilities/Tower" to="MapView" method="_on_facility_selected"]
 [connection signal="facility_selected" from="MapView/InnerDeck/Facilities/Workshop" to="MapView" method="_on_facility_selected"]
 [connection signal="facility_selected" from="MapView/InnerDeck/Facilities/Restaurant" to="MapView" method="_on_facility_selected"]
+[connection signal="facility_selected" from="MapView/InnerDeck/Facilities/InnerStation" to="MapView" method="_on_facility_selected"]
+[connection signal="facility_selected" from="MapView/InnerDeck/Facilities/ChapterThreeEntrance" to="MapView" method="_on_facility_selected"]
