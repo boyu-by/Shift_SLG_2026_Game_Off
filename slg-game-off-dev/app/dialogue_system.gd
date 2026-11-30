@@ -59,6 +59,10 @@ func start(
 	_box.set_shift_available(_allow_shift)
 	if facility_id == &"mirror":
 		_box.reserve_mirror_space()
+	if session.is_player_line():
+		var background := session.previous_non_player_line(world)
+		if not background.is_empty():
+			_box.restore_previous_line(background["speaker"], background["portrait"], background["text"])
 	_show_line()
 	return true
 
@@ -92,11 +96,13 @@ func _cancel_dialogue() -> void:
 func _show_line(refresh_current := false) -> void:
 	if _on_line.is_valid():
 		_on_line.call(_world, _session.current_line_index())
-	_box.set_speaker(_session.current_speaker_name())
-	_box.set_portrait(_session.portrait_for(_world))
+	var player_line := _session.is_player_line()
+	if not player_line:
+		_box.set_speaker(_session.current_speaker_name())
+		_box.set_portrait(_session.portrait_for(_world))
 	_box.show_line(
 		_session.current_text(),
-		_session.is_player_line(),
+		player_line,
 		_session.option_labels(),
 		_session.has_next_line(),
 		_session.refusal_indices(),
@@ -168,4 +174,5 @@ func _refresh_world(world: int) -> void:
 			_session = next
 			_show_line(true)
 			return
-	_box.set_portrait(_session.portrait_for(world))
+	if not _session.is_player_line():
+		_box.set_portrait(_session.portrait_for(world))

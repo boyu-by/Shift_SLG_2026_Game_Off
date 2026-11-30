@@ -19,13 +19,33 @@ func _init(display_name: String, portraits: Dictionary, blocks: Dictionary, entr
 
 
 func portrait_for(world: int) -> Texture2D:
-	var speaker_id: String = _current_line().get("speaker_id", "")
+	return _portrait_for(world, _current_line()["speaker_id"])
+
+
+func current_speaker_name() -> String:
+	return _speaker_for(_current_line()["speaker_id"])
+
+
+func previous_non_player_line(world: int) -> Dictionary:
+	var lines: Array[Dictionary] = _blocks[_block_id]["lines"]
+	for index in range(_line_index - 1, -1, -1):
+		var line := lines[index]
+		if not line["player"]:
+			var speaker_id: String = line["speaker_id"]
+			return {
+				"speaker": _speaker_for(speaker_id),
+				"portrait": _portrait_for(world, speaker_id),
+				"text": line["text"],
+			}
+	return {}
+
+
+func _portrait_for(world: int, speaker_id: String) -> Texture2D:
 	var portraits: Dictionary = _portraits if speaker_id.is_empty() else _speakers[speaker_id]["portraits"]
 	return portraits.get(world) as Texture2D
 
 
-func current_speaker_name() -> String:
-	var speaker_id: String = _current_line().get("speaker_id", "")
+func _speaker_for(speaker_id: String) -> String:
 	return speaker_name if speaker_id.is_empty() else _speakers[speaker_id]["name"]
 
 

@@ -2,7 +2,6 @@ extends Control
 
 signal advance_requested
 signal choice_selected(index: int)
-signal player_reply_finished
 signal shift_confirmed
 signal close_requested
 
@@ -16,12 +15,10 @@ const PHRASE_BREAKS := "，、；：,;:"
 const SENTENCE_BREAKS := "。！？…!?\n"
 const MAX_NUMBERED_CHOICES := 9
 
-var _npc_name: String
 var _focus_before_overlay: Control
 var _typing: Tween
 var _portrait_motion: Tween
 var _reveal_times := PackedFloat32Array()
-var _player_line := false
 var _has_choices := false
 var _has_next := false
 var _shift_available := true
@@ -29,12 +26,16 @@ var _inner_art := false
 var _recorded_line_variants: Array[String] = []
 
 @onready var _speaker: Label = %Speaker
+@onready var _portrait_slot: Control = $PortraitClip
 @onready var _portrait: TextureRect = %Portrait
 @onready var _line: Label = %Line
 @onready var _line_scroll: ScrollContainer = %LineScroll
 @onready var _player_reply: PlayerReply = $PlayerReply
 @onready var _action_scroll: ScrollContainer = %ActionScroll
 @onready var _actions: VBoxContainer = %Actions
+@onready var _continue_left := _action_scroll.offset_left
+@onready var _continue_top := _action_scroll.offset_top
+@onready var _continue_bottom := _action_scroll.offset_bottom
 @onready var _history_button: Button = %OpenHistory
 @onready var _close_button: Button = %CloseDialogue
 @onready var _history_panel: Control = %HistoryPanel
@@ -48,7 +49,9 @@ var _recorded_line_variants: Array[String] = []
 
 
 func _ready() -> void:
-	_player_reply.finished.connect(player_reply_finished.emit)
+	_player_reply.advance_requested.connect(request_advance)
+	_portrait_slot.resized.connect(_fit_portrait)
+	$SpeakerPlate.hide()
 	_history_button.pressed.connect(_show_history)
 	_history_close.pressed.connect(_hide_history)
 	_close_button.pressed.connect(_show_exit_prompt)
@@ -65,28 +68,52 @@ func _ready() -> void:
 
 
 func set_speaker(display_name: String) -> void:
-	_npc_name = display_name
 	_speaker.text = display_name
+	$SpeakerPlate.visible = not display_name.is_empty()
+
+
+func restore_previous_line(display_name: String, portrait: Texture2D, text: String) -> void:
+	set_speaker(display_name)
+	set_portrait(portrait)
+	_line.text = text
+	_line.visible_characters = -1
 
 
 func set_portrait(portrait: Texture2D) -> void:
 	if _portrait.texture == portrait:
 		return
-	if _portrait_motion != null:
-		_portrait_motion.kill()
-		_portrait_motion = null
+	_finish_portrait_fade()
 	_portrait.texture = portrait
 	if portrait == null:
 		return
+	_fit_portrait()
 	var is_small_sprite := portrait.get_width() <= 64 and portrait.get_height() <= 64
 	_portrait.texture_filter = (
 		Control.TEXTURE_FILTER_NEAREST if is_small_sprite else Control.TEXTURE_FILTER_LINEAR
 	)
 	_portrait.modulate.a = 0.0
-	_portrait.position.x = -6.0
-	_portrait_motion = create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_portrait_motion = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_portrait_motion.tween_property(_portrait, "modulate:a", 1.0, 0.16)
-	_portrait_motion.tween_property(_portrait, "position:x", 0.0, 0.16)
+
+
+func _finish_portrait_fade() -> void:
+	if _portrait_motion != null:
+		_portrait_motion.kill()
+		_portrait_motion = null
+	_portrait.modulate.a = 1.0
+
+
+func _fit_portrait() -> void:
+	if _portrait.texture == null:
+		return
+	var source_size := _portrait.texture.get_size()
+	var slot_size := _portrait_slot.size
+	var zoom := minf(slot_size.x / source_size.x, slot_size.y / source_size.y)
+	var drawn_size := source_size * zoom
+	_portrait.offset_left = -drawn_size.x * 0.5
+	_portrait.offset_right = drawn_size.x * 0.5
+	_portrait.offset_top = -drawn_size.y
+	_portrait.offset_bottom = 0.0
 
 
 func set_shift_available(available: bool) -> void:
@@ -99,8 +126,7 @@ func set_shift_available(available: bool) -> void:
 
 
 func reserve_mirror_space() -> void:
-	$Toolbar.offset_left -= 68.0
-	$Toolbar.offset_right -= 68.0
+	_portrait_slot.offset_top = -144.0
 
 
 func _skin_world(world: int) -> void:
@@ -127,7 +153,7 @@ func _skin_world(world: int) -> void:
 		label.add_theme_color_override(&"font_color", shift_text)
 	if _inner_art:
 		Art.panel($Panel, "inner/dialogue-paper", 0, Vector4.ZERO)
-		Art.panel($SpeakerPlate, "inner/dialogue-long-idle", 0, Vector4(7, 4, 25, 4))
+		Art.panel($SpeakerPlate, "inner/dialogue-long-idle", 0, Vector4(7, 11, 10, 4))
 		Art.button(_shift_button, ["inner/shift-idle", "inner/shift-hover"], 0, Vector4.ZERO)
 		Art.button(_history_button, ["inner/history-idle", "inner/history-hover"], 0, Vector4.ZERO)
 		Art.button(_close_button, ["inner/close-idle", "inner/close-hover"], 0, Vector4.ZERO)
@@ -137,9 +163,8 @@ func _skin_world(world: int) -> void:
 		for button: Button in [_shift_button, _history_button, _close_button]:
 			for state in Art.STATES:
 				button.remove_theme_stylebox_override(state)
-	_line_scroll.offset_left = 106.0 if _inner_art else 27.0
+	_line_scroll.offset_left = 124.0 if _inner_art else 27.0
 	_line_scroll.offset_top = 32.0 if _inner_art else 27.0
-	_line_scroll.offset_bottom = _line_bottom(_has_choices)
 	_line.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#3a281b"))
 	_speaker.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#fbe0ad"))
 	for action: Button in _actions.get_children():
@@ -168,16 +193,10 @@ func show_line(
 	if _typing != null:
 		_typing.kill()
 		_typing = null
-	_player_line = player_line
 	_has_choices = not choices.is_empty()
 	_has_next = has_next
 	if not refresh_current:
 		_recorded_line_variants.clear()
-	_speaker.text = "我" if player_line else _npc_name
-	_player_reply.dismiss()
-	_line.text = text
-	_line.visible_characters = 0
-	_line_scroll.scroll_vertical = 0
 
 	for action in _actions.get_children():
 		_actions.remove_child(action)
@@ -193,8 +212,19 @@ func show_line(
 				caption = "%d. %s" % [index + 1, caption]
 			_add_action(caption, _select_choice.bind(index, choices[index]), index in refusal_indices)
 		_link_choice_focus()
-	_action_scroll.visible = not _has_choices
+	_action_scroll.visible = player_line or not _has_choices
 	_set_controls_disabled(_overlay_open())
+	if player_line:
+		_finish_portrait_fade()
+		_player_reply.present(text, not _has_choices)
+		_show_actions()
+		_focus_first_action()
+		return
+
+	_player_reply.dismiss()
+	_line.text = text
+	_line.visible_characters = 0
+	_line_scroll.scroll_vertical = 0
 	_focus_first_action()
 	_start_typewriter(text)
 
@@ -278,11 +308,13 @@ func _reveal_text(elapsed: float) -> void:
 func _complete_typewriter() -> void:
 	_typing = null
 	_line.visible_characters = -1
-	if _player_line:
-		_player_reply.present(_line.text, _has_choices)
-	if not _player_line and _line.text not in _recorded_line_variants:
+	if _line.text not in _recorded_line_variants:
 		_append_history(_speaker.text, _line.text)
 		_recorded_line_variants.append(_line.text)
+	_show_actions()
+
+
+func _show_actions() -> void:
 	if not _has_choices:
 		var advance_button: Button = _actions.get_child(0)
 		advance_button.text = "继续" if _has_next else "结束对话"
@@ -386,17 +418,10 @@ func _append_history(speaker_name: String, text: String) -> void:
 
 
 func _layout_actions(has_choices: bool) -> void:
-	_action_scroll.offset_left = 251.0 if has_choices else 354.0
-	_action_scroll.offset_top = -310.0 if has_choices else -48.0
-	_action_scroll.offset_bottom = -202.0 if has_choices else -20.0
-	_line_scroll.offset_bottom = _line_bottom(has_choices)
+	_action_scroll.offset_left = 282.0 if has_choices else _continue_left
+	_action_scroll.offset_top = -300.0 if has_choices else _continue_top
+	_action_scroll.offset_bottom = -200.0 if has_choices else _continue_bottom
 	_action_scroll.scroll_vertical = 0
-
-
-func _line_bottom(has_choices: bool) -> float:
-	if has_choices:
-		return -30.0 if _inner_art else -20.0
-	return -38.0
 
 
 func _add_action(caption: String, callback: Callable, refusal := false) -> void:
