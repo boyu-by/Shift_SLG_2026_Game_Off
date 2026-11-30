@@ -24,8 +24,6 @@ const ISLAND_BOB_HEIGHT := 3.0
 @onready var _facilities: Control = $InnerDeck/Facilities
 @onready var _hud: GameHUD = $GameHUD
 @onready var _map_controls: Label = $MapControls
-@onready var _inner_station: Button = $InnerDeck/Facilities/InnerStation
-@onready var _inner_library: Button = $InnerDeck/Facilities/ChapterThreeEntrance
 @onready var _hotspots := _facilities.get_children().filter(func(child: Node) -> bool: return child is FacilityHotspot)
 
 var _map_zoom := 1.0
@@ -47,6 +45,9 @@ func _ready() -> void:
 	_inner_deck.z_index = DECK_LAYER
 	for hotspot: FacilityHotspot in _hotspots:
 		hotspot.z_index = _ground_depth(hotspot.ground_y() / INNER_PEDESTRIAN_SCALE)
+		# Match surface labels while both maps still follow the same zoom.
+		hotspot.name_tag.pivot_offset = hotspot.name_tag.size * Vector2(0.5, 1.0)
+		hotspot.name_tag.scale = Vector2.ONE / INNER_DECK_SCALE
 		# Keep the name above the depth-sorted art and below the HUD.
 		hotspot.name_tag.z_as_relative = false
 		hotspot.name_tag.z_index = -1
@@ -54,9 +55,7 @@ func _ready() -> void:
 	# Read each walker's updated transform after its group animates it.
 	process_priority = 1
 	SceneRouter.world_changed.connect(_apply_world)
-	GameSession.state_changed.connect(_refresh_chapter_three_entrance)
-	_inner_station.pressed.connect(_on_facility_selected.bind(SceneRouter.STATION, ""))
-	_inner_library.pressed.connect(_on_facility_selected.bind(&"mirror", ""))
+	$InnerDeck/Facilities/Shop.pressed.connect(_on_facility_selected.bind(&"shop", ""))
 	_hud.shift_requested.connect(SceneRouter.shift_map_world)
 	_port.facility_selected.connect(_on_facility_selected.bind(""))
 	_apply_map_transform(SceneRouter.map_view)
@@ -180,11 +179,6 @@ func _apply_world(world: int) -> void:
 	else:
 		_surface_sky.play()
 	_hud.set_location("空港聚落", inner, true)
-	_refresh_chapter_three_entrance()
-
-
-func _refresh_chapter_three_entrance() -> void:
-	_inner_library.visible = GameSession.is_mirror_entrance_open()
 
 
 func _match_facility_input_order() -> void:
@@ -240,7 +234,8 @@ func _on_facility_selected(facility_id: StringName, _display_name: String) -> vo
 	if UIManager.has_modal():
 		return
 	if facility_id == &"mirror" and not GameSession.is_mirror_entrance_open():
-		GameSession.show_feedback("住宅将在第三章开放。")
+		var facility_name := "图书馆" if SceneRouter.current_world == SceneRouter.World.INNER else "住宅"
+		GameSession.show_feedback("%s的门暂时关着。" % facility_name)
 		return
 	if facility_id == SceneRouter.STATION and SceneRouter.current_world == SceneRouter.World.SURFACE:
 		GameSession.open_surface_station()

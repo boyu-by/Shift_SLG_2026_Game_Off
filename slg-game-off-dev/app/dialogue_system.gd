@@ -1,5 +1,7 @@
 extends Node
 
+signal dialogue_visibility_changed
+
 const DialogueSession := preload("res://app/dialogue/dialogue_session.gd")
 const DialogueData := preload("res://app/dialogue/dialogue_data.gd")
 const DialogueBox := preload("res://views/dialogue/dialogue_box.gd")
@@ -85,17 +87,26 @@ func _mount_dialogue(
 	_box.set_shift_available(_allow_shift)
 	_box.set_cancel_available(options.get("allow_cancel", true))
 	if facility_id == &"mirror":
-		_box.reserve_mirror_space()
+		var scene := get_tree().current_scene
+		var counterpart: Texture2D
+		if scene != null and scene.has_method(&"mirror_counterpart_portrait"):
+			counterpart = scene.call(&"mirror_counterpart_portrait") as Texture2D
+		_box.reserve_mirror_space(counterpart)
 	if session.is_player_line():
 		var background := session.previous_non_player_line(world)
 		if not background.is_empty():
 			_box.restore_previous_line(background["speaker"], background["portrait"], background["text"])
 	_show_line()
+	dialogue_visibility_changed.emit()
 	return true
 
 
 func is_open() -> bool:
 	return _box != null
+
+
+func is_open_for(facility_id: StringName) -> bool:
+	return is_open() and _facility_id == facility_id
 
 
 func close() -> void:
@@ -113,6 +124,7 @@ func close() -> void:
 	_on_shift = Callable()
 	UIManager.unmount_modal(box)
 	box.queue_free()
+	dialogue_visibility_changed.emit()
 
 
 func _cancel_dialogue() -> void:

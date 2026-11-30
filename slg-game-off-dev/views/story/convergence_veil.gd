@@ -1,7 +1,7 @@
 extends Node2D
 
 const GHOST_MATERIAL := preload("res://views/effects/convergence_ghost.gdshader")
-const INNER_CLOCK := preload("res://assets/art/map/clock.png")
+const INNER_CLOCK := preload("res://assets/art/map/inner_tower.png")
 const INNER_WORKSHOP := preload("res://assets/art/map/inner_workshop.png")
 const INNER_RESTAURANT := preload("res://assets/art/map/inner_restaurant.png")
 const SURFACE_WORKSHOP := preload("res://assets/art/map/workshop.png")
@@ -35,8 +35,8 @@ func _build() -> void:
 	match _site:
 		&"map":
 			if _inner:
-				_add_ghost(SURFACE_WORKSHOP, Vector2(234, 162), 92.0)
-				_add_ghost(SURFACE_RESTAURANT, Vector2(373, 171), 101.0)
+				_add_ghost(SURFACE_WORKSHOP, Vector2(306, 196), 92.0)
+				_add_ghost(SURFACE_RESTAURANT, Vector2(389, 177), 101.0)
 			else:
 				_add_ghost(INNER_CLOCK, Vector2(313, 124), 66.0)
 				_add_ghost(INNER_WORKSHOP, Vector2(220, 164), 97.0)

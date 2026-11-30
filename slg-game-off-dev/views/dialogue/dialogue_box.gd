@@ -20,6 +20,7 @@ var _portrait_motion: Tween
 var _action_motion: Tween
 var _portrait_ghost: TextureRect
 var _portrait_lift := 0.0
+var _mirror_counterpart: Texture2D
 var _actions_revealed := false
 var _reveal_times := PackedFloat32Array()
 var _has_choices := false
@@ -105,6 +106,8 @@ func restore_previous_line(display_name: String, portrait: Texture2D, text: Stri
 
 
 func set_portrait(portrait: Texture2D) -> void:
+	if portrait != null and portrait == _mirror_counterpart:
+		portrait = null
 	if _portrait.texture == portrait:
 		return
 	if _portrait_motion != null:
@@ -180,7 +183,12 @@ func set_cancel_available(available: bool) -> void:
 	_close_button.visible = available
 
 
-func reserve_mirror_space() -> void:
+func reserve_mirror_space(counterpart: Texture2D = null) -> void:
+	_mirror_counterpart = counterpart
+	_portrait_slot.anchor_left = 0.0
+	_portrait_slot.anchor_right = 0.0
+	_portrait_slot.offset_left = 2.0
+	_portrait_slot.offset_right = 94.0
 	_portrait_slot.offset_top = -144.0
 
 

@@ -8,69 +8,76 @@
 [ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="6_actor"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="7_hud"]
 [ext_resource type="Shader" path="res://views/facilities/mirror/mirror_glass.gdshader" id="8_glass"]
+[ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="9_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/mirror_glass_mask.png" id="10_glass_mask"]
+[ext_resource type="PackedScene" path="res://views/facilities/mirror/portrait_mirror.tscn" id="11_portrait_mirror"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/resident_portrait.png" id="12_portrait"]
+[ext_resource type="PackedScene" path="res://views/facilities/art/room_art_hotspot.tscn" id="13_mirror_hotspot"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/mirror_frame_mask.png" id="14_frame_mask"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/portrait_frame_inner.png" id="15_inner_frame"]
 
 [sub_resource type="ShaderMaterial" id="MirrorMaterial"]
 shader = ExtResource("8_glass")
 shader_parameter/opposite_room = ExtResource("3_opposite")
 shader_parameter/opposite_actor = ExtResource("4_reflection")
-shader_parameter/window_in_opposite_room = Vector4(0.25, 0.27, 0.32, 0.57)
-shader_parameter/oval = false
-
-[sub_resource type="StyleBoxFlat" id="MirrorFocus"]
-bg_color = Color(0.72, 0.87, 1, 0.04)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0.83, 0.54, 0.8)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_left = 18
-corner_radius_bottom_right = 18
-
-[sub_resource type="StyleBoxEmpty" id="MirrorPlain"]
+shader_parameter/glass_mask = ExtResource("10_glass_mask")
+shader_parameter/window_in_opposite_room = Vector4(0.33, 0.30, 0.34, 0.43)
 
 [node name="Library" type="Node2D"]
 texture_filter = 1
 script = ExtResource("1_room")
 facility_id = &"mirror"
 world = 1
+opposite_portrait = ExtResource("12_portrait")
 
-[node name="RoomArt" type="TextureRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="."]
+material = ExtResource("9_backdrop")
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
+color = Color(0.086, 0.067, 0.142, 1)
+
+[node name="RoomArt" type="Sprite2D" parent="."]
+position = Vector2(118, 8)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_wall")
-expand_mode = 1
+centered = false
 
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="MirrorGlass" type="ColorRect" parent="Interface"]
 visible = false
 material = SubResource("MirrorMaterial")
-offset_left = 502.0
-offset_top = 101.0
-offset_right = 564.0
-offset_bottom = 199.0
+offset_left = 424.0
+offset_top = 147.5
+offset_right = 458.5
+offset_bottom = 234.5
 mouse_filter = 2
 
-[node name="InspectMirror" type="Button" parent="Interface"]
-offset_left = 496.0
-offset_top = 95.0
-offset_right = 570.0
-offset_bottom = 205.0
-mouse_default_cursor_shape = 2
-tooltip_text = "查看镜面"
-theme_override_styles/normal = SubResource("MirrorPlain")
-theme_override_styles/hover = SubResource("MirrorFocus")
-theme_override_styles/pressed = SubResource("MirrorFocus")
-theme_override_styles/focus = SubResource("MirrorFocus")
+[node name="PortraitMirror" parent="Interface" instance=ExtResource("11_portrait_mirror")]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -108.0
+offset_top = 82.0
+offset_right = -12.0
+offset_bottom = 258.0
+
+[node name="Frame" parent="Interface/PortraitMirror" index="1"]
+texture = ExtResource("15_inner_frame")
+
+[node name="InspectMirror" parent="Interface" instance=ExtResource("13_mirror_hotspot")]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 409.0
+offset_top = 122.0
+offset_right = 475.0
+offset_bottom = 254.0
+texture = ExtResource("14_frame_mask")
 
 [node name="Resident" parent="Interface" instance=ExtResource("6_actor")]
-offset_left = 220.0
-offset_top = 209.0
-offset_right = 284.0
-offset_bottom = 273.0
+offset_left = 191.0
+offset_top = 241.0
+offset_right = 239.0
+offset_bottom = 289.0
 texture_filter = 1
 texture = ExtResource("5_actor")
 display_name = "图书管理员"
@@ -78,3 +85,5 @@ display_name = "图书管理员"
 [node name="FacilityHUD" parent="Interface" instance=ExtResource("7_hud")]
 facility_title = "图书馆"
 feedback_at_top = true
+
+[editable path="Interface/PortraitMirror"]

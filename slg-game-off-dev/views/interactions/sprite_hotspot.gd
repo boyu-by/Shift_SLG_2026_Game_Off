@@ -8,6 +8,7 @@ signal activated
 		display_name = value
 		if is_node_ready():
 			name_tag.text = value
+			_update_highlight()
 
 @onready var outline: TextureRect = $Outline
 @onready var name_tag: Label = $NameTag
@@ -140,17 +141,21 @@ func _update_highlight() -> void:
 		return
 	if highlighted and not outline.visible:
 		outline.modulate.a = 0.0
-		name_tag.modulate.a = 0.0
 		outline.show()
-		name_tag.show()
 	elif not highlighted and not outline.visible:
 		return
+	if display_name.is_empty():
+		name_tag.hide()
+	elif highlighted and not name_tag.visible:
+		name_tag.modulate.a = 0.0
+		name_tag.show()
 
 	var opacity := 1.0 if highlighted else 0.0
 	var duration := 0.10 if highlighted else 0.13
 	_highlight_motion = create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_highlight_motion.tween_property(outline, "modulate:a", opacity, duration)
-	_highlight_motion.tween_property(name_tag, "modulate:a", opacity, duration)
+	if name_tag.visible:
+		_highlight_motion.tween_property(name_tag, "modulate:a", opacity, duration)
 	if not highlighted:
 		_highlight_motion.finished.connect(_hide_highlight)
 
