@@ -1,0 +1,24 @@
+{
+  "id": "v2_p_controls",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "现在可以通过点击shift键来切换世界"
+        }
+      ]
+    }
+  }
+}

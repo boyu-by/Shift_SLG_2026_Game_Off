@@ -1,0 +1,51 @@
+{
+  "id": "v2_ch1_surface_lunch",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "escort": {
+      "name": {
+        "zh_CN": "警察",
+        "en": "Police Officer"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/police_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "押送飞艇还没到港，先吃点东西吧。我来帮你安排。"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "请给我来点顶饿的东西再配一杯啤酒谢谢"
+        }
+      ],
+      "choices": [
+        {
+          "zh_CN": "安排午餐",
+          "next": "answer"
+        },
+        {
+          "zh_CN": "继续交谈",
+          "next": "answer",
+          "refusal": true
+        }
+      ]
+    },
+    "answer": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "好。"
+        }
+      ]
+    }
+  }
+}

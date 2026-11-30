@@ -17,6 +17,15 @@ func _ready() -> void:
 	_scroll.gui_input.connect(_on_bubble_input)
 
 
+func skin_world(inner: bool) -> void:
+	var frame := _bubble.get_theme_stylebox(&"panel").duplicate() as StyleBoxFlat
+	frame.bg_color = Color("#50485e") if inner else Color("#faf0d4")
+	frame.border_color = Color("#a59bc4") if inner else Color("#9e7040")
+	_bubble.add_theme_stylebox_override(&"panel", frame)
+	$Bubble/Tail.color = frame.bg_color
+	_text.add_theme_color_override(&"font_color", Color("#f3eaff") if inner else Color("#2e2421"))
+
+
 func present(line: String, can_advance: bool) -> void:
 	if _text.text != line:
 		_text.text = line

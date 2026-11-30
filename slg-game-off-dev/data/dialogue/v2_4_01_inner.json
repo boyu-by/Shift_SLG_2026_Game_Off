@@ -1,0 +1,97 @@
+{
+  "id": "v2_4_01_inner",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "automaton": {
+      "name": {
+        "zh_CN": "炼金人偶"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_inner_cloak_portrait.png",
+        "inner": "res://assets/art/characters/mechanical_inner_cloak_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "曾经热闹的驿站已经失去了往日的秩序。黄铜管道从古老的石制建筑中延伸出来，蒸汽驱动的飞空艇穿过魔法塔楼之间的天空。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "街道上的术式纹路与陌生的机械结构交错在一起，建筑物时而重合，时而彼此错开。行人只能小心避开那些不断变化的区域。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角站在街道中央，手中的罗盘指针不断摇摆，炼金人偶正观察周围的变化。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……情况比我想象的还要糟糕。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，您看那座塔楼。石墙还在，另一栋楼的轮廓也显出来了。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "你是说，两个世界已经叠到一块儿了？"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "是的。旁边几栋房子也开始重叠了。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "罗盘也不太对劲……"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角低头看向罗盘，指针在两个方向之间反复摆动。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "指针一直在两个方向之间来回摆。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "以前看它指向哪边，就知道自己在哪个世界。现在可好，两边都指。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，或许我们应该先找到一个相对稳定的位置。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角抬头望向远处的钟楼。熟悉的建筑仍然矗立在城市中央，只是原本的石制外墙上已经浮现陌生的机械结构。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……钟楼。街道变成这样，倒是还能一眼认出它来。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "您打算去那里吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "嗯。驿站都乱成这样了，总得有人弄清楚出了什么事。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "明白。我会跟着您。"
+        }
+      ]
+    }
+  }
+}

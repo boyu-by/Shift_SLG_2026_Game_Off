@@ -1,0 +1,55 @@
+{
+  "id": "v2_ch1_surface_rest",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "maiden": {
+      "name": {
+        "zh_CN": "机械姬",
+        "en": "Mechanical Maiden"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "前辈，今日的主要事务已经处理完毕。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "今天还真是发生了不少奇怪的事情。暂时不用再安排工作了。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "明白。您可以随时休息。"
+        }
+      ],
+      "choices": [
+        {
+          "zh_CN": "休息",
+          "next": "answer"
+        },
+        {
+          "zh_CN": "稍后再说",
+          "next": "answer",
+          "refusal": true
+        }
+      ]
+    },
+    "answer": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "好。"
+        }
+      ]
+    }
+  }
+}

@@ -5,8 +5,8 @@
     "en": ""
   },
   "portraits": {
-    "surface": "res://assets/portraits/anna_yanami_cutout.png",
-    "inner": "res://assets/portraits/tiara_basori_cutout.png"
+    "surface": "res://assets/art/characters/operator_portrait.png",
+    "inner": "res://assets/art/characters/apprentice_portrait.png"
   },
   "entry": "opening",
   "blocks": {

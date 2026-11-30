@@ -24,11 +24,11 @@ mouse_filter = 2
 color = Color(0.1, 0.066, 0.039, 0.19)
 
 [node name="ShiftDialogue" type="Button" parent="."]
+offset_left = 24.0
+offset_top = 88.0
+offset_right = 113.0
+offset_bottom = 116.0
 unique_name_in_owner = true
-offset_left = 10.0
-offset_top = 71.0
-offset_right = 87.0
-offset_bottom = 95.0
 mouse_default_cursor_shape = 2
 tooltip_text = "SHIFT切换世界"
 theme_type_variation = &"ShiftBadge"
@@ -45,12 +45,12 @@ mouse_filter = 2
 clip_contents = true
 
 [node name="Portrait" type="TextureRect" parent="PortraitClip"]
-unique_name_in_owner = true
 layout_mode = 1
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
+unique_name_in_owner = true
 mouse_filter = 2
 texture_filter = 1
 expand_mode = 1
@@ -60,28 +60,28 @@ stretch_mode = 0
 layout_mode = 1
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 18.0
-offset_top = -169.0
-offset_right = 470.0
-offset_bottom = -13.0
+offset_left = 96.0
+offset_top = -135.0
+offset_right = 471.0
+offset_bottom = -17.0
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DialogueBackdrop"
 
 [node name="LineScroll" type="ScrollContainer" parent="Panel"]
-unique_name_in_owner = true
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 27.0
+offset_left = 109.0
 offset_top = 27.0
-offset_right = -24.0
-offset_bottom = -38.0
+offset_right = -17.0
+offset_bottom = -24.0
+unique_name_in_owner = true
 mouse_default_cursor_shape = 2
 horizontal_scroll_mode = 0
 
 [node name="Line" type="Label" parent="Panel/LineScroll"]
-unique_name_in_owner = true
 layout_mode = 2
+unique_name_in_owner = true
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_type_variation = &"InkLabel"
@@ -97,15 +97,15 @@ visible_characters_behavior = 1
 layout_mode = 1
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 282.0
-offset_top = -196.0
-offset_right = 409.0
-offset_bottom = -166.0
+offset_left = 382.0
+offset_top = -150.0
+offset_right = 464.0
+offset_bottom = -123.0
 mouse_filter = 2
 
 [node name="Speaker" type="Label" parent="SpeakerPlate"]
-unique_name_in_owner = true
 layout_mode = 2
+unique_name_in_owner = true
 theme_override_font_sizes/font_size = 13
 theme_override_colors/font_color = Color(0.984, 0.879, 0.675, 1)
 theme_type_variation = &"DisplayLabel"
@@ -117,54 +117,54 @@ vertical_alignment = 1
 layout_mode = 1
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 415.0
-offset_top = -196.0
-offset_right = 470.0
-offset_bottom = -169.0
-theme_override_constants/separation = 5
-alignment = 2
+offset_left = 194.0
+offset_top = -143.0
+offset_right = 237.0
+offset_bottom = -123.0
+theme_override_constants/separation = 4
+alignment = 0
 mouse_filter = 2
 
-[node name="OpenHistory" type="Button" parent="Toolbar"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(23, 23)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_type_variation = &"HistoryBadge"
-tooltip_text = "回看当前对话"
-
 [node name="CloseDialogue" type="Button" parent="Toolbar"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(23, 23)
 layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(19, 19)
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DialogueCloseBadge"
 tooltip_text = "结束对话"
 
-[node name="ActionScroll" type="ScrollContainer" parent="."]
+[node name="OpenHistory" type="Button" parent="Toolbar"]
+layout_mode = 2
 unique_name_in_owner = true
+custom_minimum_size = Vector2(19, 19)
+mouse_default_cursor_shape = 2
+theme_type_variation = &"HistoryBadge"
+tooltip_text = "回看当前对话"
+
+[node name="ActionScroll" type="ScrollContainer" parent="."]
 layout_mode = 1
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 326.0
-offset_top = -45.0
-offset_right = 461.0
-offset_bottom = -17.0
+offset_left = 435.0
+offset_top = -54.0
+offset_right = 449.0
+offset_bottom = -44.0
+unique_name_in_owner = true
 follow_focus = true
 horizontal_scroll_mode = 0
 
 [node name="Actions" type="VBoxContainer" parent="ActionScroll"]
-unique_name_in_owner = true
 layout_mode = 2
+unique_name_in_owner = true
 size_flags_horizontal = 3
 theme_override_constants/separation = 5
 
 [node name="HistoryPanel" type="ColorRect" parent="."]
-unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
+unique_name_in_owner = true
+visible = false
 color = Color(0.075, 0.05, 0.031, 0.54)
 
 [node name="HistoryBook" type="PanelContainer" parent="HistoryPanel"]
@@ -195,15 +195,15 @@ theme_override_colors/font_color = Color(0.227, 0.157, 0.105, 1)
 text = "对话记录"
 
 [node name="CloseHistory" type="Button" parent="HistoryPanel/HistoryBook/Pages/Header"]
-unique_name_in_owner = true
 layout_mode = 2
+unique_name_in_owner = true
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DialogueAction"
 text = "返回对话"
 
 [node name="HistoryLog" type="RichTextLabel" parent="HistoryPanel/HistoryBook/Pages"]
-unique_name_in_owner = true
 layout_mode = 2
+unique_name_in_owner = true
 size_flags_vertical = 3
 focus_mode = 2
 theme_override_colors/default_color = Color(0.227, 0.157, 0.105, 1)
@@ -213,10 +213,10 @@ autowrap_mode = 3
 selection_enabled = true
 
 [node name="EmptyHistory" type="Label" parent="HistoryPanel/HistoryBook/Pages/HistoryLog"]
-unique_name_in_owner = true
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
+unique_name_in_owner = true
 mouse_filter = 2
 theme_type_variation = &"InkLabel"
 horizontal_alignment = 1
@@ -224,11 +224,11 @@ vertical_alignment = 1
 text = "暂无已读对话"
 
 [node name="ShiftPrompt" type="ColorRect" parent="."]
-unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
+unique_name_in_owner = true
+visible = false
 color = Color(0.075, 0.05, 0.031, 0.6)
 
 [node name="PromptPanel" type="PanelContainer" parent="ShiftPrompt"]
@@ -255,8 +255,8 @@ theme_override_font_sizes/font_size = 17
 text = "在对话中切换世界？"
 
 [node name="ShiftMessage" type="Label" parent="ShiftPrompt/PromptPanel/Content"]
-unique_name_in_owner = true
 layout_mode = 2
+unique_name_in_owner = true
 size_flags_vertical = 3
 theme_type_variation = &"InkLabel"
 theme_override_colors/font_color = Color(0.227, 0.157, 0.105, 1)
@@ -269,17 +269,17 @@ alignment = 2
 theme_override_constants/separation = 9
 
 [node name="CancelShift" type="Button" parent="ShiftPrompt/PromptPanel/Content/Buttons"]
+layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(95, 28)
-layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DialogueAction"
 text = "留在当前世界"
 
 [node name="ConfirmShift" type="Button" parent="ShiftPrompt/PromptPanel/Content/Buttons"]
+layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(95, 28)
-layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DialogueAction"
 text = "切换世界"

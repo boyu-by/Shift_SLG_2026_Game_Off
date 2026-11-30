@@ -1,0 +1,50 @@
+{
+  "id": "v2_ch2_inner_work",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "automaton": {
+      "name": {
+        "zh_CN": "炼金人偶",
+        "en": "Alchemical Automaton"
+      },
+      "portraits": {
+        "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "术式工坊内，各种魔法器具整齐地摆放在木制工作台上，墙壁与地面刻有复杂的术式纹路。一处维持设施正常运转的法阵出现异常，魔力流动时而中断，时而突然增强。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角与炼金人偶按照委托记录检查法阵。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，法阵右侧的魔力流动不太稳定。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "先帮我确认外围的纹路，我来处理中央的法阵。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "明白。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "v2_ch1_crop_offer",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "farmer": {
+      "name": {
+        "zh_CN": "农户",
+        "en": "Farmer"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "farmer",
+          "zh_CN": "这几天菜地里总是莫名其妙地结霜，明明还没到这个季节。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "说不定术式工房里的东西可以帮帮他。"
+        }
+      ],
+      "choices": [
+        {
+          "zh_CN": "接下委托",
+          "next": "answer"
+        },
+        {
+          "zh_CN": "稍后再说",
+          "next": "answer",
+          "refusal": true
+        }
+      ]
+    },
+    "answer": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "好。"
+        }
+      ]
+    }
+  }
+}

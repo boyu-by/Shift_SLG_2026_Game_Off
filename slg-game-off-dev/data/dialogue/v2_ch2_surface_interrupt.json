@@ -1,0 +1,94 @@
+{
+  "id": "v2_ch2_surface_interrupt",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "maiden": {
+      "name": {
+        "zh_CN": "机械姬",
+        "en": "Mechanical Maiden"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
+      }
+    },
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "先把旁边的传动齿轮固定住，我去关阀门。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "明白。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角转身检查阀门时，管道接口突然发出一声短促的嘶响。一股蒸汽从缝隙中喷出，擦过机械姬的手臂。她的动作停顿了一瞬，随后迅速收回手。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "怎么了？烫到了？"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "前辈，我检测到一项异常反馈。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "哪里不对？"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "刚才接触蒸汽时，我的手臂出现了持续时间很短的异常感知。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "是温度警报？"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "不是。它与常规温度警报不同，也没有触发原有的损伤提示。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那是什么感觉？"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "我无法准确描述。它很微弱，但足以让我注意到手臂出现了变化。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "像是烫伤后的疼痛？"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "我查阅过人类对疼痛的描述。刚才的反馈与其中一部分特征相似，但我不能确认。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "先别继续工作了。把阀门关好，我们检查一下。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "明白，前辈。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两人先关闭了蒸汽阀，再检查机械姬的手臂。外部结构没有明显破损，常规检测也没有发现故障。那种陌生的感觉逐渐减弱。"
+        }
+      ]
+    }
+  }
+}

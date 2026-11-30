@@ -1,0 +1,17 @@
+{
+  "id": "v2_3_morning_visit_inner",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "也不知道昨天的镜框用起来怎么样。去图书馆看看吧。"
+        }
+      ]
+    }
+  }
+}

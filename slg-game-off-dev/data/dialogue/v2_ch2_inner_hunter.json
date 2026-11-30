@@ -1,0 +1,48 @@
+{
+  "id": "v2_ch2_inner_hunter",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "warden": {
+      "name": {
+        "zh_CN": "守林人",
+        "en": "Forest Warden"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "warden",
+          "zh_CN": "林子里那棵老树，叶子硬得像铁片，树根还往外渗黑水。我装了一小瓶，您看看。还有件怪事，这几天我总觉得胸口发沉，像压了块铁。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "样本先交给我。我来想办法。"
+        }
+      ],
+      "choices": [
+        {
+          "zh_CN": "收下黑水样本",
+          "next": "answer"
+        },
+        {
+          "zh_CN": "稍后再说",
+          "next": "answer",
+          "refusal": true
+        }
+      ]
+    },
+    "answer": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "好。"
+        }
+      ]
+    }
+  }
+}

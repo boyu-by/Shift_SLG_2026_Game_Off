@@ -1,0 +1,36 @@
+{
+  "id": "v2_p_inspected",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "看起来坏的没那么严重，只是这个齿轮坏掉了。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "但是这种型号的我好像没怎么见过。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "还是先找本维修手册确认一下吧，免得装错了。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角简单整理了一下拆下来的零件，随后离开维修区域，朝着存放维修资料和旧设备的仓库走去。"
+        }
+      ]
+    }
+  }
+}

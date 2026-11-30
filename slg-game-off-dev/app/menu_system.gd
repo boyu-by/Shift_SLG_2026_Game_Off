@@ -55,25 +55,16 @@ func open_pause() -> void:
 func open_day_end() -> void:
 	if get_tree().paused or UIManager.has_modal() or SceneRouter.is_changing_scene() or not SceneRouter.is_in_game():
 		return
-	var task_id: StringName = GameSession.day_end_task()
-	if task_id == &"":
-		GameSession.show_feedback("今天还有必做事务。完成后再结束今天。", true)
+	if GameSession.day_end_task() == &"":
 		return
 
-	var optional := GameSession.task_entries().any(func(entry: Dictionary) -> bool:
-		return not entry.get("required", false) and entry["group"] != "settled"
-	)
-	var destination: String = GameSession.day_end_location()
-	var message := "确认结束今天？" if destination.is_empty() else "确认后前往%s。" % destination
-	if optional:
-		message = "今天还有未完成的可选事务。\n" + message
 	_day_end_focus = get_viewport().gui_get_focus_owner()
 	_day_end_confirmation = (load(CONFIRMATION_PATH) as PackedScene).instantiate() as ConfirmationPanel
 	_day_end_confirmation.cancelled.connect(_close_day_end)
-	_day_end_confirmation.confirmed.connect(_confirm_day_end.bind(task_id))
+	_day_end_confirmation.confirmed.connect(_confirm_day_end)
 	UIManager.mount_modal(_day_end_confirmation, _day_end_input)
 	_day_end_confirmation.present(SceneRouter.current_world == SceneRouter.World.INNER,
-		"结束当天", message, "继续结束", "返回处理")
+		"休息到明天？", "确认后进入下一个游戏日。", "休息", "继续今天")
 
 
 func _close_day_end() -> void:
@@ -84,9 +75,9 @@ func _close_day_end() -> void:
 	_day_end_focus = null
 
 
-func _confirm_day_end(task_id: StringName) -> void:
+func _confirm_day_end() -> void:
 	_close_day_end()
-	GameSession.open_task(task_id)
+	GameSession.rest()
 
 
 func _day_end_input(event: InputEvent) -> bool:
@@ -145,7 +136,7 @@ func _open_pause_menu() -> void:
 	var home_button: Button = _pause_menu.get_node("%ReturnHome")
 	var save_button: Button = _pause_menu.get_node("%SaveButton")
 	var load_button: Button = _pause_menu.get_node("%LoadButton")
-	var can_access_save := SceneRouter.is_on_map() and not UIManager.has_modal()
+	var can_access_save: bool = SceneRouter.is_on_map() and not UIManager.has_modal()
 	save_button.disabled = not can_access_save
 	load_button.disabled = not can_access_save
 	if not can_access_save:
@@ -166,28 +157,30 @@ func _skin_pause_menu() -> void:
 	var inner := SceneRouter.current_world == SceneRouter.World.INNER
 	var folder := "pause/" + Art.world_folder(inner) + "/"
 	var panel: PanelContainer = _pause_menu.get_node("Center/Panel")
-	Art.panel(panel, folder + "pause_panel", 12, Vector4(12, 9, 12, 12))
+	Art.panel(panel, folder + "pause_panel", 0, Vector4.ZERO)
+	_pause_menu.get_node("Center/Panel/Contents/Rule").color = Color("#736689") if inner else Color("#9b724e")
 	var title_image: TextureRect = _pause_menu.get_node("Center/Panel/Contents/Title")
 	title_image.texture = Art.texture(folder + "pause_title")
 	for entry in [
-		["%ResumeGame", "wide", "resume", Vector2(57, 14)],
-		["%Settings", "wide", "settings", Vector2(29, 14)],
-		["%SaveButton", "half", "save", Vector2(29, 15)],
-		["%LoadButton", "half", "load", Vector2(28, 14)],
-		["%ReturnHome", "wide", "home", Vector2(57, 14)],
+		["%ResumeGame", "wide", "resume", Vector2(65, 16)],
+		["%Settings", "wide", "settings", Vector2(33, 16)],
+		["%SaveButton", "half", "save", Vector2(33, 17)],
+		["%LoadButton", "half", "load", Vector2(32, 16)],
+		["%ReturnHome", "wide", "home", Vector2(65, 16)],
 	]:
 		var button: Button = _pause_menu.get_node(entry[0])
-		Art.button_family(button, folder + "button_" + entry[1] + "_")
+		Art.button_family(button, folder + "button_" + entry[1] + "_", 0, Vector4.ZERO)
+		button.add_theme_stylebox_override(&"focus", Art.frame(folder + "button_" + entry[1] + "_hover", 0, Vector4.ZERO))
 		Art.caption(button, folder + "label_" + entry[2], entry[3])
 
 
 func _save_game() -> void:
-	var result := GameSession.save_game(_pause_menu)
+	var result: Error = GameSession.save_game(_pause_menu)
 	_show_save_status("已保存进度" if result == OK else "当前无法保存进度")
 
 
 func _load_game() -> void:
-	var result := GameSession.load_game(_pause_menu)
+	var result: Dictionary = GameSession.load_game(_pause_menu)
 	if result["ok"]:
 		if result["game_complete"]:
 			_close_pause_menu()

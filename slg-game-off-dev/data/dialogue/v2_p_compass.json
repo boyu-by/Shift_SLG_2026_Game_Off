@@ -1,0 +1,48 @@
+{
+  "id": "v2_p_compass",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "就在主角准备离开时，他又忍不住低头看了一眼手中的罗盘。黄铜外壳虽然有些陈旧，但整体结构保存得相当完整。他用拇指擦去表盘上的灰尘，想要看清指针所指的方向。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "奇怪……这指针指的是什么方向？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "就在这时，原本静止的指针忽然轻轻颤动了一下。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……嗯？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "指针开始缓慢转动，随后速度越来越快。手中的罗盘开始发出震颤。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "等等，这是什么情况？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "仓库里的声音逐渐变得遥远。远处蒸汽机械的轰鸣声仿佛被什么东西隔绝，周围的光线也开始出现微妙的变化。主角下意识地握紧罗盘，眼前的景象在一瞬间发生了错位。"
+        }
+      ]
+    }
+  }
+}

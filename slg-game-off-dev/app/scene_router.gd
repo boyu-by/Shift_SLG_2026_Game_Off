@@ -8,11 +8,14 @@ enum Motion { IMMEDIATE, SHIFT, TRAVEL }
 const MAP_SCENE := "res://app/main.tscn"
 const HOME_SCENE := "res://views/menus/home_menu.tscn"
 const CHAPTER_ENDING_SCENE := "res://views/menus/chapter_ending.tscn"
+const WAREHOUSE_SCENE := "res://views/story/warehouse.tscn"
+const FUSION_SCENE := "res://views/story/fusion.tscn"
 const WORLD_TRANSITION := preload("res://views/transitions/world_transition.tscn")
 const DEFAULT_MAP_VIEW := Vector3(0, 0, 1)
 const STATION := &"hub"
 const TOWER := &"tower"
 const FACILITY_SCENES := {
+	&"warehouse": {World.SURFACE: WAREHOUSE_SCENE, World.INNER: WAREHOUSE_SCENE},
 	&"mirror": {
 		World.SURFACE: "res://views/facilities/mirror/residence.tscn",
 		World.INNER: "res://views/facilities/mirror/library.tscn",
@@ -56,17 +59,28 @@ func open_facility(facility_id: StringName, world := -1) -> void:
 
 func shift_map_world() -> void:
 	# An empty scene path updates the loaded map without reloading it.
-	_change_scene("", _other_world(current_world), Motion.SHIFT)
+	if is_on_map() and GameSession.is_shift_enabled():
+		await _change_scene("", _other_world(current_world), Motion.SHIFT)
 
 
-func shift_facility(facility_id: StringName, source_world: int) -> void:
-	await _open_facility_in_world(facility_id, _other_world(source_world), true)
+func shift_facility(facility_id: StringName, source_world: int, scripted := false) -> void:
+	if not scripted and not GameSession.is_shift_enabled():
+		return
+	if facility_id == &"street":
+		await shift_map_world()
+	else:
+		await _open_facility_in_world(facility_id, _other_world(source_world), true)
 
 
 func return_to_map(world: int) -> void:
 	var already_on_map := is_on_map()
 	var motion := Motion.TRAVEL if is_in_game() and not already_on_map else Motion.IMMEDIATE
 	await _change_scene("" if already_on_map else MAP_SCENE, world, motion)
+	GameSession.on_map_arrival()
+
+
+func open_story_view() -> void:
+	await _change_scene(FUSION_SCENE, current_world, Motion.TRAVEL)
 
 
 func open_home() -> bool:
@@ -92,6 +106,9 @@ func is_on_home() -> bool:
 
 func is_in_game() -> bool:
 	if is_on_map():
+		return true
+	var scene := get_tree().current_scene
+	if scene != null and scene.scene_file_path == FUSION_SCENE:
 		return true
 	for facility_id: StringName in FACILITY_SCENES:
 		for world: int in FACILITY_SCENES[facility_id]:

@@ -1,0 +1,55 @@
+{
+  "id": "v2_ch1_inner_rest",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "automaton": {
+      "name": {
+        "zh_CN": "炼金人偶",
+        "en": "Alchemical Automaton"
+      },
+      "portraits": {
+        "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，今天要紧的事都办完了。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "今天遇见的怪事还真不少。先别安排别的活儿了。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "明白。您随时可以休息。"
+        }
+      ],
+      "choices": [
+        {
+          "zh_CN": "休息",
+          "next": "answer"
+        },
+        {
+          "zh_CN": "稍后再说",
+          "next": "answer",
+          "refusal": true
+        }
+      ]
+    },
+    "answer": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "好。"
+        }
+      ]
+    }
+  }
+}

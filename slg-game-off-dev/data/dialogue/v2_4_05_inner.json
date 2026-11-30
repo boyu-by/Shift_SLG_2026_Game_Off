@@ -1,0 +1,167 @@
+{
+  "id": "v2_4_05_inner",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "apprentice": {
+      "name": {
+        "zh_CN": "术式学徒"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/apprentice_portrait.png",
+        "inner": "res://assets/art/characters/apprentice_portrait.png"
+      }
+    },
+    "detective": {
+      "name": {
+        "zh_CN": "侦探"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/detective_portrait.png",
+        "inner": "res://assets/art/characters/detective_portrait.png"
+      }
+    },
+    "automaton": {
+      "name": {
+        "zh_CN": "炼金人偶"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_inner_cloak_portrait.png",
+        "inner": "res://assets/art/characters/mechanical_inner_cloak_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "钟楼最深处是一座巨大的机械结构。两套原本独立的装置在这里交汇，一侧是陌生的黄铜齿轮与传动轴，另一侧则是布满术式纹路的魔法构造。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "它们都在试图维持自己的运转，却无法形成统一的节奏。巨大的钟摆在两套结构之间来回摇晃，仿佛整个世界都在等待一个最终的答案。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "如果把罗盘放在这里……"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "会怎么样？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "它就无法再像以前那样区分两个世界了。它将成为两套结构共同的参照。"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "说得简单点。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "罗盘会失去原本的功能。两个世界之间的界限也会随之消失。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "也就是说，之后就不能再通过它切换世界了？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "是的。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "一旦完成，原本独立的两套空间结构将不再分离。"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "那之后会变成什么样？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我不知道。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "术式学徒低下头，看着手中的研究记录。那些曾经让他兴奋不已的理论，如今终于来到了必须面对结果的时候。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我曾经以为，只要能够证明两个世界的存在，就能找到让它们互相帮助的办法。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "现在看来，我还是想得太简单了。"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "……至少你现在还知道自己想得太简单。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "是啊。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角握着罗盘，沉默了片刻。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "如果这样做，两个世界就真的会融合在一起。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "是的。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "不会再有表世界和里世界，也不会再有通过罗盘来回切换的机会。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "是的。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那就这么办吧。"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "你决定好了？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "嗯。我们一路走到这里，不就是为了让这一切有个结果吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "而且，我觉得两个世界也不一定非要彼此分开。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "炼金人偶看向主角。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，这是您经过考虑后作出的决定吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "算是吧。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "那么，我会协助您完成它。"
+        }
+      ]
+    }
+  }
+}

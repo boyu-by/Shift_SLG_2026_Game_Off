@@ -1,0 +1,98 @@
+{
+  "id": "v2_4_06_surface",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "assistant": {
+      "name": {
+        "zh_CN": "机械姬"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_surface_portrait.png",
+        "inner": "res://assets/art/characters/mechanical_surface_portrait.png"
+      }
+    },
+    "operator": {
+      "name": {
+        "zh_CN": "差分机操作员"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/operator_portrait.png",
+        "inner": "res://assets/art/characters/operator_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角走到钟楼核心的中央，将那枚陪伴自己一路走来的罗盘取出。黄铜外壳上仍然留着最初发现它时的灰尘与划痕，表盘中的指针也仍然保持着原本的模样。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "它曾经带领主角穿梭于两个世界之间，让他见识了许多从未想象过的事物，也让原本互不相识的人们有了重新相遇的机会。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "真没想到，最后还是要用到你。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "前辈，您似乎对这枚罗盘有些不舍。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "毕竟是我最开始发现的东西啊。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "要不是它，我大概还在维修所里过着每天修齿轮的日子。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "从结果来看，它确实改变了您的生活。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "是啊。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角将罗盘放在钟楼核心的中央。两套原本互相排斥的结构同时出现了反应，罗盘的指针开始缓慢转动，随后逐渐停在了一个方向上。"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "就是现在！"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "机械姬协助稳定周围的机械结构，警察则扶住一旁正在剧烈震动的支撑装置。差分机操作员紧盯着两套结构的变化，直到原本彼此冲突的运转声逐渐合为一种节奏。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "前辈，结构正在发生变化！"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "坚持住！"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "钟楼的钟摆开始缓慢摆动。原本各自显示不同时间的钟面逐渐同步，巨大的齿轮不再彼此排斥，术式纹路也沿着机械结构延伸开来。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "罗盘表面的光泽逐渐暗淡，指针停止了转动。它没有碎裂，也没有消失，只是失去了原本切换世界的能力，变成了一枚普通的旧罗盘。"
+        }
+      ]
+    }
+  }
+}

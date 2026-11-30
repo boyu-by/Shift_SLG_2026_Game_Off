@@ -1,0 +1,68 @@
+{
+  "id": "v2_ch2_surface_after",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "restaurant_owner": {
+      "name": {
+        "zh_CN": "餐馆老板",
+        "en": "Restaurant Owner"
+      }
+    },
+    "wife": {
+      "name": {
+        "zh_CN": "妻子",
+        "en": "Wife"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/resident_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妻子离开家，来到附近的餐馆。她点了一杯酒，独自坐在靠窗的位置。"
+        },
+        {
+          "speaker_id": "restaurant_owner",
+          "zh_CN": "今天一个人？"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "嗯，想喝一点。"
+        },
+        {
+          "speaker_id": "restaurant_owner",
+          "zh_CN": "心情不好？"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "也说不上来。就是突然想起了一些以前的事。"
+        },
+        {
+          "speaker_id": "restaurant_owner",
+          "zh_CN": "那就慢慢喝，别喝得太急。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "我知道。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "她低头看着杯中的酒。镜子里那张熟悉的脸仍然留在她脑海中。她明白那个人已经不在了，却还是忍不住想再看一眼。"
+        }
+      ]
+    }
+  }
+}

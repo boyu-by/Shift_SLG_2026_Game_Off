@@ -1,0 +1,55 @@
+{
+  "id": "v2_ch2_inner_rest",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "automaton": {
+      "name": {
+        "zh_CN": "炼金人偶",
+        "en": "Alchemical Automaton"
+      },
+      "portraits": {
+        "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "你的手臂后来还有什么异样吗？"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "没有，前辈。那种感觉没再出现过。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那就好。今天先休息吧，明天再看看。"
+        }
+      ],
+      "choices": [
+        {
+          "zh_CN": "休息",
+          "next": "answer"
+        },
+        {
+          "zh_CN": "稍后再说",
+          "next": "answer",
+          "refusal": true
+        }
+      ]
+    },
+    "answer": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "好。"
+        }
+      ]
+    }
+  }
+}

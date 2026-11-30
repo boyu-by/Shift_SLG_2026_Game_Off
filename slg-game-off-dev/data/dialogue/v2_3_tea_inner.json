@@ -1,0 +1,113 @@
+{
+  "id": "v2_3_tea_inner",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "automaton": {
+      "name": {
+        "zh_CN": "炼金人偶"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_inner_cloak_portrait.png",
+        "inner": "res://assets/art/characters/mechanical_inner_cloak_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "午后的炼药工坊比平时清静许多，几名旅客坐在角落低声交谈。主角找了一个靠窗的位置，点了两杯茶。炼金人偶坐在他的对面，视线在茶杯与主角之间来回移动。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "她的动作已经不再完全遵循固定节奏，偶尔也会主动观察与工作无关的事物。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "先试试看吧。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，大家平时喝的就是这种茶吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "嗯。赶路的人喝了提提神，也有人就是想找个地方坐坐。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "就算不渴，也会特意来喝茶？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "是啊。来，你先闻闻。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "炼金人偶学着主角的动作端起茶杯，低头闻了闻茶香。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "这种气味……我一时说不上来。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那就是茶香。小心烫，先吹一吹。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "炼金人偶轻轻吹了吹茶水，尝了一小口。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "……苦的。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "第一次喝，可能会觉得苦。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "可您好像已经喝惯了。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "喝惯了。你要是不喜欢也没关系，陪我在这儿坐坐就挺好。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "原来还可以只是坐在一起喝茶。前辈，我想再坐一会儿。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "她又喝了一小口，低头望着杯中的茶水。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "窗外的人们仍在忙碌，两人却没有急着离开。炼金人偶偶尔端起茶杯，偶尔望向窗外，没有询问接下来的工作安排。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，如果以后还有机会，我想试试其他饮品。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "当然可以。下次换一种吧。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "好的。"
+        }
+      ]
+    }
+  }
+}

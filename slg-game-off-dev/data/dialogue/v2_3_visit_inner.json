@@ -1,0 +1,122 @@
+{
+  "id": "v2_3_visit_inner",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "wife": {
+      "name": {
+        "zh_CN": "妻子"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/resident_portrait.png",
+        "inner": "res://assets/art/characters/resident_portrait.png"
+      }
+    },
+    "husband": {
+      "name": {
+        "zh_CN": "丈夫"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/librarian_portrait.png",
+        "inner": "res://assets/art/characters/librarian_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "也不知道昨天的镜框用起来怎么样。去图书馆看看吧。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "镜框修复完成后，镜子不再只能留在原来的位置。夫妻二人可以在各自的日常生活中带着镜子，抽空与对方说上几句话。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "今天图书馆忙不忙？"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "还好。就是有几个人借了卷轴一直没还。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "你以前也这样，借了东西就忘。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "那都是多久以前的事了。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "我可记得清清楚楚。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "好吧。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "他们也会聊起过去。某些共同的记忆能够对上，另一些却完全不同。两人慢慢明白，镜子另一端的人与自己有着相似的生活，却并不是原来记忆中的那一个人。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "有些事情，你记得，我却完全没有印象。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "我也是。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "不过，能这样说说话也很好。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "嗯。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角再次来到图书馆时，丈夫正在整理刚刚归还的卷轴。便携镜被放在工作台一侧，镜中的妻子一边整理家务一边与他交谈。丈夫偶尔回应几句，手上的工作却没有停下。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角走近工作台，丈夫这才注意到他的到来。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "镜面的连接还稳定吗？"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "挺稳的。我带着它在馆里走了一圈，照样能说话。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "是啊，比先前方便多了。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那就好。如果之后出现异常，再告诉我。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "知道了，谢谢您。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角没有继续追问两人过去的经历。他离开图书馆时，还能隐约听见两人谈论今天晚餐该吃些什么。对于这两个人而言，能够继续分享这样平凡的生活，似乎就已经足够了。"
+        }
+      ]
+    }
+  }
+}

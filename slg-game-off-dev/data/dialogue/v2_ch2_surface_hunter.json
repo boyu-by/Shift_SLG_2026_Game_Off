@@ -1,0 +1,58 @@
+{
+  "id": "v2_ch2_surface_hunter",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "hunter": {
+      "name": {
+        "zh_CN": "猎户",
+        "en": "Hunter"
+      }
+    },
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "hunter",
+          "zh_CN": "最近林地里有棵老树，叶子变得像铁片一样，树根还渗出黑水。我把一小瓶样本带来了。最近我自己也总觉得胸口发沉，像有块铁压着。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "样本先交给我。我来想办法。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "猎户将密封样本交给主角。此处由 NPC 直接提供材料，不安排玩家采集。"
+        }
+      ],
+      "choices": [
+        {
+          "zh_CN": "收下黑水样本",
+          "next": "answer"
+        },
+        {
+          "zh_CN": "稍后再说",
+          "next": "answer",
+          "refusal": true
+        }
+      ]
+    },
+    "answer": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "好。"
+        }
+      ]
+    }
+  }
+}

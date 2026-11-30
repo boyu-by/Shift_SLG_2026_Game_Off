@@ -23,92 +23,108 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.068, 0.047, 0.035, 0.68)
 
-[node name="Center" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Center" type="Control" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
 mouse_filter = 2
 
 [node name="Panel" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(244, 0)
-layout_mode = 2
+offset_left = -144.0
+offset_top = -139.0
+offset_right = 144.0
+offset_bottom = 139.0
 
-[node name="Contents" type="VBoxContainer" parent="Center/Panel"]
+[node name="Contents" type="Control" parent="Center/Panel"]
 layout_mode = 2
-theme_override_constants/separation = 8
+mouse_filter = 2
 
 [node name="Title" type="TextureRect" parent="Center/Panel/Contents"]
-layout_mode = 2
-custom_minimum_size = Vector2(0, 33)
+offset_left = 88.0
+offset_top = 18.0
+offset_right = 200.0
+offset_bottom = 48.0
 mouse_filter = 2
 expand_mode = 1
-stretch_mode = 5
 
 [node name="Rule" type="ColorRect" parent="Center/Panel/Contents"]
-custom_minimum_size = Vector2(0, 1)
-layout_mode = 2
+offset_left = 15.0
+offset_top = 60.0
+offset_right = 273.0
+offset_bottom = 61.0
 mouse_filter = 2
-color = Color(0.56, 0.4, 0.25, 1)
+color = Color(0.62, 0.45, 0.29, 1)
 
 [node name="ResumeGame" type="Button" parent="Center/Panel/Contents"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 34)
-layout_mode = 2
+offset_left = 15.0
+offset_top = 71.0
+offset_right = 273.0
+offset_bottom = 109.0
 mouse_default_cursor_shape = 2
 text = "继续游戏"
 
 [node name="Settings" type="Button" parent="Center/Panel/Contents"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 34)
-layout_mode = 2
+offset_left = 15.0
+offset_top = 120.0
+offset_right = 273.0
+offset_bottom = 158.0
 mouse_default_cursor_shape = 2
 text = "设置"
 
-[node name="SaveControls" type="HBoxContainer" parent="Center/Panel/Contents"]
-layout_mode = 2
-theme_override_constants/separation = 9
-
-[node name="SaveButton" type="Button" parent="Center/Panel/Contents/SaveControls"]
+[node name="SaveButton" type="Button" parent="Center/Panel/Contents"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 34)
-layout_mode = 2
-size_flags_horizontal = 3
+offset_left = 15.0
+offset_top = 168.0
+offset_right = 139.0
+offset_bottom = 206.0
 mouse_default_cursor_shape = 2
 text = "保存"
 
-[node name="LoadButton" type="Button" parent="Center/Panel/Contents/SaveControls"]
+[node name="LoadButton" type="Button" parent="Center/Panel/Contents"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 34)
-layout_mode = 2
-size_flags_horizontal = 3
+offset_left = 149.0
+offset_top = 168.0
+offset_right = 273.0
+offset_bottom = 206.0
 mouse_default_cursor_shape = 2
 text = "读取"
 
-[node name="SaveStatus" type="Label" parent="Center/Panel/Contents"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86, 0.79, 0.65, 1)
-theme_override_font_sizes/font_size = 13
-horizontal_alignment = 1
-autowrap_mode = 3
-
 [node name="ReturnHome" type="Button" parent="Center/Panel/Contents"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 34)
-layout_mode = 2
+offset_left = 15.0
+offset_top = 217.0
+offset_right = 273.0
+offset_bottom = 255.0
 mouse_default_cursor_shape = 2
 text = "返回首页"
 
-[node name="ReturnError" type="Label" parent="Center/Panel/Contents"]
+[node name="SaveStatus" type="Label" parent="Center"]
 unique_name_in_owner = true
+offset_left = -160.0
+offset_top = 141.0
+offset_right = 160.0
+offset_bottom = 159.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+text = ""
+vertical_alignment = 1
 visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.67, 0.55, 1)
+horizontal_alignment = 1
+
+[node name="ReturnError" type="Label" parent="Center"]
+unique_name_in_owner = true
+offset_left = -160.0
+offset_top = 160.0
+offset_right = 160.0
+offset_bottom = 178.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
 text = "无法返回首页，请重试。"
+vertical_alignment = 1
+visible = false
 horizontal_alignment = 1
 
 [node name="ConfirmHome" parent="." instance=ExtResource("11_confirm")]

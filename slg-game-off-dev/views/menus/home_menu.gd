@@ -10,8 +10,8 @@ const ConfirmationPanel := preload("res://views/ui/confirmation_panel.gd")
 
 func _ready() -> void:
 	for button: Button in [_new_game, _continue_game, %Settings]:
-		Art.button_family(button, "home/button_")
-		Art.button_text(button, Color("#2a1e19"), Color("#5b5048"))
+		Art.button_family(button, "home/button_", 0, Vector4.ZERO)
+		Art.button_text(button, Color("#fff1c7"), Color("#c6b7a5"))
 	_new_game.pressed.connect(_request_new_game)
 	_continue_game.pressed.connect(_continue_from_save)
 	%Settings.pressed.connect(MenuSystem.open_settings.bind(self))

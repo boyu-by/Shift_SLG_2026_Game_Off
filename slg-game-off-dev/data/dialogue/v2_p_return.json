@@ -1,0 +1,64 @@
+{
+  "id": "v2_p_return",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "熟悉的黄铜货架重新映入眼帘，仓库里远处传来的蒸汽轰鸣声也再次变得清晰。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角仍然站在原来的位置，手里的维修手册和罗盘没有任何变化，仿佛刚才的一切只是一瞬间发生的事情。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……回来了？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "我刚才被送到哪里去了？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角低头打量着，指针依旧安静地停在那里，仿佛这个黄铜罗盘只是一个废弃的古董。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "刚才的体感太真实了应该不是幻觉……"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "两个仓库的位置完全一样，只是里面的装的东西不同。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "难道这东西……能够让我去到另一个世界？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "今天的工作还没做完呢，这东西先放放吧。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "眼下还有工作没有完成，总不能因为一枚来历不明的罗盘就把今天的工作全部丢下。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角将罗盘小心地收进随身的工具包，拿起维修手册，离开了仓库。"
+        }
+      ]
+    }
+  }
+}

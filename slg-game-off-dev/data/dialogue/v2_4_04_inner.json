@@ -1,0 +1,98 @@
+{
+  "id": "v2_4_04_inner",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "wife": {
+      "name": {
+        "zh_CN": "妻子"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/resident_portrait.png",
+        "inner": "res://assets/art/characters/resident_portrait.png"
+      }
+    },
+    "husband": {
+      "name": {
+        "zh_CN": "丈夫"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/librarian_portrait.png",
+        "inner": "res://assets/art/characters/librarian_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "钟楼附近的空间已经开始重叠，但夫妻二人仍处在各自世界的对应位置。妻子手里拿着便携镜，镜面另一端的丈夫也正望着她。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "过去，他们只能隔着镜子分享各自的生活；如今，镜面映出的街道也开始出现异常，两个世界的景象不断交错。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "你那边怎么样？"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "不太好。图书馆已经乱成一团了，连卷轴都没办法好好整理。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "你都这个时候了，还想着你的卷轴？"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "毕竟是我的工作嘛。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "……真是拿你没办法。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两人短暂地沉默下来。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "我们是不是快要见面了？"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "你不是一直都在镜子里吗？"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "我是说，真正见面。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妻子看向远处的钟楼。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "……应该快了吧。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "那就再等等。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "嗯。"
+        }
+      ]
+    }
+  }
+}

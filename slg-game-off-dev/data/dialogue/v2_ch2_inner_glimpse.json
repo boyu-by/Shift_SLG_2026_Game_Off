@@ -1,0 +1,54 @@
+{
+  "id": "v2_ch2_inner_glimpse",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "husband": {
+      "name": {
+        "zh_CN": "丈夫",
+        "en": "Husband"
+      },
+      "portraits": {
+        "inner": "res://assets/art/characters/librarian_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "同一时间，里世界的图书馆里，丈夫正在整理卷轴。经过一面镜子时，他看见了已经去世多年的妻子。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "他停下手中的工作，重新看向镜面。镜中的女人依旧熟悉，却没有传来任何声音。他的嘴巴张了张，但镜中的景象仍然只是沉默地映着他。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "是，是你回来了吗？（想要伸手触摸着镜子又缩回手）"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "自从那天以后我一直在想着会有这么一天，你会再次回来见我。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "如果真的是你的话，和我说点什么好吗？什么都可以，让我知道你真的回来看我了。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "然而片刻之后，镜面又重新恢复了。他站在原地，许久没有继续整理卷轴。"
+        }
+      ]
+    }
+  }
+}

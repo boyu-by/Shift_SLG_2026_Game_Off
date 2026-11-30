@@ -1,0 +1,68 @@
+{
+  "id": "v2_p_opening",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "故事要从维多利亚元年说起。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "蒸汽机被发明后迅速闯进了人们的生活之中，这个国家的骨骼，心脏，血管一夜之间被替换为了黄铜，轮机与斑驳的管道。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "帝国的心脏在轰鸣声中吞下如山一般的煤炭，泵出蒸汽推动着大大小小的齿轮，维持着城市的运转。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "飞空艇——由蒸汽驱动的巨兽代替了车马，成为了通用的交通和运输工具。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "人类建起无数飞空港，作为飞空艇站点和维修设施。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "每个港口自给自足，像飞在天上的城市。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "每天的旅客来来往往，坊间的故事和奇珍的物件流传在港口的酒馆和黑市。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "“奇迹之城”，他们是这么说的。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "飞空艇大大提升了物流的效率，就连边境的不毛之地也建起空港，每个城市都有可能成为商业枢纽，度假圣地或是工业重镇，我们的故事也发生在这样的一个边陲小城。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "午后的飞空港依旧繁忙，飞空艇起降时的汽笛声从远处传来。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "维修所内，工人们正忙着检查各类蒸汽设备，黄铜管道不断向外喷吐着白色蒸汽，无处不在的齿轮发出无休止的咔嗒咔嗒声。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "唔……好像是这个东西坏了？"
+        }
+      ]
+    }
+  }
+}

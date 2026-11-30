@@ -39,136 +39,108 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.072, 0.046, 0.057, 0.74)
 
-[node name="Frame" type="PanelContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 23.0
-offset_top = 17.0
-offset_right = -23.0
-offset_bottom = -17.0
 
-[node name="Body" type="VBoxContainer" parent="Frame"]
-layout_mode = 2
-theme_override_constants/separation = 7
+[node name="Canvas" type="Control" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Frame/Body"]
-layout_mode = 2
-
-[node name="TrainingTitle" type="Label" parent="Frame/Body/Header"]
+[node name="TrainingFrame" type="Panel" parent="Canvas"]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 23
-text = "设施教学"
+mouse_filter = 2
 
-[node name="ExitTraining" type="Button" parent="Frame/Body/Header"]
+[node name="CaseArt" type="Panel" parent="Canvas"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(78, 27)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "暂离"
-tooltip_text = "返回设施。保留当前的选择与已点亮的符文。"
+mouse_filter = 2
 
-[node name="TopRule" type="HSeparator" parent="Frame/Body"]
-layout_mode = 2
-
-[node name="Panels" type="HBoxContainer" parent="Frame/Body"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 8
-
-[node name="Case" type="PanelContainer" parent="Frame/Body/Panels"]
-custom_minimum_size = Vector2(236, 0)
-layout_mode = 2
-theme_type_variation = &"PaperPanel"
-
-[node name="Dossier" type="VBoxContainer" parent="Frame/Body/Panels/Case"]
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="CaseTitle" type="Label" parent="Frame/Body/Panels/Case/Dossier"]
+[node name="IngredientTrays" type="Control" parent="Canvas"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 16
+mouse_filter = 2
 
-[node name="CaseText" type="Label" parent="Frame/Body/Panels/Case/Dossier"]
+[node name="ConsultPaper" type="Panel" parent="Canvas"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"InkLabel"
+visible = false
+mouse_filter = 2
+
+[node name="ConsultDrawing" type="TextureRect" parent="Canvas"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResultIcon" type="TextureRect" parent="Canvas"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TrainingTitle" type="Label" parent="Canvas"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CaseTitle" type="Label" parent="Canvas"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+
+[node name="CaseText" type="Label" parent="Canvas"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
-[node name="Instrument" type="Control" parent="Frame/Body/Panels/Case/Dossier"]
+[node name="Instrument" type="Control" parent="Canvas"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 116)
-layout_mode = 2
-size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("3_instrument")
 
-[node name="Bench" type="PanelContainer" parent="Frame/Body/Panels"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="BenchBody" type="VBoxContainer" parent="Frame/Body/Panels/Bench"]
-layout_mode = 2
-theme_override_constants/separation = 5
-
-[node name="Inspect" type="Button" parent="Frame/Body/Panels/Bench/BenchBody"]
+[node name="Inspect" type="Button" parent="Canvas"]
 unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(0, 29)
-layout_mode = 2
 mouse_default_cursor_shape = 2
-text = "观察风机"
+theme_override_font_sizes/font_size = 11
 
-[node name="Choices" type="VBoxContainer" parent="Frame/Body/Panels/Bench/BenchBody"]
+[node name="Choices" type="Control" parent="Canvas"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 7
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 
-[node name="Guide" type="Label" parent="Frame/Body/Panels/Bench/BenchBody"]
+[node name="Guide" type="Label" parent="Canvas"]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.81, 0.715, 0.592, 1)
-theme_override_font_sizes/font_size = 12
-vertical_alignment = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
 autowrap_mode = 3
 
-[node name="BottomRule" type="HSeparator" parent="Frame/Body"]
-layout_mode = 2
-
-[node name="Footer" type="HBoxContainer" parent="Frame/Body"]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Feedback" type="VBoxContainer" parent="Frame/Body/Footer"]
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 1
-theme_override_constants/separation = 1
-
-[node name="TrainingStatus" type="Label" parent="Frame/Body/Footer/Feedback"]
+[node name="TrainingStatus" type="Label" parent="Canvas"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
 
-[node name="TrainingFeedback" type="Label" parent="Frame/Body/Footer/Feedback"]
+[node name="TrainingFeedback" type="Label" parent="Canvas"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
 autowrap_mode = 3
 
-[node name="PrimaryAction" type="Button" parent="Frame/Body/Footer"]
+[node name="PrimaryAction" type="Button" parent="Canvas"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(132, 34)
-layout_mode = 2
-size_flags_vertical = 4
 mouse_default_cursor_shape = 2
-theme_type_variation = &"PaperButton"
-theme_override_font_sizes/font_size = 15
-text = "开始"
+theme_override_font_sizes/font_size = 13
+
+[node name="ExitTraining" type="Button" parent="Canvas"]
+unique_name_in_owner = true
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 11
+text = "暂离"
+tooltip_text = "暂离操作并保留当前选择"

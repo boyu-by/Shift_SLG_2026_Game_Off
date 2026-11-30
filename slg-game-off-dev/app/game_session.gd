@@ -6,11 +6,13 @@ const QuestSystem := preload("res://app/quests/quest_system.gd")
 const SaveIO := preload("res://app/save_io.gd")
 const ChapterTwo := preload("res://app/training/chapter_two.gd")
 const ChapterThree := preload("res://app/story/chapter_three.gd")
-const CLOCK_CUTAWAY := preload("res://views/facilities/mirror/clock_cutaway.gd")
+const EarlyChapters := preload("res://app/story/early_chapters.gd")
+const DayWork := preload("res://app/story/day_work.gd")
+const LaterChapters := preload("res://app/story/later_chapters.gd")
+const Prologue := preload("res://app/story/prologue.gd")
 const TRAINING_PANEL_PATH := "res://views/training/training_panel.tscn"
+const CONVERGENCE_VEIL_PATH := "res://views/story/convergence_veil.gd"
 const SAFE_FLIGHT := &"safe_flight"
-const CHAPTER_ESCORT := &"chapter1_escort"
-const CHAPTER_LOCATION := SceneRouter.STATION
 const SAVE_VERSION := 1
 const WORLD_IDS := {
 	SceneRouter.World.SURFACE: "surface",
@@ -24,11 +26,28 @@ const INITIAL_STATE := {
 	"inventory": {"flight_token": 0},
 	"gold": 0,
 	"chapter1": {"phase": "offered"},
+	"story": {
+		"chapter": 0,
+		"stage": "opening",
+		"convergence": 0,
+		"completed": {},
+		"met_escort": {"surface": false, "inner": false},
+		"local": {"surface": {}, "inner": {}},
+	},
+}
+const COMPLETED_TITLES := {
+	"T0-001": "一项普通的维修工作",
+	"ST1-001": "了解研究者",
+	"ST2-001": "陌生的感知",
+	"ST3-001": "一杯茶",
+	"ST3-002": "镜子另一端的声音",
+	"ST3-003": "一次偶然的探访",
+	"ST4-001": "拯救世界",
 }
 
 var _quest_system := QuestSystem.new()
 var _state := INITIAL_STATE.duplicate(true)
-var _opening_task := false
+var _resting := false
 var _ending_save_error: Error = OK
 var _training_panel: Control
 var _training_room: Node
@@ -36,6 +55,9 @@ var _training_room: Node
 
 func _ready() -> void:
 	_quest_system.load_quest(SAFE_FLIGHT)
+	get_tree().scene_changed.connect(_refresh_convergence_veil)
+	SceneRouter.world_changed.connect(func(_world: int) -> void: _refresh_convergence_veil())
+	state_changed.connect(_refresh_convergence_veil)
 
 
 func regulator_repaired() -> bool:
@@ -58,140 +80,225 @@ func gold_count() -> int:
 	return _state["gold"]
 
 
+func chapter_number() -> int:
+	return _state["story"]["chapter"]
+
+
+func story_stage() -> String:
+	return _state["story"]["stage"]
+
+
+func convergence() -> int:
+	return _state["story"]["convergence"]
+
+
+func is_shift_enabled() -> bool:
+	return chapter_number() > 0 and convergence() < 100
+
+
 func is_chapter_complete() -> bool:
-	return _state["chapter1"]["phase"] == "succeeded"
+	return is_story_node_complete(&"ST1-001")
 
 
-func is_chapter_two() -> bool:
-	return _state.has("chapter2")
+func is_story_node_complete(id: StringName) -> bool:
+	return _state["story"]["completed"].has(String(id))
 
 
-func training_stage() -> StringName:
-	return StringName(_state["chapter2"]["stage"]) if is_chapter_two() else &""
+func sailor_visit_active() -> bool:
+	return DayWork.sailor_visit_active(_state)
 
 
-func is_chapter_three() -> bool:
-	return _state.has("chapter3")
-
-
-func chapter_three_event() -> StringName:
-	return StringName(_state["chapter3"]["event"]) if is_chapter_three() else &""
-
-
-func mirror_connected() -> bool:
-	return is_chapter_three() and ChapterThree.ORDER.find(chapter_three_event()) > ChapterThree.ORDER.find(ChapterThree.REUNION)
-
-
-func mirror_display_level() -> int:
-	if not is_chapter_three():
-		return 0
-	var line: int = _state["chapter3"]["cursor"].get("shared", 0)
-	match chapter_three_event():
-		ChapterThree.REUNION:
-			return 0 if line < 2 else (1 if line < 4 else 2)
-		&"ch3_03":
-			return 2 if line >= 7 else 0
-	return 2 if mirror_connected() else 0
+func talk_to_sailor() -> void:
+	if _can_interact() and SceneRouter.is_in_facility(&"restaurant", SceneRouter.World.SURFACE):
+		DayWork.talk_to_sailor(_state)
 
 
 func is_game_complete() -> bool:
-	return chapter_three_event() == ChapterThree.COMPLETE
+	return _state["story"]["completed"].has("ST4-001")
 
 
 func is_mirror_entrance_open() -> bool:
-	return is_chapter_three() and not is_game_complete()
-
-
-func day_end_task() -> StringName:
-	if is_chapter_three():
-		return ChapterThree.FINALE if chapter_three_event() == ChapterThree.FINALE else &""
-	return &"ch2_return" if training_stage() == &"return" else &""
-
-
-func day_end_location() -> String:
-	return "空港站房门前"
-
-
-func is_training_solved(stage: StringName) -> bool:
-	if not is_chapter_two() or stage not in ChapterTwo.EXERCISES:
-		return false
-	var current := training_stage()
-	return ChapterTwo.ORDER.find(current) > ChapterTwo.ORDER.find(stage) or (
-		current == stage and _state["chapter2"]["step"] == "debrief"
+	return (chapter_number() == 2 and story_stage() in ["glimpse", "rest"]) or (
+		chapter_number() >= 3 and convergence() < 100
 	)
 
 
+func chapter_three_event() -> StringName:
+	match chapter_number():
+		2:
+			return &"ch3_02" if mirror_display_level() else &"ch3_01"
+		3:
+			return &"ch3_01" if story_stage() == "tea" else &"ch3_02"
+	return &""
+
+
+func mirror_connected() -> bool:
+	return _state["story"]["completed"].has("ST3-002")
+
+
+func mirror_display_level() -> int:
+	if chapter_number() == 2:
+		return 2 if _state.get("early", {}).get("glimpse_visible", false) or _state["story"].get("early", {}).get("glimpse_visible", false) else 0
+	return 2 if mirror_connected() or (chapter_number() >= 3 and story_stage() == "mirror") else 0
+
+
+func day_end_task() -> StringName:
+	return &"rest" if chapter_number() in [1, 2, 3] else &""
+
+
 func task_entries() -> Array[Dictionary]:
-	var phase: String = _state["chapter1"]["phase"]
-	var inner := SceneRouter.current_world == SceneRouter.World.INNER
-	var tasks: Array[Dictionary] = [{
-		"id": CHAPTER_ESCORT,
-		"title": "接待押送者",
-		"issuer": "侦探" if inner else "警察",
-		"summary": "" if phase == "offered" else "了解年轻研究者正在进行的双界研究。",
-		"group": "settled" if phase == "succeeded" else phase,
-		"required": true,
-		"available": phase != "succeeded",
-	}]
-	if is_chapter_two():
-		tasks.append_array(ChapterTwo.task_entries(_state["chapter2"]))
-	if is_chapter_three():
-		tasks.append_array(ChapterThree.task_entries(_state["chapter3"], WORLD_IDS[SceneRouter.current_world]))
-	return tasks
+	var entries: Array[Dictionary] = []
+	var completed: Dictionary = _state["story"]["completed"]
+	for id: String in COMPLETED_TITLES:
+		if completed.has(id):
+			entries.append({
+				"id": StringName(id), "title": COMPLETED_TITLES[id], "issuer": "工作记录",
+				"summary": "已完成", "group": "settled", "required": true, "available": false,
+			})
+	return entries
+
+
+func record_story_node(id: StringName) -> void:
+	var completed: Dictionary = _state["story"]["completed"]
+	if completed.has(String(id)):
+		return
+	completed[String(id)] = true
+	if id == &"ST1-001":
+		_state["chapter1"]["phase"] = "succeeded"
+		_state["story"]["convergence"] = 10
+	state_changed.emit()
 
 
 func open_task(task_id: StringName) -> void:
-	if _opening_task or is_game_complete():
-		return
-	if not SceneRouter.is_in_game() or SceneRouter.is_changing_scene() or UIManager.has_modal() or get_tree().paused:
-		return
-
-	_opening_task = true
-	if is_chapter_three():
-		if task_id == chapter_three_event():
-			await _open_chapter_three_task(task_id)
-	elif is_chapter_two():
-		await _open_current_training_task(task_id)
-	elif task_id == CHAPTER_ESCORT:
-		await _open_escort()
-	_opening_task = false
+	if task_id == &"rest":
+		MenuSystem.open_day_end()
 
 
 func open_surface_station() -> void:
-	if not SceneRouter.is_at_location(CHAPTER_LOCATION, SceneRouter.World.SURFACE):
-		return
-	if SceneRouter.is_changing_scene() or UIManager.has_modal() or get_tree().paused:
-		return
-
-	var task := day_end_task()
-	if not is_chapter_complete():
-		task = CHAPTER_ESCORT
-	elif training_stage() == &"briefing":
-		task = &"ch2_briefing"
-
-	if task == &"":
-		show_feedback("空港站房现在没有待办事务。")
-	else:
-		await open_task(task)
+	if SceneRouter.is_at_location(SceneRouter.STATION, SceneRouter.World.SURFACE):
+		open_early_facility(SceneRouter.STATION)
 
 
-func _open_current_training_task(task_id: StringName) -> void:
-	var stage := training_stage()
-	if task_id == StringName("ch2_" + String(stage)):
-		await _open_training_task(stage)
-	else:
-		show_feedback("现在还不能这样做。", true)
+func open_mirror_interaction() -> void:
+	open_early_facility(&"mirror")
 
 
-func _open_escort() -> void:
+func facility_prompt(facility: StringName) -> String:
 	var world := SceneRouter.current_world
-	if not SceneRouter.is_at_location(CHAPTER_LOCATION, world):
-		await SceneRouter.open_facility(CHAPTER_LOCATION, world)
-	if not SceneRouter.is_at_location(CHAPTER_LOCATION, world):
+	match chapter_number():
+		0:
+			return Prologue.prompt(story_stage(), facility)
+		3, 4:
+			var label := LaterChapters.prompt(_state["story"], facility, world)
+			if not label.is_empty():
+				return label
+	if chapter_number() in [1, 2, 3]:
+		return EarlyChapters.facility_prompt(_state, facility)
+	return ""
+
+
+func open_early_facility(facility: StringName) -> bool:
+	if not SceneRouter.is_at_location(facility, SceneRouter.current_world) or not _can_interact():
+		return false
+	match chapter_number():
+		0:
+			return Prologue.open_interaction(_state["story"], facility)
+		3, 4:
+			if LaterChapters.open_interaction(_state["story"], facility):
+				return true
+	if chapter_number() in [1, 2, 3]:
+		return EarlyChapters.open_facility(_state, facility)
+	return false
+
+
+func _can_interact() -> bool:
+	return not (_resting or is_game_complete() or SceneRouter.is_changing_scene() or UIManager.has_modal() or get_tree().paused)
+
+
+func rest() -> void:
+	if day_end_task() == &"" or not _can_interact():
 		return
-	if DialogueSystem.start(CHAPTER_ESCORT, CHAPTER_LOCATION, world, {}, _finish_escort):
-		_state["chapter1"]["phase"] = "active"
-		state_changed.emit()
+	_resting = true
+	var story: Dictionary = _state["story"]
+	var chapter := chapter_number()
+	var stage := story_stage()
+	_state["day_id"] = "day_%02d" % (day_number() + 1)
+	if stage == "rest":
+		match chapter:
+			1:
+				story["chapter"] = 2
+				story["stage"] = "briefing"
+				story["convergence"] = 30
+				_state["environment"]["surface"]["airport"]["weather"] = "clear"
+			2:
+				story["chapter"] = 3
+				story["stage"] = "tea"
+				story["convergence"] = 60
+			3:
+				story["chapter"] = 4
+				story["stage"] = "street"
+				story["convergence"] = 90
+	elif chapter == 3 and stage == "rest_portable":
+		story["stage"] = "visit"
+	EarlyChapters.handle_morning(_state)
+	var world := SceneRouter.current_world
+	await SceneRouter.return_to_map(world)
+	state_changed.emit()
+	await MenuSystem.show_day_titles(["第 %d 天" % day_number()])
+	_resting = false
+	story_checkpoint()
+	if chapter_number() == 4:
+		LaterChapters.open_street(story)
+	elif chapter_number() == 3 and story_stage() != stage and story_stage() in ["tea", "visit"]:
+		LaterChapters.open_morning(story)
+	else:
+		on_map_arrival()
+
+
+func on_map_arrival() -> void:
+	if not _can_interact():
+		return
+	if chapter_number() == 3 and story_stage() == "bell":
+		LaterChapters.open_bell(_state["story"])
+	elif chapter_number() == 4 and story_stage() == "street":
+		LaterChapters.open_street(_state["story"])
+
+
+func _refresh_convergence_veil() -> void:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return
+	var veil := scene.get_node_or_null("ConvergenceVeil") as CanvasLayer
+	var world: int = SceneRouter.current_world
+	var site := &""
+	if convergence() == 90:
+		if SceneRouter.is_on_map():
+			site = &"map"
+		elif SceneRouter.is_in_facility(&"tower", world):
+			site = &"tower"
+	if site == &"":
+		if veil != null:
+			veil.queue_free()
+		return
+	if veil == null:
+		var script := load(CONVERGENCE_VEIL_PATH) as Script
+		veil = script.new()
+		veil.name = "ConvergenceVeil"
+		scene.add_child(veil)
+		veil.layer = 0
+	veil.call(&"set_location", site, world == SceneRouter.World.INNER)
+
+
+func story_checkpoint() -> void:
+	var error := _write_snapshot()
+	if error != OK:
+		show_feedback("自动保存失败，可在聚落地图的暂停菜单手动保存。")
+
+
+func complete_game() -> void:
+	record_story_node(&"ST4-001")
+	_ending_save_error = _write_snapshot()
+	await SceneRouter.open_chapter_ending(SceneRouter.current_world)
 
 
 func chapter_save_error() -> Error:
@@ -204,226 +311,48 @@ func retry_chapter_save() -> Error:
 	return _ending_save_error
 
 
-func _finish_escort() -> void:
-	if is_chapter_complete():
-		return
-	_state["chapter1"]["phase"] = "succeeded"
-	_state["chapter2"] = ChapterTwo.initial_state()
-	_state["day_id"] = "day_02"
-	_state["environment"]["surface"]["airport"]["weather"] = "clear"
-	await SceneRouter.return_to_map(SceneRouter.World.SURFACE)
-	var checkpoint := _write_snapshot()
-	await MenuSystem.show_day_titles(["第 1 天结束", "第 2 天开始"])
-	state_changed.emit()
-	if checkpoint != OK:
-		show_feedback("自动保存失败，可在聚落地图的暂停菜单手动保存。")
-
-
 func show_feedback(message: String, opens_tasks := false) -> void:
 	get_tree().call_group(&"game_hud", &"show_feedback", message, opens_tasks)
 
 
-func _open_training_task(stage: StringName) -> void:
-	var lesson: Array = ChapterTwo.LESSONS[stage]
-	var facility: StringName = lesson[0]
-	var world: int = lesson[1]
-	if not SceneRouter.is_at_location(facility, world):
-		await SceneRouter.open_facility(facility, world)
-	if not SceneRouter.is_at_location(facility, world):
-		return
-
-	var progress: Dictionary = _state["chapter2"]
-	var step: String = progress["step"]
-	if step == "exercise":
-		_open_training_panel(stage)
-	else:
-		var dialogue_id := "ch2_" + String(stage)
-		if stage in ChapterTwo.EXERCISES:
-			dialogue_id += "_" + step
-		if not DialogueSystem.start(StringName(dialogue_id), facility, world, {}, _finish_training_part.bind(stage, step), true):
-			return
-	progress["started"] = true
-	state_changed.emit()
-
-
-func _finish_training_part(stage: StringName, step: String) -> void:
-	if training_stage() != stage or _state["chapter2"]["step"] != step:
-		return
-	if stage in ChapterTwo.EXERCISES and step == "intro":
-		_state["chapter2"]["step"] = "exercise"
-		_open_training_panel(stage)
-		return
-	var next: StringName = ChapterTwo.ORDER[ChapterTwo.ORDER.find(stage) + 1]
-	_state["chapter2"] = {"stage": String(next), "step": "intro", "draft": {}, "started": false}
-	if next == &"complete":
-		_state["chapter3"] = ChapterThree.initial_state()
-		_state["day_id"] = "day_03"
-	state_changed.emit()
-	if next == &"complete":
-		await SceneRouter.return_to_map(SceneRouter.World.SURFACE)
-		var checkpoint := _write_snapshot()
-		await MenuSystem.show_day_titles(["第 2 天结束", "第 3 天 · 镜中故人"])
-		_report_chapter_checkpoint(checkpoint)
-
-
-func open_mirror_interaction() -> void:
-	var event := chapter_three_event()
-	if event == &"" or event == ChapterThree.COMPLETE or not SceneRouter.is_in_facility(&"mirror", SceneRouter.current_world):
-		return
-	if event == ChapterThree.FIRST and _state["chapter3"]["personal"][WORLD_IDS[SceneRouter.current_world]]["read_intro"]:
-		show_feedback("还有一段日常可查看。", true)
-	elif event == ChapterThree.FINALE:
-		# Visiting again before going back to the station leaves the mirror connected.
-		DialogueSystem.start(&"ch3_07", &"mirror", SceneRouter.current_world, {}, Callable(), false, {"instant_shift": true})
-	else:
-		open_task(event)
-
-
-func _open_chapter_three_task(event: StringName) -> void:
-	var progress: Dictionary = _state["chapter3"]
-	var world := SceneRouter.current_world
-	var location := &"mirror"
-	if event == ChapterThree.FIRST:
-		world = int(WORLD_IDS.find_key(ChapterThree.intro_world(progress, WORLD_IDS[world])))
-	elif event == ChapterThree.FINALE:
-		world = SceneRouter.World.SURFACE
-		location = CHAPTER_LOCATION
-
-	if not SceneRouter.is_at_location(location, world):
-		await SceneRouter.open_facility(location, world)
-	if not SceneRouter.is_at_location(location, world):
-		return
-
-	var dialogue := event
-	if event == ChapterThree.FIRST:
-		dialogue = StringName("%s_%s" % [event, WORLD_IDS[world]])
-	elif event == ChapterThree.FINALE and progress["clock_played"]:
-		dialogue = &"ch3_08_after"
-
-	var cursor_key: String = WORLD_IDS[world] if event == ChapterThree.FIRST else "shared"
-	var options := {
-		"line": progress["cursor"].get(cursor_key, 0),
-		"allow_shift": event != ChapterThree.FINALE,
-		"instant_shift": event != ChapterThree.FIRST,
-		"on_line": _observe_chapter_three_line.bind(event, cursor_key, dialogue),
-		"on_cancel": _discard_chapter_three_cursor.bind(cursor_key),
-	}
-	if DialogueSystem.start(dialogue, location, world, {}, _finish_chapter_three_scene.bind(event, world), event == ChapterThree.FIRST, options):
-		state_changed.emit()
-
-
-func _discard_chapter_three_cursor(cursor_key: String) -> void:
-	_state["chapter3"]["cursor"].erase(cursor_key)
-	state_changed.emit()
-
-
-func _observe_chapter_three_line(world: int, line: int, event: StringName, cursor_key: String, dialogue: StringName) -> void:
-	var progress: Dictionary = _state["chapter3"]
-	var before := mirror_display_level()
-	progress["cursor"][cursor_key] = line
-	var observed: Dictionary = progress["observed"][WORLD_IDS[world]]
-	var key := String(dialogue if event == ChapterThree.FINALE else event)
-	if not observed.has(key):
-		observed[key] = []
-	var lines: Array = observed[key]
-	if line not in lines:
-		lines.append(line)
-	if mirror_display_level() != before:
-		state_changed.emit()
-
-
-func _finish_chapter_three_scene(event: StringName, world: int) -> void:
-	if event != chapter_three_event():
-		return
-	var progress: Dictionary = _state["chapter3"]
-	if event == ChapterThree.FIRST:
-		progress["personal"][WORLD_IDS[world]]["read_intro"] = true
-		progress["cursor"].erase(WORLD_IDS[world])
-		if not (progress["personal"]["surface"]["read_intro"] and progress["personal"]["inner"]["read_intro"]):
-			state_changed.emit()
-			_report_chapter_checkpoint(_write_snapshot())
-			show_feedback("还有一段日常可查看。", true)
-			return
-	if event == ChapterThree.FINALE and not progress["clock_played"]:
-		var cutaway: Control = CLOCK_CUTAWAY.new()
-		UIManager.mount_modal(cutaway, func(_input_event: InputEvent) -> bool: return true)
-		await cutaway.play()
-		UIManager.unmount_modal(cutaway)
-		cutaway.queue_free()
-		progress["clock_played"] = true
-		progress["cursor"].clear()
-		_report_chapter_checkpoint(_write_snapshot())
-		await _open_chapter_three_task(event)
-		return
-	await _advance_chapter_three(event)
-
-
-func _advance_chapter_three(event: StringName) -> void:
-	var progress: Dictionary = _state["chapter3"]
-	var next: StringName = ChapterThree.ORDER[ChapterThree.ORDER.find(event) + 1]
-	var previous_day := day_number()
-	var next_day: int = ChapterThree.DAYS[next]
-	progress["event"] = String(next)
-	progress["cursor"].clear()
-	_state["day_id"] = "day_%02d" % next_day
-	state_changed.emit()
-	var checkpoint := _write_snapshot()
-	if next == ChapterThree.COMPLETE:
-		_ending_save_error = checkpoint
-		await SceneRouter.open_chapter_ending(SceneRouter.World.SURFACE)
-		return
-	if next_day != previous_day:
-		await MenuSystem.show_day_titles(["第 %d 天" % next_day])
-	_report_chapter_checkpoint(checkpoint)
-
-
-func _report_chapter_checkpoint(error: Error) -> void:
-	if error != OK:
-		show_feedback("自动保存失败，可在聚落地图的暂停菜单手动保存。")
-
-
-func _open_training_panel(stage: StringName) -> void:
+func open_story_exercise(mode: StringName, config: Dictionary, on_solved: Callable) -> bool:
 	if UIManager.has_modal() or is_instance_valid(_training_panel):
-		return
+		return false
 	var scene := load(TRAINING_PANEL_PATH) as PackedScene
 	if scene == null:
-		return
+		return false
 	var panel := scene.instantiate() as Control
 	_training_panel = panel
 	_training_room = get_tree().current_scene
-	_training_room.tree_exiting.connect(_close_training_panel)
-	panel.connect(&"exited", _close_training_panel)
-	panel.connect(&"solved", _training_solved.bind(stage))
-	panel.connect(&"draft_changed", _keep_training_draft)
+	_training_room.tree_exiting.connect(close_story_exercise)
+	var latest: Dictionary = config.get("draft", {}).duplicate(true)
+	var on_draft: Callable = config.get("on_draft", Callable())
+	panel.connect(&"draft_changed", func(next: Dictionary) -> void:
+		latest.assign(next)
+		if on_draft.is_valid():
+			on_draft.call(latest.duplicate(true))
+	)
+	panel.connect(&"exited", close_story_exercise)
+	panel.connect(&"solved", func() -> void:
+		close_story_exercise()
+		if on_solved.is_valid():
+			on_solved.call(latest.duplicate(true))
+	)
 	UIManager.mount_modal(panel, Callable(panel, &"handle_input"))
-	panel.call(&"setup", stage, _state["chapter2"]["draft"].duplicate(true))
+	panel.call(&"setup", mode, latest.duplicate(true), config)
+	return true
 
 
-func _keep_training_draft(draft: Dictionary) -> void:
-	_state["chapter2"]["draft"] = draft.duplicate(true)
-
-
-func _training_solved(stage: StringName) -> void:
-	_close_training_panel()
-	_state["chapter2"]["step"] = "debrief"
-	_state["chapter2"]["draft"] = {}
-	show_feedback("操作成功。")
-	if stage == &"ritual":
-		show_feedback("周围的环境，似乎发生了一些变化。")
-	elif stage == &"alchemy":
-		show_feedback("周围的环境已恢复如常。")
-	_open_training_task(stage)
-
-
-func _close_training_panel() -> void:
+func close_story_exercise() -> void:
 	if not is_instance_valid(_training_panel):
 		return
 	if is_instance_valid(_training_room):
-		_training_room.tree_exiting.disconnect(_close_training_panel)
+		_training_room.tree_exiting.disconnect(close_story_exercise)
 	_training_room = null
 	UIManager.unmount_modal(_training_panel)
 	_training_panel.queue_free()
 	_training_panel = null
+
 
 
 func submit_action(action_id: StringName) -> bool:
@@ -481,6 +410,7 @@ func turn_in_quest(quest_id: StringName, issuer: StringName) -> Dictionary:
 	return result
 
 
+
 func has_save() -> bool:
 	return SaveIO.load_snapshot(_valid_snapshot)["ok"]
 
@@ -490,10 +420,7 @@ func is_current_progress_saved() -> bool:
 	if not result["ok"]:
 		return false
 	var snapshot: Dictionary = result["snapshot"]
-	return (
-		_snapshot_world(snapshot) == SceneRouter.current_world
-		and _state_from_snapshot(snapshot) == _state
-	)
+	return _snapshot_world(snapshot) == SceneRouter.current_world and _state_from_snapshot(snapshot) == _state
 
 
 func start_new_game() -> void:
@@ -502,10 +429,10 @@ func start_new_game() -> void:
 	SceneRouter.map_view = SceneRouter.DEFAULT_MAP_VIEW
 	_state = INITIAL_STATE.duplicate(true)
 	_ending_save_error = OK
-	await SceneRouter.return_to_map(SceneRouter.World.SURFACE)
+	await SceneRouter.open_facility(&"workshop", SceneRouter.World.SURFACE)
 	get_tree().call_group(&"game_hud", &"reset_for_new_run")
 	state_changed.emit()
-	await MenuSystem.show_day_titles(["第 1 天开始"])
+	Prologue.open_interaction(_state["story"], &"workshop")
 
 
 func save_game(pause_menu: Control = null) -> Error:
@@ -522,7 +449,7 @@ func _write_snapshot() -> Error:
 
 
 func load_game(pause_menu: Control = null) -> Dictionary:
-	var on_home := SceneRouter.is_on_home() and not SceneRouter.is_changing_scene() and not UIManager.has_modal()
+	var on_home: bool = SceneRouter.is_on_home() and not SceneRouter.is_changing_scene() and not UIManager.has_modal()
 	if not on_home and not _can_access_save(pause_menu):
 		return {"ok": false, "reason": &"busy"}
 
@@ -531,20 +458,29 @@ func load_game(pause_menu: Control = null) -> Dictionary:
 		return result
 
 	var snapshot: Dictionary = result["snapshot"]
-	var world := _snapshot_world(snapshot)
 	_state = _state_from_snapshot(snapshot)
 	_ending_save_error = OK
-	if is_game_complete():
-		SceneRouter.open_chapter_ending(world)
-	else:
-		SceneRouter.return_to_map(world)
+	_resume_snapshot.call_deferred(_snapshot_world(snapshot))
 	state_changed.emit()
 	return {"ok": true, "used_backup": result["used_backup"], "game_complete": is_game_complete()}
 
 
+func _resume_snapshot(world: int) -> void:
+	if is_game_complete():
+		await SceneRouter.open_chapter_ending(world)
+		return
+	if chapter_number() == 0:
+		var place := Prologue.location_for(story_stage())
+		await SceneRouter.open_facility(place, world)
+		Prologue.open_interaction(_state["story"], place)
+	elif chapter_number() == 4 and convergence() == 100:
+		await SceneRouter.open_story_view()
+		LaterChapters.resume_fusion(_state["story"])
+	else:
+		await SceneRouter.return_to_map(world)
+
+
 func _snapshot_world(snapshot: Dictionary) -> int:
-	if snapshot.get("chapter1", {}).get("phase") == "succeeded" and not snapshot.has("chapter2"):
-		return SceneRouter.World.SURFACE
 	return WORLD_IDS.find_key(snapshot["current_world"])
 
 
@@ -556,22 +492,64 @@ func _state_from_snapshot(snapshot: Dictionary) -> Dictionary:
 	state["gold"] = int(state.get("gold", 0))
 	if not state.has("chapter1"):
 		state["chapter1"] = {"phase": "offered"}
-	if state["chapter1"]["phase"] == "succeeded" and not state.has("chapter2"):
-		state["chapter2"] = ChapterTwo.initial_state()
-		state["day_id"] = "day_02"
-		state["environment"]["surface"]["airport"]["weather"] = "clear"
-	if state.has("chapter2"):
-		ChapterTwo.restore_progress(state["chapter2"])
-		if state["chapter2"]["stage"] == "complete" and not state.has("chapter3"):
-			state["chapter3"] = ChapterThree.initial_state()
-			state["day_id"] = "day_03"
-	if state.has("chapter3"):
-		ChapterThree.restore_progress(state["chapter3"])
+	if not state.has("story"):
+		_migrate_legacy_story(state)
+	var story: Dictionary = state["story"]
+	story["chapter"] = int(story["chapter"])
+	story["convergence"] = int(story["convergence"])
 	return state
+
+
+func _migrate_legacy_story(state: Dictionary) -> void:
+	var story: Dictionary = INITIAL_STATE["story"].duplicate(true)
+	story["chapter"] = 1
+	story["stage"] = "escort"
+	story["compass"] = "active"
+	story["completed"]["T0-001"] = true
+	if state["chapter1"]["phase"] == "succeeded":
+		story["chapter"] = 2
+		story["stage"] = "briefing"
+		story["convergence"] = 30
+		story["completed"]["ST1-001"] = true
+		state["day_id"] = "day_%02d" % maxi(2, String(state["day_id"]).trim_prefix("day_").to_int())
+		state["environment"]["surface"]["airport"]["weather"] = "clear"
+	if state.get("chapter2", {}).get("stage") == "complete":
+		story["chapter"] = 3
+		story["stage"] = "tea"
+		story["convergence"] = 60
+		for id: String in ["ST2-001", "M2-001", "EV2-001"]:
+			story["completed"][id] = true
+	if state.get("chapter3", {}).get("event") == String(ChapterThree.COMPLETE):
+		story["chapter"] = 4
+		story["stage"] = "street"
+		story["convergence"] = 90
+		for id: String in ["ST3-001", "ST3-002", "M3-001", "ST3-003", "EV3-001"]:
+			story["completed"][id] = true
+		state["day_id"] = "day_%02d" % maxi(5, String(state["day_id"]).trim_prefix("day_").to_int())
+	state.erase("chapter2")
+	state.erase("chapter3")
+	state["story"] = story
 
 
 func _can_access_save(pause_menu: Control) -> bool:
 	return SceneRouter.is_on_map() and not SceneRouter.is_changing_scene() and not UIManager.has_modal(pause_menu)
+
+
+func _valid_story(story: Variant) -> bool:
+	if not story is Dictionary:
+		return false
+	var chapter: Variant = story.get("chapter")
+	var level: Variant = story.get("convergence")
+	if not (chapter is int or chapter is float) or not (level is int or level is float):
+		return false
+	if chapter != floor(chapter) or level != floor(level):
+		return false
+	if int(chapter) not in [0, 1, 2, 3, 4] or int(level) not in [0, 10, 30, 60, 90, 100]:
+		return false
+	if not story.get("stage") is String or not story.get("completed") is Dictionary or not story.get("met_escort") is Dictionary:
+		return false
+	var local: Variant = story.get("local")
+	return local is Dictionary and local.get("surface") is Dictionary and local.get("inner") is Dictionary
 
 
 func _valid_snapshot(snapshot: Dictionary) -> bool:
@@ -582,6 +560,8 @@ func _valid_snapshot(snapshot: Dictionary) -> bool:
 		return false
 	var chapter: Variant = snapshot.get("chapter1", {"phase": "offered"})
 	if not chapter is Dictionary or chapter.get("phase") not in ["offered", "active", "succeeded"]:
+		return false
+	if snapshot.has("story") and not _valid_story(snapshot["story"]):
 		return false
 	if snapshot.has("chapter2") and (chapter["phase"] != "succeeded" or not ChapterTwo.is_valid(snapshot["chapter2"])):
 		return false

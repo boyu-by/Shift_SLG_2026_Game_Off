@@ -1,0 +1,48 @@
+{
+  "id": "v2_p_arrival",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "原本摆放维修零件的货架变成了存放炼金材料与魔法器具的木柜，墙壁上多出了几道陌生的纹路，空气中也弥漫着淡淡的草药与木材气味。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角愣愣地站在原地。维修手册和罗盘都还在手上，可是周围的一切仿佛都来自于另一个世界。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "这……什么情况，我到哪来了？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角低头看向手中的罗盘。指针已经停止转动，安静地停在表盘的另一侧。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "是这东西把我带过来的？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角握着罗盘，重新观察起表盘。指针似乎感应到他的想法，再次轻轻颤动，周围的景象也随之发生变化。"
+        }
+      ]
+    }
+  }
+}

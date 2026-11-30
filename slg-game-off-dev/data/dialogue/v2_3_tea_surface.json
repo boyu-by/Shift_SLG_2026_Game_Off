@@ -1,0 +1,121 @@
+{
+  "id": "v2_3_tea_surface",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "assistant": {
+      "name": {
+        "zh_CN": "机械姬"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_living_portrait.png",
+        "inner": "res://assets/art/characters/mechanical_living_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "午后，餐厅里比平时清静一些。主角和机械姬坐在靠窗的位置。与之前相比，机械姬的动作不再完全像一台精密的机械。她面前放着一杯刚端上来的茶。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "先试试看吧。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "这是人类经常饮用的茶吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "算是。有人喝茶是为了提神，也有人只是想找个地方坐一会儿。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "所以，饮用茶水并不完全是为了补充水分？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "当然不是。你可以先闻闻看。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "机械姬端起茶杯，停了一会儿。她先观察杯口升起的热气，又低头闻了闻茶香。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "有一种……难以归类的气味。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那是茶香。小心烫，先吹一吹。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "机械姬照着主角的动作，轻轻吹了吹杯中的茶，然后尝了一小口。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "有些苦。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "第一次喝可能会觉得这样。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "但您似乎很习惯。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "习惯了就好。也不一定非要喜欢，偶尔坐下来喝一杯，也挺舒服的。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "我明白了。人类有时会为了体验过程，而不是为了完成某项任务去做一件事。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "差不多是这个意思。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "机械姬又喝了一小口。这一次，她没有立即分析茶水的成分，而是安静地坐了一会儿。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "前辈。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "嗯？"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "如果以后还有机会，我想再尝试其他饮品。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "当然可以。下次换一种。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "好的。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "窗外的飞空艇缓缓驶过。餐厅里的人们谈论着各自的生活。机械姬看着手中的茶杯，不知道在想什么。"
+        }
+      ]
+    }
+  }
+}

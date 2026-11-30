@@ -1,0 +1,155 @@
+{
+  "id": "v2_4_03_inner",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "automaton": {
+      "name": {
+        "zh_CN": "炼金人偶"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_inner_cloak_portrait.png",
+        "inner": "res://assets/art/characters/mechanical_inner_cloak_portrait.png"
+      }
+    },
+    "apprentice": {
+      "name": {
+        "zh_CN": "术式学徒"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/apprentice_portrait.png",
+        "inner": "res://assets/art/characters/apprentice_portrait.png"
+      }
+    },
+    "detective": {
+      "name": {
+        "zh_CN": "侦探"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/detective_portrait.png",
+        "inner": "res://assets/art/characters/detective_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "钟楼内部的景象比外面更加混乱。巨大的齿轮组与熟悉的魔法构造交错在一起，原本用于驱动钟表的机械结构似乎与另一套完全不同的装置发生了融合。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两套结构各自运转，却又彼此牵制，发出令人不安的声响。墙上的钟面显示着不同的时间，指针时而停滞，时而飞速转动。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角一行人沿着楼梯向上，终于来到了钟楼的核心区域。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "这里……简直像是把两个世界的东西硬塞到了一起。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "根据目前的结构判断，两套装置正在争夺同一个空间。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "这就是我担心的事情。"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "你不是说这里有办法吗？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我还需要确认一件事。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "术式学徒走到钟楼中央，仔细观察着两套交错的装置。随后，他看向主角手中的罗盘。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "你的罗盘……能让我看看吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "这个？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "是的。这枚罗盘似乎同时受到了两套结构的影响。它有什么作用？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "它能让我在两个世界之间移动。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "那就对了。"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "什么对了？你能不能一次把话说清楚？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "这枚罗盘能够让持有者在两个世界之间移动。换句话说，它能够辨认并连接两个世界。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "所以呢？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "如果我们能够让它在这里发挥作用，或许就能让两套空间结构不再彼此排斥。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "你是说……让两个世界融合？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "是的。"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "等等，你之前不是一直在研究双界交融吗？现在又打算真的把它们融合起来？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我最初认为，两个世界之间的联系能够带来更多可能。不同的技术、知识和资源，本来就有互相补充的价值。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "但我没有想到，交融会发展到今天这个程度。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那现在呢？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "现在我认为，继续维持两个世界原本的边界，已经不再是可行的办法了。"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "你的意思是，我们要接受它们融合？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "至少，这是目前我能想到的方向。"
+        }
+      ]
+    }
+  }
+}

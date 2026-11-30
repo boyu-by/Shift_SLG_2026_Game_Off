@@ -13,14 +13,15 @@ func _ready() -> void:
 	modulate.a = 0.0
 
 
-func play() -> void:
+func play(reverse_hand := true) -> void:
 	var motion := create_tween()
 	motion.tween_property(self, "modulate:a", 1.0, 0.32)
 	motion.tween_property(self, "minute_angle", deg_to_rad(48.0), 0.4)
 	motion.tween_interval(0.24)
-	motion.tween_property(self, "minute_angle", deg_to_rad(42.0), 0.13)
+	if reverse_hand:
+		motion.tween_property(self, "minute_angle", deg_to_rad(42.0), 0.13)
 	motion.tween_interval(0.5)
-	motion.tween_property(self, "minute_angle", deg_to_rad(48.0), 0.24)
+	motion.tween_property(self, "minute_angle", deg_to_rad(54.0), 0.24)
 	motion.tween_interval(0.3)
 	motion.tween_property(self, "modulate:a", 0.0, 0.42)
 	await motion.finished

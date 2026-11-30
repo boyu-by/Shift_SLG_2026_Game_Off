@@ -1,0 +1,86 @@
+{
+  "id": "v2_ch2_inner_interrupt",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "automaton": {
+      "name": {
+        "zh_CN": "炼金人偶",
+        "en": "Alchemical Automaton"
+      },
+      "portraits": {
+        "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "就在主角准备调整法阵时，一小股逸散的魔力从术式边缘涌出，擦过炼金人偶的手臂。她下意识地向后退了一步，迅速将手收回。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "怎么了？伤着手臂了？"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，刚才我的手臂有点不对劲。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "哪里不对？"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "魔力刚碰到手臂，我的手就缩回来了。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "是身上的术式察觉到危险了？"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "平时我得先判断那股魔力会不会伤到我。这次还没来得及判断，手已经收回来了。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那一下是什么感觉？"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "说不清楚。只是一瞬间，我就想把手缩回来。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "像是疼了一下，下意识就躲开了？"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "和记录里对疼痛的描述有点像，但我还不能确定。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "先停一下法阵。我看看你的手臂。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "明白，前辈。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角暂时停止法阵运转，检查炼金人偶的手臂。她的身体并未出现明显损伤，维持身体运转的术式也没有异常。然而，她仍然无法解释刚才主动回避的原因。"
+        }
+      ]
+    }
+  }
+}

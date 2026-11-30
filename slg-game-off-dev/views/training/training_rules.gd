@@ -6,6 +6,7 @@ const RUNES := 4
 const RITUAL_PERIOD := 5.2
 const RITUAL_LEAD := 0.125
 const RITUAL_WINDOW := 0.072
+const SPELLS := ["止风术式", "催长术", "安眠术", "放晴术", "甘霖术", "镜框稳定术式"]
 
 const LESSONS := {
 	&"repair": {
@@ -35,13 +36,13 @@ const LESSONS := {
 		"brief": "跟随光标的节奏。光标靠近亮起的符文时引导魔力。",
 		"action": "启动法阵",
 		"options": [
-			{"id": "spell", "label": "已解锁术式", "choices": ["止风术式"]},
+			{"id": "spell", "label": "术式", "choices": SPELLS},
 		],
 	},
 	&"alchemy": {
 		"title": "调和异常植物",
 		"case": "样本与光谱",
-		"brief": "叶片沾满铁锈。搭配材料，让光点落在浅绿色的目标区。",
+		"brief": "叶片沾满铁锈。搭配材料，观察光谱的变化。",
 		"action": "炼成",
 		"options": [
 			{"id": "base", "label": "基底药材", "choices": ["雾铃花", "安神草", "雾露草"]},
@@ -58,15 +59,28 @@ const MATERIAL_EFFECTS := {
 }
 
 
-static func spectrum(draft: Dictionary) -> Vector2:
+static func spectrum(draft: Dictionary, lesson: Dictionary = {}) -> Vector2:
+	var effects: Dictionary = lesson.get("material_effects", MATERIAL_EFFECTS)
 	var point := Vector2.ZERO
-	for kind: String in MATERIAL_EFFECTS:
+	for kind: String in effects:
 		if draft.has(kind):
-			point += MATERIAL_EFFECTS[kind][draft[kind]]
+			point += effects[kind][draft[kind]]
 	return point
 
 
-static func evaluate(exercise: StringName, draft: Dictionary) -> String:
+static func evaluate(exercise: StringName, draft: Dictionary, lesson: Dictionary = {}) -> String:
+	if lesson.get("accept_any", false):
+		return ""
+	var spell_key: String = lesson.get("spell_key", "")
+	if exercise == &"ritual" and not spell_key.is_empty() and draft.get("spell", -1) != SPELLS.find(spell_key):
+		return "这组术式没有稳住镜框。可以换一种术式再试。"
+	var correct: Dictionary = lesson.get("correct", {})
+	if not correct.is_empty():
+		for field: String in correct:
+			if draft.get(field, -1) != correct[field]:
+				return lesson.get("wrong_" + field, lesson.get("wrong", "效果与委托要求不同。可以调整后重试。"))
+		if exercise != &"alchemy":
+			return ""
 	match exercise:
 		&"repair":
 			if draft["part"] == 1:
@@ -85,7 +99,7 @@ static func evaluate(exercise: StringName, draft: Dictionary) -> String:
 			if draft["seasoning"] not in [0, 3]:
 				return "船员：汤是热的，可这个味道太重了。清淡一些就好。"
 		&"alchemy":
-			var point := spectrum(draft)
+			var point := spectrum(draft, lesson)
 			if point.y < SPECTRUM_MIN.y or point.y > SPECTRUM_MAX.y:
 				return "药液仍然浑浊。调和度偏%s，可以调整样本或辅料。" % ("低" if point.y < SPECTRUM_MIN.y else "高")
 			if point.x < SPECTRUM_MIN.x or point.x > SPECTRUM_MAX.x:

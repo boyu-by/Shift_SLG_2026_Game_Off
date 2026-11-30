@@ -1,0 +1,55 @@
+{
+  "id": "v2_ch2_surface_rest",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "maiden": {
+      "name": {
+        "zh_CN": "机械姬",
+        "en": "Mechanical Maiden"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "你的身体还有异常吗？"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "暂未发现新的异常反馈。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那就好。今天先休息吧，明天再观察。"
+        }
+      ],
+      "choices": [
+        {
+          "zh_CN": "休息",
+          "next": "answer"
+        },
+        {
+          "zh_CN": "稍后再说",
+          "next": "answer",
+          "refusal": true
+        }
+      ]
+    },
+    "answer": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "好。"
+        }
+      ]
+    }
+  }
+}

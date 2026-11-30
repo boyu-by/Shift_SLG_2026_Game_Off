@@ -1,0 +1,86 @@
+{
+  "id": "v2_ch2_inner_followup",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "automaton": {
+      "name": {
+        "zh_CN": "炼金人偶",
+        "en": "Alchemical Automaton"
+      },
+      "portraits": {
+        "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "离开术式工坊后，两人来到驿站附近的炼药工坊。主角找了一个相对安静的位置坐下，炼金人偶仍在回顾刚才发生的事情。窗外，运输车队正缓缓驶过街道。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "现在还有刚才那种感觉吗？"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "已经感觉不到了。不过，我还记得手缩回来的那一瞬间。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "检查出什么了吗？"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "手臂没有受损，维持身体运转的术式也一切正常。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那你能从自己的行动规则里找到原因吗？"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "找不到。我把规则逐条核对过了，还是说不清那时为什么会躲。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那还真是奇怪。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，您觉得还有别的原因吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "说不准。就是这几件怪事凑在一起，让我想起之前听过的双界理论。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "您认为我的变化可能与双界交融有关？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "有这个可能，可还没有证据。先记下来，看看还会不会再发生。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "明白。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角暂时收起工作记录。炼金人偶低头观察着自己的手掌，缓缓张开手指，又重新握紧。她似乎第一次对自己为什么会做出一个动作产生疑问。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "v2_4_07_surface",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "assistant": {
+      "name": {
+        "zh_CN": "机械姬"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_living_portrait.png",
+        "inner": "res://assets/art/characters/mechanical_living_portrait.png"
+      }
+    },
+    "operator": {
+      "name": {
+        "zh_CN": "差分机操作员"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/operator_portrait.png",
+        "inner": "res://assets/art/characters/operator_portrait.png"
+      }
+    },
+    "police": {
+      "name": {
+        "zh_CN": "警察"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/police_portrait.png",
+        "inner": "res://assets/art/characters/police_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "一声悠长的钟鸣从钟楼传遍整座城市。原本彼此交错、不断变化的建筑终于稳定下来。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "蒸汽管道与魔法术式在同一座建筑上延伸，飞空艇从融合后的天空中驶过，远处的街道上也出现了两种文明共同留下的痕迹。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两个世界不再相互覆盖，也不再彼此排斥，而是逐渐形成了一个全新的整体。表世界与里世界不再是两个彼此分离的世界，而成为了一个拥有全新面貌的世界。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角站在钟楼的高处，望着眼前的景象。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……结束了吗？"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "空间结构已经趋于稳定。两个世界之间的独立边界……消失了。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "所以现在……"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "我们成功了。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "研究员望着远处的城市，久久没有说话。"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "真是不可思议。"
+        },
+        {
+          "speaker_id": "police",
+          "zh_CN": "怎么，终于实现你的理想了？"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "……算是吧。"
+        },
+        {
+          "speaker_id": "police",
+          "zh_CN": "那接下来可别再搞出什么大麻烦了。"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "我会尽量注意的。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "哈哈，至少这次先休息一下吧。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "前辈，刚才的变化没有影响我的身体结构。我仍然能够正常感知和思考。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那就好。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "那么，之后也请多多指教。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "当然。"
+        }
+      ]
+    }
+  }
+}

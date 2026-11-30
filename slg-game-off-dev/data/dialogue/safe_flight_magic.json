@@ -2,8 +2,8 @@
   "id": "safe_flight_magic",
   "speaker_name": { "zh_CN": "年轻研究者", "en": "Young Researcher" },
   "portraits": {
-    "surface": "res://assets/portraits/anna_yanami_cutout.png",
-    "inner": "res://assets/portraits/tiara_basori_cutout.png"
+    "surface": "res://assets/art/characters/operator_portrait.png",
+    "inner": "res://assets/art/characters/apprentice_portrait.png"
   },
   "entry": "opening",
   "blocks": {

@@ -8,8 +8,6 @@ signal close_requested
 const ConfirmationPanel := preload("res://views/ui/confirmation_panel.gd")
 const Art := preload("res://views/ui/ui_art.gd")
 const PlayerReply := preload("res://views/dialogue/player_reply.gd")
-const CONTINUE_ARROW_PATH := "res://views/dialogue/continue_arrow.tres"
-const INNER_CONTINUE_ARROW_PATH := "res://views/dialogue/inner_continue_arrow.tres"
 const CHARACTER_INTERVAL := 1.0 / 44.0
 const PHRASE_BREAKS := "，、；：,;:"
 const SENTENCE_BREAKS := "。！？…!?\n"
@@ -34,6 +32,7 @@ var _recorded_line_variants: Array[String] = []
 @onready var _action_scroll: ScrollContainer = %ActionScroll
 @onready var _actions: VBoxContainer = %Actions
 @onready var _continue_left := _action_scroll.offset_left
+@onready var _continue_right := _action_scroll.offset_right
 @onready var _continue_top := _action_scroll.offset_top
 @onready var _continue_bottom := _action_scroll.offset_bottom
 @onready var _history_button: Button = %OpenHistory
@@ -49,6 +48,7 @@ var _recorded_line_variants: Array[String] = []
 
 
 func _ready() -> void:
+	get_tree().call_group(&"game_hud", &"close_work_record")
 	_player_reply.advance_requested.connect(request_advance)
 	_portrait_slot.resized.connect(_fit_portrait)
 	$SpeakerPlate.hide()
@@ -125,6 +125,10 @@ func set_shift_available(available: bool) -> void:
 		dismiss_shift_prompt()
 
 
+func set_cancel_available(available: bool) -> void:
+	_close_button.visible = available
+
+
 func reserve_mirror_space() -> void:
 	_portrait_slot.offset_top = -144.0
 
@@ -151,31 +155,17 @@ func _skin_world(world: int) -> void:
 		Art.button_text(button, shift_text)
 	for label: Label in [$ShiftPrompt/PromptPanel/Content/Title, %ShiftMessage]:
 		label.add_theme_color_override(&"font_color", shift_text)
-	if _inner_art:
-		Art.panel($Panel, "inner/dialogue-paper", 0, Vector4.ZERO)
-		Art.panel($SpeakerPlate, "inner/dialogue-long-idle", 0, Vector4(7, 11, 10, 4))
-		Art.button(_shift_button, ["inner/shift-idle", "inner/shift-hover"], 0, Vector4.ZERO)
-		Art.button(_history_button, ["inner/history-idle", "inner/history-hover"], 0, Vector4.ZERO)
-		Art.button(_close_button, ["inner/close-idle", "inner/close-hover"], 0, Vector4.ZERO)
-	else:
-		$Panel.remove_theme_stylebox_override(&"panel")
-		$SpeakerPlate.remove_theme_stylebox_override(&"panel")
-		for button: Button in [_shift_button, _history_button, _close_button]:
-			for state in Art.STATES:
-				button.remove_theme_stylebox_override(state)
-	_line_scroll.offset_left = 124.0 if _inner_art else 27.0
-	_line_scroll.offset_top = 32.0 if _inner_art else 27.0
-	_line.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#3a281b"))
-	_speaker.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#fbe0ad"))
+	var art := "new_hud/" + folder + "/"
+	Art.panel($Panel, art + "dialogue_panel", 0, Vector4.ZERO)
+	Art.panel($SpeakerPlate, art + "dialogue_name", 0, Vector4(6, 8, 7, 3))
+	Art.button(_shift_button, [art + "shift_normal", art + "shift_pressed"], 0, Vector4.ZERO)
+	Art.button(_history_button, [art + "dialogue_history_normal", art + "dialogue_history_pressed"], 0, Vector4.ZERO)
+	Art.button(_close_button, [art + "dialogue_close_normal", art + "dialogue_close_pressed"], 0, Vector4.ZERO)
+	_line.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#20150f"))
+	_speaker.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#fff0cf"))
+	_player_reply.skin_world(_inner_art)
 	for action: Button in _actions.get_children():
 		_skin_action(action, action.get_meta(&"refusal", false))
-		if action.icon != null:
-			action.icon = _continue_icon()
-
-
-func _continue_icon() -> Texture2D:
-	return load(INNER_CONTINUE_ARROW_PATH if _inner_art else CONTINUE_ARROW_PATH) as Texture2D
-
 
 func set_shift_ends_dialogue(ends_dialogue: bool) -> void:
 	if ends_dialogue:
@@ -317,9 +307,7 @@ func _complete_typewriter() -> void:
 func _show_actions() -> void:
 	if not _has_choices:
 		var advance_button: Button = _actions.get_child(0)
-		advance_button.text = "继续" if _has_next else "结束对话"
-		if _has_next:
-			advance_button.icon = _continue_icon()
+		advance_button.tooltip_text = "继续" if _has_next else "结束对话"
 	_action_scroll.show()
 	var focus := get_viewport().gui_get_focus_owner()
 	if not _overlay_open() and (focus == null or not is_ancestor_of(focus)):
@@ -419,16 +407,18 @@ func _append_history(speaker_name: String, text: String) -> void:
 
 func _layout_actions(has_choices: bool) -> void:
 	_action_scroll.offset_left = 282.0 if has_choices else _continue_left
-	_action_scroll.offset_top = -300.0 if has_choices else _continue_top
-	_action_scroll.offset_bottom = -200.0 if has_choices else _continue_bottom
+	_action_scroll.offset_right = 466.0 if has_choices else _continue_right
+	_action_scroll.offset_top = -252.0 if has_choices else _continue_top
+	_action_scroll.offset_bottom = -148.0 if has_choices else _continue_bottom
 	_action_scroll.scroll_vertical = 0
 
 
 func _add_action(caption: String, callback: Callable, refusal := false) -> void:
 	var button := Button.new()
-	button.text = caption
+	button.text = caption if _has_choices else ""
+	button.tooltip_text = "" if _has_choices else caption
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	button.custom_minimum_size.y = 27.0
+	button.custom_minimum_size.y = 27.0 if _has_choices else 10.0
 	button.theme_type_variation = &"DialogueAction"
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	if _has_choices:
@@ -441,16 +431,14 @@ func _add_action(caption: String, callback: Callable, refusal := false) -> void:
 
 
 func _skin_action(button: Button, refusal: bool) -> void:
-	if _inner_art:
-		var prefix := "inner/dialogue-button-" if _has_choices else "inner/dialogue-long-"
-		Art.button(button, [prefix + "idle", prefix + "hover"], 5, Vector4(10, 4, 17, 4))
-		Art.button_text(button, Art.INNER_LIGHT)
-	else:
-		for state in Art.STATES:
-			button.remove_theme_stylebox_override(state)
-		for colour in [&"font_color", &"font_focus_color", &"font_hover_color", &"font_pressed_color",
-				&"font_hover_pressed_color", &"font_disabled_color"]:
-			button.remove_theme_color_override(colour)
+	var folder := Art.world_folder(_inner_art)
+	if not _has_choices:
+		var art := "new_hud/" + folder + "/dialogue_next_"
+		Art.button(button, [art + "normal", art + "hover", art + "pressed"], 0, Vector4.ZERO)
+		button.add_theme_stylebox_override(&"focus", StyleBoxEmpty.new())
+		return
+	Art.button_family(button, "info/" + folder + "/button_", 4, Vector4(10, 4, 10, 4))
+	Art.button_text(button, Art.INNER_LIGHT if _inner_art else Color("#302219"))
 	if refusal:
 		var refusal_colour := Color("#ffb7b7") if _inner_art else Color("#9f3029")
 		for slot in [&"font_color", &"font_focus_color", &"font_hover_color",

@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="4_actor"]
 [ext_resource type="Texture2D" path="res://assets/chapter2/mechanical_sprite.tres" id="maiden"]
 [ext_resource type="PackedScene" path="res://views/facilities/art/room_art_hotspot.tscn" id="hotspot"]
-[ext_resource type="Texture2D" path="res://assets/third_party/ninja_adventure/characters/mechanic.png" id="mechanic"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/workshop/base.png" id="art_base"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/workshop/rear.png" id="art_rear"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/workshop/equipment.png" id="art_equipment"]
@@ -13,11 +12,6 @@
 [ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="backdrop"]
 [ext_resource type="Shader" path="res://views/facilities/art/workshop_rotor.gdshader" id="rotor"]
 [ext_resource type="Texture2D" path="res://assets/chapter1/operator_sprite.tres" id="patrol_ambient_texture"]
-
-[sub_resource type="AtlasTexture" id="MechanicIdle"]
-atlas = ExtResource("mechanic")
-region = Rect2(0, 0, 16, 16)
-filter_clip = true
 
 [sub_resource type="AtlasTexture" id="CompressorSilhouette"]
 atlas = ExtResource("art_equipment")
@@ -101,7 +95,7 @@ offset_left = 266.0
 offset_top = 209.0
 offset_right = 314.0
 offset_bottom = 257.0
-texture = SubResource("MechanicIdle")
+texture = ExtResource("patrol_ambient_texture")
 display_name = "机修师 · 检修稳流器"
 
 

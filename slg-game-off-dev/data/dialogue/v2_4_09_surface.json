@@ -1,0 +1,93 @@
+{
+  "id": "v2_4_09_surface",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "assistant": {
+      "name": {
+        "zh_CN": "机械姬"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_living_portrait.png",
+        "inner": "res://assets/art/characters/mechanical_living_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "远处的钟楼再次响起钟声。这一次，所有人听见的都是同一个声音。主角低头看着手中的旧罗盘，指针已经不再转动。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "曾经让他穿梭于两个世界之间的道具，如今安静地躺在掌心。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……这次是真的结束了啊。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "是的，前辈。不过，接下来还有很多事情需要处理。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "哈哈，我就知道你会这么说。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "根据目前的情况，新的交通路线、设备维护与人员安排都需要重新整理。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "世界都变成这样了，你还是先想着工作啊。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "这是我的职责。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "是吗？"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "……也是我自己的想法。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角看了她一眼，笑了笑。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那就一起慢慢来吧。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "新的世界里，飞空艇驶过魔法塔楼，熟悉的蒸汽声与陌生的魔法光芒交织在一起。人们开始走上街道，重新认识这座既熟悉又陌生的城市。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两个世界曾经拥有的文明、生活与记忆并没有消失，而是在融合之后成为了新世界的一部分。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "罗盘完成了自己的使命。它不再能够让主角切换世界，却仍然作为一枚普通的旧罗盘留在主角手中。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两个世界的故事结束了，而属于新世界的生活，才刚刚开始。"
+        }
+      ]
+    }
+  }
+}

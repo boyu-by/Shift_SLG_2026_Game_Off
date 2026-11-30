@@ -1,0 +1,105 @@
+{
+  "id": "v2_4_01_surface",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "assistant": {
+      "name": {
+        "zh_CN": "机械姬"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_surface_portrait.png",
+        "inner": "res://assets/art/characters/mechanical_surface_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "曾经繁忙的空港如今已经失去了往日的秩序。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "天空中，两种截然不同的景象相互交叠，蒸汽驱动的飞空艇从古老的魔法建筑之间穿过，黄铜管道与陌生的术式纹路在同一面墙壁上延伸。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "街道的边界变得模糊，原本属于两个世界的建筑有时会重合，有时又会彼此错开。人们已经无法分辨自己熟悉的道路为何发生变化，两个世界的空间正在大范围重叠。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角站在街道中央，手中的罗盘指针不断摇摆。机械姬站在他身旁，正观察着周围不断变化的环境。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……情况比我想象的还要糟糕。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "前辈，周围的空间结构正在发生大范围变化。部分建筑同时出现了两种不同的形态。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "也就是说，两个世界已经开始重叠了？"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "是的。并且变化仍在持续。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "罗盘也不太对劲……"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "（主角低头看向手中的罗盘，指针正在两个方向之间反复摆动。）"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "罗盘的指向似乎也受到了影响。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "以前还能靠它判断自己在哪个世界，现在连方向都分不清了。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "前辈，或许我们应该先找到一个相对稳定的位置。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角抬起头，望向远处的钟楼。那座高耸的建筑仍然矗立在城市中央，只是它的轮廓也开始与另一个世界中的建筑重叠。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……钟楼。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "不管怎么说，那里应该是最显眼的地方。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "您打算去那里吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "嗯。既然现在整个城市都乱成这样了，总得有人弄清楚发生了什么。"
+        },
+        {
+          "speaker_id": "assistant",
+          "zh_CN": "明白。我会跟着您。"
+        }
+      ]
+    }
+  }
+}

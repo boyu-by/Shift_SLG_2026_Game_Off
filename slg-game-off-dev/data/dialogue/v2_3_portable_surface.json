@@ -1,0 +1,50 @@
+{
+  "id": "v2_3_portable_surface",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "wife": {
+      "name": {
+        "zh_CN": "妻子"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/resident_portrait.png",
+        "inner": "res://assets/art/characters/resident_portrait.png"
+      }
+    },
+    "husband": {
+      "name": {
+        "zh_CN": "丈夫"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/librarian_portrait.png",
+        "inner": "res://assets/art/characters/librarian_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "wife",
+          "zh_CN": "真的能带着它走动了。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "我这边也是。看来以后不用特意跑到镜子前面了。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "你们先用一段时间吧，有什么问题再来找我。"
+        }
+      ]
+    }
+  }
+}

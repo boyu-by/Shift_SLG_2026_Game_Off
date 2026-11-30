@@ -1,0 +1,62 @@
+{
+  "id": "v2_3_portable_inner",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "husband": {
+      "name": {
+        "zh_CN": "丈夫"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/librarian_portrait.png",
+        "inner": "res://assets/art/characters/librarian_portrait.png"
+      }
+    },
+    "wife": {
+      "name": {
+        "zh_CN": "妻子"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/resident_portrait.png",
+        "inner": "res://assets/art/characters/resident_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "术式调整完成后，主角重新检查镜框的状态。丈夫试着将镜子从原来的位置取下，在房间里走了几步。镜面短暂闪烁，随后恢复稳定。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "我走到书架边了。还能听清我说话吗？"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "听得清。我这边的镜子也能拿起来了。你看。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "镜面另一端的景象随着妻子的走动缓缓变化，原本固定在房间里的镜子如今能够被安全携带。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "你们先用一段时间吧，有什么问题再来找我。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角收拾好手边的工具，没有继续打扰他们。至于镜框为什么会同时发生变化，他仍然无法给出完整解释。"
+        }
+      ]
+    }
+  }
+}

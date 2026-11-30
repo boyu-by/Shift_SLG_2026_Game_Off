@@ -1,0 +1,74 @@
+{
+  "id": "v2_ch2_surface_briefing",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "maiden": {
+      "name": {
+        "zh_CN": "机械姬",
+        "en": "Mechanical Maiden"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "清晨的飞空港依旧热闹。黄铜管道吐出白色蒸汽，飞空艇从云层间缓缓驶过，工人们在钢铁廊桥间来回奔走。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角推开站房的门，机械姬已经在办公桌前整理好了今日的工作记录。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "早上好，前辈。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "早上好。今天有什么事情？"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "今日共有三项待处理事务，两份设备维护报告，以及一份尚未签收的货运清单。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "怎么还是这么多……"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "根据过去三十日的工作记录，您的平均工作量并未出现明显变化。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "我不是在问统计结果。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "那么，您希望我提供一些鼓励吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "倒也不用。先去维修所看看那份设备报告吧。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "明白，前辈。"
+        }
+      ]
+    }
+  }
+}

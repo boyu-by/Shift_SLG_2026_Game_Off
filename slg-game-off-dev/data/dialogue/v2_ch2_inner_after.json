@@ -1,0 +1,64 @@
+{
+  "id": "v2_ch2_inner_after",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "shopkeeper": {
+      "name": {
+        "zh_CN": "店主",
+        "en": "Shopkeeper"
+      }
+    },
+    "husband": {
+      "name": {
+        "zh_CN": "丈夫",
+        "en": "Husband"
+      },
+      "portraits": {
+        "inner": "res://assets/art/characters/librarian_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "丈夫离开图书馆后，来到一间售卖药剂与炼金材料的店铺。他向店主询问是否有能够让人更容易入梦的药物。"
+        },
+        {
+          "speaker_id": "shopkeeper",
+          "zh_CN": "入梦的药剂？最近睡不好？"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "睡得还好。就是想做梦的时候，能看得清楚些。"
+        },
+        {
+          "speaker_id": "shopkeeper",
+          "zh_CN": "倒是有这么几种。怎么突然想起要这个？"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "……想再见一个人。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "店主没有继续追问，只是拿出几份药剂资料供他查看。丈夫低头看着那些说明，心里仍然想着镜中出现的妻子。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "第二章结束时，两人都没有得到答案。一个选择借酒消愁，一个试图借梦寻找故人；他们仍不知道，镜子另一端的人其实正生活在另一个世界。"
+        }
+      ]
+    }
+  }
+}

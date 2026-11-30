@@ -31,13 +31,14 @@ func _ready() -> void:
 
 
 func present(inner: bool, heading: String, message: String, confirm_text: String, cancel_text: String) -> void:
-	var art := "popup/" + Art.world_folder(inner) + "/"
+	var folder := Art.world_folder(inner)
+	var art := "popup/" + folder + "/"
+	var hud := "new_hud/" + folder + "/"
 	var text_colour := Art.INNER_LIGHT if inner else Art.INK
-	Art.panel(_panel, art + "frame", 13, Vector4(24, 15, 21, 16))
+	Art.panel(_panel, hud + "popup_panel", 13, Vector4(24, 15, 21, 16))
 	Art.button(_confirm, [art + "light-normal", art + "light-pressed", art + "light-pressed"], 4, Vector4(9, 3, 9, 3))
 	Art.button(_cancel, [art + "dark-normal", art + "dark-pressed", art + "dark-pressed"], 4, Vector4(9, 3, 9, 3))
-	var close_pressed := art + "close-pressed" if inner else art + "close-normal"
-	Art.button(_close, [art + "close-normal", close_pressed], 0, Vector4.ZERO)
+	Art.button(_close, [hud + "close_normal", hud + "close_pressed"], 0, Vector4.ZERO)
 	Art.button_text(_confirm, Art.INK)
 	Art.button_text(_cancel, Art.INNER_LIGHT if inner else Art.TEXT_LIGHT)
 	_heading.add_theme_color_override(&"font_color", text_colour)

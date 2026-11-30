@@ -1,95 +1,18 @@
 [gd_scene format=3]
 
-[sub_resource type="StyleBoxEmpty" id="HitNormal"]
-
-[sub_resource type="StyleBoxFlat" id="HitHover"]
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.63, 0.37, 0.15, 1)
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="HitPressed"]
-bg_color = Color(0.54, 0.29, 0.11, 0.14)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.48, 0.26, 0.13, 1)
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="HitFocus"]
-draw_center = false
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.58, 0.331, 0.138, 1)
-anti_aliasing = false
-
 [node name="TaskDrawerEntry" type="MarginContainer"]
+custom_minimum_size = Vector2(0, 35)
 mouse_filter = 2
 
 [node name="Paper" type="PanelContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
-theme_type_variation = &"TaskCard"
 
-[node name="Contents" type="HBoxContainer" parent="Paper"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 4
-
-[node name="Lines" type="VBoxContainer" parent="Paper/Contents"]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-theme_override_constants/separation = 3
-
-[node name="EntryTitle" type="Label" parent="Paper/Contents/Lines"]
+[node name="EntryTitle" type="Label" parent="Paper"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
-
-[node name="EntryNote" type="Label" parent="Paper/Contents/Lines"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"InkLabel"
-theme_override_colors/font_color = Color(0.439, 0.285, 0.148, 1)
-theme_override_font_sizes/font_size = 11
-autowrap_mode = 3
-
-[node name="EntrySummary" type="Label" parent="Paper/Contents/Lines"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 11
-autowrap_mode = 3
-
-[node name="EntryAction" type="Label" parent="Paper/Contents"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(9, 0)
-layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"InkLabel"
-theme_override_colors/font_color = Color(0.48, 0.255, 0.101, 1)
-theme_override_font_sizes/font_size = 14
-text = "›"
-horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="EntryHit" type="Button" parent="."]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_styles/normal = SubResource("HitNormal")
-theme_override_styles/hover = SubResource("HitHover")
-theme_override_styles/pressed = SubResource("HitPressed")
-theme_override_styles/focus = SubResource("HitFocus")

@@ -1,0 +1,38 @@
+{
+  "id": "v2_ch2_surface_work",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "maiden": {
+      "name": {
+        "zh_CN": "机械姬",
+        "en": "Mechanical Maiden"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "维修所内，蒸汽的轰鸣声与金属碰撞声交织在一起。一台蒸汽设备的外壳已经拆开，几根黄铜管道裸露在外。主角和机械姬按照故障报告检查阀门与齿轮。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "前辈，右侧蒸汽阀的压力读数不稳定。"
+        }
+      ]
+    }
+  }
+}

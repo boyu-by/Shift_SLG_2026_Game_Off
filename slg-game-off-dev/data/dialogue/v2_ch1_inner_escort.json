@@ -1,0 +1,404 @@
+{
+  "id": "v2_ch1_inner_escort",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "apprentice": {
+      "name": {
+        "zh_CN": "术式学徒",
+        "en": "Ritual Apprentice"
+      },
+      "portraits": {
+        "inner": "res://assets/art/characters/apprentice_portrait.png"
+      }
+    },
+    "detective": {
+      "name": {
+        "zh_CN": "侦探",
+        "en": "Detective"
+      },
+      "portraits": {
+        "inner": "res://assets/art/characters/detective_portrait.png"
+      }
+    },
+    "automaton": {
+      "name": {
+        "zh_CN": "炼金人偶",
+        "en": "Alchemical Automaton"
+      },
+      "portraits": {
+        "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "去炼药工坊喝杯茶吧。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "炼药工坊位于驿站附近。午后的街道逐渐热闹起来，商贩们开始摆出摊位，行人穿梭在石板路上，远处的魔法灯依次熄灭。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角正在炼药工坊内稍作停留，身旁跟着一具由炼金术创造的造物。她拥有血肉构成的外表，却尚不具备独立的自我意识，只是按照既定的功能辅助主角。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "此时，一名侦探正带着一位年轻的术式学徒走进炼药工坊，押送车还未到达，他们便暂时在这里等候。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我都说了，我的研究不是胡闹！非得带你去另一个世界走一趟，你才肯信？"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "行了，小声点。现在整条街都听说有另一个世界了，你满意了？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我白讲了一路！你就只知道给治安署跑腿！"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "是啊，我跑这一趟，家里就有饭吃，孩子也交得起学费。照你的意思，非得像你这样把自己折腾进牢里才算有出息？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我真的找到了另一个世界的踪迹！你当我没事找事吗？"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "（揉了揉耳朵，转向店主）听见了。可你那点发现也没让我今晚多一道菜。劳驾，来杯茶。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "你倒是听我把话说完啊！"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "小子，你喝点什么？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角恰好注意到了两人。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "你好，我是驿站的管理人员。你们这是怎么了？"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "没什么，带个人回治安署接受调查。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "调查？他们打算把我关起来！就因为我在研究以前没人发现过的东西！"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "好好好，你忙着拯救世界，我偏把你抓了。这回我说对了吧？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "你！"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "……唉，真麻烦。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，需要我查一下这两个人的登记记录吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "不用，我只是想知道他们在吵什么。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "明白。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角对术式学徒所说的另一个世界产生了兴趣。年轻人听到主角的问题，终于稍微冷静了一些，开始解释自己在术式阵列中发现的异常回响。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "你说你找到了另一个世界的踪迹，能讲讲吗？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "你也对这个感兴趣？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "只是有点好奇。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "那你听我说！我一直在研究术式阵列，记录那些无法解释的魔力回响。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "魔力回响？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "对！最开始我以为是法阵本身的波动，但是后来我发现，有些回响会反复出现，而且有着固定的规律。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我尝试了很多种术式排列，甚至重新检查了法阵的每一处符文，可那些回响依然存在。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "所以你认为……"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我认为，这些回响并不是法阵本身产生的！"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我怀疑有个世界跟我们这里一一对应。那边一有波动，我的法阵就会收到回响！"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "又来了……"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "你先别打断我！"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "你有办法证明吗？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "还没有完全证明，但是我已经找到了一些规律。我正在继续研究，只要再给我一点时间……"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "连你自己都证实不了，就敢满街说有另一个世界？难怪人家觉得你是个疯子。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "那就让我把研究做完啊！我就差一点时间！"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "照这位学徒的说法，他还没能证实自己的推测。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "嗯，听起来是这样。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "术式学徒认为，如果两个世界真的存在联系，那么双方就可以利用彼此的技术，改善现有的生活。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "里世界依靠魔法与炼金术维持社会运转，但这些技术同样有自己的局限。年轻人不愿意接受研究被中止，侦探却只想完成治安署交代的任务。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "你们想过没有？要是真能跟那边联系上，他们会的东西，我们也能学啊！"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我们用魔法和炼金术，也有办不到的事。万一那边有别的办法呢？为什么不能合在一起试试？"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "工坊能多做点东西，马车运货能快几天，连治病说不定都有新办法！"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我们明明有机会让大伙儿过得好一点。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我费这么大劲儿，可不只是图个新鲜，或者想证明哪个传说是真的。真有这么个机会，就白白放过去吗？"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "……行了，你这话越说越没边了。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "你根本不懂！"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "我是不懂。我既不懂你的术式，也不懂什么双界研究。"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "但你要我说，事情没你想得那么简单。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "可是……"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "我只是受治安署委托把你送过去。研究有没有价值，轮不到我来决定。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "如果研究成功了，所有人都能过上更好的生活，包括你和你的家人！"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "侦探原本漫不经心的表情稍微收敛了一些。"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "……别把我的家人扯进来。"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "你想让别人相信你的理论，就拿出证据来。别拿别人的家人替你的研究做担保。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "我……"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "走吧。别再让我多写一份报告了。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，您的茶已经冷却至适宜饮用的温度。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……谢谢提醒。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角看向年轻人手中的研究记录。术式学徒连忙翻开记录本，指向其中几组术式回响，试图说明这些现象并非偶然。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "就是这几处？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "年轻人连忙翻开自己的记录本，指向其中几组术式记录。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "对，你看，这几组回响的排列是一样的。"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "好了，交流时间结束。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "等等！我还有很多东西没讲完！"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "留着以后说。走吧，押送车可不会一直等着我们。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "侦探整理了一下衣领，示意年轻人继续前进。术式学徒仍然有些不甘心，但也知道自己无法改变眼下的结果。侦探带着他走向等候在驿站外的治安署押送车。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "至少你现在应该明白了吧？我不是在胡说八道！"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "我明白你想研究什么了。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "那你相信我吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……我还不知道。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "好吧。至少你愿意听我说完。"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "行了，别磨蹭了。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "你们最好别把我的研究记录弄丢了！"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "知道了知道了，已经登记过了。"
+        },
+        {
+          "speaker_id": "apprentice",
+          "zh_CN": "还有我那几张阵图……"
+        },
+        {
+          "speaker_id": "detective",
+          "zh_CN": "……你怎么这么多事？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "侦探带着年轻人走向等候在驿站外的治安署押送车。两人很快消失在街道尽头。主角站在原地，看着逐渐远去的车影。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "一个尚未得到证实的研究，一个急于证明自己的年轻人，以及一个只想早点交差的侦探。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "这件事情似乎并没有什么特别之处，但主角第一次听到有人系统地研究两个世界之间的联系。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "押送已经结束。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "嗯。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "您似乎对刚才那名学徒的研究很感兴趣。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "只是觉得他说的东西有点意思。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "目前的研究记录并不足以证明他的理论成立。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "我知道。可这事听着确实有意思。先回驿站看看吧。"
+        }
+      ]
+    }
+  }
+}

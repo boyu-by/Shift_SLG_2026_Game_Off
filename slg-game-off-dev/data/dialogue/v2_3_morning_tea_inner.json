@@ -1,0 +1,17 @@
+{
+  "id": "v2_3_morning_tea_inner",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "去炼药工坊坐一会儿吧。"
+        }
+      ]
+    }
+  }
+}

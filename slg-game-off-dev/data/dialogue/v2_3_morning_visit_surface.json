@@ -1,0 +1,17 @@
+{
+  "id": "v2_3_morning_visit_surface",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "昨天修好的镜框，也不知道用起来怎么样。去看看吧。"
+        }
+      ]
+    }
+  }
+}

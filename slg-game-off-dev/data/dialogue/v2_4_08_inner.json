@@ -1,0 +1,82 @@
+{
+  "id": "v2_4_08_inner",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "husband": {
+      "name": {
+        "zh_CN": "丈夫"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/librarian_portrait.png",
+        "inner": "res://assets/art/characters/librarian_portrait.png"
+      }
+    },
+    "wife": {
+      "name": {
+        "zh_CN": "妻子"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/resident_portrait.png",
+        "inner": "res://assets/art/characters/resident_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "钟声结束后，城市终于恢复了平静。原本分属两个世界的街道与建筑如今融为一体，曾经只能通过镜子交谈的两个人，也终于站在了同一片土地上。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妻子站在钟楼附近，手里仍然拿着那面便携镜。她环顾四周，似乎还没有完全适应眼前的变化。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "……你在这里啊。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妻子转过身，看见了那个熟悉的身影。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "你……"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "怎么了？不认识我了？"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "不是，只是……"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "她走上前，伸手碰了碰丈夫的脸，确认眼前的人并不是镜中的幻影。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "这次是真的了。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "嗯，这次是真的。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两人相视而笑。"
+        }
+      ]
+    }
+  }
+}

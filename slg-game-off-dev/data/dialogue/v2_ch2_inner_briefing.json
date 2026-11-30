@@ -1,0 +1,78 @@
+{
+  "id": "v2_ch2_inner_briefing",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "automaton": {
+      "name": {
+        "zh_CN": "炼金人偶",
+        "en": "Alchemical Automaton"
+      },
+      "portraits": {
+        "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "清晨的驿站逐渐热闹起来，运输货物的车队沿着石板道路缓缓驶入，商贩正在清点货物。墙壁上的魔法灯随着天色渐亮而逐一熄灭。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角推开驿站的门，炼金人偶已经将委托记录整齐地摆在桌面上。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "早上好，前辈。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "早上好。今天有什么事情？"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "今天有两份术式维护委托，还有一份货运清单等您签收。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "怎么还是这么多……"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "我核对过近三十天的委托记录。今天的工作量和平时相当。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "我不是在问统计结果。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "那么，您希望得到一些鼓励吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "倒也不用。先去术式工坊看看那份维护委托吧。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "明白，前辈。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "炼金人偶收好记录，跟随主角离开驿站。她的步伐平稳，动作准确，仿佛每一次抬手与迈步都经过事先安排。"
+        }
+      ]
+    }
+  }
+}

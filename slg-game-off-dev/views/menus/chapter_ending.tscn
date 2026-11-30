@@ -64,13 +64,13 @@ theme_override_constants/separation = 11
 [node name="Finished" type="Label" parent="Center/Frame/Contents"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.78, 0.607, 0.406, 1)
-text = "第三章完 · 游戏结束"
+text = "第四章完"
 horizontal_alignment = 1
 
 [node name="Title" type="Label" parent="Center/Frame/Contents"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 29
-text = "镜中故人"
+text = "新世界"
 horizontal_alignment = 1
 
 [node name="Outcomes" type="HBoxContainer" parent="Center/Frame/Contents"]
@@ -85,7 +85,7 @@ theme_override_styles/panel = SubResource("SurfaceCard")
 [node name="SurfaceText" type="Label" parent="Center/Frame/Contents/Outcomes/Surface"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.16, 0.11, 1)
-text = "住宅\n隔着镜面，他们仍能听见彼此。"
+text = "钟楼下\n他们终于站在同一片土地上。"
 
 [node name="Inner" type="PanelContainer" parent="Center/Frame/Contents/Outcomes"]
 layout_mode = 2
@@ -95,11 +95,11 @@ theme_override_styles/panel = SubResource("InnerCard")
 [node name="InnerText" type="Label" parent="Center/Frame/Contents/Outcomes/Inner"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.879, 0.818, 0.954, 1)
-text = "图书馆\n他们约好了，明天还是这个时候。"
+text = "空港与驿站\n新的世界里，两种文明共同生活。"
 
 [node name="Epilogue" type="Label" parent="Center/Frame/Contents"]
 layout_mode = 2
-text = "钟楼的分针退回一格，很快又恢复如常。"
+text = "罗盘完成了自己的使命。接下来的路，一起慢慢走。"
 horizontal_alignment = 1
 autowrap_mode = 3
 

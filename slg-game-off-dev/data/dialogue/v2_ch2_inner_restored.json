@@ -1,0 +1,29 @@
+{
+  "id": "v2_ch2_inner_restored",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角重新引导中央法阵，逐段检查法阵外缘的纹路。逸散的魔力慢慢收拢，法阵逐渐恢复稳定。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "法阵已经稳住了。去炼药工坊坐一会儿吧。"
+        }
+      ]
+    }
+  }
+}

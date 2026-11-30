@@ -1,0 +1,86 @@
+{
+  "id": "v2_ch2_surface_followup",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "maiden": {
+      "name": {
+        "zh_CN": "机械姬",
+        "en": "Mechanical Maiden"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "离开维修所后，主角带机械姬来到附近的餐厅。两人找了个靠窗的位置坐下。机械姬仍在整理刚才记录下来的反馈数据。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "现在还有那种感觉吗？"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "已经减弱，但我仍然记得它出现时的状态。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "检查结果呢？"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "没有发现结构损坏，也没有找到对应的故障原因。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "连你自己的系统都解释不了？"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "是的。现有的机械知识与我的原始结构记录，都无法解释这项反馈。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "这就奇怪了……"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "前辈，您认为这不是普通故障吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "我还不能确定。只是最近发生的事情，让我想起了之前听说过的双界理论。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "您认为这次变化可能与双界交融有关？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "有这个可能。但目前没有证据，先把情况记录下来，之后再观察。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "明白。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "餐厅里人声嘈杂，邻桌的客人正在谈论飞空艇的航线。机械姬默默地盯着自己的手臂。"
+        }
+      ]
+    }
+  }
+}

@@ -12,7 +12,6 @@ var _art_folder := ""
 @onready var _volume_value: Label = %VolumeValue
 @onready var _fullscreen: CheckButton = %Fullscreen
 @onready var _resolution: OptionButton = %WindowResolution
-@onready var _output: Label = %OutputResolution
 @onready var _display_hint: Label = %DisplayHint
 @onready var _back: Button = %Back
 
@@ -37,15 +36,14 @@ func setup(settings: GameSettings, inner := false) -> void:
 func _skin_settings(inner: bool) -> void:
 	var contents := $Center/Panel/Contents
 	var text_colour := Art.INNER_LIGHT if inner else Art.INK
-	Art.panel($Center/Panel, _art_folder + "settings_panel", 12, Vector4(15, 10, 15, 10))
+	Art.panel($Center/Panel, _art_folder + "settings_panel", 0, Vector4.ZERO)
 	var title_image: TextureRect = contents.get_node("Title")
-	var volume_image: TextureRect = contents.get_node("Volume/VolumeHeading/VolumeLabel")
+	var volume_image: TextureRect = contents.get_node("VolumeLabel")
 	title_image.texture = Art.texture(_art_folder + "label_settings")
 	volume_image.texture = Art.texture(_art_folder + "label_volume")
-	volume_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
-	for label: Label in [_volume_value, _output, _display_hint, contents.get_node("Display/WindowResolutionRow/WindowResolutionLabel")]:
-		label.add_theme_color_override(&"font_color", text_colour)
-	var volume_pad := Vector4(0, 3, 0, 3)
+	contents.get_node("Rule").color = Color("#5c506c") if inner else Color("#a57d52")
+	_volume_value.add_theme_color_override(&"font_color", text_colour)
+	var volume_pad := Vector4(0, 4, 0, 4)
 	_volume.add_theme_stylebox_override(&"slider", Art.frame(_art_folder + "volume_track", 3, volume_pad))
 	_volume.add_theme_stylebox_override(&"grabber_area", Art.frame(_art_folder + "volume_fill", 1, Vector4(0, 2, 0, 2)))
 	_volume.add_theme_stylebox_override(&"grabber_area_highlight", Art.frame(_art_folder + "volume_fill", 1, Vector4(0, 2, 0, 2)))
@@ -61,15 +59,18 @@ func _skin_settings(inner: bool) -> void:
 	Art.button_family(_resolution, "info/" + Art.world_folder(inner) + "/button_")
 	Art.button_text(_resolution, text_colour)
 	Art.button_family(_back, _art_folder + "return_")
-	Art.caption(_back, _art_folder + "label_return", Vector2(28, 13))
-	Art.button(_fullscreen, [_art_folder + "fullscreen_row"], 4, Vector4(9, 3, 9, 3))
+	Art.caption(_back, _art_folder + "label_return", Vector2(32, 15))
+	Art.button(_fullscreen, [_art_folder + "fullscreen_row"], 0, Vector4(17, 3, 15, 3))
 	var caption := TextureRect.new()
 	caption.texture = Art.texture(_art_folder + "label_fullscreen")
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fullscreen.add_child(caption)
 	caption.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
-	caption.offset_left = 10
-	caption.offset_top = -6
+	caption.offset_left = 17
+	caption.offset_right = 80
+	caption.offset_top = -7
+	caption.offset_bottom = 8
+	caption.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_fullscreen.tooltip_text = "全屏显示"
 	_fullscreen.text = ""
 	_fullscreen.mouse_entered.connect(_refresh_toggle_art.bind("hover"))
@@ -135,7 +136,7 @@ func _refresh_display() -> void:
 	_resolution.select(selected)
 
 	var pixels := get_window().size
-	_output.text = "当前窗口  %d × %d" % [pixels.x, pixels.y]
+	_resolution.tooltip_text = "窗口分辨率（当前 %d × %d）" % [pixels.x, pixels.y]
 
 
 func _add_resolution(size: Vector2i) -> void:

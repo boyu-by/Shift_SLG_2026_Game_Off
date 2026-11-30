@@ -1,0 +1,17 @@
+{
+  "id": "v2_3_revisit_surface",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "镜框修好了，去她家看看两边还能不能说话。"
+        }
+      ]
+    }
+  }
+}

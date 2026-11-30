@@ -52,6 +52,29 @@ func set_patrol(origin: Vector2, offsets: PackedVector2Array) -> void:
 	_refresh_processing()
 
 
+func walk_cinematic_to(destination: Vector2) -> void:
+	var start := position
+	var distance := start.distance_to(destination)
+	if distance < 1.0:
+		return
+	set_process(false)
+	var duration := clampf(distance / 92.0, 0.4, 1.7)
+	var movement := destination - start
+	_faces_left = movement.x < 0.0
+	var facing := _back_directions if movement.y < -absf(movement.x) * 0.35 else _front_directions
+	_direction = facing.x if _faces_left else facing.y
+	var walk := create_tween()
+	walk.tween_method(func(progress: float) -> void:
+		position = start.lerp(destination, progress).round()
+		if not _walk_cycle.is_empty():
+			_show_frame(_walk_cycle[int(progress * duration / STEP_SECONDS) % _walk_cycle.size()]),
+		0.0, 1.0, duration,
+	)
+	await walk.finished
+	set_patrol(destination, PackedVector2Array())
+	_show_frame(_standing_frame)
+
+
 func _refresh_processing() -> void:
 	var visible_here := is_visible_in_tree()
 	set_process(visible_here and patrol_offsets.size() > 1)

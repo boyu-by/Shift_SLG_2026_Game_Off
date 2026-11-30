@@ -1,0 +1,144 @@
+{
+  "id": "v2_ch1_surface_intro",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "operator": {
+      "name": {
+        "zh_CN": "差分机操作员",
+        "en": "Difference Engine Operator"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/operator_portrait.png"
+      }
+    },
+    "escort": {
+      "name": {
+        "zh_CN": "警察",
+        "en": "Police Officer"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/police_portrait.png"
+      }
+    },
+    "maiden": {
+      "name": {
+        "zh_CN": "机械姬",
+        "en": "Mechanical Maiden"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "去餐厅吃点东西吧。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "午后的餐厅位于飞空港候船区附近，窗外可以看见停靠在港口的飞空艇。主角刚刚完成维修工作，正端着一杯红茶慢慢地抿着。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "餐厅里的人声忽然热闹起来，一名警察正押着一个年轻人走进来。押送飞艇尚未到港，警察决定暂时在餐厅等候。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "被押送的年轻人显然十分不满，一路上一直在絮絮叨叨地说着什么。"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "我已经说了！我的研究不是胡闹，你非要我带你去一趟你才能信我的话吗？！"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "行了行了，别嚷嚷了。现在大家都知道有另一个世界了，你满意了吗？"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "你根本不知道这意味着什么，你这政府的鹰犬！"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "孩子，如果做鹰犬能让我的孩子有钱读书，家人有饭吃的话我愿意去做。"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "难道一定要像你一样研究和这个世界没关系的东西，被押进监狱才算成功吗？"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "那根本不是无关的的研究！我是真的发现了另一个世界！"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "（掏了掏耳朵）知道了知道了。然而它看起来并不能给我今天晚上多加一道菜。"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "（向小二招了招手）请给我来点顶饿的东西再配一杯啤酒，谢谢。"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "你能不能认真听我说完！"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "小子，你要吃什么？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角注意到两人，放下手中的餐具。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "你好，我是这座飞空港的管理人员，请问你们之间发生什么了？"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "没什么，只是上面让我带个人回去接受调查。"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "这根本不是调查，是软禁！只是因为我在研究划时代的东西，他就把我抓起来了！"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "好好好，你在拯救世界，我把你抓起来，满意了吗？"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "你！"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "……唉，真是麻烦。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "前辈，需要我查询这两名人员的登记信息吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "不用，我只是有点好奇发生什么了。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "明白了。"
+        }
+      ]
+    }
+  }
+}

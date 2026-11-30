@@ -1,0 +1,190 @@
+{
+  "id": "v2_3_mirror_surface",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白"
+      }
+    },
+    "wife": {
+      "name": {
+        "zh_CN": "妻子"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/resident_portrait.png",
+        "inner": "res://assets/art/characters/resident_portrait.png"
+      }
+    },
+    "husband": {
+      "name": {
+        "zh_CN": "丈夫"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/librarian_portrait.png",
+        "inner": "res://assets/art/characters/librarian_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker_id": "wife",
+          "zh_CN": "您有空吗？我想请您来看看家里的一面镜子。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "好，我这就过去看看。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "自从那次镜中一瞥后，妻子偶尔还会留意家中的镜子。起初她并不期待再次见到什么，只是经过时总会多看一眼。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "今天，当她像往常一样整理房间时，镜子里再次出现了那个熟悉的身影。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "……你能听见我说话吗？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "镜中的男人像是听到了什么，抬起头。短暂的杂音过后，一个熟悉的声音从镜面另一端传来。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "……听得见。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "！"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "你刚才是在叫我吗？"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "我……我还以为是自己看错了。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "我也这么以为。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "你怎么会在镜子里？"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "这句话应该我问你才对。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两人隔着镜面沉默了片刻。那些年积攒的思念一下子涌了上来，但谁也不知道该从哪里说起。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "我是不是……又在做梦？"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "如果是梦，我大概也在做同一个梦。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "你过得好吗？"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "还好。就是……没想到还能再见到你。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "我也是。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "等等，我有件事想问你。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "你说。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "在我的记忆里，那场事故中，是你为了救我……"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "……可在我的记忆里，离开的人是你。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "两人都安静下来。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "所以，我们经历的事情不一样？"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "也许我们并不在同一个地方。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "可是，你确实在这里。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "你也一样。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "他们逐渐意识到，镜子另一端的人并不是自己的幻觉。两人所处的世界、经历过的事故，似乎都存在着无法解释的差异。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "这些年，你过得怎么样？"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "还不错。平时做做家务，偶尔和邻居聊聊天。你呢？"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "我在图书馆工作。每天整理卷轴，接待来借阅的人，日子倒也清闲。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "你？整理书和卷轴？"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "怎么了？"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "没什么，只是觉得有点意外。"
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "人总会变的嘛。"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "也是。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "他们没有急着弄清所有问题，而是先从各自的日常说起。隔着镜子，他们终于能够听见对方的声音。"
+        }
+      ]
+    }
+  }
+}

@@ -18,6 +18,9 @@ var _allow_shift := true
 var _instant_shift := false
 var _on_line: Callable
 var _on_cancel: Callable
+var _on_choice: Callable
+var _on_shift: Callable
+var _finish_on_choice := false
 
 
 func start(
@@ -32,6 +35,26 @@ func start(
 	var session := DialogueData.load_session(dialogue_id, world, facts, locale)
 	if session == null:
 		return false
+	return _mount_dialogue(session, dialogue_id, facility_id, world, facts, locale, on_finished, shift_ends_dialogue, options)
+
+
+func start_definition(
+	definition: Dictionary, facility_id: StringName, world: int,
+	on_finished := Callable(), options: Dictionary = {},
+) -> bool:
+	if UIManager.has_modal() or SceneRouter.is_changing_scene():
+		return false
+	var locale := TranslationServer.get_locale()
+	var session := DialogueData.create_session(definition, world, {}, locale)
+	if session == null:
+		return false
+	return _mount_dialogue(session, &"", facility_id, world, {}, locale, on_finished, true, options)
+
+
+func _mount_dialogue(
+	session: DialogueSession, dialogue_id: StringName, facility_id: StringName, world: int,
+	facts: Dictionary, locale: String, on_finished: Callable, shift_ends_dialogue: bool, options: Dictionary,
+) -> bool:
 	var box_scene := load(BOX_SCENE_PATH) as PackedScene
 	if box_scene == null:
 		return false
@@ -44,10 +67,13 @@ func start(
 	_locale = locale
 	_on_finished = on_finished
 	_shift_ends_dialogue = shift_ends_dialogue
-	_allow_shift = options.get("allow_shift", true)
+	_allow_shift = options.get("allow_shift", true) and GameSession.is_shift_enabled()
 	_instant_shift = options.get("instant_shift", false)
 	_on_line = options.get("on_line", Callable())
 	_on_cancel = options.get("on_cancel", Callable())
+	_on_choice = options.get("on_choice", Callable())
+	_on_shift = options.get("on_shift", Callable())
+	_finish_on_choice = options.get("finish_on_choice", false)
 	session.seek_line(options.get("line", 0))
 	_box = box_scene.instantiate() as DialogueBox
 	_box.advance_requested.connect(_advance)
@@ -57,6 +83,7 @@ func start(
 	UIManager.mount_modal(_box, _handle_modal_input)
 	_box.set_shift_ends_dialogue(_shift_ends_dialogue)
 	_box.set_shift_available(_allow_shift)
+	_box.set_cancel_available(options.get("allow_cancel", true))
 	if facility_id == &"mirror":
 		_box.reserve_mirror_space()
 	if session.is_player_line():
@@ -82,6 +109,8 @@ func close() -> void:
 	_on_finished = Callable()
 	_on_line = Callable()
 	_on_cancel = Callable()
+	_on_choice = Callable()
+	_on_shift = Callable()
 	UIManager.unmount_modal(box)
 	box.queue_free()
 
@@ -121,6 +150,14 @@ func _advance() -> void:
 
 
 func _choose(index: int) -> void:
+	if _finish_on_choice:
+		var chosen := _on_choice
+		close()
+		if chosen.is_valid():
+			chosen.call(index)
+		return
+	if _on_choice.is_valid():
+		_on_choice.call(index)
 	_session.choose(index)
 	_show_line()
 
@@ -151,6 +188,11 @@ func _handle_modal_input(event: InputEvent) -> bool:
 
 func _shift_during_dialogue() -> void:
 	if not _allow_shift or SceneRouter.is_changing_scene():
+		return
+	if _on_shift.is_valid():
+		var shift_action := _on_shift
+		close()
+		shift_action.call()
 		return
 	var box := _box
 	await SceneRouter.shift_facility(_facility_id, _world)

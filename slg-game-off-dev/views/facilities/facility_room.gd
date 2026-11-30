@@ -3,14 +3,74 @@ extends Node2D
 @export var facility_id: StringName
 @export_enum("Surface", "Inner") var world: int = 0
 
+const Art := preload("res://views/ui/ui_art.gd")
+const CompassApproach := preload("res://views/story/compass_approach.gd")
+const TowerPlaza := preload("res://views/story/tower_plaza.gd")
+
 @onready var _hud: FacilityHUD = $Interface/FacilityHUD
 @onready var _ambient_actors := get_node_or_null("Interface/AmbientActors") as Control
 
+var _story_control: Button
+var _plaza: Node2D
 
 func _ready() -> void:
 	_hud.set_inner_world(world == SceneRouter.World.INNER)
 	_hud.back_requested.connect(_return_to_map)
 	_hud.shift_requested.connect(_shift_world)
+	if facility_id in [&"tower", &"hub"]:
+		_story_control = Button.new()
+		_story_control.name = "LocalInteraction"
+		_story_control.theme = _hud.theme
+		_story_control.position = Vector2(238, 230)
+		_story_control.custom_minimum_size = Vector2(164, 26)
+		_story_control.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		$Interface.add_child(_story_control)
+		var inner := world == SceneRouter.World.INNER
+		Art.button_family(_story_control, "info/" + Art.world_folder(inner) + "/button_", 5, Vector4(10, 4, 10, 4))
+		Art.button_text(_story_control, Art.INNER_LIGHT if inner else Art.INK)
+		_story_control.pressed.connect(_open_story_interaction)
+		GameSession.state_changed.connect(_refresh_story_control)
+		_refresh_story_control()
+
+
+func _refresh_story_control() -> void:
+	var label := GameSession.facility_prompt(facility_id)
+	_story_control.text = label
+	_story_control.visible = not label.is_empty()
+	if facility_id == &"tower":
+		_refresh_plaza()
+
+
+func _refresh_plaza() -> void:
+	var stage := GameSession.story_stage()
+	var outdoors := GameSession.chapter_number() == 4 and stage in ["plaza", "couple"]
+	if outdoors and _plaza == null:
+		_plaza = TowerPlaza.new()
+		_plaza.name = "TowerPlaza"
+		add_child(_plaza)
+	if _plaza != null:
+		_plaza.visible = outdoors
+		if outdoors:
+			_plaza.call(&"set_view", world == SceneRouter.World.INNER, stage == "couple")
+	_show_ambient_actors(not outdoors)
+	var bell := get_node_or_null("Interface/TowerBell") as Control
+	if bell != null:
+		bell.visible = not outdoors and GameSession.chapter_number() != 4
+
+
+func _open_story_interaction() -> void:
+	GameSession.open_early_facility(facility_id)
+
+
+func play_compass_approach() -> void:
+	if facility_id != &"tower":
+		return
+	var cover := Control.new()
+	cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	UIManager.mount_modal(cover, func(_event: InputEvent) -> bool: return true)
+	await CompassApproach.play($Interface, world == SceneRouter.World.INNER)
+	UIManager.unmount_modal(cover)
+	cover.queue_free()
 
 
 func _show_ambient_actors(show_actors: bool) -> void:
@@ -29,5 +89,5 @@ func _shift_world() -> void:
 
 
 func _return_to_map() -> void:
-	if not UIManager.has_modal():
+	if not UIManager.has_modal() and GameSession.chapter_number() > 0:
 		SceneRouter.return_to_map(world)

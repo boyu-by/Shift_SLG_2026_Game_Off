@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/background.png" id="3_bg"]
 [ext_resource type="Texture2D" path="res://assets/art/map/port_preview.png" id="4_surface"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/inner_preview.png" id="5_inner"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/home/shift_title.png" id="6_title"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/home/shift_title_cn.png" id="6_title"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/divider.png" id="7_divider"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/menu_panel.png" id="8_panel"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/map_backplate.png" id="9_plate"]
@@ -46,19 +46,19 @@ offset_bottom = 180.0
 mouse_filter = 2
 
 [node name="MenuFrame" type="TextureRect" parent="Layout"]
-offset_left = 16.0
+offset_left = 11.0
 offset_top = 16.0
-offset_right = 236.0
+offset_right = 230.0
 offset_bottom = 344.0
 mouse_filter = 2
 texture = ExtResource("8_panel")
 expand_mode = 1
 
 [node name="Title" type="TextureRect" parent="Layout/MenuFrame"]
-offset_left = 11.0
-offset_top = 54.0
-offset_right = 209.0
-offset_bottom = 127.0
+offset_left = 27.0
+offset_top = 55.0
+offset_right = 201.0
+offset_bottom = 115.0
 mouse_filter = 2
 texture = ExtResource("6_title")
 expand_mode = 1
@@ -66,76 +66,84 @@ stretch_mode = 5
 
 [node name="Rule" type="TextureRect" parent="Layout/MenuFrame"]
 offset_left = 18.0
-offset_top = 144.0
-offset_right = 202.0
-offset_bottom = 155.0
+offset_top = 143.0
+offset_right = 201.0
+offset_bottom = 154.0
 mouse_filter = 2
 texture = ExtResource("7_divider")
 expand_mode = 1
 
 [node name="Buttons" type="VBoxContainer" parent="Layout/MenuFrame"]
-offset_left = 18.0
-offset_top = 162.0
-offset_right = 202.0
-offset_bottom = 301.0
-theme_override_constants/separation = 8
+offset_left = 17.0
+offset_top = 165.0
+offset_right = 203.0
+offset_bottom = 291.0
+theme_override_constants/separation = 9
 
 [node name="NewGame" type="Button" parent="Layout/MenuFrame/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 37)
 layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
 mouse_default_cursor_shape = 2
 text = "新游戏"
 
 [node name="ContinueGame" type="Button" parent="Layout/MenuFrame/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 37)
 layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
 mouse_default_cursor_shape = 2
 text = "继续游戏"
 
 [node name="Settings" type="Button" parent="Layout/MenuFrame/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 37)
 layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
 mouse_default_cursor_shape = 2
 text = "设置"
 
 [node name="LoadStatus" type="Label" parent="Layout/MenuFrame"]
+offset_left = 17.0
+offset_top = 294.0
+offset_right = 203.0
+offset_bottom = 318.0
 unique_name_in_owner = true
-offset_left = 18.0
-offset_top = 295.0
-offset_right = 202.0
-offset_bottom = 321.0
 theme_override_colors/font_color = Color(0.98, 0.755, 0.55, 1)
 theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
 [node name="WorldPreview" type="TextureRect" parent="Layout"]
+offset_left = 247.0
+offset_top = 52.0
+offset_right = 623.0
+offset_bottom = 308.0
 texture_filter = 1
-offset_left = 248.0
-offset_top = 50.0
-offset_right = 624.0
-offset_bottom = 306.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="MapBackplate" type="TextureRect" parent="Layout/WorldPreview"]
+offset_left = 10.0
+offset_top = 27.0
+offset_right = 365.0
+offset_bottom = 228.0
 mouse_filter = 2
 texture = ExtResource("9_plate")
 expand_mode = 1
 
 [node name="Surface" type="TextureRect" parent="Layout/WorldPreview"]
-offset_left = 13.0
-offset_top = 35.0
-offset_right = 185.0
-offset_bottom = 217.0
+offset_left = 11.0
+offset_top = 28.0
+offset_right = 186.0
+offset_bottom = 227.0
 mouse_filter = 2
 texture = ExtResource("4_surface")
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Inner" type="TextureRect" parent="Layout/WorldPreview"]
-offset_left = 191.0
-offset_top = 35.0
-offset_right = 363.0
-offset_bottom = 217.0
+offset_left = 190.0
+offset_top = 28.0
+offset_right = 364.0
+offset_bottom = 227.0
 mouse_filter = 2
 texture = ExtResource("5_inner")
 expand_mode = 1
@@ -149,9 +157,9 @@ texture = ExtResource("10_frame")
 expand_mode = 1
 
 [node name="Location" type="Label" parent="Layout/WorldPreview"]
-offset_left = 9.0
-offset_top = 3.0
-offset_right = 367.0
+offset_left = 13.0
+offset_top = 7.0
+offset_right = 363.0
 offset_bottom = 25.0
 theme_override_colors/font_color = Color(0.918, 0.783, 0.548, 1)
 theme_override_font_sizes/font_size = 13
@@ -160,10 +168,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SurfaceLabel" type="Label" parent="Layout/WorldPreview"]
-offset_left = 8.0
-offset_top = 232.0
-offset_right = 188.0
-offset_bottom = 253.0
+offset_left = 10.0
+offset_top = 229.0
+offset_right = 180.0
+offset_bottom = 245.0
 theme_override_colors/font_color = Color(0.938, 0.776, 0.527, 1)
 theme_override_font_sizes/font_size = 12
 text = "表世界"
@@ -171,10 +179,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="InnerLabel" type="Label" parent="Layout/WorldPreview"]
-offset_left = 188.0
-offset_top = 232.0
-offset_right = 368.0
-offset_bottom = 253.0
+offset_left = 196.0
+offset_top = 229.0
+offset_right = 366.0
+offset_bottom = 245.0
 theme_override_colors/font_color = Color(0.773, 0.743, 0.943, 1)
 theme_override_font_sizes/font_size = 12
 text = "里世界"
