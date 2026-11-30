@@ -10,6 +10,7 @@ const EarlyChapters := preload("res://app/story/early_chapters.gd")
 const DayWork := preload("res://app/story/day_work.gd")
 const LaterChapters := preload("res://app/story/later_chapters.gd")
 const Prologue := preload("res://app/story/prologue.gd")
+const SceneAtmosphere := preload("res://views/effects/scene_atmosphere.gd")
 const TRAINING_PANEL_PATH := "res://views/training/training_panel.tscn"
 const CONVERGENCE_VEIL_PATH := "res://views/story/convergence_veil.gd"
 const SAFE_FLIGHT := &"safe_flight"
@@ -55,9 +56,9 @@ var _training_room: Node
 
 func _ready() -> void:
 	_quest_system.load_quest(SAFE_FLIGHT)
-	get_tree().scene_changed.connect(_refresh_convergence_veil)
-	SceneRouter.world_changed.connect(func(_world: int) -> void: _refresh_convergence_veil())
-	state_changed.connect(_refresh_convergence_veil)
+	get_tree().scene_changed.connect(_refresh_scene_presentation)
+	SceneRouter.world_changed.connect(func(_world: int) -> void: _refresh_scene_presentation())
+	state_changed.connect(_refresh_scene_presentation)
 
 
 func regulator_repaired() -> bool:
@@ -264,19 +265,42 @@ func on_map_arrival() -> void:
 		LaterChapters.open_street(_state["story"])
 
 
-func _refresh_convergence_veil() -> void:
+func _refresh_scene_presentation() -> void:
 	var scene := get_tree().current_scene
 	if scene == null:
 		return
-	var veil := scene.get_node_or_null("ConvergenceVeil") as CanvasLayer
 	var world: int = SceneRouter.current_world
-	var site := &""
-	if convergence() == 90:
-		if SceneRouter.is_on_map():
-			site = &"map"
-		elif SceneRouter.is_in_facility(&"tower", world):
-			site = &"tower"
+	var inner := world == SceneRouter.World.INNER
+	var site := &"map" if SceneRouter.is_on_map() else &""
 	if site == &"":
+		for facility: StringName in SceneAtmosphere.PROFILES:
+			if SceneRouter.is_in_facility(facility, world):
+				site = facility
+				break
+	if site == &"":
+		return
+	var outdoor_tower := site == &"tower" and chapter_number() == 4 and story_stage() in ["plaza", "couple"]
+	var parent: Node = scene
+	var hud: Control
+	if site == &"map":
+		hud = scene.find_child("GameHUD", true, false) as Control
+		if hud == null:
+			return
+		parent = hud.get_parent()
+
+	var atmosphere := parent.get_node_or_null("SceneAtmosphere") as ColorRect
+	if atmosphere == null:
+		atmosphere = SceneAtmosphere.new()
+		atmosphere.name = "SceneAtmosphere"
+		atmosphere.z_index = 7 if site != &"map" else 0
+		parent.add_child(atmosphere)
+		if hud != null:
+			parent.move_child(atmosphere, hud.get_index())
+	var evening := chapter_number() == 3 and story_stage() in ["bell", "rest"]
+	atmosphere.call(&"update_view", site, inner, evening, not inner and airport_weather() == "windy", outdoor_tower)
+
+	var veil := parent.get_node_or_null("ConvergenceVeil") as Node2D
+	if convergence() != 90 or site not in [&"map", &"tower"]:
 		if veil != null:
 			veil.queue_free()
 		return
@@ -284,9 +308,11 @@ func _refresh_convergence_veil() -> void:
 		var script := load(CONVERGENCE_VEIL_PATH) as Script
 		veil = script.new()
 		veil.name = "ConvergenceVeil"
-		scene.add_child(veil)
-		veil.layer = 0
-	veil.call(&"set_location", site, world == SceneRouter.World.INNER)
+		veil.z_index = 6 if site == &"tower" else 0
+		parent.add_child(veil)
+		if hud != null:
+			parent.move_child(veil, hud.get_index())
+	veil.call(&"set_location", &"plaza" if outdoor_tower else site, inner)
 
 
 func story_checkpoint() -> void:

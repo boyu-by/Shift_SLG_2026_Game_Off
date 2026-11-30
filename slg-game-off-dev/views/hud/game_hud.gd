@@ -12,6 +12,8 @@ static var _feedback_queue: Array[Dictionary] = []
 
 var _show_weather := false
 var _inner_art := false
+var _dialogue_open := false
+var _back_visible_before_dialogue := false
 var _feedback_fade: Tween
 
 @onready var _day_label: Label = %Day
@@ -120,30 +122,46 @@ func close_work_record() -> void:
 	_quest_drawer.close_drawer()
 
 
+func set_dialogue_open(open: bool) -> void:
+	if _dialogue_open == open:
+		return
+	_dialogue_open = open
+	if open:
+		_back_visible_before_dialogue = $BackButton.visible
+		$BackButton.hide()
+	else:
+		$BackButton.visible = _back_visible_before_dialogue
+	_refresh_available_controls()
+
+
 func _toggle_tasks() -> void:
 	if not _can_navigate():
 		return
-	if _quest_drawer.visible:
+	if _quest_drawer.is_open():
 		_close_tasks()
 	else:
 		_open_tasks()
 
 
 func _close_tasks() -> void:
-	_quest_drawer.close_drawer()
+	_quest_drawer.close_drawer(true)
 	_quest_toggle.grab_focus()
 
 
 func _refresh_progress() -> void:
 	_day_label.text = "第 %d 天" % GameSession.day_number()
 	_gold_label.text = str(GameSession.gold_count())
-	$ShiftButton.visible = GameSession.is_shift_enabled()
-	$EndDay.visible = GameSession.day_end_task() != &""
+	_refresh_available_controls()
 	var entries := GameSession.task_entries().filter(
 		func(entry: Dictionary) -> bool: return entry.get("group") == "settled"
 	)
 	_quest_drawer.set_entries(entries)
 	_refresh_weather()
+
+
+func _refresh_available_controls() -> void:
+	$ShiftButton.visible = not _dialogue_open and GameSession.is_shift_enabled()
+	$EndDay.visible = not _dialogue_open and GameSession.day_end_task() != &""
 
 
 func _start_art_motion() -> void:
@@ -158,7 +176,9 @@ func _refresh_task_button() -> void:
 	var open := _quest_drawer.visible
 	var art := "new_hud/" + Art.world_folder(_inner_art) + "/"
 	_quest_toggle.tooltip_text = "关闭工作记录" if open else "查看工作记录"
-	Art.button(_quest_toggle, [art + ("task_open" if open else "task_closed")], 0, Vector4.ZERO)
+	var badge := art + ("task_open" if open else "task_closed")
+	Art.button(_quest_toggle, [badge], 0, Vector4.ZERO)
+	Art.apply_badge_feedback(_quest_toggle, badge, _inner_art)
 	_update_feedback_visibility()
 
 
@@ -194,7 +214,7 @@ func _skin_world(inner: bool) -> void:
 	Art.panel($Location, art + "location_panel", 0, Vector4(9, 7, 9, 7))
 	Art.panel($GoldPlate, art + "gold", 0, Vector4(38, 15, 6, 3))
 	for entry in [[$ShiftButton, "shift"], [$PauseButton, "settings"], [$EndDay, "end_day"]]:
-		Art.button(entry[0], [art + entry[1] + "_normal", art + entry[1] + "_pressed"], 0, Vector4.ZERO)
+		Art.badge(entry[0], art + entry[1], inner)
 	Art.button_family($BackButton, info + "button_")
 	Art.button_text($BackButton, Art.INNER_LIGHT if inner else Color("#302219"))
 	_quest_drawer.set_inner_art(inner)

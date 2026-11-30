@@ -4,6 +4,7 @@ const ConfirmationPanel := preload("res://views/ui/confirmation_panel.gd")
 const CONFIRMATION_PATH := "res://views/ui/confirmation_panel.tscn"
 const CLOCK_CUTAWAY := preload("res://views/facilities/mirror/clock_cutaway.gd")
 const BellSound := preload("res://views/story/bell_sound.gd")
+const CompassApproach := preload("res://views/story/compass_approach.gd")
 const SURFACE := SceneRouter.World.SURFACE
 const INNER := SceneRouter.World.INNER
 const MIRROR := &"mirror"
@@ -205,7 +206,6 @@ static func _finish_visit(story: Dictionary) -> void:
 static func _finish_bell(story: Dictionary) -> void:
 	var cutaway: Control = CLOCK_CUTAWAY.new()
 	UIManager.mount_modal(cutaway, func(_event: InputEvent) -> bool: return true)
-	BellSound.ring(cutaway)
 	await cutaway.play(false)
 	UIManager.unmount_modal(cutaway)
 	cutaway.queue_free()
@@ -308,9 +308,21 @@ static func _show(story: Dictionary, name: String, facility: StringName, done: C
 		"allow_shift": allow_shift,
 		"allow_cancel": facility not in [FUSION, STREET],
 		"line": local.get(cursor_key, 0),
-		"on_line": func(_world: int, index: int) -> void: local[cursor_key] = index,
+		"on_line": func(_world: int, index: int) -> void:
+			local[cursor_key] = index
+			_present_story_line(name, facility, index, world),
 		"on_shift": on_shift,
 	})
+
+
+static func _present_story_line(name: String, facility: StringName, index: int, world: int) -> void:
+	var scene := GameSession.get_tree().current_scene
+	if scene == null:
+		return
+	if facility == FUSION and scene.has_method(&"show_fusion_line"):
+		scene.call(&"show_fusion_line", index)
+	elif name == "v2_4_06":
+		CompassApproach.show_sacrifice_line(scene.get_node_or_null("Interface"), index, world == INNER)
 
 
 static func _world_key(world: int) -> String:

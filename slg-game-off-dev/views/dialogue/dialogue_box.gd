@@ -7,6 +7,7 @@ signal close_requested
 
 const ConfirmationPanel := preload("res://views/ui/confirmation_panel.gd")
 const Art := preload("res://views/ui/ui_art.gd")
+const Motion := preload("res://views/ui/panel_motion.gd")
 const PlayerReply := preload("res://views/dialogue/player_reply.gd")
 const CHARACTER_INTERVAL := 1.0 / 44.0
 const PHRASE_BREAKS := "，、；：,;:"
@@ -16,6 +17,10 @@ const MAX_NUMBERED_CHOICES := 9
 var _focus_before_overlay: Control
 var _typing: Tween
 var _portrait_motion: Tween
+var _action_motion: Tween
+var _portrait_ghost: TextureRect
+var _portrait_lift := 0.0
+var _actions_revealed := false
 var _reveal_times := PackedFloat32Array()
 var _has_choices := false
 var _has_next := false
@@ -49,6 +54,13 @@ var _recorded_line_variants: Array[String] = []
 
 func _ready() -> void:
 	get_tree().call_group(&"game_hud", &"close_work_record")
+	get_tree().call_group(&"game_hud", &"set_dialogue_open", true)
+	_portrait_ghost = _portrait.duplicate(0) as TextureRect
+	_portrait_ghost.name = "PreviousPortrait"
+	_portrait_ghost.modulate.a = 0.0
+	_portrait_ghost.hide()
+	_portrait_slot.add_child(_portrait_ghost)
+	_portrait_slot.move_child(_portrait_ghost, 0)
 	_player_reply.advance_requested.connect(request_advance)
 	_portrait_slot.resized.connect(_fit_portrait)
 	$SpeakerPlate.hide()
@@ -67,8 +79,21 @@ func _ready() -> void:
 	_shift_button.visible = _shift_available
 
 
+func _exit_tree() -> void:
+	get_tree().call_group(&"game_hud", &"set_dialogue_open", false)
+
+
 func set_speaker(display_name: String) -> void:
 	_speaker.text = display_name
+	_speaker.tooltip_text = display_name
+	var plate := $SpeakerPlate as PanelContainer
+	var frame := plate.get_theme_stylebox(&"panel")
+	var width := plate.size.x - frame.get_minimum_size().x
+	var font := _speaker.get_theme_font(&"font")
+	var scale := 13
+	while scale > 9 and font.get_string_size(display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, scale).x > width:
+		scale -= 1
+	_speaker.add_theme_font_size_override(&"font_size", scale)
 	$SpeakerPlate.visible = not display_name.is_empty()
 
 
@@ -82,38 +107,64 @@ func restore_previous_line(display_name: String, portrait: Texture2D, text: Stri
 func set_portrait(portrait: Texture2D) -> void:
 	if _portrait.texture == portrait:
 		return
-	_finish_portrait_fade()
-	_portrait.texture = portrait
-	if portrait == null:
-		return
-	_fit_portrait()
-	var is_small_sprite := portrait.get_width() <= 64 and portrait.get_height() <= 64
-	_portrait.texture_filter = (
-		Control.TEXTURE_FILTER_NEAREST if is_small_sprite else Control.TEXTURE_FILTER_LINEAR
-	)
-	_portrait.modulate.a = 0.0
-	_portrait_motion = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_portrait_motion.tween_property(_portrait, "modulate:a", 1.0, 0.16)
-
-
-func _finish_portrait_fade() -> void:
 	if _portrait_motion != null:
 		_portrait_motion.kill()
 		_portrait_motion = null
+	var previous := _portrait.texture
+	if previous != null and (not _portrait_ghost.visible or _portrait.modulate.a >= _portrait_ghost.modulate.a):
+		_portrait_ghost.texture = previous
+		_portrait_ghost.texture_filter = _portrait.texture_filter
+		_portrait_ghost.modulate.a = _portrait.modulate.a
+		_portrait_ghost.show()
+	var has_ghost := _portrait_ghost.visible
+	_portrait.texture = portrait
+	_portrait_lift = 0.0 if portrait == null or has_ghost else 8.0
+	_fit_portrait()
+	if portrait == null and not has_ghost:
+		return
+	_portrait_motion = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if portrait != null:
+		var is_small_sprite := portrait.get_width() <= 64 and portrait.get_height() <= 64
+		_portrait.texture_filter = Control.TEXTURE_FILTER_NEAREST if is_small_sprite else Control.TEXTURE_FILTER_LINEAR
+		_portrait.modulate.a = 0.0
+		_portrait_motion.tween_property(_portrait, "modulate:a", 1.0, 0.20)
+		if not has_ghost:
+			_portrait_motion.tween_method(_lift_portrait, 8.0, 0.0, 0.20)
+	if has_ghost:
+		_portrait_motion.tween_property(_portrait_ghost, "modulate:a", 0.0, 0.15)
+	_portrait_motion.finished.connect(_settle_portrait)
+
+
+func _settle_portrait() -> void:
+	_portrait_motion = null
 	_portrait.modulate.a = 1.0
+	_portrait_ghost.modulate.a = 0.0
+	_portrait_ghost.hide()
+	_portrait_ghost.texture = null
+	_lift_portrait(0.0)
 
 
 func _fit_portrait() -> void:
-	if _portrait.texture == null:
+	_fit_texture(_portrait, _portrait_lift)
+	_fit_texture(_portrait_ghost, 0.0)
+
+
+func _lift_portrait(amount: float) -> void:
+	_portrait_lift = roundf(amount)
+	_fit_texture(_portrait, _portrait_lift)
+
+
+func _fit_texture(view: TextureRect, lift: float) -> void:
+	if view.texture == null:
 		return
-	var source_size := _portrait.texture.get_size()
+	var source_size := view.texture.get_size()
 	var slot_size := _portrait_slot.size
 	var zoom := minf(slot_size.x / source_size.x, slot_size.y / source_size.y)
-	var drawn_size := source_size * zoom
-	_portrait.offset_left = -drawn_size.x * 0.5
-	_portrait.offset_right = drawn_size.x * 0.5
-	_portrait.offset_top = -drawn_size.y
-	_portrait.offset_bottom = 0.0
+	var drawn_size := (source_size * zoom).round()
+	view.offset_left = -floorf(drawn_size.x * 0.5)
+	view.offset_right = ceilf(drawn_size.x * 0.5)
+	view.offset_top = -drawn_size.y + lift
+	view.offset_bottom = lift
 
 
 func set_shift_available(available: bool) -> void:
@@ -146,6 +197,7 @@ func _skin_world(world: int) -> void:
 	_history_log.add_theme_color_override(&"default_color", text_colour)
 	Art.button_family(_history_close, info + "button_")
 	Art.button_text(_history_close, text_colour)
+	Art.button_focus(_history_close, _inner_art)
 	var shift_panel: PanelContainer = $ShiftPrompt/PromptPanel
 	Art.panel(shift_panel, info + "float_confirm", 8, Vector4(16, 12, 16, 13))
 	Art.button_family(_confirm_shift, info + "button_")
@@ -153,14 +205,16 @@ func _skin_world(world: int) -> void:
 	var shift_text := Art.INNER_LIGHT if _inner_art else Art.INK
 	for button: Button in [_confirm_shift, _cancel_shift]:
 		Art.button_text(button, shift_text)
+		Art.button_focus(button, _inner_art)
 	for label: Label in [$ShiftPrompt/PromptPanel/Content/Title, %ShiftMessage]:
 		label.add_theme_color_override(&"font_color", shift_text)
 	var art := "new_hud/" + folder + "/"
 	Art.panel($Panel, art + "dialogue_panel", 0, Vector4.ZERO)
 	Art.panel($SpeakerPlate, art + "dialogue_name", 0, Vector4(6, 8, 7, 3))
-	Art.button(_shift_button, [art + "shift_normal", art + "shift_pressed"], 0, Vector4.ZERO)
-	Art.button(_history_button, [art + "dialogue_history_normal", art + "dialogue_history_pressed"], 0, Vector4.ZERO)
-	Art.button(_close_button, [art + "dialogue_close_normal", art + "dialogue_close_pressed"], 0, Vector4.ZERO)
+	Art.badge(_shift_button, art + "shift", _inner_art)
+	Art.badge(_history_button, art + "dialogue_history", _inner_art)
+	Art.badge(_close_button, art + "dialogue_close", _inner_art)
+	$Shade.color = Color(0.09, 0.075, 0.16, 0.23) if _inner_art else Color(0.1, 0.066, 0.039, 0.19)
 	_line.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#20150f"))
 	_speaker.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#fff0cf"))
 	_player_reply.skin_world(_inner_art)
@@ -183,7 +237,12 @@ func show_line(
 	if _typing != null:
 		_typing.kill()
 		_typing = null
+	if _action_motion != null:
+		_action_motion.kill()
+		_action_motion = null
+	_actions_revealed = false
 	_has_choices = not choices.is_empty()
+	_action_scroll.modulate = Color.WHITE if _has_choices else Color(1.0, 1.0, 1.0, 0.54)
 	_has_next = has_next
 	if not refresh_current:
 		_recorded_line_variants.clear()
@@ -205,8 +264,10 @@ func show_line(
 	_action_scroll.visible = player_line or not _has_choices
 	_set_controls_disabled(_overlay_open())
 	if player_line:
-		_finish_portrait_fade()
 		_player_reply.present(text, not _has_choices)
+		if text not in _recorded_line_variants:
+			_append_history("我", text)
+			_recorded_line_variants.append(text)
 		_show_actions()
 		_focus_first_action()
 		return
@@ -309,6 +370,16 @@ func _show_actions() -> void:
 		var advance_button: Button = _actions.get_child(0)
 		advance_button.tooltip_text = "继续" if _has_next else "结束对话"
 	_action_scroll.show()
+	if not _actions_revealed:
+		_actions_revealed = true
+		_action_motion = create_tween().set_trans(Tween.TRANS_SINE)
+		if _has_choices:
+			_action_scroll.modulate.a = 0.55
+			_action_motion.tween_property(_action_scroll, "modulate:a", 1.0, 0.12)
+		else:
+			_action_motion.tween_property(_action_scroll, "modulate", Color(1.18, 1.18, 1.18, 1.0), 0.13)
+			_action_motion.tween_property(_action_scroll, "modulate", Color.WHITE, 0.23)
+		_action_motion.finished.connect(func() -> void: _action_motion = null)
 	var focus := get_viewport().gui_get_focus_owner()
 	if not _overlay_open() and (focus == null or not is_ancestor_of(focus)):
 		_focus_first_action()
@@ -325,6 +396,7 @@ func show_shift_prompt() -> void:
 
 	_begin_overlay()
 	_shift_prompt.show()
+	Motion.reveal($ShiftPrompt/PromptPanel)
 	_cancel_shift.grab_focus()
 
 
@@ -345,6 +417,7 @@ func _show_history() -> void:
 	_begin_overlay()
 	%EmptyHistory.visible = _history_log.get_total_character_count() == 0
 	_history_panel.show()
+	Motion.reveal($HistoryPanel/HistoryBook)
 	_history_log.scroll_to_line.call_deferred(maxi(0, _history_log.get_line_count() - 1))
 	_history_close.grab_focus()
 
@@ -435,10 +508,11 @@ func _skin_action(button: Button, refusal: bool) -> void:
 	if not _has_choices:
 		var art := "new_hud/" + folder + "/dialogue_next_"
 		Art.button(button, [art + "normal", art + "hover", art + "pressed"], 0, Vector4.ZERO)
-		button.add_theme_stylebox_override(&"focus", StyleBoxEmpty.new())
+		Art.button_focus(button, _inner_art)
 		return
 	Art.button_family(button, "info/" + folder + "/button_", 4, Vector4(10, 4, 10, 4))
 	Art.button_text(button, Art.INNER_LIGHT if _inner_art else Color("#302219"))
+	Art.button_focus(button, _inner_art)
 	if refusal:
 		var refusal_colour := Color("#ffb7b7") if _inner_art else Color("#9f3029")
 		for slot in [&"font_color", &"font_focus_color", &"font_hover_color",

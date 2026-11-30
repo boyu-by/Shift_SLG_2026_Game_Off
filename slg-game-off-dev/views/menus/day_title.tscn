@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://views/menus/day_title.gd" id="2_title"]
 
 [node name="DayTitle" type="ColorRect"]
 layout_mode = 3
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.094, 0.071, 0.058, 0.94)
 theme = ExtResource("1_theme")
+script = ExtResource("2_title")
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -17,12 +19,22 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Plate" type="PanelContainer" parent="Center"]
+[node name="Stack" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Dial" type="Control" parent="Center/Stack"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Plate" type="PanelContainer" parent="Center/Stack"]
 custom_minimum_size = Vector2(268, 78)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="DayHeading" type="Label" parent="Center/Plate"]
+[node name="DayHeading" type="Label" parent="Center/Stack/Plate"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 24

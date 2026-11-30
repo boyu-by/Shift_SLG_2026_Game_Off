@@ -4,14 +4,27 @@
 [ext_resource type="Texture2D" path="res://assets/art/map/airship.png" id="2_ship"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/resident_sheet.png" id="3_resident"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/librarian_sheet.png" id="4_librarian"]
+[ext_resource type="Texture2D" path="res://assets/art/story/protagonist_walk.png" id="5_protagonist"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/mechanical_sheet.png" id="6_mechanical"]
 
 [node name="Fusion" type="Node2D"]
 texture_filter = 1
 script = ExtResource("1_script")
 
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+
 [node name="Backdrop" type="Sprite2D" parent="."]
 scale = Vector2(2, 2)
 centered = false
+
+[node name="DistantAirship" type="Sprite2D" parent="."]
+scale = Vector2(0.041, 0.041)
+modulate = Color(0.59, 0.68, 0.86, 0.62)
+flip_h = true
+texture = ExtResource("2_ship")
+region_enabled = true
+region_rect = Rect2(31, 96, 778, 567)
 
 [node name="Airship" type="Sprite2D" parent="."]
 modulate = Color(0.92, 0.90, 0.98, 1)
@@ -19,11 +32,37 @@ texture = ExtResource("2_ship")
 region_enabled = true
 region_rect = Rect2(31, 96, 778, 567)
 
+[node name="Accents" type="Node2D" parent="."]
+
+[node name="BalconyCast" type="Node2D" parent="."]
+visible = false
+
+[node name="Protagonist" type="Sprite2D" parent="BalconyCast"]
+position = Vector2(62, 311)
+offset = Vector2(0, -11)
+scale = Vector2(1.52, 1.52)
+modulate = Color(0.78, 0.74, 0.85, 1)
+texture = ExtResource("5_protagonist")
+hframes = 3
+vframes = 2
+frame = 4
+
+[node name="Maiden" type="Sprite2D" parent="BalconyCast"]
+position = Vector2(94, 316)
+offset = Vector2(0, -20)
+scale = Vector2(0.81, 0.81)
+modulate = Color(0.78, 0.74, 0.85, 1)
+texture = ExtResource("6_mechanical")
+hframes = 3
+vframes = 4
+frame = 7
+
 [node name="Couple" type="Node2D" parent="."]
 visible = false
 
 [node name="Wife" type="Sprite2D" parent="Couple"]
 position = Vector2(268, 203)
+scale = Vector2(1.4, 1.4)
 texture = ExtResource("3_resident")
 offset = Vector2(0, -21)
 hframes = 3
@@ -46,3 +85,8 @@ offset = Vector2(0, -21)
 hframes = 3
 vframes = 4
 frame = 4
+
+[node name="Atmosphere" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2

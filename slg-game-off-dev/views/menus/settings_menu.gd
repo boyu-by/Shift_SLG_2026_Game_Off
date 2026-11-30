@@ -3,6 +3,7 @@ extends Control
 signal closed
 
 const Art := preload("res://views/ui/ui_art.gd")
+const Motion := preload("res://views/ui/panel_motion.gd")
 const GameSettings := preload("res://app/game_settings.gd")
 
 var _settings: GameSettings
@@ -30,12 +31,14 @@ func setup(settings: GameSettings, inner := false) -> void:
 	_resolution.item_selected.connect(_apply_resolution)
 	get_window().size_changed.connect(_refresh_display)
 	_back.pressed.connect(closed.emit)
+	Motion.reveal($Center/Panel)
 	_volume.grab_focus()
 
 
 func _skin_settings(inner: bool) -> void:
 	var contents := $Center/Panel/Contents
 	var text_colour := Art.INNER_LIGHT if inner else Art.INK
+	$Background.color = Color(0.073, 0.056, 0.14, 0.87) if inner else Color(0.112, 0.084, 0.071, 0.84)
 	Art.panel($Center/Panel, _art_folder + "settings_panel", 0, Vector4.ZERO)
 	var title_image: TextureRect = contents.get_node("Title")
 	var volume_image: TextureRect = contents.get_node("VolumeLabel")
@@ -61,6 +64,8 @@ func _skin_settings(inner: bool) -> void:
 	Art.button_family(_back, _art_folder + "return_")
 	Art.caption(_back, _art_folder + "label_return", Vector2(32, 15))
 	Art.button(_fullscreen, [_art_folder + "fullscreen_row"], 0, Vector4(17, 3, 15, 3))
+	for control: Button in [_resolution, _back, _fullscreen]:
+		Art.button_focus(control, inner)
 	var caption := TextureRect.new()
 	caption.texture = Art.texture(_art_folder + "label_fullscreen")
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE

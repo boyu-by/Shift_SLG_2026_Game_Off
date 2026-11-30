@@ -2,6 +2,7 @@ extends Control
 
 const Art := preload("res://views/ui/ui_art.gd")
 const ConfirmationPanel := preload("res://views/ui/confirmation_panel.gd")
+const PREVIEW_LIGHT := preload("res://views/menus/world_preview.gdshader")
 
 @onready var _new_game: Button = %NewGame
 @onready var _continue_game: Button = %ContinueGame
@@ -9,6 +10,8 @@ const ConfirmationPanel := preload("res://views/ui/confirmation_panel.gd")
 
 
 func _ready() -> void:
+	_light_preview($Layout/WorldPreview/Surface, false)
+	_light_preview($Layout/WorldPreview/Inner, true)
 	for button: Button in [_new_game, _continue_game, %Settings]:
 		Art.button_family(button, "home/button_", 0, Vector4.ZERO)
 		Art.button_text(button, Color("#fff1c7"), Color("#c6b7a5"))
@@ -20,6 +23,13 @@ func _ready() -> void:
 	_continue_game.disabled = not GameSession.has_save()
 	var initial_button := _new_game if _continue_game.disabled else _continue_game
 	initial_button.grab_focus()
+
+
+func _light_preview(preview: TextureRect, inner: bool) -> void:
+	var material := ShaderMaterial.new()
+	material.shader = PREVIEW_LIGHT
+	material.set_shader_parameter(&"is_inner", inner)
+	preview.material = material
 
 
 func _request_new_game() -> void:

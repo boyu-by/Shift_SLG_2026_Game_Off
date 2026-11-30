@@ -16,6 +16,7 @@ var _hit_mask := BitMap.new()
 var _hovered := false
 var _clickable := true
 var _pressed := false
+var _highlight_motion: Tween
 
 
 func _ready() -> void:
@@ -50,6 +51,7 @@ func set_clickable(clickable: bool) -> void:
 	if not clickable:
 		_set_pressed(false)
 		release_focus()
+	_update_highlight()
 
 
 func _has_point(point: Vector2) -> bool:
@@ -88,7 +90,9 @@ func _notification(what: int) -> void:
 func _set_pressed(pressed: bool) -> void:
 	_pressed = pressed
 	if is_node_ready():
-		outline.modulate = Color(1.0, 0.83, 0.57) if pressed else Color.WHITE
+		var warm_press := Color("#ffd59c") if SceneRouter.current_world == SceneRouter.World.SURFACE else Color("#e1cbff")
+		var tint := warm_press if pressed else Color.WHITE
+		outline.modulate = Color(tint, outline.modulate.a)
 
 
 func _make_outline(mask: BitMap) -> ImageTexture:
@@ -126,9 +130,34 @@ func _set_hovered(hovered: bool) -> void:
 
 
 func _update_highlight() -> void:
-	var highlighted := is_visible_in_tree() and (_hovered or has_focus())
-	outline.visible = highlighted
-	name_tag.visible = highlighted
+	var shown := is_visible_in_tree()
+	var highlighted := _clickable and shown and (_hovered or has_focus())
+	if _highlight_motion != null:
+		_highlight_motion.kill()
+	if not shown:
+		outline.hide()
+		name_tag.hide()
+		return
+	if highlighted and not outline.visible:
+		outline.modulate.a = 0.0
+		name_tag.modulate.a = 0.0
+		outline.show()
+		name_tag.show()
+	elif not highlighted and not outline.visible:
+		return
+
+	var opacity := 1.0 if highlighted else 0.0
+	var duration := 0.10 if highlighted else 0.13
+	_highlight_motion = create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_highlight_motion.tween_property(outline, "modulate:a", opacity, duration)
+	_highlight_motion.tween_property(name_tag, "modulate:a", opacity, duration)
+	if not highlighted:
+		_highlight_motion.finished.connect(_hide_highlight)
+
+
+func _hide_highlight() -> void:
+	outline.hide()
+	name_tag.hide()
 
 
 func _on_visibility_changed() -> void:

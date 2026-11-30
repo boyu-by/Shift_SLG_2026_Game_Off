@@ -12,7 +12,7 @@ const PARTIALS := [
 static var _stream: AudioStreamWAV
 
 
-static func ring(scene: Node) -> void:
+static func ring(scene: Node, volume_db := -9.0) -> void:
 	if scene == null or not scene.is_inside_tree():
 		return
 	if _stream == null:
@@ -32,7 +32,7 @@ static func ring(scene: Node) -> void:
 		_stream.data = samples
 	var player := AudioStreamPlayer.new()
 	player.stream = _stream
-	player.volume_db = -9.0
+	player.volume_db = volume_db
 	scene.add_child(player)
 	player.finished.connect(player.queue_free)
 	player.play()

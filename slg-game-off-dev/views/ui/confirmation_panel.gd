@@ -4,6 +4,7 @@ signal confirmed
 signal cancelled
 
 const Art := preload("res://views/ui/ui_art.gd")
+const Motion := preload("res://views/ui/panel_motion.gd")
 
 @onready var _panel: PanelContainer = $Center/Panel
 @onready var _heading: Label = %Heading
@@ -38,9 +39,11 @@ func present(inner: bool, heading: String, message: String, confirm_text: String
 	Art.panel(_panel, hud + "popup_panel", 13, Vector4(24, 15, 21, 16))
 	Art.button(_confirm, [art + "light-normal", art + "light-pressed", art + "light-pressed"], 4, Vector4(9, 3, 9, 3))
 	Art.button(_cancel, [art + "dark-normal", art + "dark-pressed", art + "dark-pressed"], 4, Vector4(9, 3, 9, 3))
-	Art.button(_close, [hud + "close_normal", hud + "close_pressed"], 0, Vector4.ZERO)
+	Art.badge(_close, hud + "close", inner)
 	Art.button_text(_confirm, Art.INK)
 	Art.button_text(_cancel, Art.INNER_LIGHT if inner else Art.TEXT_LIGHT)
+	Art.button_focus(_confirm, inner)
+	Art.button_focus(_cancel, inner)
 	_heading.add_theme_color_override(&"font_color", text_colour)
 	_message.add_theme_color_override(&"font_color", text_colour)
 	_heading.text = heading
@@ -48,4 +51,5 @@ func present(inner: bool, heading: String, message: String, confirm_text: String
 	_confirm.text = confirm_text
 	_cancel.text = cancel_text
 	show()
+	Motion.reveal(_panel)
 	_cancel.grab_focus()

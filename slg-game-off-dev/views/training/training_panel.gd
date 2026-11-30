@@ -21,12 +21,24 @@ const ICONS := {
 const TRAY_EMBLEMS := {
 	"base": "base", "sample": "surface", "catalyst": "modifier",
 }
+const REPAIR_CHOICE_ART := {
+	"传动齿轮": "repair/part_gear",
+	"密封垫圈": "repair/part_washer",
+	"轴承": "repair/part_washer",
+	"支架转轴": "training/repair-pin",
+	"固定卡扣": "training/repair-pin",
+	"固定螺栓": "training/repair-pin",
+	"扳手": "repair/tool_wrench",
+	"螺丝刀": "repair/tool_screwdriver",
+	"锤子": "repair/tool_hammer",
+}
 const GUIDE := {
 	&"repair": "根据新的症状调整零件与工具，然后再次检修。",
 	&"meal": "听听船员怎么说，根据他的反馈调整餐食。",
 	&"ritual": "按空格或点击「引导符文」。错过时机可重试，已点亮的符文会保留。",
 	&"alchemy": "更换材料时，观察光点向哪里移动。表之质也可以不添加。",
 }
+const COMPLETION_BEATS := {&"repair": 0.48, &"meal": 0.55, &"ritual": 0.56, &"alchemy": 0.70}
 
 @export var ritual_ready_style: StyleBox
 
@@ -56,6 +68,8 @@ var _before_attempt: Callable
 var _ritual_board_visible := false
 var _fault_buttons: Array[Button] = []
 var _fault_caption := ""
+var _stamp_tween: Tween
+var _completion_beat: Tween
 
 
 func _ready() -> void:
@@ -67,6 +81,10 @@ func _ready() -> void:
 
 
 func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> void:
+	if _stamp_tween != null:
+		_stamp_tween.kill()
+	if _completion_beat != null:
+		_completion_beat.kill()
 	_exercise = exercise
 	_lesson = Rules.LESSONS.get(exercise, {}).duplicate(true)
 	_lesson.merge(config, true)
@@ -85,6 +103,7 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 	_primary.disabled = _lesson.is_empty()
 	_primary.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS if exercise == &"ritual" else BaseButton.ACTION_MODE_BUTTON_RELEASE
 	_exit_button.disabled = false
+	_inspect.disabled = false
 	for parent: Control in [_choices, %IngredientTrays]:
 		for child in parent.get_children():
 			parent.remove_child(child)
@@ -93,6 +112,10 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 		_set_feedback("现在还不能这样做。", true)
 		return
 
+	_instrument.reset_visuals()
+	_instrument.exercise = exercise
+	_instrument.repair_device = _repair_device()
+	_instrument.inspected = false
 	_skin_training()
 	_title.text = _lesson["title"]
 	_case_title.text = _lesson["case"]
@@ -113,8 +136,6 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 	_case_text.text = _lesson["brief"]
 	_fault_caption = ""
 	_setup_fault_cards()
-	_instrument.exercise = exercise
-	_instrument.inspected = false
 	if exercise == &"repair" and draft.get("inspected") == true:
 		_draft["inspected"] = true
 		_show_observation()
@@ -170,19 +191,36 @@ func _skin_training() -> void:
 	_choices.show()
 	match _exercise:
 		&"repair":
-			var fault := "fault_blade_dent" if str(_lesson.get("title", "")).contains("通风") else "fault_pipe_leak"
+			var fault: String = {
+				&"fan": "fault_blade_dent",
+				&"valve": "fault_pipe_leak",
+				&"mirror": "part_washer",
+			}.get(_instrument.repair_device, "part_gear")
 			_skin_fault_button(_inspect, fault)
 			Art.button(_primary, ["training/repair-action-normal", "training/repair-action-hover", "training/repair-action-pressed"], 0, Vector4.ZERO)
 			Art.button_text(_primary, Art.TEXT_LIGHT)
 		&"meal":
 			var art := "training/meal-serve-"
-			Art.button(_primary, [art + "idle", art + "idle", art + "pressed", art + "disabled"], 0, Vector4(27, 0, 0, 12))
+			Art.button(_primary, [art + "idle", art + "hover", art + "pressed", art + "disabled"], 0, Vector4(27, 0, 0, 12))
 			Art.button_text(_primary, Layout.DAY_INK)
 		&"alchemy":
 			_skin_alchemy_button(_primary, "brew", "normal", 27)
 		&"ritual":
 			Art.button_family(_primary, "info/inner/button_")
 			Art.button_text(_primary, Art.INNER_LIGHT)
+
+
+func _repair_device() -> StringName:
+	var title: String = _lesson.get("title", "")
+	if title.begins_with("便携镜框"):
+		return &"mirror"
+	if title == "蒸汽设备故障检修":
+		return &"valve"
+	if title == "货运升降台检修":
+		return &"cargo"
+	if title.begins_with("传动") or title == "飞艇航行稳定性维护":
+		return &"drive"
+	return &"fan"
 
 
 func _setup_fault_cards() -> void:
@@ -216,7 +254,7 @@ func _setup_fault_cards() -> void:
 			button.tooltip_text = button.text
 			button.disabled = card["solved"]
 			_inspect.get_parent().add_child(button)
-			_skin_fault_button(button, "fault_pipe_leak" if index == 1 else "fault_blade_dent")
+			_skin_fault_button(button, "part_washer" if index == 1 else "part_gear")
 			button.pressed.connect(card["activate"])
 			_fault_buttons.append(button)
 
@@ -239,6 +277,7 @@ func _add_alchemy_preview() -> void:
 	_preview_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_skin_alchemy_button(_preview_button, "preview", "ready", 25)
 	_preview_button.pressed.connect(func() -> void:
+		_instrument.clear_reaction()
 		_instrument.pulse_spectrum()
 		_set_feedback("光谱已更新。")
 	)
@@ -319,6 +358,8 @@ func _build_choice_row(row: Dictionary, selected: int) -> void:
 		button.pressed.connect(_select.bind(field, index))
 		row_control.add_child(button)
 		var icon := "" if index >= icons.size() else String(icons[index])
+		if _exercise == &"repair":
+			icon = REPAIR_CHOICE_ART.get(button.tooltip_text, icon)
 		var slot := index
 		if _exercise == &"meal" and count == 4:
 			var order := ["meal/stew", "meal/noodle_soup", "meal/cold_salad", "meal/grilled"] if field == "dish" else [
@@ -376,6 +417,7 @@ func _add_texture(parent: Control, key: String, bounds: Rect2) -> void:
 	if key.is_empty():
 		return
 	var image := TextureRect.new()
+	image.name = "Artwork"
 	image.texture = Art.texture(key)
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -401,7 +443,7 @@ func _add_caption(parent: Control, text: String, bounds: Rect2, color: Color, fo
 
 
 func _select(field: String, index: int) -> void:
-	if _draft.get(field) == index:
+	if _done or _draft.get(field) == index:
 		return
 	_draft[field] = index
 	if field == "spell":
@@ -409,14 +451,36 @@ func _select(field: String, index: int) -> void:
 		_ritual_running = false
 		set_process(false)
 		_primary.text = _lesson["action"]
-	_instrument.clear_result()
+	_instrument.clear_reaction()
+	if _exercise == &"alchemy":
+		%ResultIcon.hide()
 	_publish_draft()
 	_refresh_instrument()
+	_pulse_choice(field, index)
 	if not _ritual_running:
 		_set_feedback("")
 
 
+func _pulse_choice(field: String, index: int) -> void:
+	var choice := _choices.find_child("Choice_%s_%d" % [field, index], true, false)
+	if choice == null:
+		return
+	var artwork := choice.get_node_or_null("Artwork") as TextureRect
+	if artwork == null:
+		return
+	if artwork.has_meta(&"selection_tween"):
+		var previous := artwork.get_meta(&"selection_tween") as Tween
+		previous.kill()
+	artwork.pivot_offset = artwork.size * 0.5
+	artwork.scale = Vector2.ONE * 0.92
+	var motion := artwork.create_tween()
+	artwork.set_meta(&"selection_tween", motion)
+	motion.tween_property(artwork, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
 func _inspect_fan() -> void:
+	if _done:
+		return
 	var already_inspected: bool = _draft.get("inspected", false)
 	_draft["inspected"] = true
 	_show_observation()
@@ -424,7 +488,7 @@ func _inspect_fan() -> void:
 	_refresh_instrument()
 	_set_feedback("")
 	if not already_inspected:
-		_instrument.pulse_fan(false)
+		_instrument.pulse_repair(false)
 
 
 func _show_observation() -> void:
@@ -455,10 +519,11 @@ func _perform() -> void:
 	else:
 		_set_feedback(problem, true)
 		if _exercise == &"repair":
-			_instrument.pulse_fan(true)
+			_instrument.pulse_repair(true)
 		elif _exercise == &"alchemy":
 			var reaction := "result_surge_green" if Rules.spectrum(_draft, _lesson).x > Rules.SPECTRUM_MAX.x else "result_standard_yellow"
-			_instrument.show_result(reaction)
+			_instrument.show_alchemy_reaction(false)
+			_show_stamp("alchemy/" + reaction)
 
 
 func _missing_requirement() -> String:
@@ -495,6 +560,7 @@ func _strike_rune() -> void:
 			_draft["ritual_hits"] = 0
 			_publish_draft()
 			_primary.text = _lesson["action"]
+			_refresh_instrument()
 			_set_feedback(problem, true)
 			_refresh_instrument()
 			return
@@ -537,9 +603,10 @@ func _refresh_instrument(animated := true) -> void:
 			%ConsultDrawing.texture = Art.texture("alchemy/consultation/" + sample)
 			_instrument.show_spectrum(Rules.spectrum(_draft, _lesson), ready, animated)
 		&"meal":
-			_instrument.show_meal(_draft.get("dish", -1), _draft.get("seasoning", -1))
+			_instrument.show_meal(_draft.get("dish", -1), _draft.get("seasoning", -1), animated)
 			var order_check: TextureRect = %ResultIcon
 			order_check.texture = Art.texture("training/meal-done")
+			order_check.modulate.a = 0.46
 			order_check.visible = _draft.has("dish") and _draft.has("seasoning")
 		&"ritual":
 			var show_board := _ritual_running or _ritual_failed or _ritual_hits() > 0
@@ -611,16 +678,48 @@ func _complete() -> void:
 	_done = true
 	_primary.disabled = true
 	_exit_button.disabled = true
+	_inspect.disabled = true
+	if _preview_button != null:
+		_preview_button.disabled = true
+	for button in _fault_buttons:
+		button.disabled = true
+	for row in _choices.get_children():
+		for tile in row.get_children():
+			if tile is Button:
+				_lock_choice(tile)
 	_set_feedback("操作成功。", false, true)
+	var duration: float = COMPLETION_BEATS[_exercise]
+	_instrument.play_completion(duration)
 	if _exercise in [&"meal", &"repair"]:
-		var icon: TextureRect = %ResultIcon
-		icon.texture = Art.texture("training/" + String(_exercise) + "-done")
-		icon.show()
+		_show_stamp("training/" + String(_exercise) + "-done")
 	if _exercise == &"alchemy":
 		_primary.icon = Art.texture("alchemy/brew_disabled")
-		_instrument.show_result("result_iridescent_gold")
-		await get_tree().create_timer(0.7, false).timeout
+		_instrument.show_alchemy_reaction(true)
+		_show_stamp("alchemy/result_iridescent_gold")
+	_completion_beat = create_tween()
+	_completion_beat.tween_interval(duration)
+	await _completion_beat.finished
 	solved.emit()
+
+
+func _lock_choice(button: Button) -> void:
+	var state := &"pressed" if button.button_pressed else &"normal"
+	button.add_theme_stylebox_override(&"disabled", button.get_theme_stylebox(state))
+	button.disabled = true
+
+
+func _show_stamp(key: String) -> void:
+	if _stamp_tween != null:
+		_stamp_tween.kill()
+	var stamp: TextureRect = %ResultIcon
+	stamp.texture = Art.texture(key)
+	stamp.pivot_offset = stamp.size * 0.5
+	stamp.modulate.a = 0.35
+	stamp.scale = Vector2.ONE * 0.70
+	stamp.show()
+	_stamp_tween = create_tween().set_parallel(true)
+	_stamp_tween.tween_property(stamp, "scale", Vector2.ONE, 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_stamp_tween.tween_property(stamp, "modulate:a", 1.0, 0.16)
 
 
 func _valid_index(value: Variant, count: int) -> int:

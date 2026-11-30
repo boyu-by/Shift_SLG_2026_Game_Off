@@ -90,10 +90,7 @@ func _day_end_input(event: InputEvent) -> bool:
 func show_day_titles(titles: Array[String]) -> void:
 	_day_title = (load(DAY_TITLE_PATH) as PackedScene).instantiate() as Control
 	UIManager.mount_modal(_day_title, func(_event: InputEvent) -> bool: return true)
-	var heading: Label = _day_title.get_node("%DayHeading")
-	for title in titles:
-		heading.text = title
-		await get_tree().create_timer(0.95).timeout
+	await _day_title.call(&"play", titles, SceneRouter.current_world == SceneRouter.World.INNER)
 	UIManager.unmount_modal(_day_title)
 	_day_title.queue_free()
 	_day_title = null

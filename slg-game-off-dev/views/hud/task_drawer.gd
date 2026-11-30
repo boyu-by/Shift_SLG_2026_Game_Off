@@ -9,7 +9,8 @@ const SLIDE_DISTANCE := 8.0
 
 static var _saved_scroll := 0
 
-var _opening: Tween
+var _motion: Tween
+var _closing := false
 var _rest_left: float
 var _rest_right: float
 var _entries: Array[Dictionary] = []
@@ -23,6 +24,8 @@ var _inner_art := false
 func _ready() -> void:
 	%CloseTasks.pressed.connect(close_requested.emit)
 	draw.connect(_draw_vines)
+	_rest_left = offset_left
+	_rest_right = offset_right
 
 
 func _draw_vines() -> void:
@@ -41,7 +44,7 @@ func set_inner_art(inner: bool) -> void:
 	_empty.add_theme_color_override(&"font_color", text_colour)
 	var art := "new_hud/" + Art.world_folder(inner) + "/"
 	Art.panel(self, art + "task_panel", 0, Vector4(13, 21, 14, 16))
-	Art.button(close_button, [art + "close_normal", art + "close_pressed"], 0, Vector4.ZERO)
+	Art.badge(close_button, art + "close", inner)
 	if switched:
 		var entries := _entries
 		_entries = []
@@ -49,26 +52,50 @@ func set_inner_art(inner: bool) -> void:
 
 
 func open_drawer() -> void:
-	if visible:
+	if is_open():
 		return
-	_rest_left = offset_left
-	_rest_right = offset_right
-	_set_slide(SLIDE_DISTANCE)
-	modulate.a = 0.0
+	_stop_motion()
+	if not visible:
+		_rest_left = offset_left
+		_rest_right = offset_right
+		_set_slide(SLIDE_DISTANCE)
+		modulate.a = 0.0
+	_closing = false
 	show()
-	_opening = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_opening.tween_method(_set_slide, SLIDE_DISTANCE, 0.0, 0.16)
-	_opening.tween_property(self, "modulate:a", 1.0, 0.13)
+	_motion = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_motion.tween_method(_set_slide, offset_left - _rest_left, 0.0, 0.16)
+	_motion.tween_property(self, "modulate:a", 1.0, 0.13)
 	_restore_scroll.call_deferred(_saved_scroll)
 
 
-func close_drawer() -> void:
-	if visible:
-		_saved_scroll = _scroll.scroll_vertical
-	if _opening != null:
-		_opening.kill()
-		_opening = null
-		_set_slide(0.0)
+func is_open() -> bool:
+	return visible and not _closing
+
+
+func close_drawer(animated := false) -> void:
+	if not visible or (animated and _closing):
+		return
+	_saved_scroll = _scroll.scroll_vertical
+	_stop_motion()
+	if not animated:
+		_hide_drawer()
+		return
+	_closing = true
+	_motion = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_motion.tween_method(_set_slide, offset_left - _rest_left, SLIDE_DISTANCE, 0.13)
+	_motion.tween_property(self, "modulate:a", 0.0, 0.12)
+	_motion.finished.connect(_hide_drawer)
+
+
+func _stop_motion() -> void:
+	if _motion != null:
+		_motion.kill()
+		_motion = null
+
+
+func _hide_drawer() -> void:
+	_closing = false
+	_set_slide(0.0)
 	hide()
 
 

@@ -2,12 +2,17 @@
 
 [ext_resource type="Script" uid="uid://dhvnguaqlike5" path="res://views/transitions/world_transition.gd" id="1_transition"]
 [ext_resource type="Shader" uid="uid://crfyoc0o7ourj" path="res://views/transitions/world_transition.gdshader" id="2_shader"]
+[ext_resource type="Shader" path="res://views/transitions/travel_fade.gdshader" id="3_travel"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_curtain"]
 resource_local_to_scene = true
 shader = ExtResource("2_shader")
 shader_parameter/progress = 0.0
-shader_parameter/curtain_color = Color(0.027, 0.035, 0.059, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_travel"]
+resource_local_to_scene = true
+shader = ExtResource("3_travel")
+shader_parameter/progress = 0.0
 
 [node name="WorldTransition" type="CanvasLayer" unique_id=481153273]
 process_mode = 3
@@ -35,6 +40,7 @@ mouse_filter = 2
 
 [node name="TravelFade" type="ColorRect" parent="Overlay"]
 visible = false
+material = SubResource("ShaderMaterial_travel")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,4 +48,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.027, 0.035, 0.059, 1)

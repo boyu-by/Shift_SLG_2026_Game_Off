@@ -59,6 +59,7 @@ static func paint(panel: Control, exercise: StringName) -> void:
 			for name in ["CaseTitle", "CaseText"]:
 				panel.get_node("%" + name).add_theme_color_override(&"font_color", NIGHT_INK)
 			place(panel, "TrainingFeedback", Rect2(93, 291, 180, 37))
+			place(panel, "ResultIcon", Rect2(322, 288, 34, 40), false)
 			place(panel, "PrimaryAction", Rect2(433, 302, 119, 27))
 			place(panel, "ExitTraining", Rect2(521, 53, 45, 24))
 	# Local result messages may be longer than the base frame label.
