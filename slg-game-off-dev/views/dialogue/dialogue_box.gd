@@ -216,6 +216,8 @@ func _skin_world(world: int) -> void:
 	Art.button_family(_confirm_shift, info + "button_")
 	Art.button_family(_cancel_shift, info + "button_")
 	var shift_text := Art.INNER_LIGHT if _inner_art else Art.INK
+	var target_world := SceneRouter.World.SURFACE if _inner_art else SceneRouter.World.INNER
+	$ShiftPrompt/PromptPanel/Content/Title.text = "翻转到%s？" % SceneRouter.world_name(target_world)
 	for button: Button in [_confirm_shift, _cancel_shift]:
 		Art.button_text(button, shift_text)
 		Art.button_focus(button, _inner_art)
@@ -239,7 +241,7 @@ func _skin_world(world: int) -> void:
 
 func set_shift_ends_dialogue(ends_dialogue: bool) -> void:
 	if ends_dialogue:
-		%ShiftMessage.text += "\n这段对话会中断，请切回原世界继续。"
+		%ShiftMessage.text += "\n这段对话会中断，请翻转回原世界继续。"
 
 
 func show_line(

@@ -123,12 +123,12 @@ static func task_entries(progress: Dictionary, world: String) -> Array[Dictionar
 		var current := step == event
 		var target := intro_world(progress, world) if step == FIRST and current else world
 		var issuer := "图书管理员" if target == "inner" else "妇人"
-		var summary := "去里世界图书馆，把借来的书还给管理员。" if target == "inner" else "去表世界住宅，看看妇人的日常。"
+		var summary := "去阿美希特图书馆，把借来的书还给管理员。" if target == "inner" else "去卡格维尔住宅，看看妇人的日常。"
 		if step != FIRST:
-			summary = "到%s查看镜面。" % ("里世界图书馆" if target == "inner" else "表世界住宅")
+			summary = "到%s查看镜面。" % ("阿美希特图书馆" if target == "inner" else "卡格维尔住宅")
 		if step == FINALE:
 			issuer = "机械姬"
-			summary = "回表世界空港站房门前，与机械姬交谈。"
+			summary = "回卡格维尔空港站房门前，与机械姬交谈。"
 		entries.append({
 			"id": step,
 			"title": TITLES[step],

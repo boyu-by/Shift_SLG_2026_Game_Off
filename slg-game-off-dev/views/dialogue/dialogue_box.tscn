@@ -30,7 +30,7 @@ offset_right = 113.0
 offset_bottom = 116.0
 unique_name_in_owner = true
 mouse_default_cursor_shape = 2
-tooltip_text = "SHIFT切换世界"
+tooltip_text = "翻转（flip），快捷键 Shift"
 theme_type_variation = &"ShiftBadge"
 
 [node name="PortraitClip" type="Control" parent="."]
@@ -261,7 +261,7 @@ layout_mode = 2
 theme_type_variation = &"InkLabel"
 theme_override_colors/font_color = Color(0.227, 0.157, 0.105, 1)
 theme_override_font_sizes/font_size = 17
-text = "在对话中切换世界？"
+text = "在对话中翻转？"
 
 [node name="ShiftMessage" type="Label" parent="ShiftPrompt/PromptPanel/Content"]
 layout_mode = 2
@@ -269,7 +269,7 @@ unique_name_in_owner = true
 size_flags_vertical = 3
 theme_type_variation = &"InkLabel"
 theme_override_colors/font_color = Color(0.227, 0.157, 0.105, 1)
-text = "两个世界里的说法可能不同。确定要切换吗？"
+text = "两个世界里的说法可能不同。"
 autowrap_mode = 3
 
 [node name="Buttons" type="HBoxContainer" parent="ShiftPrompt/PromptPanel/Content"]
@@ -291,7 +291,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(95, 28)
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DialogueAction"
-text = "切换世界"
+text = "翻转"
 
 [node name="ExitPrompt" parent="." instance=ExtResource("4_confirm")]
 unique_name_in_owner = true

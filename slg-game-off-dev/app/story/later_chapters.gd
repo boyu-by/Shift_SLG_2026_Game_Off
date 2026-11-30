@@ -231,7 +231,7 @@ static func _confirm_compass(story: Dictionary) -> void:
 		return event.is_action(&"shift_world")
 	)
 	overlay.present(SceneRouter.current_world == INNER, "献祭罗盘？",
-		"融合后，这枚罗盘将永久失去切换世界的能力。", "放入罗盘", "稍后再说")
+		"融合后，这枚罗盘将永久失去翻转能力。", "放入罗盘", "稍后再说")
 
 
 static func _fuse(story: Dictionary) -> void:

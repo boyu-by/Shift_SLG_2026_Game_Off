@@ -7,7 +7,7 @@ const STATUS_LABELS := {
 	"succeeded": "已结算",
 }
 const REASON_LABELS := {
-	&"wrong_world": "请回表世界办理这份委托。",
+	&"wrong_world": "请回卡格维尔办理这份委托。",
 	&"wrong_issuer": "请找发布委托的人办理。",
 	&"already_accepted": "这份委托已经接取。",
 	&"not_accepted": "请先接取委托。",

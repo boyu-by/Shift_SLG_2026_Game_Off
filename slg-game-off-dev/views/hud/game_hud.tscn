@@ -84,7 +84,7 @@ unique_name_in_owner = true
 mouse_filter = 2
 theme_type_variation = &"DisplayLabel"
 theme_override_font_sizes/font_size = 14
-text = "空港聚落"
+text = "卡格维尔"
 
 [node name="Status" type="HBoxContainer" parent="Location/Lines"]
 layout_mode = 2
@@ -118,7 +118,7 @@ offset_right = 113.0
 offset_bottom = 116.0
 mouse_default_cursor_shape = 2
 theme_type_variation = &"ShiftBadge"
-tooltip_text = "切换世界（Shift）"
+tooltip_text = "翻转（flip），快捷键 Shift"
 
 [node name="GoldPlate" type="PanelContainer" parent="."]
 layout_mode = 1

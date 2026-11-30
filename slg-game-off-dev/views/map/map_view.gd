@@ -177,7 +177,7 @@ func _apply_world(world: int) -> void:
 		_surface_sky.stop()
 	else:
 		_surface_sky.play()
-	_hud.set_location("空港聚落", inner, true)
+	_hud.set_location(SceneRouter.world_name(world), inner, true)
 
 
 func _match_facility_input_order() -> void:

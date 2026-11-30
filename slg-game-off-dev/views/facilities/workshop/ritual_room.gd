@@ -20,7 +20,7 @@ func _toggle_ritual() -> void:
 
 func _refresh_weather() -> void:
 	var clear := _is_clear()
-	_weather.text = "表世界空港 · 晴朗" if clear else "表世界空港 · 强风"
+	_weather.text = "卡格维尔空港 · 晴朗" if clear else "卡格维尔空港 · 强风"
 	_ritual_action.text = "解除术式" if clear else "施术放晴"
 
 

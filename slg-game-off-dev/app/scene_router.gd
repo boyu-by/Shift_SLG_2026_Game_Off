@@ -57,6 +57,10 @@ func shift_map_world() -> void:
 		await _change_scene("", _other_world(current_world), Motion.SHIFT)
 
 
+func world_name(world: int) -> String:
+	return "阿美希特" if world == World.INNER else "卡格维尔"
+
+
 func shift_facility(facility_id: StringName, source_world: int, scripted := false) -> void:
 	if not scripted and not GameSession.is_shift_enabled():
 		return

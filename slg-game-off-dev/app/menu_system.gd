@@ -23,6 +23,7 @@ var _settings := GameSettings.new()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().root.title = "交界异站（SHIFTING at CrossWorlds）"
 	_settings.restore(get_tree().root)
 
 
