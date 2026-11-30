@@ -8,6 +8,7 @@ signal activated
 		display_name = value
 		if is_node_ready():
 			name_tag.text = value
+			_update_highlight()
 
 @onready var outline: TextureRect = $Outline
 @onready var name_tag: Label = $NameTag
@@ -128,7 +129,7 @@ func _set_hovered(hovered: bool) -> void:
 func _update_highlight() -> void:
 	var highlighted := is_visible_in_tree() and (_hovered or has_focus())
 	outline.visible = highlighted
-	name_tag.visible = highlighted
+	name_tag.visible = highlighted and not display_name.is_empty()
 
 
 func _on_visibility_changed() -> void:

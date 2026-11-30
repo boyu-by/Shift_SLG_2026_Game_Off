@@ -130,6 +130,10 @@ func set_cancel_available(available: bool) -> void:
 
 
 func reserve_mirror_space() -> void:
+	_portrait_slot.anchor_left = 0.0
+	_portrait_slot.anchor_right = 0.0
+	_portrait_slot.offset_left = 2.0
+	_portrait_slot.offset_right = 94.0
 	_portrait_slot.offset_top = -144.0
 
 
