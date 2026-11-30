@@ -3,7 +3,7 @@ extends Node2D
 const GHOST_MATERIAL := preload("res://views/effects/convergence_ghost.gdshader")
 const INNER_CLOCK := preload("res://assets/art/map/inner_tower.png")
 const INNER_WORKSHOP := preload("res://assets/art/map/inner_workshop.png")
-const INNER_RESTAURANT := preload("res://assets/art/map/inner_restaurant.png")
+const INNER_POTION_ROOM := preload("res://assets/art/map/inner_potion_room.png")
 const SURFACE_WORKSHOP := preload("res://assets/art/map/workshop.png")
 const SURFACE_RESTAURANT := preload("res://assets/art/map/restaurant.png")
 const SURFACE_BELL := preload("res://assets/art/rooms/tower/bell_frame.png")
@@ -40,10 +40,10 @@ func _build() -> void:
 			else:
 				_add_ghost(INNER_CLOCK, Vector2(313, 124), 66.0)
 				_add_ghost(INNER_WORKSHOP, Vector2(220, 164), 97.0)
-				_add_ghost(INNER_RESTAURANT, Vector2(400, 179), 100.0)
+				_add_ghost(INNER_POTION_ROOM, Vector2(400, 179), 100.0)
 		&"plaza":
 			_add_ghost(SURFACE_WORKSHOP if _inner else INNER_WORKSHOP, Vector2(171, 125), 143.0)
-			_add_ghost(SURFACE_RESTAURANT if _inner else INNER_RESTAURANT, Vector2(495, 122), 141.0)
+			_add_ghost(SURFACE_RESTAURANT if _inner else INNER_POTION_ROOM, Vector2(495, 122), 141.0)
 		&"tower":
 			_add_ghost(SURFACE_BELL if _inner else INNER_BELL, Vector2(328, 178), 327.0)
 			_add_ghost(SURFACE_GEARS if _inner else INNER_GEARS, Vector2(311, 188), 315.0)

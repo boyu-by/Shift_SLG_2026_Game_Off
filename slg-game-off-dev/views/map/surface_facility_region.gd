@@ -37,7 +37,6 @@ func _draw() -> void:
 	for footprint in footprints:
 		if footprint.size() < 3:
 			continue
-		draw_colored_polygon(footprint, Color(1.0, 0.87, 0.55, 0.12))
 		var outline := footprint.duplicate()
 		outline.append(footprint[0])
-		draw_polyline(outline, Color(1.0, 0.83, 0.43), 1.5, true)
+		draw_polyline(outline, Color(1.0, 0.87, 0.55), 1.15, true)

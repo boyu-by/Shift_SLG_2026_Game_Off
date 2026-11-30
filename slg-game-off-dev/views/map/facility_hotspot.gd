@@ -41,5 +41,18 @@ func _outline_padding(mask_size: Vector2i) -> Vector2i:
 	return Vector2i((Vector2(mask_size) / size).round()).max(Vector2i.ONE)
 
 
+func _make_outline(mask: BitMap) -> ImageTexture:
+	var stencil := super._make_outline(mask).get_image()
+	var bounds := mask.get_size()
+	var padding := _outline_padding(bounds)
+	# Use the same opaque pixels for picking and for the inner edge of the ring.
+	# Clearing the interior also keeps translucent sprite pixels from turning gold.
+	for y in bounds.y:
+		for x in bounds.x:
+			if mask.get_bit(x, y):
+				stencil.set_pixelv(Vector2i(x, y) + padding, Color.TRANSPARENT)
+	return ImageTexture.create_from_image(stencil)
+
+
 func _select_facility() -> void:
 	facility_selected.emit(facility_id, name_tag.text)

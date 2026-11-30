@@ -18,7 +18,7 @@ static func facility_prompt(state: Dictionary, facility: StringName) -> String:
 			return "驿站委托记录" if inner else "站房早间记录"
 		if chapter in [1, 2] or not DayWork.actions_at(state, facility, world).is_empty():
 			return "和炼金人偶交谈" if inner else "和机械姬交谈"
-	if facility == cafe_for(world):
+	if facility == SceneRouter.RESTAURANT:
 		if chapter == 1 and stage == "escort":
 			return "与等车的客人交谈" if inner else "与等候飞艇的客人交谈"
 		if chapter == 2 and stage in ["followup", MIRROR_OPEN_STAGE]:
@@ -37,22 +37,21 @@ static func open_facility(state: Dictionary, facility: StringName) -> bool:
 	var story: Dictionary = state["story"]
 	var chapter: int = story["chapter"]
 	var stage: String = story["stage"]
-	var cafe := cafe_for(world)
 	var actions: Array[Dictionary] = []
-	if chapter == 1 and stage == "escort" and facility == cafe:
+	if chapter == 1 and stage == "escort" and facility == SceneRouter.RESTAURANT:
 		return _open_escort(state, world)
 	if chapter == 2:
 		if stage == "briefing" and facility == HUB:
 			actions.append(action("查看早间记录", _briefing.bind(state, world)))
 		elif stage == "work" and facility == WORKSHOP:
 			actions.append(action("检查设备" if world == SceneRouter.World.SURFACE else "检查法阵", _work.bind(state, world)))
-		elif stage == "followup" and facility == cafe:
+		elif stage == "followup" and facility == SceneRouter.RESTAURANT:
 			actions.append(action("与助手交谈", _followup.bind(state, world)))
 		elif stage == MIRROR_OPEN_STAGE:
 			if facility == MIRROR:
 				_begin_glimpse(state, world)
 				return true
-			if facility == cafe:
+			if facility == SceneRouter.RESTAURANT:
 				actions.append(action("继续交谈", _begin_glimpse.bind(state, world)))
 	actions.append_array(DayWork.actions_at(state, facility, world))
 
@@ -62,10 +61,6 @@ static func open_facility(state: Dictionary, facility: StringName) -> bool:
 		elif actions.is_empty():
 			actions.append(action("休息", MenuSystem.open_day_end))
 	return choose_location(facility, world, actions)
-
-
-static func cafe_for(world: int) -> StringName:
-	return &"restaurant" if world == SceneRouter.World.SURFACE else &"shop"
 
 
 static func world_key(world: int) -> String:
@@ -90,7 +85,7 @@ static func choose_location(facility: StringName, world: int, actions: Array[Dic
 	var title := "前辈，有什么需要我做的吗？"
 	if facility == WORKSHOP:
 		title = "今天要处理哪一份工作？"
-	elif facility in [&"restaurant", &"shop"]:
+	elif facility == SceneRouter.RESTAURANT:
 		title = "您想先做什么？"
 	var choices: Array[Dictionary] = []
 	for item: Dictionary in actions:
@@ -129,11 +124,11 @@ static func _profile(state: Dictionary, world: int) -> Dictionary:
 
 static func _open_escort(state: Dictionary, world: int) -> bool:
 	if world == SceneRouter.World.INNER:
-		return _read(state, &"v2_ch1_inner_escort", cafe_for(world), world, _finish_escort.bind(state, world))
+		return _read(state, &"v2_ch1_inner_escort", SceneRouter.RESTAURANT, world, _finish_escort.bind(state, world))
 	var local := _profile(state, world)
 	match String(local.get("escort_step", "intro")):
 		"intro":
-			return _read(state, &"v2_ch1_surface_intro", cafe_for(world), world, _offer_lunch.bind(state))
+			return _read(state, &"v2_ch1_surface_intro", SceneRouter.RESTAURANT, world, _offer_lunch.bind(state))
 		"offer":
 			_offer_lunch(state)
 		_:
@@ -156,7 +151,7 @@ static func _offer_lunch(state: Dictionary) -> void:
 	var world := SceneRouter.World.SURFACE
 	_mark_acquaintance(state, world)
 	_profile(state, world)["escort_step"] = "offer"
-	DialogueSystem.start(&"v2_ch1_surface_lunch", cafe_for(world), world, {}, Callable(), true, {
+	DialogueSystem.start(&"v2_ch1_surface_lunch", SceneRouter.RESTAURANT, world, {}, Callable(), true, {
 		"finish_on_choice": true,
 		"on_choice": func(index: int) -> void:
 			if index == 0:
@@ -195,7 +190,7 @@ static func _lunch(state: Dictionary) -> void:
 static func _open_escort_tail(state: Dictionary) -> void:
 	var world := SceneRouter.World.SURFACE
 	_profile(state, world)["escort_step"] = "escort"
-	_read(state, &"v2_ch1_surface_escort", cafe_for(world), world, _finish_escort.bind(state, world))
+	_read(state, &"v2_ch1_surface_escort", SceneRouter.RESTAURANT, world, _finish_escort.bind(state, world))
 
 
 static func _finish_escort(state: Dictionary, world: int) -> void:
@@ -296,7 +291,7 @@ static func _finish_work(_draft: Dictionary, state: Dictionary, world: int) -> v
 
 
 static func _followup(state: Dictionary, world: int) -> void:
-	var facility := cafe_for(world)
+	var facility := SceneRouter.RESTAURANT
 	var local := _profile(state, world)
 	var begin := func() -> void:
 		_read(state, _chapter_two_line(world, "followup"), facility, world, func() -> void:
@@ -367,7 +362,7 @@ static func _glimpse_world_shift(state: Dictionary, origin: int) -> void:
 
 
 static func _glimpse_to_after(state: Dictionary, world: int, origin: int) -> void:
-	var facility := cafe_for(world)
+	var facility := SceneRouter.RESTAURANT
 	await SceneRouter.open_facility(facility, world)
 	if not SceneRouter.is_at_location(facility, world):
 		_reset_glimpse(state)

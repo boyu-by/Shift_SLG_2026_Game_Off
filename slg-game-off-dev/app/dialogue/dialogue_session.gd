@@ -46,7 +46,8 @@ func _portrait_for(world: int, speaker_id: String) -> Texture2D:
 
 
 func _speaker_for(speaker_id: String) -> String:
-	return speaker_name if speaker_id.is_empty() else _speakers[speaker_id]["name"]
+	var display: String = speaker_name if speaker_id.is_empty() else _speakers[speaker_id]["name"]
+	return "" if speaker_id == "narrator" or display.to_lower() in ["旁白", "narrator"] else display
 
 
 func resume_at(previous: RefCounted) -> void:
@@ -72,7 +73,7 @@ func is_player_line() -> bool:
 
 
 func is_narration() -> bool:
-	return _current_line().get("speaker_id", "") == "narrator"
+	return not is_player_line() and current_speaker_name().is_empty()
 
 
 func option_labels() -> Array[String]:
@@ -109,6 +110,22 @@ func advance() -> bool:
 		return false
 
 	_enter_block(next)
+	return true
+
+
+func skip_to_choice_or_end() -> bool:
+	var visited := {}
+	while not visited.has(_block_id):
+		visited[_block_id] = true
+		var block: Dictionary = _blocks[_block_id]
+		_line_index = block["lines"].size() - 1
+		if has_choices():
+			return true
+		var next: String = block["next"]
+		if next.is_empty():
+			return false
+		_enter_block(next)
+	# Return control to the player if a chain loops without offering a choice.
 	return true
 
 

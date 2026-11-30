@@ -141,6 +141,15 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"HistoryBadge"
 tooltip_text = "回看当前对话"
 
+[node name="SkipDialogue" type="Button" parent="Toolbar"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 19)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 11
+text = "跳过"
+tooltip_text = "跳到下一组选项，或结束当前对话"
+
 [node name="ActionScroll" type="ScrollContainer" parent="."]
 layout_mode = 1
 anchor_top = 1.0

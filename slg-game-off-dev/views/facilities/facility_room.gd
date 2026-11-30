@@ -17,7 +17,7 @@ func _ready() -> void:
 	_hud.set_inner_world(world == SceneRouter.World.INNER)
 	_hud.back_requested.connect(_return_to_map)
 	_hud.shift_requested.connect(_shift_world)
-	if facility_id in [&"tower", &"hub"]:
+	if facility_id == SceneRouter.TOWER:
 		_story_control = Button.new()
 		_story_control.name = "LocalInteraction"
 		_story_control.theme = _hud.theme
@@ -37,8 +37,7 @@ func _refresh_story_control() -> void:
 	var label := GameSession.facility_prompt(facility_id)
 	_story_control.text = label
 	_story_control.visible = not label.is_empty()
-	if facility_id == &"tower":
-		_refresh_plaza()
+	_refresh_plaza()
 
 
 func _refresh_plaza() -> void:

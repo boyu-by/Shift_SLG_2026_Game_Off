@@ -4,8 +4,7 @@ const SURFACE := SceneRouter.World.SURFACE
 const INNER := SceneRouter.World.INNER
 const HUB := &"hub"
 const WORKSHOP := &"workshop"
-const RESTAURANT := &"restaurant"
-const ALCHEMY := &"shop"
+const RESTAURANT := SceneRouter.RESTAURANT
 const CROP := "O1-002"
 const IRON := "O2-001"
 const FLIGHT := "R1-001"
@@ -89,10 +88,11 @@ static func actions_at(state: Dictionary, facility: StringName, world: int) -> A
 		_station_actions(state, entries, work)
 	elif facility == WORKSHOP:
 		_workshop_actions(state, entries, world, work)
-	elif facility == RESTAURANT and world == SURFACE:
-		_restaurant_actions(state, entries, work)
-	elif facility == ALCHEMY and world == INNER:
-		_alchemy_actions(state, entries, work)
+	elif facility == RESTAURANT:
+		if world == SURFACE:
+			_restaurant_actions(state, entries, work)
+		else:
+			_alchemy_actions(state, entries, work)
 	return entries
 
 
@@ -197,7 +197,6 @@ static func _crop_profile() -> Dictionary:
 
 
 static func _offer_iron(state: Dictionary, task: String, world: int) -> void:
-	var facility := RESTAURANT if world == SURFACE else ALCHEMY
 	var clue := HUNTER_CLUE_SURFACE if world == SURFACE else HUNTER_CLUE_INNER
 	if task == IRON_REPEAT:
 		clue = "上次那棵树的情况已经好转了。不过，另一处也出现了相似的变化。我把新的样本带来了。"
@@ -212,12 +211,12 @@ static func _offer_iron(state: Dictionary, task: String, world: int) -> void:
 		GameSession.state_changed.emit()
 	if task == IRON:
 		var id := &"v2_ch2_surface_hunter" if world == SURFACE else &"v2_ch2_inner_hunter"
-		_choose_authored(id, facility, world, accepted)
+		_choose_authored(id, RESTAURANT, world, accepted)
 	else:
 		var speaker := "猎户" if world == SURFACE else "守林人"
 		offer(speaker, [
 			{"zh_CN": clue}, {"speaker": "player", "zh_CN": "把样本交给我吧。我来处理。"},
-		], facility, world, "收下黑水样本", accepted)
+		], RESTAURANT, world, "收下黑水样本", accepted)
 
 
 static func _open_iron_mixture(state: Dictionary, task: String) -> void:
@@ -232,7 +231,7 @@ static func _open_iron_mixture(state: Dictionary, task: String) -> void:
 			GameSession.record_story_node(&"O2-001")
 		else:
 			_finish_periodic(state, task)
-		say("主角", "叶片的铁锈消退了。这次的药剂可以用了。", ALCHEMY, INNER),
+		say("主角", "叶片的铁锈消退了。这次的药剂可以用了。", RESTAURANT, INNER),
 	)
 
 
@@ -441,7 +440,7 @@ static func _brew_book() -> void:
 			"close": {"lines": [{"zh_CN": "好。"}]},
 		},
 	}
-	DialogueSystem.start_definition(data, ALCHEMY, INNER, Callable(), {
+	DialogueSystem.start_definition(data, RESTAURANT, INNER, Callable(), {
 		"finish_on_choice": true,
 		"on_choice": func(index: int) -> void:
 			if index < options.size():
@@ -475,7 +474,7 @@ static func _brew_free(index: int, label: String) -> void:
 			}
 	config["title"] = label
 	GameSession.open_story_exercise(&"alchemy", config, func(_draft: Dictionary) -> void:
-		say("主角", "这份%s调好了。" % label, ALCHEMY, INNER),
+		say("主角", "这份%s调好了。" % label, RESTAURANT, INNER),
 	)
 
 

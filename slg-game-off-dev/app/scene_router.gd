@@ -14,14 +14,12 @@ const WORLD_TRANSITION := preload("res://views/transitions/world_transition.tscn
 const DEFAULT_MAP_VIEW := Vector3(0, 0, 1)
 const STATION := &"hub"
 const TOWER := &"tower"
+const RESTAURANT := &"restaurant"
 const FACILITY_SCENES := {
 	&"warehouse": {World.SURFACE: WAREHOUSE_SCENE, World.INNER: WAREHOUSE_SCENE},
 	&"mirror": {
 		World.SURFACE: "res://views/facilities/mirror/residence.tscn",
 		World.INNER: "res://views/facilities/mirror/library.tscn",
-	},
-	STATION: {
-		World.INNER: "res://views/facilities/hub/inner_hub.tscn",
 	},
 	TOWER: {
 		World.SURFACE: "res://views/facilities/tower/surface_tower.tscn",
@@ -31,13 +29,9 @@ const FACILITY_SCENES := {
 		World.SURFACE: "res://views/facilities/workshop/surface_workshop.tscn",
 		World.INNER: "res://views/facilities/workshop/inner_workshop.tscn",
 	},
-	&"restaurant": {
+	RESTAURANT: {
 		World.SURFACE: "res://views/facilities/restaurant/surface_restaurant.tscn",
-		World.INNER: "res://views/facilities/restaurant/inner_restaurant.tscn",
-	},
-	&"shop": {
-		World.SURFACE: "res://views/facilities/shop/surface_shop.tscn",
-		World.INNER: "res://views/facilities/shop/inner_shop.tscn",
+		World.INNER: "res://views/facilities/restaurant/inner_potion_room.tscn",
 	},
 }
 
@@ -131,7 +125,7 @@ func is_in_facility(facility_id: StringName, world: int) -> bool:
 func is_at_location(facility_id: StringName, world: int) -> bool:
 	if current_world != world:
 		return false
-	if _is_surface_station(facility_id, world):
+	if facility_id == STATION:
 		return is_on_map()
 	return is_in_facility(facility_id, world)
 
@@ -144,13 +138,9 @@ func _other_world(world: int) -> int:
 	return World.INNER if world == World.SURFACE else World.SURFACE
 
 
-func _is_surface_station(facility_id: StringName, world: int) -> bool:
-	return facility_id == STATION and world == World.SURFACE
-
-
 func _open_facility_in_world(facility_id: StringName, world: int, play_shift := false) -> void:
-	# Surface station dialogue takes place on the map. The inner inn still has a room.
-	if _is_surface_station(facility_id, world):
+	# Station dialogue takes place on the map in both worlds.
+	if facility_id == STATION:
 		if not is_at_location(facility_id, world):
 			if play_shift:
 				await _change_scene("" if is_on_map() else MAP_SCENE, world, Motion.SHIFT)

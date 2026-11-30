@@ -10,19 +10,11 @@ const PROFILES := {
 	],
 	&"restaurant": [
 		[Vector2(0.449, 0.431), Vector2(0.63, 0.61), Color("#fbb774"), Color("#f69161"), 0.151],
-		[Vector2(0.53, 0.41), Vector2(0.33, 0.62), Color("#d7bbf2"), Color("#73aad3"), 0.145],
-	],
-	&"shop": [
-		[Vector2(0.42, 0.38), Vector2(0.74, 0.46), Color("#edb170"), Color("#928392"), 0.125],
 		[Vector2(0.52, 0.60), Vector2(0.68, 0.44), Color("#97ecc6"), Color("#e29bc8"), 0.133],
 	],
 	&"tower": [
 		[Vector2(0.52, 0.55), Vector2(0.50, 0.31), Color("#e7a961"), Color("#97b1a1"), 0.136],
 		[Vector2(0.49, 0.52), Vector2(0.50, 0.27), Color("#aca7fb"), Color("#8cd8fc"), 0.154],
-	],
-	&"hub": [
-		[Vector2(0.52, 0.42), Vector2(0.65, 0.60), Color("#e9ba7d"), Color("#a9a0ad"), 0.128],
-		[Vector2(0.46, 0.49), Vector2(0.64, 0.31), Color("#a3ccea"), Color("#ac84f4"), 0.135],
 	],
 	&"mirror": [
 		[Vector2(0.54, 0.47), Vector2(0.28, 0.29), Color("#efad69"), Color("#76cbe0"), 0.102],

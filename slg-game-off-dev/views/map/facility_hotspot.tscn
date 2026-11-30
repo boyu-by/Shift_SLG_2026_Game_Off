@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://views/map/facility_hotspot.gd" id="1_hotspot"]
 
 [node name="FacilityHotspot" type="TextureRect"]
+texture_filter = 1
 offset_right = 96.0
 offset_bottom = 96.0
 focus_mode = 2

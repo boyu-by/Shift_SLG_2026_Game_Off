@@ -1,6 +1,7 @@
 extends Control
 
 signal advance_requested
+signal skip_requested
 signal choice_selected(index: int)
 signal shift_confirmed
 signal close_requested
@@ -43,6 +44,7 @@ var _recorded_line_variants: Array[String] = []
 @onready var _continue_bottom := _action_scroll.offset_bottom
 @onready var _history_button: Button = %OpenHistory
 @onready var _close_button: Button = %CloseDialogue
+@onready var _skip_button: Button = %SkipDialogue
 @onready var _history_panel: Control = %HistoryPanel
 @onready var _history_log: RichTextLabel = %HistoryLog
 @onready var _history_close: Button = %CloseHistory
@@ -68,6 +70,7 @@ func _ready() -> void:
 	_history_button.pressed.connect(_show_history)
 	_history_close.pressed.connect(_hide_history)
 	_close_button.pressed.connect(_show_exit_prompt)
+	_skip_button.pressed.connect(skip_requested.emit)
 	_shift_button.pressed.connect(show_shift_prompt)
 	_cancel_shift.pressed.connect(dismiss_shift_prompt)
 	_confirm_shift.pressed.connect(_confirm_world_shift)
@@ -88,6 +91,9 @@ func set_speaker(display_name: String) -> void:
 	_speaker.text = display_name
 	_speaker.tooltip_text = display_name
 	var plate := $SpeakerPlate as PanelContainer
+	plate.visible = not display_name.is_empty()
+	if not plate.visible:
+		return
 	var frame := plate.get_theme_stylebox(&"panel")
 	var width := plate.size.x - frame.get_minimum_size().x
 	var font := _speaker.get_theme_font(&"font")
@@ -95,7 +101,6 @@ func set_speaker(display_name: String) -> void:
 	while scale > 9 and font.get_string_size(display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, scale).x > width:
 		scale -= 1
 	_speaker.add_theme_font_size_override(&"font_size", scale)
-	$SpeakerPlate.visible = not display_name.is_empty()
 
 
 func restore_previous_line(display_name: String, portrait: Texture2D, text: String) -> void:
@@ -222,6 +227,9 @@ func _skin_world(world: int) -> void:
 	Art.badge(_shift_button, art + "shift", _inner_art)
 	Art.badge(_history_button, art + "dialogue_history", _inner_art)
 	Art.badge(_close_button, art + "dialogue_close", _inner_art)
+	Art.button_family(_skip_button, info + "button_", 4, Vector4(4, 1, 4, 1))
+	Art.button_text(_skip_button, shift_text)
+	Art.button_focus(_skip_button, _inner_art)
 	$Shade.color = Color(0.09, 0.075, 0.16, 0.23) if _inner_art else Color(0.1, 0.066, 0.039, 0.19)
 	_line.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#20150f"))
 	_speaker.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#fff0cf"))
@@ -299,6 +307,13 @@ func request_advance() -> bool:
 		return false
 	advance_requested.emit()
 	return true
+
+
+func reveal_current_line() -> void:
+	if _typing != null:
+		_typing.kill()
+		_complete_typewriter()
+	_focus_first_action()
 
 
 func handle_choice_shortcut(event: InputEventKey) -> bool:
@@ -473,6 +488,7 @@ func _set_controls_disabled(disabled: bool) -> void:
 	_shift_button.disabled = disabled
 	_history_button.disabled = disabled
 	_close_button.disabled = disabled
+	_skip_button.disabled = disabled
 	for action: Button in _actions.get_children():
 		action.disabled = disabled
 
@@ -480,10 +496,12 @@ func _set_controls_disabled(disabled: bool) -> void:
 func _append_history(speaker_name: String, text: String) -> void:
 	if _history_log.get_total_character_count() > 0:
 		_history_log.add_text("\n\n")
-	_history_log.push_color(Color("#c3adf8") if _inner_art else Color("#ffcf7c"))
-	_history_log.add_text(speaker_name)
-	_history_log.pop()
-	_history_log.add_text("\n" + text)
+	if not speaker_name.is_empty():
+		_history_log.push_color(Color("#c3adf8") if _inner_art else Color("#ffcf7c"))
+		_history_log.add_text(speaker_name)
+		_history_log.pop()
+		_history_log.add_text("\n")
+	_history_log.add_text(text)
 
 
 func _layout_actions(has_choices: bool) -> void:

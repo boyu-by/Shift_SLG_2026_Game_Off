@@ -19,10 +19,10 @@ atlas = ExtResource("cauldron")
 region = Rect2(72, 94, 37, 45)
 filter_clip = true
 
-[node name="InnerShop" type="Node2D"]
+[node name="InnerPotionRoom" type="Node2D"]
 texture_filter = 1
 script = ExtResource("room")
-facility_id = &"shop"
+facility_id = &"restaurant"
 world = 1
 training_stage = &"alchemy"
 

@@ -79,6 +79,7 @@ func _mount_dialogue(
 	session.seek_line(options.get("line", 0))
 	_box = box_scene.instantiate() as DialogueBox
 	_box.advance_requested.connect(_advance)
+	_box.skip_requested.connect(_skip)
 	_box.choice_selected.connect(_choose)
 	_box.shift_confirmed.connect(_shift_during_dialogue)
 	_box.close_requested.connect(_cancel_dialogue)
@@ -92,10 +93,7 @@ func _mount_dialogue(
 		if scene != null and scene.has_method(&"mirror_counterpart_portrait"):
 			counterpart = scene.call(&"mirror_counterpart_portrait") as Texture2D
 		_box.reserve_mirror_space(counterpart)
-	if session.is_player_line():
-		var background := session.previous_non_player_line(world)
-		if not background.is_empty():
-			_box.restore_previous_line(background["speaker"], background["portrait"], background["text"])
+	_restore_player_background()
 	_show_line()
 	dialogue_visibility_changed.emit()
 	return true
@@ -155,10 +153,33 @@ func _advance() -> void:
 	if _session.advance():
 		_show_line()
 	else:
-		var finished := _on_finished
-		close()
-		if finished.is_valid():
-			finished.call()
+		_finish_dialogue()
+
+
+func _skip() -> void:
+	if not is_open() or SceneRouter.is_changing_scene():
+		return
+	if not _session.has_choices():
+		if not _session.skip_to_choice_or_end():
+			_finish_dialogue()
+			return
+		_restore_player_background()
+		_show_line()
+	_box.reveal_current_line()
+
+
+func _restore_player_background() -> void:
+	if _session.is_player_line():
+		var background := _session.previous_non_player_line(_world)
+		if not background.is_empty():
+			_box.restore_previous_line(background["speaker"], background["portrait"], background["text"])
+
+
+func _finish_dialogue() -> void:
+	var finished := _on_finished
+	close()
+	if finished.is_valid():
+		finished.call()
 
 
 func _choose(index: int) -> void:

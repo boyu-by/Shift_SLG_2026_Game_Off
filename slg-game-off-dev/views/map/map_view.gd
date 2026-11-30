@@ -55,7 +55,6 @@ func _ready() -> void:
 	# Read each walker's updated transform after its group animates it.
 	process_priority = 1
 	SceneRouter.world_changed.connect(_apply_world)
-	$InnerDeck/Facilities/Shop.pressed.connect(_on_facility_selected.bind(&"shop", ""))
 	_hud.shift_requested.connect(SceneRouter.shift_map_world)
 	_port.facility_selected.connect(_on_facility_selected.bind(""))
 	_apply_map_transform(SceneRouter.map_view)
@@ -237,7 +236,7 @@ func _on_facility_selected(facility_id: StringName, _display_name: String) -> vo
 		var facility_name := "图书馆" if SceneRouter.current_world == SceneRouter.World.INNER else "住宅"
 		GameSession.show_feedback("%s的门暂时关着。" % facility_name)
 		return
-	if facility_id == SceneRouter.STATION and SceneRouter.current_world == SceneRouter.World.SURFACE:
-		GameSession.open_surface_station()
+	if facility_id == SceneRouter.STATION:
+		GameSession.open_early_facility(SceneRouter.STATION)
 	else:
 		SceneRouter.open_facility(facility_id)

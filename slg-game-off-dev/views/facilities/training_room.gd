@@ -29,7 +29,7 @@ func _ready() -> void:
 		_device.activated.connect(_open_training)
 	elif _device is BaseButton:
 		_device.pressed.connect(_open_training)
-	if (world == SceneRouter.World.SURFACE and facility_id == &"restaurant") or (world == SceneRouter.World.INNER and facility_id == &"shop"):
+	if facility_id == SceneRouter.RESTAURANT:
 		_add_escort_cast()
 	GameSession.state_changed.connect(_refresh_training)
 	_refresh_training()
@@ -97,11 +97,10 @@ func _refresh_training() -> void:
 	var has_escort := _escort_group != null and chapter == 1 and stage == "escort"
 	if _escort_group != null:
 		_escort_group.visible = has_escort
-	var shop_with_story := (world == SceneRouter.World.SURFACE and facility_id == &"restaurant") or (
-		world == SceneRouter.World.INNER and facility_id == &"shop"
-	)
 	var assistant_present := (chapter == 2 and stage == "work" and facility_id == &"workshop") or (
-		shop_with_story and ((chapter == 2 and stage in ["followup", "glimpse"]) or (chapter == 3 and stage == "tea"))
+		facility_id == SceneRouter.RESTAURANT and (
+			(chapter == 2 and stage in ["followup", "glimpse"]) or (chapter == 3 and stage == "tea")
+		)
 	)
 	var sailor_present := _sailor != null and not has_escort and GameSession.sailor_visit_active()
 	if _sailor != null:

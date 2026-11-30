@@ -12,14 +12,13 @@
 [ext_resource type="Shader" uid="uid://cs8hscqr3hgmb" path="res://views/map/surface_sky.gdshader" id="13_sky_grade"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_station.png" id="14_inner_station"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_workshop.png" id="15_inner_workshop"]
-[ext_resource type="Texture2D" path="res://assets/art/map/inner_restaurant.png" id="16_inner_restaurant"]
+[ext_resource type="Texture2D" path="res://assets/art/map/inner_potion_room.png" id="16_inner_potion_room"]
 [ext_resource type="Script" path="res://views/map/map_pedestrians.gd" id="17_pedestrians"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/apprentice_sheet.png" id="18_left_walker"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/detective_sheet.png" id="19_tower_walker"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/resident_sheet.png" id="20_right_walker"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_portal.png" id="21_portal"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_library.png" id="22_library"]
-[ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="23_theme"]
 
 [sub_resource type="ShaderMaterial" id="SurfaceSkyGrade"]
 shader = ExtResource("13_sky_grade")
@@ -161,18 +160,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Shop" type="Button" parent="MapView/InnerDeck/Facilities" unique_id=22044678]
-z_index = 2047
-layout_mode = 0
-offset_left = 484.25
-offset_top = 204.5
-offset_right = 530.25
-offset_bottom = 221.167
-mouse_default_cursor_shape = 2
-theme = ExtResource("23_theme")
-theme_override_font_sizes/font_size = 9
-text = "魔药房"
-
 [node name="Tower" parent="MapView/InnerDeck/Facilities" unique_id=451429897 instance=ExtResource("2_hotspot")]
 layout_mode = 0
 offset_left = 351.0
@@ -196,16 +183,16 @@ facility_id = &"workshop"
 ground_inset = 4.0
 display_name = "炼金工坊"
 
-[node name="Restaurant" parent="MapView/InnerDeck/Facilities" unique_id=1106546053 instance=ExtResource("2_hotspot")]
+[node name="PotionRoom" parent="MapView/InnerDeck/Facilities" unique_id=1106546053 instance=ExtResource("2_hotspot")]
 layout_mode = 0
 offset_left = 402.0
 offset_top = 154.0
 offset_right = 477.5
 offset_bottom = 218.0
-texture = ExtResource("16_inner_restaurant")
+texture = ExtResource("16_inner_potion_room")
 facility_id = &"restaurant"
 ground_inset = 2.0
-display_name = "月灯食堂"
+display_name = "魔药房"
 
 [node name="InnerStation" parent="MapView/InnerDeck/Facilities" instance=ExtResource("2_hotspot")]
 layout_mode = 0
@@ -256,6 +243,6 @@ horizontal_alignment = 1
 
 [connection signal="facility_selected" from="MapView/InnerDeck/Facilities/Tower" to="MapView" method="_on_facility_selected"]
 [connection signal="facility_selected" from="MapView/InnerDeck/Facilities/Workshop" to="MapView" method="_on_facility_selected"]
-[connection signal="facility_selected" from="MapView/InnerDeck/Facilities/Restaurant" to="MapView" method="_on_facility_selected"]
+[connection signal="facility_selected" from="MapView/InnerDeck/Facilities/PotionRoom" to="MapView" method="_on_facility_selected"]
 [connection signal="facility_selected" from="MapView/InnerDeck/Facilities/InnerStation" to="MapView" method="_on_facility_selected"]
 [connection signal="facility_selected" from="MapView/InnerDeck/Facilities/ChapterThreeEntrance" to="MapView" method="_on_facility_selected"]

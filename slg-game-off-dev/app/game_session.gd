@@ -175,11 +175,6 @@ func open_task(task_id: StringName) -> void:
 		MenuSystem.open_day_end()
 
 
-func open_surface_station() -> void:
-	if SceneRouter.is_at_location(SceneRouter.STATION, SceneRouter.World.SURFACE):
-		open_early_facility(SceneRouter.STATION)
-
-
 func open_mirror_interaction() -> void:
 	open_early_facility(&"mirror")
 

@@ -12,8 +12,6 @@ const TOWER := &"tower"
 const WORKSHOP := &"workshop"
 const STREET := &"street"
 const FUSION := &"fusion"
-const SURFACE_TEA := &"restaurant"
-const INNER_TEA := &"shop"
 const MIRROR_SHARED_START := 4
 
 const MIRROR_FAULTS := [
@@ -60,7 +58,7 @@ static func prompt(story: Dictionary, facility: StringName, world: int) -> Strin
 	if story["chapter"] == 3:
 		match stage:
 			"tea":
-				if facility == (SURFACE_TEA if world == SURFACE else INNER_TEA):
+				if facility == SceneRouter.RESTAURANT:
 					return "与机械姬喝茶" if world == SURFACE else "与炼金人偶喝茶"
 			"work":
 				if facility == WORKSHOP:
@@ -88,7 +86,7 @@ static func open_interaction(story: Dictionary, facility: StringName) -> bool:
 	if story["chapter"] == 3:
 		match stage:
 			"tea":
-				if facility == (SURFACE_TEA if world == SURFACE else INNER_TEA):
+				if facility == SceneRouter.RESTAURANT:
 					return _show(story, "v2_3_tea", facility, _advance.bind(story, "mirror", &"ST3-001"))
 			"mirror":
 				if facility == MIRROR:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://diabi0hpswdi4"
-path="res://.godot/imported/inner_restaurant.png-301f57b36e66a171395e20c128a674a9.ctex"
+uid="uid://cxcrg3uma42u6"
+path="res://.godot/imported/inner_potion_room.png-476196eafa7fcf57a836b24a986655ce.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/map/inner_restaurant.png"
-dest_files=["res://.godot/imported/inner_restaurant.png-301f57b36e66a171395e20c128a674a9.ctex"]
+source_file="res://assets/art/map/inner_potion_room.png"
+dest_files=["res://.godot/imported/inner_potion_room.png-476196eafa7fcf57a836b24a986655ce.ctex"]
 
 [params]
 
