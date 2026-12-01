@@ -61,6 +61,7 @@ func _portrait_style(fill: Color, edge: Color, border: int, corner: int) -> Styl
 func present(line: String, can_advance: bool) -> void:
 	_can_advance = can_advance
 	if _text.text != line:
+		GameAudio.play(&"reply")
 		_text.text = line
 		if _text_motion != null:
 			_text_motion.kill()

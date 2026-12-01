@@ -603,6 +603,13 @@ func _select(field: String, index: int) -> void:
 	if _done or _draft.get(field) == index:
 		return
 	_clear_hint()
+	match _exercise:
+		&"repair":
+			GameAudio.play(&"metal")
+		&"alchemy":
+			GameAudio.play(&"glass")
+		_:
+			GameAudio.play(&"click")
 	_draft[field] = index
 	if field == "spell":
 		_draft["ritual_hits"] = 0
@@ -648,6 +655,7 @@ func _inspect_fan() -> void:
 	_refresh_instrument()
 	_set_feedback("")
 	if not already_inspected:
+		GameAudio.play(&"click")
 		_instrument.pulse_repair(false)
 
 
@@ -698,6 +706,7 @@ func _missing_requirement() -> String:
 func _start_ritual() -> void:
 	_clear_hint()
 	_browsing_ritual_recipes = false
+	GameAudio.play(&"flip", 1.25)
 	_ritual_running = true
 	_ritual_failed = false
 	_ritual_phase = _next_beat() - Rules.RITUAL_LEAD
@@ -725,6 +734,7 @@ func _strike_rune() -> void:
 	if not _in_ritual_window():
 		_miss_rune("魔力没有对准符文。")
 		return
+	GameAudio.play(&"text", 1.0 + _ritual_hits() * 0.12)
 	_instrument.pulse_rune(_ritual_slots[_ritual_hits()], true)
 	_draft["ritual_hits"] += 1
 	_publish_draft()
@@ -808,6 +818,7 @@ func _refresh_instrument(animated := true) -> void:
 func _set_feedback(message: String, warning := false, success := false) -> void:
 	var color := Color("#f9e4bc")
 	if warning:
+		GameAudio.play(&"error")
 		_status.text = "请调整"
 		color = Color("#ffb59a")
 	elif success:
@@ -894,6 +905,15 @@ func _complete() -> void:
 		for tile in row.get_children():
 			if tile is Button:
 				_lock_choice(tile)
+	match _exercise:
+		&"meal":
+			GameAudio.play(&"restaurant")
+		&"alchemy":
+			GameAudio.play(&"glass")
+		&"repair":
+			GameAudio.play(&"repair_complete")
+		&"ritual":
+			GameAudio.play(&"ritual_complete")
 	_set_feedback(_success_feedback(), false, true)
 	var duration: float = COMPLETION_BEATS[_exercise]
 	_instrument.play_completion(duration)

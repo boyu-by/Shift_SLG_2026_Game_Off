@@ -153,6 +153,7 @@ func _show_line(refresh_current := false) -> void:
 		_session.has_next_line(),
 		_session.refusal_indices(),
 		refresh_current,
+		_session.is_narration(),
 	)
 
 

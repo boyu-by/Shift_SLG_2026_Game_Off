@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+GameAudio="*res://app/game_audio.gd"
 SceneRouter="*res://app/scene_router.gd"
 UIManager="*res://app/ui_manager.tscn"
 DialogueSystem="*res://app/dialogue_system.gd"

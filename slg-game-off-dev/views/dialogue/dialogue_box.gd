@@ -29,6 +29,7 @@ var _pages := PackedStringArray()
 var _page := 0
 var _full_text := ""
 var _has_next := false
+var _is_narration := false
 var _player_line := false
 var _shift_available := true
 var _inner_art := false
@@ -271,7 +272,9 @@ func show_line(
 	has_next: bool,
 	refusal_indices: Array[int] = [],
 	refresh_current := false,
+	narration := false,
 ) -> void:
+	_is_narration = narration
 	if _typing != null:
 		_typing.kill()
 		_typing = null
@@ -338,11 +341,13 @@ func request_advance() -> bool:
 		_complete_page()
 		return true
 	if not _last_page():
+		GameAudio.play(&"click")
 		_page += 1
 		_show_page()
 		return true
 	if _has_choices:
 		return false
+	GameAudio.play(&"click")
 	advance_requested.emit()
 	return true
 
@@ -420,6 +425,8 @@ func _reveal_text(elapsed: float) -> void:
 	var visible_count := _line.visible_characters
 	while visible_count < _reveal_times.size() and _reveal_times[visible_count] <= elapsed:
 		visible_count += 1
+	if visible_count > _line.visible_characters:
+		GameAudio.typewriter(_is_narration)
 	_line.visible_characters = visible_count
 
 
@@ -448,6 +455,7 @@ func _complete_page() -> void:
 
 
 func _select_choice(index: int, caption: String) -> void:
+	GameAudio.play(&"confirm")
 	_append_history(GameSession.player_name(), caption)
 	choice_selected.emit(index)
 
@@ -476,6 +484,7 @@ func _confirm_world_shift() -> void:
 
 
 func _show_history() -> void:
+	GameAudio.play(&"page")
 	_begin_overlay()
 	%EmptyHistory.visible = _history_log.get_total_character_count() == 0
 	_history_panel.show()

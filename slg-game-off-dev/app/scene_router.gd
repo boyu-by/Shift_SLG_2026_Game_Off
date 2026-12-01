@@ -54,6 +54,15 @@ var _changing_scene := false
 
 func _ready() -> void:
 	add_child(_transition)
+	get_tree().scene_changed.connect(_update_scene_audio)
+
+
+func _update_scene_audio() -> void:
+	var scene := get_tree().current_scene
+	if scene != null:
+		GameAudio.update_music(scene.scene_file_path, current_world == World.INNER)
+		var tower_outdoors := is_in_facility(TOWER, current_world) and GameSession.chapter_number() == 4 and GameSession.story_stage() in ["plaza", "couple"]
+		GameAudio.update_room_tone(scene.scene_file_path, tower_outdoors)
 
 
 func open_facility(facility_id: StringName, world := -1) -> void:
@@ -168,6 +177,7 @@ func present_story_transition(change: Callable) -> void:
 	_changing_scene = true
 	await _transition.cover(false, current_world == World.INNER)
 	change.call()
+	_update_scene_audio()
 	await _transition.reveal(false)
 	_changing_scene = false
 
@@ -191,7 +201,8 @@ func _open_facility_in_world(facility_id: StringName, world: int, play_shift := 
 	if scene_path.is_empty():
 		return
 	var motion := Motion.TRAVEL if is_in_game() else Motion.IMMEDIATE
-	await _change_scene(scene_path, world, Motion.SHIFT if play_shift else motion)
+	if await _change_scene(scene_path, world, Motion.SHIFT if play_shift else motion):
+		GameAudio.enter_facility(facility_id, world == World.INNER, play_shift)
 
 
 func _change_scene(scene_path: String, world: int, motion := Motion.IMMEDIATE) -> bool:
@@ -207,6 +218,7 @@ func _change_scene(scene_path: String, world: int, motion := Motion.IMMEDIATE) -
 	var previous_world := current_world
 	if scene_path.is_empty():
 		current_world = world
+		_update_scene_audio()
 	else:
 		var tree := get_tree()
 		var result := tree.change_scene_to_file(scene_path)

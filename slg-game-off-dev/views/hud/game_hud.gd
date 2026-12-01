@@ -176,6 +176,7 @@ func set_dialogue_open(open: bool) -> void:
 func _toggle_tasks() -> void:
 	if not _can_navigate():
 		return
+	GameAudio.play(&"page")
 	if _quest_drawer.is_open():
 		_close_tasks()
 	else:

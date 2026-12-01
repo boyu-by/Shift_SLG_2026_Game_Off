@@ -270,6 +270,7 @@ static func play_sacrifice(story: Dictionary) -> void:
 
 
 static func _fuse(story: Dictionary) -> void:
+	GameAudio.play(&"metal")
 	story["convergence"] = 100
 	story["world_fusion_complete"] = true
 	story["compass"] = "ordinary"

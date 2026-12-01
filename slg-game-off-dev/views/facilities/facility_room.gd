@@ -102,4 +102,5 @@ func _return_to_map() -> void:
 	if not UIManager.has_modal() and GameSession.chapter_number() > 0:
 		if facility_id == SceneRouter.RESTAURANT and GameSession.play_pending_mirror_glimpse():
 			return
+		GameAudio.play(&"back_to_map", 0.9)
 		SceneRouter.return_to_map(world)
