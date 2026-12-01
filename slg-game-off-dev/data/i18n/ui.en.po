@@ -169,14 +169,11 @@ msgstr "Serve the Crew at Lunch"
 msgid "听取船员的要求，准备热乎而清淡的餐食。"
 msgstr "Listen to the crew member and prepare a warm, light meal."
 
-msgid "引导平风术式"
-msgstr "Cast the Wind-Calming Spell"
-
 msgid "施放止风术"
 msgstr "Cast the Wind-Calming Spell"
 
-msgid "到炼金工坊尝试引导魔力，平息附近的风。"
-msgstr "Guide the magic at the Spellcraft Workshop to calm the wind."
+msgid "到炼金工坊施放止风术，平息附近的风。"
+msgstr "Cast the Wind-Calming Spell at the Spellcraft Workshop to calm the wind nearby."
 
 msgid "调和锈蚀样本"
 msgstr "Treat the Rusted Sample"
@@ -308,7 +305,7 @@ msgid "暂无选做任务。"
 msgstr "No optional tasks."
 
 msgid "完成主线后即可休息。"
-msgstr "Complete today's story to rest."
+msgstr "Finish today's story to rest."
 
 msgid "%s的门暂时关着。"
 msgstr "%s is closed for now."

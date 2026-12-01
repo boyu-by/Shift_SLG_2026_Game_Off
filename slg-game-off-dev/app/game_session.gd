@@ -63,6 +63,7 @@ var _training_room: Node
 var _training_draft: Dictionary
 var _training_on_draft: Callable
 var _training_on_solved: Callable
+var _training_keep_open_on_solve := false
 var _task_keys: Dictionary = {}
 var _unread_tasks: Dictionary = {}
 var _task_notice_revision := 0
@@ -327,27 +328,30 @@ func _refresh_task_notices(publish := true) -> void:
 		):
 			prefix = "任务更新"
 		var notice_key := "%s|%s" % [key, entry["status"]]
-		var queue := updates
+		var unread_group := updates
 		var revision: String = _unread_tasks.get(notice_key, {}).get("key", "")
 		if prefix.is_empty():
 			prefix = _unread_tasks.get(notice_key, {}).get("prefix", "")
-			queue = existing
+			unread_group = existing
 		else:
 			_task_notice_revision += 1
 			revision = "%s|%d" % [notice_key, _task_notice_revision]
 		if not prefix.is_empty():
-			queue[notice_key] = {
+			unread_group[notice_key] = {
 				"key": revision,
 				"prefix": prefix,
+				"task_id": id,
 				"task_title": entry["title"],
 				"message": entry["summary"],
 			}
 	if not publish:
 		_latest_task_notice.clear()
 	elif not updates.is_empty():
-		# Entries are ordered with the next required objective first.
+		# A fresh update replaces the popup immediately. Simultaneous updates prefer the required objective.
 		_latest_task_notice = updates.values()[0].duplicate()
 	else:
+		if _latest_task_notice.has("task_id") and not present.has(_latest_task_notice["task_id"]):
+			_latest_task_notice.clear()
 		for id: StringName in _task_keys:
 			if not present.has(id) and (is_story_node_complete(id) or DayWork.is_task_completed(_state, id)):
 				_task_notice_revision += 1
@@ -616,6 +620,7 @@ func open_story_exercise(mode: StringName, config: Dictionary, on_solved: Callab
 	_training_draft = config.get("draft", {}).duplicate(true)
 	_training_on_draft = config.get("on_draft", Callable())
 	_training_on_solved = on_solved
+	_training_keep_open_on_solve = config.get("keep_open_on_solve", false)
 	_training_panel.call(&"setup", mode, _training_draft.duplicate(true), config, not has_panel)
 	return true
 
@@ -629,6 +634,12 @@ func _update_training_draft(draft: Dictionary) -> void:
 func _finish_story_exercise() -> void:
 	var on_solved := _training_on_solved
 	var draft := _training_draft.duplicate(true)
+	if _training_keep_open_on_solve and on_solved.is_valid():
+		on_solved.call(draft)
+		# If the next exercise did not take over, dismiss the completed panel.
+		if _training_on_solved == on_solved:
+			close_story_exercise()
+		return
 	close_story_exercise()
 	if on_solved.is_valid():
 		on_solved.call(draft)
@@ -646,6 +657,7 @@ func close_story_exercise() -> void:
 	_training_draft.clear()
 	_training_on_draft = Callable()
 	_training_on_solved = Callable()
+	_training_keep_open_on_solve = false
 
 
 

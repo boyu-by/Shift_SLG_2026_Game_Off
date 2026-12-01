@@ -11,7 +11,7 @@ const IndoorNavigation := preload("res://views/facilities/indoor_navigation.gd")
 const STOP_SECONDS := 0.52
 const STEP_SECONDS := 0.13
 const FOOT_ANCHOR := Vector2(0.5, 45.0 / 48.0)
-const ACTOR_SIZE := 40.0
+const ACTOR_SIZE := 44.0
 const MIN_WALK_DISTANCE := 3.0
 
 var _atlas: AtlasTexture
@@ -50,7 +50,7 @@ func _ready() -> void:
 	shadow.show_behind_parent = true
 	add_child(shadow)
 	shadow.draw.connect(func() -> void:
-		shadow.draw_circle(Vector2.ZERO, 6.0, Color(0.08, 0.055, 0.09, 0.38))
+		shadow.draw_circle(Vector2.ZERO, ACTOR_SIZE * 0.15, Color(0.08, 0.055, 0.09, 0.38))
 	)
 	if decorative:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE

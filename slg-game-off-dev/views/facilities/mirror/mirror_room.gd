@@ -11,6 +11,7 @@ const RESIDENCE_MIRROR_FEET := Vector2(454, 265)
 @onready var _portrait: TextureRect = $Interface/PortraitMirror/Glass/Portrait
 var _at_mirror := false
 var _patrol_placed := false
+var _conversation_locked := false
 var _reflection_motion: Tween
 
 @onready var _actor: FacilityActor = $Interface/Resident
@@ -53,8 +54,13 @@ func _refresh_room() -> void:
 func _refresh_portrait_mirror() -> void:
 	var speaking := DialogueSystem.is_open_for(facility_id)
 	_portrait_mirror.visible = _portrait.visible and speaking
-	if speaking:
+	if speaking == _conversation_locked:
+		return
+	_conversation_locked = speaking
+	if _conversation_locked:
 		_actor.stand_at_facing(_mirror_feet(), _glass.get_rect().get_center())
+	else:
+		_place_actor()
 
 
 func mirror_counterpart_portrait() -> Texture2D:
@@ -82,6 +88,8 @@ func _mirror_feet() -> Vector2:
 
 
 func _place_actor() -> void:
+	if _conversation_locked:
+		return
 	# Leave the furniture clear during the daily routine and keep the glass in view.
 	var beside_mirror := GameSession.chapter_number() != 2 and GameSession.chapter_three_event() != ChapterThree.FIRST
 	if _patrol_placed and _at_mirror == beside_mirror:

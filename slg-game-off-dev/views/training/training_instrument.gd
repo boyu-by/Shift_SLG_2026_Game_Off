@@ -282,6 +282,10 @@ func _draw_spectrum_readout(axis: String, value: float, offset: int, center_x: f
 				status = " 合格"
 				ink = SPECTRUM_PASS
 	var font := get_theme_default_font()
+	if not TranslationServer.get_locale().begins_with("en"):
+		_draw_centered_text(font, Vector2(center_x, size.y + 8.0),
+			"%s %.2f%s" % [axis, value, status], 9, ink)
+		return
 	_draw_centered_text(font, Vector2(center_x, size.y + 9.0), "%s %.2f" % [tr(axis), value], 9, Art.INNER_LIGHT)
 	if not status.is_empty():
 		_draw_centered_text(font, Vector2(center_x, size.y + 19.0), tr(status).strip_edges(), 8, ink)

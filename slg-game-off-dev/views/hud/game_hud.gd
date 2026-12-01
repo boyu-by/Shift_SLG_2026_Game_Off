@@ -5,16 +5,18 @@ signal back_requested
 signal shift_requested
 
 const Art := preload("res://views/ui/ui_art.gd")
+const WorldFlipBadge := preload("res://views/ui/world_flip_badge.gd")
 const TaskDrawer := preload("res://views/hud/task_drawer.gd")
 const InteractionGuide := preload("res://views/facilities/interaction_guide.gd")
 const FEEDBACK_SECONDS := 3.4
 const TASK_NOTICE_SECONDS := 3.8
-const HEADER_GAP := 13.0
+const TASK_NOTICE_BOTTOM := 68.0
+const TASK_OBJECTIVE_BOTTOM := 56.0
 
 static var _latest_feedback: Dictionary = {}
 static var _feedback_expires_at := 0
 static var _shown_notice_key := ""
-static var _notice_seconds_left := 0.0
+static var _notice_expires_at := 0
 
 var _show_weather := false
 var _inner_art := false
@@ -25,8 +27,9 @@ var _notice: Dictionary = {}
 var _objective: Dictionary = {}
 var _objective_action := ""
 var _place := ""
-var _showing_notice := false
 var _waiting_for_scene := true
+var _task_drawer_opener: Button
+var _restore_task_focus := false
 
 @onready var _day_label: Label = %Day
 @onready var _place_label: Label = %Place
@@ -34,12 +37,16 @@ var _waiting_for_scene := true
 @onready var _location_status: HBoxContainer = $Location/Lines/Status
 @onready var _world_icon: TextureRect = %World
 @onready var _weather_label: Label = %Weather
+@onready var _shift_button: WorldFlipBadge = $ShiftButton
 @onready var _quest_toggle: Button = %QuestToggle
+@onready var _task_caption: ColorRect = $QuestToggle/EnglishCaption
+@onready var _task_caption_label: Label = $QuestToggle/EnglishCaption/Label
 @onready var _quest_drawer: TaskDrawer = %QuestDrawer
 @onready var _task_scrim: ColorRect = $TaskScrim
 @onready var _task_unread: PanelContainer = %TaskUnread
 @onready var _task_unread_count: Label = %TaskUnreadCount
 @onready var _task_notice: Button = %TaskNotice
+@onready var _notice_action: Label = %TaskNoticeAction
 @onready var _task_ornaments: Array[TextureRect] = [$TaskNotice/LeftOrnament, $TaskNotice/RightOrnament]
 @onready var _feedback: Button = %Feedback
 @onready var _feedback_timer: Timer = %FeedbackTimer
@@ -53,12 +60,12 @@ func _ready() -> void:
 	add_to_group(&"game_hud")
 	_dialogue_open = DialogueSystem.is_open()
 	$PauseButton.pressed.connect(MenuSystem.open_pause)
-	$ShiftButton.pressed.connect(_request_shift)
+	_shift_button.pressed.connect(_request_shift)
 	$BackButton.pressed.connect(_request_back)
 	$EndDay.pressed.connect(MenuSystem.open_day_end)
 	_quest_toggle.pressed.connect(_toggle_tasks)
 	_task_scrim.gui_input.connect(_dismiss_tasks_from_background)
-	_task_notice.pressed.connect(_use_notice)
+	_task_notice.pressed.connect(_open_tasks.bind(_task_notice))
 	_quest_drawer.visibility_changed.connect(_refresh_task_button)
 	_quest_drawer.close_requested.connect(_close_tasks)
 	_quest_drawer.task_requested.connect(_request_task)
@@ -79,6 +86,7 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and not Engine.is_editor_hint():
 		_place_label.text = _place
+		_skin_world(_inner_art)
 		_refresh_progress()
 		_quest_drawer.refresh_language()
 		_refresh_task_button()
@@ -90,16 +98,13 @@ func _exit_tree() -> void:
 		_quest_drawer.close_drawer()
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if _waiting_for_scene and not SceneRouter.is_changing_scene():
 		_waiting_for_scene = false
 		_refresh_progress()
-	if _notice.has("key") and _notice_seconds_left > 0.0:
-		_notice_seconds_left = maxf(0.0, _notice_seconds_left - delta)
-		if _notice_seconds_left == 0.0:
-			GameSession.expire_task_notice(_notice["key"])
-	var show_notice := _notice.has("key") and _notice_seconds_left > 0.0 and not _quest_drawer.visible and _can_navigate()
-	_update_navigation_card(show_notice)
+	if _notice.has("key") and Time.get_ticks_msec() >= _notice_expires_at:
+		GameSession.expire_task_notice(_notice["key"])
+	_update_navigation_card(_can_show_task_notice())
 	_update_feedback_visibility()
 
 
@@ -109,6 +114,8 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_close_tasks()
+	elif _quest_drawer.is_open() and UIManager.handle_focus_traversal(event, _quest_drawer):
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"shift_world"):
 		get_viewport().set_input_as_handled()
 		_request_shift()
@@ -142,9 +149,8 @@ func reset_for_new_run() -> void:
 	_latest_feedback.clear()
 	_feedback_timer.stop()
 	_shown_notice_key = ""
-	_notice_seconds_left = 0.0
+	_notice_expires_at = 0
 	_notice.clear()
-	_showing_notice = false
 	_task_unread.hide()
 	_set_task_notice_visible(false)
 	_quest_drawer.reset_memory()
@@ -167,8 +173,10 @@ func _can_navigate() -> bool:
 	return not _dialogue_open and not get_tree().paused and not UIManager.has_modal() and not SceneRouter.is_changing_scene()
 
 
-func _open_tasks() -> void:
+func _open_tasks(opener: Button = null) -> void:
 	if _can_navigate():
+		_task_drawer_opener = opener if opener != null else _quest_toggle
+		_restore_task_focus = false
 		var has_unread: bool = _notice.get("count", 0) > 0 or _notice.has("key")
 		_quest_drawer.open_drawer(has_unread)
 		if has_unread:
@@ -218,8 +226,8 @@ func _toggle_tasks() -> void:
 
 
 func _close_tasks() -> void:
+	_restore_task_focus = true
 	_quest_drawer.close_drawer(true)
-	_quest_toggle.grab_focus()
 
 
 func _dismiss_tasks_from_background(event: InputEvent) -> void:
@@ -234,13 +242,6 @@ func _request_task(task_id: StringName) -> void:
 	_quest_drawer.close_drawer()
 	_quest_toggle.grab_focus()
 	GameSession.open_task(task_id)
-
-
-func _use_notice() -> void:
-	if _showing_notice or _objective.is_empty():
-		_open_tasks()
-	else:
-		_request_task(_objective["id"])
 
 
 func _refresh_progress() -> void:
@@ -290,9 +291,31 @@ func _refresh_task_button() -> void:
 	var unread: int = _notice.get("count", 0)
 	_quest_toggle.toggle_mode = true
 	_quest_toggle.set_pressed_no_signal(open)
+	_quest_toggle.accessibility_name = tr("任务簿")
 	_quest_toggle.tooltip_text = tr("关闭任务簿") if open else tr("查看任务簿")
 	if unread > 0:
 		_quest_toggle.tooltip_text += tr("（%d 条更新）") % unread
+	var folder := Art.world_folder(_inner_art)
+	var badge := "new_hud/" + folder + "/" + ("task_open" if open else "task_closed")
+	Art.button(_quest_toggle, [badge], 0, Vector4.ZERO)
+	Art.apply_badge_feedback(_quest_toggle, badge, _inner_art)
+	_task_caption.visible = TranslationServer.get_locale().begins_with("en")
+	if _task_caption.visible:
+		# Cover the baked caption using the badge's original paper color and bounds.
+		var texture_width := Art.texture(badge).get_width()
+		var caption_left := 22.0 if _inner_art else 20.0
+		_task_caption.set_anchor(SIDE_LEFT, caption_left / texture_width, true)
+		_task_caption.set_anchor(SIDE_RIGHT, (caption_left + 25.0) / texture_width, true)
+		_task_caption.color = Color("#e5ddf3") if _inner_art else Color("#fffad5")
+		_task_caption_label.add_theme_color_override(&"font_color", Color("#443d72") if _inner_art else Color("#594326"))
+	if not open and _restore_task_focus:
+		_restore_task_focus = false
+		_update_navigation_card(_can_show_task_notice())
+		var opener := _task_drawer_opener
+		if is_instance_valid(opener) and opener.is_visible_in_tree():
+			opener.grab_focus()
+		elif _quest_toggle.is_visible_in_tree():
+			_quest_toggle.grab_focus()
 	_update_feedback_visibility()
 
 
@@ -300,7 +323,7 @@ func _refresh_task_notice() -> void:
 	var next := GameSession.task_notice()
 	if not next.has("key"):
 		_shown_notice_key = ""
-		_notice_seconds_left = 0.0
+		_notice_expires_at = 0
 	if _notice == next:
 		return
 	_notice = next.duplicate()
@@ -311,28 +334,37 @@ func _refresh_task_notice() -> void:
 		var key: String = _notice["key"]
 		if _shown_notice_key != key:
 			_shown_notice_key = key
-			_notice_seconds_left = TASK_NOTICE_SECONDS
+			_notice_expires_at = Time.get_ticks_msec() + roundi(TASK_NOTICE_SECONDS * 1000.0)
 			_finish_feedback()
 	_refresh_task_button()
+	_update_navigation_card(_can_show_task_notice())
+	_update_feedback_visibility()
+
+
+func _can_show_task_notice() -> bool:
+	return _notice.has("key") and Time.get_ticks_msec() < _notice_expires_at and not _quest_drawer.visible and _can_navigate()
 
 
 func _update_navigation_card(show_notice: bool) -> void:
-	_showing_notice = show_notice
 	var show_objective := not _objective.is_empty() and _latest_feedback.is_empty() and not _quest_drawer.visible and _can_navigate()
 	if show_notice:
-		_set_navigation_copy(_notice["title"], _notice["message"], tr("打开任务簿"))
+		_set_navigation_copy(_notice["title"], _notice["message"], true)
 	elif show_objective:
-		_set_navigation_copy(_objective_action, _objective["summary"], tr("点击此卡片"))
+		_set_navigation_copy(_objective_action, _objective["summary"], false)
 	_set_task_notice_visible(show_notice or show_objective)
 
 
-func _set_navigation_copy(title: String, message: String, hint: String) -> void:
+func _set_navigation_copy(title: String, message: String, show_action: bool) -> void:
 	title = tr(title)
 	message = tr(message)
-	if %TaskNoticeTitle.text == title and %TaskNoticeMessage.text == message and _task_notice.accessibility_description == message + " " + hint:
+	var hint := tr("打开任务簿")
+	if %TaskNoticeTitle.text == title and %TaskNoticeMessage.text == message \
+			and _notice_action.visible == show_action and _task_notice.accessibility_description == message + " " + hint:
 		return
 	%TaskNoticeTitle.text = title
 	%TaskNoticeMessage.text = message
+	_notice_action.text = hint + " ›"
+	_notice_action.visible = show_action
 	_fit_notice_height()
 	_task_notice.tooltip_text = "%s\n%s\n%s" % [title, message, hint]
 	_task_notice.accessibility_name = title
@@ -344,37 +376,25 @@ func _fit_notice_height() -> void:
 	var heading: Label = %TaskNoticeTitle
 	var message: Label = %TaskNoticeMessage
 	var width := _task_notice.size.x - copy.offset_left + copy.offset_right
-	var heading_lines := _fit_label(heading, width, 11, 1, 2)
-	var body_lines := _fit_label(message, width, 10, 2, 3)
-	# Label needs the height of the final line before applying negative line spacing.
-	heading.custom_minimum_size.y = heading_lines * heading.get_line_height()
-	message.custom_minimum_size.y = body_lines * message.get_line_height() + (2.0 if body_lines > 1 else 0.0)
-	var content := heading.custom_minimum_size.y + message.custom_minimum_size.y
-	_task_notice.offset_bottom = _task_notice.offset_top + maxf(30.0, content + copy.offset_top - copy.offset_bottom)
+	heading.max_lines_visible = _wrapped_lines(heading.text, heading, width, heading.get_theme_font_size(&"font_size"))
+	message.max_lines_visible = _wrapped_lines(message.text, message, width, message.get_theme_font_size(&"font_size"))
+	var separation := copy.get_theme_constant(&"separation")
+	var content := heading.max_lines_visible * heading.get_line_height() + message.max_lines_visible * message.get_line_height() + separation
+	if _notice_action.visible:
+		content += _notice_action.get_line_height() + separation
+	var minimum_bottom := TASK_NOTICE_BOTTOM if _notice_action.visible else TASK_OBJECTIVE_BOTTOM
+	_task_notice.offset_bottom = maxf(minimum_bottom, _task_notice.offset_top + content + copy.offset_top - copy.offset_bottom)
 
 
 func _layout_notices() -> void:
-	var left := maxf(228.0, _location.get_rect().end.x + HEADER_GAP)
-	var right := _quest_toggle.get_rect().position.x - HEADER_GAP
+	var left := _location.get_rect().end.x + 11.0
+	var right := minf(size.x - 116.0, _quest_toggle.get_rect().position.x - 13.0)
 	for card: Button in [_task_notice, _feedback]:
 		card.offset_left = left
 		card.offset_right = right - size.x
 	_fit_notice_height()
 	if not _latest_feedback.is_empty():
 		_fit_feedback_height()
-
-
-func _fit_label(label: Label, width: float, nominal_size: int, preferred_lines: int, maximum_lines: int) -> int:
-	var font_size := nominal_size
-	var lines := _wrapped_lines(label.text, label, width, font_size) if not label.text.is_empty() else 0
-	while lines > preferred_lines and font_size > 9:
-		font_size -= 1
-		lines = _wrapped_lines(label.text, label, width, font_size)
-	lines = mini(lines, maximum_lines)
-	label.visible = not label.text.is_empty()
-	label.max_lines_visible = maxi(1, lines)
-	label.add_theme_font_size_override(&"font_size", font_size)
-	return lines
 
 
 func _wrapped_lines(copy: String, control: Control, width: float, font_size: int) -> int:
@@ -430,15 +450,28 @@ func _skin_world(inner: bool) -> void:
 	_day_label.add_theme_color_override(&"font_color", Art.INNER_LIGHT if inner else Color("#332014"))
 	Art.panel(_location, art + "location_panel", 6, Vector4(9, 5, 9, 5))
 	Art.badge($PauseButton, art + "settings", inner)
-	for button: Button in [$ShiftButton, _quest_toggle, $EndDay, $BackButton]:
-		Art.button_family(button, info + "button_", 4, Vector4(5, 1, 5, 1))
-		Art.button_text(button, Art.INNER_LIGHT if inner else Color("#302219"))
-		Art.button_focus(button, inner)
+	_shift_button.skin(inner)
+	_skin_localized_badge($EndDay, art + "end_day", info, "结束当天")
+	Art.button_family($BackButton, info + "button_")
+	Art.button_text($BackButton, Art.INNER_LIGHT if inner else Color("#302219"))
+	Art.button_focus($BackButton, inner)
 	_quest_drawer.set_inner_art(inner)
 	_skin_task_notice(info, inner)
 	_refresh_task_button()
 	if not _latest_feedback.is_empty():
 		_skin_feedback(_latest_feedback)
+
+
+func _skin_localized_badge(button: Button, art: String, info: String, label: String) -> void:
+	button.accessibility_name = tr(label)
+	if TranslationServer.get_locale().begins_with("en"):
+		button.text = label
+		Art.button_family(button, info + "button_", 4, Vector4(5, 1, 5, 1))
+		Art.button_text(button, Art.INNER_LIGHT if _inner_art else Art.INK)
+		Art.button_focus(button, _inner_art)
+	else:
+		button.text = ""
+		Art.badge(button, art, _inner_art)
 
 
 func _skin_task_notice(info: String, inner: bool) -> void:
@@ -458,6 +491,7 @@ func _skin_task_notice(info: String, inner: bool) -> void:
 		_task_ornaments[index].texture = piece
 	%TaskNoticeTitle.add_theme_color_override(&"font_color", Art.INNER_LIGHT if inner else Color("#27150b"))
 	%TaskNoticeMessage.add_theme_color_override(&"font_color", Color("#ecddff") if inner else Color("#2b1a10"))
+	_notice_action.add_theme_color_override(&"font_color", Color("#ebd4ff") if inner else Color("#382414"))
 
 	var marker := StyleBoxFlat.new()
 	marker.bg_color = Color("#7654ae") if inner else Color("#a63a21")
@@ -484,7 +518,7 @@ func _skin_feedback(entry: Dictionary) -> void:
 
 func _refresh_weather() -> void:
 	_location_status.visible = _show_weather
-	_location.size = Vector2(90, 44 if _show_weather else 30)
+	_location.size = Vector2(90, 48 if _show_weather else 30)
 	if _show_weather and not Engine.is_editor_hint():
 		match GameSession.map_weather(SceneRouter.current_world):
 			"windy":

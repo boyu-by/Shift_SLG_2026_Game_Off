@@ -26,7 +26,7 @@ func _ready() -> void:
 	%Settings.pressed.connect(MenuSystem.open_settings.bind(self))
 	_replace_save.confirmed.connect(_confirm_replace_save)
 	_replace_save.cancelled.connect(_cancel_replace_save)
-	_continue_game.disabled = not GameSession.has_save()
+	_refresh_continue_availability()
 	var initial_button := _new_game if _continue_game.disabled else _continue_game
 	initial_button.grab_focus()
 
@@ -44,6 +44,12 @@ func _refresh_title() -> void:
 	title.offset_top = 41.0 if english else 97.0
 	title.offset_right = 201.0 if english else 189.0
 	title.offset_bottom = 123.0 if english else 139.0
+	%LoadStatus.add_theme_font_size_override("font_size", 10 if english else 12)
+
+
+func _refresh_continue_availability() -> void:
+	_continue_game.disabled = not GameSession.has_save()
+	_set_home_focus_enabled(not _replace_save.visible)
 
 
 func _light_preview(preview: TextureRect, inner: bool) -> void:
@@ -58,6 +64,7 @@ func _request_new_game() -> void:
 		return
 	GameAudio.play(&"click")
 	if GameSession.has_save():
+		_set_home_focus_enabled(false)
 		_replace_save.present(false, "开始新游戏", "新游戏的手动存档和章节存档会覆盖原有进度。", "开始新游戏", "取消")
 	else:
 		_ask_player_name()
@@ -83,6 +90,7 @@ func _start_named_game(player_name: String) -> void:
 
 func _cancel_player_name() -> void:
 	_close_name_panel()
+	_set_home_focus_enabled(true)
 	_new_game.grab_focus()
 
 
@@ -94,7 +102,13 @@ func _close_name_panel() -> void:
 
 func _cancel_replace_save() -> void:
 	_replace_save.hide()
+	_set_home_focus_enabled(true)
 	_new_game.grab_focus()
+
+
+func _set_home_focus_enabled(enabled: bool) -> void:
+	for button: Button in [_new_game, _continue_game, %Settings]:
+		button.focus_mode = Control.FOCUS_ALL if enabled and not button.disabled else Control.FOCUS_NONE
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -107,5 +121,7 @@ func _continue_from_save() -> void:
 	GameAudio.play(&"click")
 	var result := GameSession.load_game()
 	if not result["ok"]:
-		_continue_game.disabled = not GameSession.has_save()
+		_refresh_continue_availability()
 		%LoadStatus.text = "当前无法读取存档，请重试。" if not _continue_game.disabled else "没有可用存档。"
+		if _continue_game.disabled:
+			_new_game.grab_focus()

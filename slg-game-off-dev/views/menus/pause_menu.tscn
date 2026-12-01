@@ -54,6 +54,14 @@ text = "暂停"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TitleArtwork" type="TextureRect" parent="Center/Panel/Contents"]
+offset_left = 88.0
+offset_top = 18.0
+offset_right = 200.0
+offset_bottom = 48.0
+mouse_filter = 2
+expand_mode = 1
+
 [node name="Rule" type="ColorRect" parent="Center/Panel/Contents"]
 offset_left = 15.0
 offset_top = 60.0

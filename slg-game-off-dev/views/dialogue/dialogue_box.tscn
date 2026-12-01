@@ -5,6 +5,7 @@
 [ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="3_theme"]
 
 [ext_resource type="PackedScene" path="res://views/ui/confirmation_panel.tscn" id="4_confirm"]
+[ext_resource type="Script" path="res://views/ui/world_flip_badge.gd" id="5_flip"]
 
 [node name="DialogueBox" type="Control"]
 layout_mode = 3
@@ -24,15 +25,14 @@ mouse_filter = 2
 color = Color(0.1, 0.066, 0.039, 0.19)
 
 [node name="ShiftDialogue" type="Button" parent="."]
-offset_left = 29.0
-offset_top = 96.0
-offset_right = 111.0
-offset_bottom = 123.0
+offset_left = 24.0
+offset_top = 88.0
+offset_right = 113.0
+offset_bottom = 116.0
 unique_name_in_owner = true
 mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 14
-text = "翻转"
 tooltip_text = "翻转世界（Shift）"
+script = ExtResource("5_flip")
 
 [node name="PortraitClip" type="Control" parent="."]
 layout_mode = 1
@@ -75,7 +75,7 @@ anchor_bottom = 1.0
 offset_left = 114.0
 offset_top = 25.0
 offset_right = -30.0
-offset_bottom = -25.0
+offset_bottom = -20.0
 mouse_filter = 2
 clip_contents = true
 

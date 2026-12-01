@@ -1,7 +1,6 @@
 extends Control
 
 const GameHUD := preload("res://views/hud/game_hud.gd")
-const Art := preload("res://views/ui/ui_art.gd")
 const SurfacePort := preload("res://views/map/surface_port.gd")
 const FacilityHotspot := preload("res://views/map/facility_hotspot.gd")
 const ChimneySmoke := preload("res://views/map/chimney_smoke.gd")
@@ -14,8 +13,10 @@ const INNER_DECK_SCALE := 1.335
 # Center the visible island art below the HUD at the default zoom.
 const SURFACE_CENTER_OFFSET := Vector2(-72.0, 2.0)
 const INNER_CENTER_OFFSET := Vector2(320.0, 200.0) - Vector2(376.0, 202.0) * INNER_DECK_SCALE
-const SURFACE_BOB_RATE := TAU / 7.2
-const INNER_BOB_RATE := TAU / 10.8
+const SURFACE_BOB_RATE := TAU / 9.2
+const INNER_BOB_RATE := TAU / 11.5
+const SURFACE_BOB_HEIGHT := 3.0
+const INNER_BOB_HEIGHT := 2.0
 const CLOUD_SCROLL_RATES := Vector2(0.0055, 0.011)
 
 # Retain the map's animation positions when leaving for a facility or a cutaway.
@@ -45,8 +46,7 @@ var _walker_min_depths: Dictionary[Sprite2D, int] = {}
 var _objective_entrance: Control
 var _objective_anchor := Vector2.ZERO
 var _objective_pin: Node2D
-var _facility_label: PanelContainer
-var _facility_label_text: Label
+var _facility_label: Label
 var _active_world := SceneRouter.World.SURFACE
 var _world_wind: Array[float] = [0.0, 0.0]
 var _weather_strength := 0.0
@@ -101,16 +101,16 @@ func _process(delta: float) -> void:
 
 
 func _create_facility_label() -> void:
-	_facility_label = PanelContainer.new()
+	_facility_label = Label.new()
 	_facility_label.name = "FacilityLabel"
 	_facility_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_facility_label.z_index = -1
 	_facility_label.theme = _hud.theme
-	_facility_label_text = Label.new()
-	_facility_label_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_facility_label_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_facility_label_text.add_theme_font_size_override(&"font_size", 11)
-	_facility_label.add_child(_facility_label_text)
+	_facility_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_facility_label.add_theme_font_size_override(&"font_size", 15)
+	_facility_label.add_theme_color_override(&"font_color", Color("#fff0c2"))
+	_facility_label.add_theme_color_override(&"font_outline_color", Color("#141f1f"))
+	_facility_label.add_theme_constant_override(&"outline_size", 6)
 	add_child(_facility_label)
 	_facility_label.hide()
 
@@ -129,7 +129,7 @@ func _update_facility_label() -> void:
 	if source == null:
 		_facility_label.hide()
 		return
-	_facility_label_text.text = tr(source.get("display_name"))
+	_facility_label.text = tr(source.get("display_name"))
 	_facility_label.size = _facility_label.get_combined_minimum_size()
 	var bounds := Rect2(Vector2(6, 6), size - Vector2(12, 12))
 	var footprint: Rect2 = source.get_global_transform() * Rect2(Vector2.ZERO, source.size)
@@ -163,7 +163,7 @@ func _update_walker_depth() -> void:
 			walker.z_index = target
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if UIManager.has_modal() or SceneRouter.is_changing_scene():
 		return
 	if event.is_action_pressed(&"shift_world"):
@@ -254,9 +254,6 @@ func _apply_world(world: int) -> void:
 	var inner := world == SceneRouter.World.INNER
 	_end_pan()
 	_active_world = world
-	var info := "info/" + Art.world_folder(inner) + "/"
-	Art.panel(_facility_label, info + "float_tooltip", 5.0, Vector4(8, 3, 8, 3))
-	_facility_label_text.add_theme_color_override(&"font_color", Art.INNER_LIGHT if inner else Art.INK)
 	_refresh_weather()
 	_weather_strength = _world_wind[world]
 	_sky_material.set_shader_parameter(&"inner_world", inner)
@@ -365,11 +362,13 @@ func _update_map_controls() -> void:
 
 
 func _update_deck_positions() -> void:
-	var surface_bob := Vector2(0.0, 6.0 * sin(_surface_phase))
-	var inner_sway := Vector2(0.85 * sin(_inner_phase + 0.65), 2.25 * sin(_inner_phase))
-	_port.position = _map_offset + (SURFACE_CENTER_OFFSET + surface_bob) * _map_zoom
-	# The island, portals, residents and input regions share one continuous transform.
-	_inner_deck.position = _map_offset + (INNER_CENTER_OFFSET + inner_sway) * _map_zoom
+	var pixel_scale := get_viewport().get_stretch_transform().get_scale().y
+	var surface_y := SURFACE_BOB_HEIGHT * sin(_surface_phase) * _map_zoom
+	var inner_y := INNER_BOB_HEIGHT * sin(_inner_phase) * _map_zoom
+	# Animate whole screen pixels so the artwork's sampling stays stable as the island moves.
+	var bob_step := 1.0 / maxf(pixel_scale, 0.01)
+	_port.position = _map_offset + SURFACE_CENTER_OFFSET * _map_zoom + Vector2(0.0, snappedf(surface_y, bob_step))
+	_inner_deck.position = _map_offset + INNER_CENTER_OFFSET * _map_zoom + Vector2(0.0, snappedf(inner_y, bob_step))
 	_port.track_island_motion(_surface_phase)
 
 

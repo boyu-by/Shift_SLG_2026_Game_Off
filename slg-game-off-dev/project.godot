@@ -35,14 +35,6 @@ window/stretch/aspect="keep"
 
 [input]
 
-ui_focus_next={
-"deadzone": 0.2,
-"events": []
-}
-ui_focus_prev={
-"deadzone": 0.2,
-"events": []
-}
 ui_accept={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"keycode":4194309), Object(InputEventKey,"keycode":4194310), Object(InputEventJoypadButton,"button_index":0)]
@@ -53,8 +45,7 @@ gameplay_operate={
 }
 shift_world={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194325,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
-]
+"events": []
 }
 
 [internationalization]

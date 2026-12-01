@@ -70,13 +70,11 @@ PackedVector2Array(394, 220, 396, 194, 423, 192, 451, 210, 465, 234, 450, 244, 4
 PackedVector2Array(175, 257, 209, 235, 271, 193, 301, 185, 300, 209, 273, 224, 242, 241, 216, 273, 191, 291, 176, 287)
 ])
 occluders = Array[Dictionary]([
-{ "sprite": NodePath("RoomArt/HearthAndShelves"), "polygon": PackedVector2Array(174, 150, 211, 150, 211, 293, 174, 293), "depth": 288.0 },
-{ "sprite": NodePath("RoomArt/HearthAndShelves"), "polygon": PackedVector2Array(211, 150, 245, 150, 245, 279, 211, 279), "depth": 263.0 },
-{ "sprite": NodePath("RoomArt/HearthAndShelves"), "polygon": PackedVector2Array(245, 115, 314, 115, 314, 242, 245, 242), "depth": 227.0 },
+{ "sprite": NodePath("RoomArt/HearthAndShelves"), "polygon": PackedVector2Array(174, 115, 198, 115, 198, 294, 174, 294), "depth_range": Vector2(284, 290) },
+{ "sprite": NodePath("RoomArt/HearthAndShelves"), "polygon": PackedVector2Array(198, 115, 314, 115, 314, 294, 198, 294), "depth_range": Vector2(290, 207) },
 { "sprite": NodePath("RoomArt/RitualArch"), "polygon": PackedVector2Array(247, 134, 273, 134, 273, 285, 247, 285), "depth": 282.0 },
-{ "sprite": NodePath("RoomArt/RitualArch"), "polygon": PackedVector2Array(273, 155, 336, 155, 336, 291, 273, 291), "depth": 285.0 },
-{ "sprite": NodePath("RoomArt/RitualArch"), "polygon": PackedVector2Array(336, 153, 366, 153, 366, 280, 336, 280), "depth": 274.0 },
-{ "sprite": NodePath("RoomArt/RitualArch"), "polygon": PackedVector2Array(366, 142, 415, 142, 415, 271, 366, 271), "depth": 266.0 },
+{ "sprite": NodePath("RoomArt/RitualArch"), "polygon": PackedVector2Array(273, 141, 314, 141, 314, 291, 273, 291), "depth_range": Vector2(276, 286) },
+{ "sprite": NodePath("RoomArt/RitualArch"), "polygon": PackedVector2Array(314, 141, 415, 141, 415, 291, 314, 291), "depth_range": Vector2(286, 263) },
 { "sprite": NodePath("RoomArt/ForegroundTables"), "polygon": PackedVector2Array(190, 254, 220, 254, 220, 322, 190, 322), "depth": 301.0 },
 { "sprite": NodePath("RoomArt/ForegroundTables"), "polygon": PackedVector2Array(220, 254, 266, 254, 266, 322, 220, 322), "depth": 316.0 },
 { "sprite": NodePath("RoomArt/ForegroundTables"), "polygon": PackedVector2Array(382, 253, 411, 253, 411, 326, 382, 326), "depth": 323.0 },

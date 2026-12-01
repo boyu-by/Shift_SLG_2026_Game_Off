@@ -90,8 +90,6 @@ func _mount_dialogue(
 	_box.set_shift_ends_dialogue(_shift_ends_dialogue)
 	_box.set_shift_available(_allow_shift, dialogue_id == &"v2_p_controls")
 	_box.set_cancel_available(options.get("allow_cancel", true))
-	if facility_id == &"fusion":
-		_box.use_cinematic_layout()
 	if facility_id == &"mirror":
 		var scene := get_tree().current_scene
 		var counterpart: Texture2D
@@ -248,7 +246,9 @@ func _handle_modal_input(event: InputEvent) -> bool:
 	if SceneRouter.is_changing_scene():
 		return true
 	if event.is_action_pressed(&"ui_cancel"):
-		return _box.dismiss_overlay()
+		if not event.is_echo():
+			_box.request_cancel()
+		return true
 	if event is InputEventKey and _box.handle_choice_shortcut(event):
 		return true
 	if event.is_action(&"gameplay_operate"):

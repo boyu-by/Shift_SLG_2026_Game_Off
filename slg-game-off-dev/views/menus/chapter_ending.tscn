@@ -2,8 +2,7 @@
 
 [ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://views/menus/chapter_ending.gd" id="2_script"]
-[ext_resource type="Texture2D" path="res://assets/art/story/fusion_sky.png" id="5_sky"]
-[ext_resource type="Texture2D" path="res://assets/art/story/fusion_panorama_foreground.png" id="6_city"]
+[ext_resource type="Texture2D" path="res://assets/art/story/fusion_panorama.png" id="5_panorama"]
 
 [ext_resource type="Texture2D" path="res://assets/art/ui/info/surface/float_card.png" id="3_surface"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/info/inner/float_card.png" id="4_inner"]
@@ -67,30 +66,16 @@ grow_vertical = 2
 theme = ExtResource("1_theme")
 script = ExtResource("2_script")
 
-[node name="Sky" type="TextureRect" parent="."]
+[node name="Panorama" type="TextureRect" parent="."]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-texture = ExtResource("5_sky")
+texture = ExtResource("5_panorama")
 expand_mode = 1
 stretch_mode = 6
-
-[node name="City" type="TextureRect" parent="."]
-texture_filter = 1
-layout_mode = 1
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -202.0
-offset_top = -15.0
-offset_right = 202.0
-offset_bottom = 212.0
-mouse_filter = 2
-texture = ExtResource("6_city")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
@@ -104,7 +89,7 @@ texture = SubResource("EndingShade")
 
 [node name="Heading" type="VBoxContainer" parent="."]
 offset_left = 26.0
-offset_top = 15.0
+offset_top = 23.0
 offset_right = 178.0
 offset_bottom = 98.0
 mouse_filter = 2
@@ -123,7 +108,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.83, 1)
 theme_override_colors/font_shadow_color = Color(0.09, 0.08, 0.15, 0.95)
 theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 28
 text = "新世界"
 
 [node name="Center" type="CenterContainer" parent="."]
@@ -131,7 +116,7 @@ layout_mode = 1
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -171.0
+offset_top = -145.0
 offset_bottom = -11.0
 mouse_filter = 2
 
@@ -142,7 +127,7 @@ theme_override_styles/panel = SubResource("EndingPanel")
 
 [node name="Contents" type="VBoxContainer" parent="Center/Frame"]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 6
 
 [node name="Outcomes" type="HBoxContainer" parent="Center/Frame/Contents"]
 layout_mode = 2

@@ -53,6 +53,9 @@ func handle_input(event: InputEvent) -> bool:
 
 func _update_name(raw_name: String) -> void:
 	_confirm.disabled = GameSession.normalized_player_name(raw_name).is_empty()
+	_confirm.focus_mode = Control.FOCUS_NONE if _confirm.disabled else Control.FOCUS_ALL
+	_cancel.focus_next = _cancel.get_path_to(_close if _confirm.disabled else _confirm)
+	_close.focus_previous = _close.get_path_to(_cancel if _confirm.disabled else _confirm)
 	_message.text = tr("请输入 1–%d 个字符。") % GameSession.MAX_PLAYER_NAME_LENGTH
 	if _confirm.disabled and not raw_name.is_empty():
 		_message.text = "请输入有效的名字，避免使用空白或控制字符。"

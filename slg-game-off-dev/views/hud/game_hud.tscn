@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/ui/dial-pin.png" id="6_pin"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/notification.png" id="8_notice"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/info/surface/info_status_marker.png" id="9_world"]
+[ext_resource type="Script" path="res://views/ui/world_flip_badge.gd" id="10_flip"]
 
 [node name="GameHUD" type="Control"]
 layout_mode = 3
@@ -119,14 +120,14 @@ vertical_alignment = 1
 
 [node name="ShiftButton" type="Button" parent="."]
 layout_mode = 0
-offset_left = 29.0
-offset_top = 96.0
-offset_right = 111.0
-offset_bottom = 123.0
+offset_left = 24.0
+offset_top = 93.0
+offset_right = 113.0
+offset_bottom = 121.0
 mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 14
-text = "翻转"
+theme_type_variation = &"ShiftBadge"
 tooltip_text = "翻转世界（Shift）"
+script = ExtResource("10_flip")
 
 [node name="QuestToggle" type="Button" parent="."]
 layout_mode = 1
@@ -138,9 +139,27 @@ offset_right = -16.0
 offset_bottom = 42.0
 unique_name_in_owner = true
 mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 12
-text = "任务簿"
+theme_type_variation = &"TaskBadge"
 tooltip_text = "查看任务簿"
+
+[node name="EnglishCaption" type="ColorRect" parent="QuestToggle"]
+visible = false
+layout_mode = 1
+anchor_left = 0.3030303
+anchor_top = 0.2631579
+anchor_right = 0.6818182
+anchor_bottom = 0.7894737
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="QuestToggle/EnglishCaption"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+text = "任务簿"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TaskUnread" type="PanelContainer" parent="QuestToggle"]
 unique_name_in_owner = true
@@ -167,10 +186,10 @@ layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -277.0
-offset_top = 46.0
-offset_right = -12.0
-offset_bottom = -36.0
+offset_left = -244.0
+offset_top = 45.0
+offset_right = -10.0
+offset_bottom = -47.0
 unique_name_in_owner = true
 visible = false
 
@@ -208,21 +227,20 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -121.0
-offset_top = -65.0
-offset_right = -23.0
-offset_bottom = -40.0
+offset_top = -74.0
+offset_right = -7.0
+offset_bottom = -17.0
 mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 12
-text = "结束当天"
+theme_type_variation = &"EndDayBadge"
 tooltip_text = "结束当天"
 
 [node name="Feedback" type="Button" parent="."]
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 228.0
-offset_top = 9.0
+offset_left = 218.0
+offset_top = 10.0
 offset_right = -116.0
-offset_bottom = 48.0
+offset_bottom = 58.0
 unique_name_in_owner = true
 visible = false
 focus_mode = 0
@@ -243,19 +261,19 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 228.0
-offset_top = 9.0
+offset_left = 218.0
+offset_top = 10.0
 offset_right = -116.0
-offset_bottom = 47.0
+offset_bottom = 68.0
 mouse_default_cursor_shape = 2
 theme_type_variation = &"NoticeBadge"
 
 [node name="LeftOrnament" type="TextureRect" parent="TaskNotice"]
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 5.0
+offset_left = 7.0
 offset_top = -8.0
-offset_right = 20.0
+offset_right = 28.0
 offset_bottom = 7.0
 mouse_filter = 2
 expand_mode = 1
@@ -265,9 +283,9 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -20.0
+offset_left = -28.0
 offset_top = -8.0
-offset_right = -5.0
+offset_right = -7.0
 offset_bottom = 7.0
 mouse_filter = 2
 expand_mode = 1
@@ -276,23 +294,22 @@ expand_mode = 1
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 19.0
-offset_top = 3.0
-offset_right = -19.0
-offset_bottom = -3.0
+offset_left = 28.0
+offset_top = 6.0
+offset_right = -28.0
+offset_bottom = -7.0
 mouse_filter = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 1
 alignment = 1
 
 [node name="TaskNoticeTitle" type="Label" parent="TaskNotice/Copy"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 13
 theme_override_constants/line_spacing = 0
 horizontal_alignment = 1
 autowrap_mode = 3
-max_lines_visible = 1
 text_overrun_behavior = 3
 
 [node name="TaskNoticeMessage" type="Label" parent="TaskNotice/Copy"]
@@ -300,8 +317,17 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 10
-theme_override_constants/line_spacing = -2
+theme_override_constants/line_spacing = 0
 horizontal_alignment = 1
 autowrap_mode = 3
-max_lines_visible = 3
+max_lines_visible = 2
 text_overrun_behavior = 3
+
+[node name="TaskNoticeAction" type="Label" parent="TaskNotice/Copy"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 2
+text = "打开任务簿 ›"

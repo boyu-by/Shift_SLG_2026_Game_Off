@@ -95,7 +95,7 @@ var _before_attempt: Callable
 var _ritual_board_visible := false
 var _browsing_ritual_recipes := false
 var _fault_buttons: Array[Button] = []
-var _fault_caption := ""
+var _current_fault := 0
 var _stamp_tween: Tween
 var _completion_beat: Tween
 var _hint_time := FIRST_HINT_DELAY
@@ -108,7 +108,7 @@ func _ready() -> void:
 	get_tree().call_group(&"game_hud", &"close_work_record")
 	set_process(false)
 	_primary.pressed.connect(_perform)
-	_inspect.pressed.connect(_inspect_fan)
+	_inspect.pressed.connect(_activate_fault_slot.bind(0))
 	_exit_button.pressed.connect(_leave)
 	_change_recipe.pressed.connect(_browse_ritual_recipes)
 
@@ -130,9 +130,10 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}, ani
 	_ritual_board_visible = false
 	_browsing_ritual_recipes = false
 	_clear_hint()
-	_hint_time = FIRST_HINT_DELAY
-	_hint_errors = 0
-	_hint_active = false
+	if animate_open:
+		_hint_time = FIRST_HINT_DELAY
+		_hint_errors = 0
+		_hint_active = false
 	set_process(false)
 	if is_instance_valid(_preview_button):
 		_preview_button.get_parent().remove_child(_preview_button)
@@ -197,7 +198,6 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}, ani
 	_inspect.visible = exercise == &"repair"
 	_inspect.text = "观察设备"
 	_inspect.tooltip_text = _inspect.text
-	_fault_caption = ""
 	_setup_fault_cards()
 	if exercise == &"repair" and draft.get("inspected") == true:
 		_draft["inspected"] = true
@@ -228,9 +228,11 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}, ani
 	Layout.fit_button(_change_recipe, 11)
 	_refresh_instrument(false)
 	_set_feedback("")
+	_refresh_operation_hint()
 	set_process(true)
-	if _inspect.visible and not _draft.has("inspected"):
-		_inspect.grab_focus()
+	var inspection := _inspection_button()
+	if inspection.visible and (not _draft.has("inspected") or not animate_open):
+		inspection.grab_focus()
 	elif _ritual_board_visible:
 		_primary.grab_focus()
 	else:
@@ -254,6 +256,10 @@ func _consultation_art() -> String:
 
 
 func handle_input(event: InputEvent) -> bool:
+	if event.is_action(&"ui_cancel"):
+		if not _done and event.is_action_pressed(&"ui_cancel"):
+			_leave()
+		return true
 	if event.is_action(&"shift_world"):
 		if not _done and event.is_action_pressed(&"shift_world"):
 			_set_feedback("请先离开当前操作，再切换世界。", true)
@@ -266,7 +272,9 @@ func handle_input(event: InputEvent) -> bool:
 				_perform()
 		return true
 	if _done:
-		return event.is_action(&"ui_accept") or event.is_action(&"ui_cancel")
+		return event.is_action(&"ui_accept")
+	if event.is_echo() and event.is_action(&"ui_accept"):
+		return true
 	var focused := get_viewport().gui_get_focus_owner()
 	if _ritual_running and event.is_action(&"ui_accept") and (focused == null or focused == _primary):
 		if event.is_action_pressed(&"ui_accept"):
@@ -305,8 +313,9 @@ func _register_mistake(message: String) -> void:
 
 
 func _hint_target() -> Button:
-	if _inspect.visible and not _draft.get("inspected", false):
-		return _inspect
+	var inspection := _inspection_button()
+	if inspection.visible and not _draft.get("inspected", false):
+		return inspection
 	if _choices.visible:
 		var answer := Rules.suggested_draft(_exercise, _draft, _lesson)
 		for row: Dictionary in _lesson["options"]:
@@ -353,6 +362,9 @@ func _clear_hint() -> void:
 
 func _skin_training() -> void:
 	Layout.paint(self, _exercise)
+	var inner := _exercise in [&"ritual", &"alchemy"]
+	for button in [_primary, _inspect, _change_recipe]:
+		Art.button_focus(button, inner)
 	_choices.show()
 	match _exercise:
 		&"repair":
@@ -401,46 +413,62 @@ func _repair_fault_art(title: String) -> String:
 
 
 func _setup_fault_cards() -> void:
-	for button in _fault_buttons:
-		button.hide()
-		button.queue_free()
-	_fault_buttons.clear()
-	if _exercise != &"repair":
-		return
-	var cards: Array = _lesson.get("fault_cards", [])
+	_current_fault = 0
+	var cards: Array = _lesson.get("fault_cards", []) if _exercise == &"repair" else []
+	for index in _fault_buttons.size():
+		_fault_buttons[index].visible = index + 1 < cards.size()
 	if cards.is_empty():
 		return
 	_feedback.position.y = 229
 	_feedback.size.y = 57
-	var first_position := _inspect.position
-	var card_size := _inspect.size
+	# Keep each card mounted in its original slot while switching faults.
+	while _fault_buttons.size() + 1 < cards.size():
+		var button := Button.new()
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		_inspect.get_parent().add_child(button)
+		_fault_buttons.append(button)
+		button.pressed.connect(_activate_fault_slot.bind(_fault_buttons.size()))
 	for index in cards.size():
 		var card: Dictionary = cards[index]
 		var label: String = card["title"]
-		var position_at := first_position + Vector2(0, 65 * index)
+		var button := _inspect if index == 0 else _fault_buttons[index - 1]
+		button.position = _inspect.position + Vector2(0, 65 * index)
+		button.size = _inspect.size
+		button.show()
+		button.text = tr(label) + (tr(" · 已修") if card["solved"] else "")
+		button.tooltip_text = button.text if card["solved"] else tr("观察%s") % tr(label)
+		button.disabled = card["solved"]
+		_skin_fault_button(button, _repair_fault_art(label), card["current"])
 		if card["current"]:
-			_inspect.position = position_at
-			_inspect.text = label
-			_inspect.tooltip_text = tr("观察%s") % tr(label)
-			_fault_caption = label
-			_skin_fault_button(_inspect, _repair_fault_art(label))
-		else:
-			var button := Button.new()
-			button.position = position_at
-			button.size = card_size
-			button.text = tr(label) + (tr(" · 已修") if card["solved"] else "")
-			button.tooltip_text = button.text
-			button.disabled = card["solved"]
-			_inspect.get_parent().add_child(button)
-			_skin_fault_button(button, _repair_fault_art(label))
-			button.pressed.connect(card["activate"], CONNECT_DEFERRED)
-			_fault_buttons.append(button)
+			_current_fault = index
 
 
-func _skin_fault_button(button: Button, icon_key: String) -> void:
+func _inspection_button() -> Button:
+	return _inspect if _current_fault == 0 else _fault_buttons[_current_fault - 1]
+
+
+func _activate_fault_slot(index: int) -> void:
+	if _done:
+		return
+	if index == _current_fault:
+		_inspect_fan()
+		return
+	var card: Dictionary = _lesson["fault_cards"][index]
+	if not card["solved"]:
+		_activate_and_inspect_fault.call_deferred(card["activate"])
+
+
+func _activate_and_inspect_fault(activate: Callable) -> void:
+	if not _done and not is_queued_for_deletion() and activate.call():
+		_inspect_fan()
+
+
+func _skin_fault_button(button: Button, icon_key: String, selected := false) -> void:
 	var art := "training/repair-fault-"
-	Art.button(button, [art + "idle", art + "selected", art + "selected"], 0, Vector4(9, 0, 4, 0))
+	var idle := art + ("selected" if selected else "idle")
+	Art.button(button, [idle, art + "selected", art + "selected", idle], 0, Vector4(9, 0, 4, 0))
 	Art.button_text(button, Layout.DAY_INK)
+	Art.button_focus(button, false)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.icon = Art.texture("repair/" + icon_key)
 	button.expand_icon = true
@@ -455,10 +483,18 @@ func _add_alchemy_preview() -> void:
 	_preview_button.name = "SpectrumPreview"
 	_preview_button.tooltip_text = "横轴是活性，纵轴是调和度。框出的范围是合格区。"
 	_preview_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_preview_button.text = "光谱"
-	_preview_button.add_theme_font_size_override(&"font_size", 9)
-	Art.button_family(_preview_button, "info/inner/button_", 4, Vector4(3, 0, 3, 0))
-	Art.button_text(_preview_button, Art.INNER_LIGHT)
+	_preview_button.accessibility_name = tr("查看光谱")
+	if Layout.is_english():
+		_preview_button.text = "光谱"
+		_preview_button.add_theme_font_size_override(&"font_size", 9)
+		Art.button_family(_preview_button, "info/inner/button_", 4, Vector4(3, 0, 3, 0))
+		Art.button_text(_preview_button, Art.INNER_LIGHT)
+	else:
+		var skin := "alchemy/spectrum_button_"
+		Art.button(_preview_button, [skin + "normal", skin + "hover", skin + "pressed"], 0, Vector4.ZERO)
+		var disabled := Art.frame(skin + "normal", 0, Vector4.ZERO).duplicate() as StyleBoxTexture
+		disabled.modulate_color = Color("#b5acc9")
+		_preview_button.add_theme_stylebox_override(&"disabled", disabled)
 	Art.button_focus(_preview_button, true)
 	_preview_button.pressed.connect(_preview_spectrum)
 	_primary.get_parent().add_child(_preview_button)
@@ -483,6 +519,7 @@ func _preview_spectrum() -> void:
 
 
 func _build_choice_row(row: Dictionary, selected: int) -> void:
+	var english := Layout.is_english()
 	var field: String = row["id"]
 	var bounds := Layout.choice_space(_exercise, field)
 	var row_control := Control.new()
@@ -501,7 +538,7 @@ func _build_choice_row(row: Dictionary, selected: int) -> void:
 			var title_key := "training/repair-part-title" if field == "part" else "training/repair-tool-title"
 			_add_texture(row_control, title_key, Rect2(0, 0, 75, 26))
 			_add_caption(row_control, _tile_caption(row["label"]), Rect2(25, 4, 43, 18), Art.TEXT_LIGHT, 10)
-			tile_size = Vector2(47, 61)
+			tile_size = Vector2(47 if english else 45, 61)
 			stride = Vector2(48, 0)
 			space.y = 28
 		&"meal":
@@ -513,13 +550,13 @@ func _build_choice_row(row: Dictionary, selected: int) -> void:
 		&"alchemy":
 			var tray_art: String = TRAY_EMBLEMS[field]
 			_add_texture(row_control, "alchemy/material_tray", Rect2(Vector2.ZERO, bounds.size))
-			if TranslationServer.get_locale().begins_with("en"):
+			if english:
 				_add_caption(row_control, row["label"], Rect2(0, -16, 136, 14), Art.INNER_LIGHT, 9).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			else:
 				_add_texture(row_control, "alchemy/nameplate_" + tray_art, Rect2(0, -18, 72, 15))
 			_add_texture(row_control, "alchemy/tray_label_plate", Rect2(3, 1, 46, 46))
 			_add_texture(row_control, "alchemy/titles/" + tray_art + "_emblem", Rect2(11, 8, 30, 30))
-			tile_size = Vector2(46, 43)
+			tile_size = Vector2(46, 43) if english else Vector2(40, 40)
 			stride = Vector2(52, 0)
 			space = Vector2(62, 4)
 	var group := ButtonGroup.new()
@@ -554,6 +591,7 @@ func _build_choice_row(row: Dictionary, selected: int) -> void:
 
 
 func _skin_choice(button: Button, tile_size: Vector2, icon: String) -> void:
+	var english := Layout.is_english()
 	var normal := ""
 	var selected := ""
 	var ink := Layout.DAY_INK
@@ -567,15 +605,18 @@ func _skin_choice(button: Button, tile_size: Vector2, icon: String) -> void:
 			selected = "training/repair-tool-tray"
 			if icon.is_empty():
 				caption_box = Rect2(Vector2.ZERO, tile_size)
-			else:
+			elif english:
 				caption_box = Rect2(2, 33, tile_size.x - 4, 27)
 				icon_box.size.y = 29
+			else:
+				caption_box.size.y = 13
 		&"meal":
 			var prefix := "training/meal-slot-" if tile_size.x > 55 else "training/seasoning-slot-"
 			normal = prefix + "idle"
 			selected = prefix + "selected"
 			ink = Art.TEXT_LIGHT
-			caption_box = Rect2(3, tile_size.y - 22, tile_size.x - 6, 19)
+			if english:
+				caption_box = Rect2(3, tile_size.y - 22, tile_size.x - 6, 19)
 		&"ritual":
 			normal = "recipe/recipe_normal"
 			selected = "recipe/recipe_selected"
@@ -586,16 +627,21 @@ func _skin_choice(button: Button, tile_size: Vector2, icon: String) -> void:
 			normal = "alchemy/material_normal"
 			selected = "alchemy/material_selected"
 			ink = Art.INNER_LIGHT
-			if not icon.is_empty():
+			if icon.is_empty():
+				caption_box = Rect2(Vector2.ZERO, tile_size)
+			elif english:
 				caption_box = Rect2(2, 18, 42, 24)
 				icon_box = Rect2(12, 2, 22, 16)
 			else:
-				caption_box = Rect2(Vector2.ZERO, tile_size)
+				caption_box = Rect2(0, 25, 40, 12)
+				icon_box = Rect2(7, 3, 26, 23)
 	var subtle_hover := _exercise in [&"alchemy", &"ritual"]
 	var hover := normal if subtle_hover else selected
 	Art.button(button, [normal, hover, selected], 0, Vector4.ZERO)
 	if subtle_hover:
 		Art.apply_badge_feedback(button, normal, true)
+	else:
+		Art.button_focus(button, false)
 	_add_texture(button, icon, icon_box)
 	var font_size := 10
 	if _exercise == &"ritual":
@@ -603,7 +649,7 @@ func _skin_choice(button: Button, tile_size: Vector2, icon: String) -> void:
 	elif _exercise == &"alchemy":
 		font_size = 9
 	var tile_copy := caption if _exercise == &"ritual" else _tile_caption(caption)
-	var label := _add_caption(button, tile_copy, caption_box, ink, font_size, _exercise != &"ritual")
+	var label := _add_caption(button, tile_copy, caption_box, ink, font_size, english and _exercise != &"ritual")
 	if _exercise == &"ritual":
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.tooltip_text = Rules.SPELL_DESCRIPTIONS.get(caption, "")
@@ -706,7 +752,8 @@ func _inspect_fan() -> void:
 
 func _show_observation() -> void:
 	_set_case_copy(_lesson["inspect"])
-	_inspect.text = "查看故障" if _fault_caption.is_empty() else _fault_caption
+	if _lesson.get("fault_cards", []).is_empty():
+		_inspect.text = "查看故障"
 	_instrument.inspected = true
 
 
@@ -794,12 +841,21 @@ func _set_ritual_context() -> void:
 	if expected.is_empty() and answer >= 0 and answer < choices.size():
 		expected = choices[answer]
 	var title: String = _lesson["title"] if expected.is_empty() else "推荐术式"
-	var context := tr(_lesson["brief"])
-	if not expected.is_empty():
-		context = "%s\n%s" % [tr(expected), context]
+	var context: String = _lesson["brief"]
+	var spell: Label = %RecommendedSpell
+	var description: Label = %CaseContextText
+	spell.visible = not expected.is_empty()
+	if spell.visible:
+		Layout.fit_copy(spell, expected, 12, 10)
+		spell.add_theme_color_override(&"font_color", Color("#f8e1a5"))
+		spell.tooltip_text = expected
+	else:
+		var spare := description.position.y - spell.position.y
+		description.position.y = spell.position.y
+		description.size.y += spare
 	Layout.fit_copy(%CaseContextTitle, title, 10)
-	Layout.fit_copy(%CaseContextText, context, 10)
-	%CaseContextText.tooltip_text = context
+	Layout.fit_copy(description, context, 10)
+	description.tooltip_text = context
 
 
 func _strike_rune() -> void:
@@ -868,6 +924,7 @@ func _refresh_instrument(animated := true) -> void:
 			if show_board != _ritual_board_visible:
 				_ritual_board_visible = show_board
 				Layout.ritual_screen(self, show_board)
+				_set_ritual_context()
 				_primary.grab_focus()
 			_change_recipe.visible = show_board and not _ritual_running
 			var armed := _in_ritual_window()

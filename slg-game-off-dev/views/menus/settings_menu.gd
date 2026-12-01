@@ -16,6 +16,7 @@ var _art_folder := ""
 @onready var _language: OptionButton = %Language
 @onready var _display_hint: Label = %DisplayHint
 @onready var _back: Button = %Back
+@onready var _contents: Control = $Center/Panel/Contents
 
 
 func setup(settings: GameSettings, inner := false) -> void:
@@ -41,13 +42,14 @@ func setup(settings: GameSettings, inner := false) -> void:
 
 
 func _skin_settings(inner: bool) -> void:
-	var contents := $Center/Panel/Contents
 	var text_colour := Art.INNER_LIGHT if inner else Art.INK
 	$Background.color = Color(0.073, 0.056, 0.14, 0.87) if inner else Color(0.112, 0.084, 0.071, 0.84)
 	Art.panel($Center/Panel, _art_folder + "settings_panel", 0, Vector4.ZERO)
 	for label_name in ["Title", "VolumeLabel", "LanguageLabel", "ResolutionLabel"]:
-		contents.get_node(label_name).add_theme_color_override(&"font_color", text_colour)
-	contents.get_node("Rule").color = Color("#5c506c") if inner else Color("#a57d52")
+		_contents.get_node(label_name).add_theme_color_override(&"font_color", text_colour)
+	_contents.get_node("TitleArtwork").texture = Art.texture(_art_folder + "label_settings")
+	_contents.get_node("VolumeArtwork").texture = Art.texture(_art_folder + "label_volume")
+	_contents.get_node("Rule").color = Color("#5c506c") if inner else Color("#a57d52")
 	_volume_value.add_theme_color_override(&"font_color", text_colour)
 	var volume_pad := Vector4(0, 4, 0, 4)
 	_volume.add_theme_stylebox_override(&"slider", Art.frame(_art_folder + "volume_track", 3, volume_pad))
@@ -68,8 +70,10 @@ func _skin_settings(inner: bool) -> void:
 		_skin_option_popup(control.get_popup(), inner)
 	Art.button_family(_back, _art_folder + "return_")
 	Art.button_text(_back, text_colour)
+	Art.caption(_back, _art_folder + "label_return", Vector2(32, 15))
 	Art.button(_fullscreen, [_art_folder + "fullscreen_row"], 0, Vector4(17, 3, 15, 3))
 	Art.button_text(_fullscreen, text_colour)
+	_fullscreen.get_node("ArtworkCaption").texture = Art.texture(_art_folder + "label_fullscreen")
 	for control: Button in [_resolution, _language, _back, _fullscreen]:
 		Art.button_focus(control, inner)
 	_fullscreen.tooltip_text = "全屏显示"
@@ -77,6 +81,28 @@ func _skin_settings(inner: bool) -> void:
 	_fullscreen.mouse_exited.connect(_refresh_toggle_art.bind("normal"))
 	_fullscreen.button_down.connect(_refresh_toggle_art.bind("pressed"))
 	_fullscreen.button_up.connect(_refresh_toggle_art.bind("hover"))
+	_refresh_localized_art()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_instance_valid(_settings) and is_node_ready():
+		_refresh_localized_art()
+
+
+func _refresh_localized_art() -> void:
+	var english := TranslationServer.get_locale().begins_with("en")
+	for pair in [["Title", "TitleArtwork"], ["VolumeLabel", "VolumeArtwork"]]:
+		_contents.get_node(pair[0]).visible = english
+		_contents.get_node(pair[1]).visible = not english
+	_fullscreen.get_node("ArtworkCaption").visible = not english
+	_fullscreen.text = "全屏显示" if english else ""
+	_fullscreen.accessibility_name = tr("全屏显示")
+	_back.get_node("ArtworkCaption").visible = not english
+	_back.text = "返回" if english else ""
+	_back.accessibility_name = tr("返回")
+	_volume.accessibility_name = tr("主音量")
+	_language.accessibility_name = tr("语言")
+	_resolution.accessibility_name = tr("窗口分辨率")
 
 
 func _skin_option_popup(popup: PopupMenu, inner: bool) -> void:
@@ -151,6 +177,7 @@ func _refresh_display() -> void:
 	_fullscreen.set_pressed_no_signal(fullscreen)
 	_refresh_toggle_art()
 	_resolution.disabled = not managed or fullscreen
+	_refresh_focus_order()
 	_resolution.clear()
 
 	var current := _settings.windowed_size() if managed else get_window().size
@@ -167,6 +194,24 @@ func _refresh_display() -> void:
 
 	var pixels := get_window().size
 	_resolution.tooltip_text = tr("窗口分辨率（当前 %d × %d）") % [pixels.x, pixels.y]
+
+
+func _refresh_focus_order() -> void:
+	_fullscreen.focus_mode = Control.FOCUS_NONE if _fullscreen.disabled else Control.FOCUS_ALL
+	_resolution.focus_mode = Control.FOCUS_NONE if _resolution.disabled else Control.FOCUS_ALL
+	var order: Array[Control] = [_volume]
+	if not _fullscreen.disabled:
+		order.append(_fullscreen)
+	order.append(_language)
+	if not _resolution.disabled:
+		order.append(_resolution)
+	order.append(_back)
+	for index in order.size():
+		var control := order[index]
+		control.focus_next = control.get_path_to(order[(index + 1) % order.size()])
+		control.focus_previous = control.get_path_to(order[posmod(index - 1, order.size())])
+		control.focus_neighbor_bottom = control.focus_next
+		control.focus_neighbor_top = control.focus_previous
 
 
 func _add_resolution(size: Vector2i) -> void:

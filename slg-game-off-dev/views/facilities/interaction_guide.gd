@@ -37,7 +37,11 @@ func _process(delta: float) -> void:
 		return
 	if not is_instance_valid(_target):
 		_target = _find_target.call()
-		if not is_instance_valid(_target):
+		if not is_instance_valid(_target) or _target is FacilityActor:
+			_target = null
+			return
+		if _target is BaseButton and _target.disabled:
+			_target = null
 			return
 		_seen[_room_key] = true
 	if not _target.is_visible_in_tree() or _elapsed >= SHOW_SECONDS:

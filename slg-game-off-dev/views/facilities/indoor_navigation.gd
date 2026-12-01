@@ -1,6 +1,7 @@
 extends Node2D
 
 const GRID_SIZE := 4
+const DEPTH_STRIP_WIDTH := 4.0
 const FOOT_CLEARANCE := 4.0
 const DEPTH_OFFSET := 512
 const NEIGHBORS := [Vector2i.RIGHT, Vector2i.DOWN, Vector2i(1, 1), Vector2i(-1, 1)]
@@ -8,7 +9,8 @@ static var _occlusion_art: Dictionary[String, Dictionary] = {}
 
 @export var floor: PackedVector2Array
 @export var footprints: Array[PackedVector2Array]
-## Each occluder uses the alpha of a room-art sprite inside a viewport polygon.
+## Each occluder uses a room-art sprite inside a viewport polygon. A depth range
+## follows the left and right floor edges of a wide, diagonal piece of furniture.
 @export var occluders: Array[Dictionary]
 
 var _paths := AStar2D.new()
@@ -70,22 +72,45 @@ func install_occluders(parent: CanvasLayer) -> void:
 	for definition in occluders:
 		var sprite := room.get_node(definition["sprite"]) as Sprite2D
 		var polygon: PackedVector2Array = definition["polygon"]
-		var depth: float = definition["depth"]
 		var art := _visible_sprite_art(sprite, room.scene_file_path)
-		var inverse: Transform2D = art["inverse"]
-		var uv := PackedVector2Array()
-		for point in polygon:
-			uv.append(inverse * point)
-		var prop := Polygon2D.new()
-		prop.polygon = polygon
-		prop.uv = uv
-		prop.texture = art["texture"]
-		prop.texture_filter = TEXTURE_FILTER_NEAREST
-		prop.z_index = draw_depth(depth)
-		_occlusion_layer.add_child(prop)
-		_furniture.append({
-			"depth": depth, "polygon": polygon, "transform": inverse, "image": art["image"],
-		})
+		if definition.has("depth_range"):
+			_add_sloping_occluder(polygon, definition["depth_range"], art)
+		else:
+			_add_occluder(polygon, definition["depth"], art)
+
+
+func _add_sloping_occluder(polygon: PackedVector2Array, depths: Vector2, art: Dictionary) -> void:
+	var bounds := Rect2(polygon[0], Vector2.ZERO)
+	for point in polygon:
+		bounds = bounds.expand(point)
+	var strips := maxi(1, ceili(bounds.size.x / DEPTH_STRIP_WIDTH))
+	for index in strips:
+		var left := bounds.position.x + bounds.size.x * float(index) / strips
+		var right := bounds.position.x + bounds.size.x * float(index + 1) / strips
+		var clip := PackedVector2Array([
+			Vector2(left, bounds.position.y - 1), Vector2(right, bounds.position.y - 1),
+			Vector2(right, bounds.end.y + 1), Vector2(left, bounds.end.y + 1),
+		])
+		var depth := lerpf(depths.x, depths.y, (float(index) + 0.5) / strips)
+		for slice in Geometry2D.intersect_polygons(polygon, clip):
+			_add_occluder(slice, depth, art)
+
+
+func _add_occluder(polygon: PackedVector2Array, depth: float, art: Dictionary) -> void:
+	var inverse: Transform2D = art["inverse"]
+	var uv := PackedVector2Array()
+	for point in polygon:
+		uv.append(inverse * point)
+	var prop := Polygon2D.new()
+	prop.polygon = polygon
+	prop.uv = uv
+	prop.texture = art["texture"]
+	prop.texture_filter = TEXTURE_FILTER_NEAREST
+	prop.z_index = draw_depth(depth)
+	_occlusion_layer.add_child(prop)
+	_furniture.append({
+		"depth": depth, "polygon": polygon, "transform": inverse, "image": art["image"],
+	})
 
 
 func _sprite_transform(sprite: Sprite2D) -> Transform2D:
@@ -146,6 +171,8 @@ func draw_depth(feet_y: float) -> int:
 
 
 func is_occluded(point: Vector2, feet_y: float) -> bool:
+	if not is_instance_valid(_occlusion_layer) or not _occlusion_layer.visible:
+		return false
 	for prop in _furniture:
 		if draw_depth(feet_y) > draw_depth(prop["depth"]):
 			continue

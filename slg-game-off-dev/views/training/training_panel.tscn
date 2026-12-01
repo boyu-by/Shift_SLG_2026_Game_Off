@@ -116,6 +116,12 @@ visible = false
 mouse_filter = 2
 theme_override_font_sizes/font_size = 10
 
+[node name="RecommendedSpell" type="Label" parent="Canvas"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 1
+theme_override_font_sizes/font_size = 12
+
 [node name="CaseContextText" type="Label" parent="Canvas"]
 unique_name_in_owner = true
 visible = false

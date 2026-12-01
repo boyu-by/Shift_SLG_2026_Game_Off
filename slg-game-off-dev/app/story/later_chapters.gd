@@ -161,7 +161,7 @@ static func open_street(story: Dictionary) -> void:
 	_show(story, "v2_4_01", STREET, _advance.bind(story, "plaza", &""))
 
 
-static func _open_mirror_work(story: Dictionary, world: int, selected_fault := "") -> bool:
+static func _open_mirror_work(story: Dictionary, world: int, selected_fault := "", reuse_panel := false) -> bool:
 	var local: Dictionary = story["local"][_world_key(world)]
 	if not local.get("mirror_intro", false):
 		return _show(story, "v2_3_work", WORKSHOP, func() -> void:
@@ -193,19 +193,20 @@ static func _open_mirror_work(story: Dictionary, world: int, selected_fault := "
 		config["fault_cards"] = fault_cards
 		config["draft"] = local.get(id, {})
 		config["on_draft"] = func(draft: Dictionary) -> void: local[id] = draft
+		config["keep_open_on_solve"] = repairs.size() + 1 < MIRROR_FAULTS.size()
 		var finish_fault := func(_draft: Dictionary) -> void:
 			local.erase(id)
 			repairs[id] = true
 			if repairs.size() == MIRROR_FAULTS.size():
 				_mirror_repaired(story)
 			else:
-				_open_mirror_work(story, world)
-		return GameSession.open_story_exercise(&"repair", config, finish_fault, not selected_fault.is_empty())
+				_open_mirror_work(story, world, "", true)
+		return GameSession.open_story_exercise(&"repair", config, finish_fault, reuse_panel or not selected_fault.is_empty())
 	return false
 
 
-static func _switch_mirror_fault(story: Dictionary, world: int, id: String) -> void:
-	_open_mirror_work(story, world, id)
+static func _switch_mirror_fault(story: Dictionary, world: int, id: String) -> bool:
+	return _open_mirror_work(story, world, id)
 
 
 static func _mirror_repaired(story: Dictionary) -> void:

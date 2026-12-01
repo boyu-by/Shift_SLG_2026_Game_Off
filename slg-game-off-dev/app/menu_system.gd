@@ -8,6 +8,13 @@ const ConfirmationPanel := preload("res://views/ui/confirmation_panel.gd")
 const CONFIRMATION_PATH := "res://views/ui/confirmation_panel.tscn"
 const GameSettings := preload("res://app/game_settings.gd")
 const SettingsMenu := preload("res://views/menus/settings_menu.gd")
+const PAUSE_BUTTON_ART := [
+	["%ResumeGame", "wide", "resume", Vector2(65, 16), "继续游戏"],
+	["%Settings", "wide", "settings", Vector2(33, 16), "设置"],
+	["%SaveButton", "half", "save", Vector2(33, 17), "保存"],
+	["%LoadButton", "half", "load", Vector2(32, 16), "读取"],
+	["%ReturnHome", "wide", "home", Vector2(65, 16), "返回首页"],
+]
 
 var _pause_menu: Control
 var _settings_menu: SettingsMenu
@@ -29,6 +36,8 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and DisplayServer.get_name() != "headless":
 		_settings.save()
+	elif what == NOTIFICATION_TRANSLATION_CHANGED and is_instance_valid(_pause_menu):
+		_refresh_pause_language()
 
 
 func open_settings(source_menu: Control) -> void:
@@ -48,7 +57,7 @@ func open_settings(source_menu: Control) -> void:
 func open_pause() -> void:
 	if _pause_menu != null or _settings_menu != null:
 		return
-	if not get_tree().paused and SceneRouter.is_in_game() and not SceneRouter.is_changing_scene():
+	if not get_tree().paused and not UIManager.has_modal() and SceneRouter.is_in_game() and not SceneRouter.is_changing_scene():
 		_open_pause_menu()
 
 
@@ -98,7 +107,7 @@ func show_day_titles(titles: Array[String]) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not event.is_action_pressed(&"ui_cancel"):
+	if not event.is_action_pressed(&"ui_cancel") or event.is_echo():
 		return
 
 	if _returning_home or SceneRouter.is_changing_scene() or _day_title != null:
@@ -118,7 +127,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_cancel") and not get_tree().paused and SceneRouter.is_in_game():
+	if event.is_action_pressed(&"ui_cancel") and not event.is_echo() and not UIManager.has_modal() and not get_tree().paused and SceneRouter.is_in_game():
 		get_viewport().set_input_as_handled()
 		open_pause()
 
@@ -138,7 +147,9 @@ func _open_pause_menu() -> void:
 	save_button.disabled = not can_access_save
 	load_button.disabled = not can_access_save
 	if not can_access_save:
-		_show_save_status("返回主地图后可保存或读取进度。" if not SceneRouter.is_on_map() else "请先关闭当前窗口。")
+		save_button.focus_mode = Control.FOCUS_NONE
+		load_button.focus_mode = Control.FOCUS_NONE
+		_show_save_status("返回主地图后可保存或读取进度。")
 	resume_button.pressed.connect(_resume_game)
 	settings_button.pressed.connect(open_settings.bind(_pause_menu))
 	save_button.pressed.connect(_save_game)
@@ -159,17 +170,27 @@ func _skin_pause_menu() -> void:
 	_pause_menu.get_node("Center/Panel/Contents/Rule").color = Color("#736689") if inner else Color("#9b724e")
 	var title: Label = _pause_menu.get_node("Center/Panel/Contents/Title")
 	title.add_theme_color_override(&"font_color", Art.INNER_LIGHT if inner else Art.TEXT_LIGHT)
-	for entry in [
-		["%ResumeGame", "wide"],
-		["%Settings", "wide"],
-		["%SaveButton", "half"],
-		["%LoadButton", "half"],
-		["%ReturnHome", "wide"],
-	]:
+	_pause_menu.get_node("Center/Panel/Contents/TitleArtwork").texture = Art.texture(folder + "pause_title")
+	for entry in PAUSE_BUTTON_ART:
 		var button: Button = _pause_menu.get_node(entry[0])
 		Art.button_family(button, folder + "button_" + entry[1] + "_", 0, Vector4.ZERO)
 		button.add_theme_stylebox_override(&"focus", Art.frame(folder + "button_" + entry[1] + "_hover", 0, Vector4.ZERO))
 		Art.button_text(button, Art.INNER_LIGHT if inner else Art.TEXT_LIGHT)
+		Art.caption(button, folder + "label_" + entry[2], entry[3])
+	_refresh_pause_language()
+
+
+func _refresh_pause_language() -> void:
+	var english := TranslationServer.get_locale().begins_with("en")
+	_pause_menu.get_node("Center/Panel/Contents/Title").visible = english
+	_pause_menu.get_node("Center/Panel/Contents/TitleArtwork").visible = not english
+	for entry in PAUSE_BUTTON_ART:
+		var button: Button = _pause_menu.get_node(entry[0])
+		var caption: TextureRect = button.get_node("ArtworkCaption")
+		caption.visible = not english
+		button.text = entry[4] if english else ""
+		button.tooltip_text = entry[4]
+		button.accessibility_name = tr(entry[4])
 
 
 func _save_game() -> void:
@@ -220,13 +241,21 @@ func _request_return_home() -> void:
 		_return_to_home()
 	else:
 		var confirm_home: ConfirmationPanel = _pause_menu.get_node("%ConfirmHome")
+		_set_pause_focus_enabled(false)
 		confirm_home.present(SceneRouter.current_world == SceneRouter.World.INNER, "返回首页",
 			"未保存的进度将丢失。可在聚落地图的暂停菜单保存。", "返回首页", "继续游戏")
 
 
 func _close_home_confirmation() -> void:
 	_pause_menu.get_node("%ConfirmHome").hide()
+	_set_pause_focus_enabled(true)
 	_pause_menu.get_node("%ReturnHome").grab_focus()
+
+
+func _set_pause_focus_enabled(enabled: bool) -> void:
+	for entry in PAUSE_BUTTON_ART:
+		var button: Button = _pause_menu.get_node(entry[0])
+		button.focus_mode = Control.FOCUS_ALL if enabled and not button.disabled else Control.FOCUS_NONE
 
 
 func _return_to_home() -> void:
@@ -240,6 +269,8 @@ func _return_to_home() -> void:
 		_close_pause_menu()
 		_focus_before_pause = null
 	else:
+		_set_pause_focus_enabled(true)
+		_pause_menu.get_node("%ReturnHome").grab_focus()
 		_pause_menu.get_node("%ReturnError").show()
 	_returning_home = false
 
@@ -249,7 +280,8 @@ func _close_settings() -> void:
 	UIManager.unmount_modal(_settings_menu)
 	_settings_menu.queue_free()
 	_settings_menu = null
-	_menu_before_settings.show()
+	if is_instance_valid(_menu_before_settings):
+		_menu_before_settings.show()
 	_menu_before_settings = null
 	_restore_focus(_focus_before_settings)
 	_focus_before_settings = null

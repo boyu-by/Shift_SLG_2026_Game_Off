@@ -93,14 +93,20 @@ func _add_escort_cast() -> void:
 	var positions := [Vector2(374, 286), Vector2(439, 256)] if world == SceneRouter.World.SURFACE else [
 		Vector2(267, 269), Vector2(377, 289),
 	]
+	var patrols := [
+		PackedVector2Array([Vector2.ZERO, Vector2(14, 0), Vector2(4, 7)]),
+		PackedVector2Array([Vector2.ZERO, Vector2(5, 0), Vector2(-1, 8), Vector2(-7, 12)]),
+	] if world == SceneRouter.World.SURFACE else [
+		PackedVector2Array([Vector2.ZERO, Vector2(9, -4), Vector2(5, 5)]),
+		PackedVector2Array([Vector2.ZERO, Vector2(8, -1), Vector2(5, 5)]),
+	]
 	for index in ESCORT_CAST[world].size():
 		var entry: Array = ESCORT_CAST[world][index]
 		var actor := ACTOR_SCENE.instantiate() as FacilityActor
 		actor.display_name = entry[0]
 		actor.texture = entry[1]
-		actor.size = Vector2(45, 45)
 		actor.position = actor.position_for_feet(positions[index])
-		actor.patrol_offsets = PackedVector2Array([Vector2.ZERO, Vector2(9, -4), Vector2(5, 5)])
+		actor.patrol_offsets = patrols[index]
 		actor.patrol_speed = 14.0
 		actor.patrol_start_delay = index * 0.55
 		actor.activated.connect(_open_training)

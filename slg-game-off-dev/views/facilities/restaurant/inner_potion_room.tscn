@@ -69,16 +69,13 @@ floor = PackedVector2Array(154, 249, 227, 206, 303, 189, 387, 220, 469, 260, 336
 footprints = Array[PackedVector2Array]([PackedVector2Array(237, 191, 262, 184, 293, 192, 301, 205, 288, 220, 257, 227, 238, 212), PackedVector2Array(270, 215, 285, 203, 331, 213, 414, 238, 435, 250, 411, 271, 395, 284, 361, 276, 332, 257, 291, 236), PackedVector2Array(193, 254, 205, 237, 227, 233, 252, 240, 260, 252, 251, 269, 220, 280, 197, 274), PackedVector2Array(280, 284, 291, 267, 322, 260, 344, 266, 359, 281, 346, 302, 320, 312, 290, 310), PackedVector2Array(158, 255, 175, 253, 183, 270, 169, 277, 157, 272)])
 occluders = Array[Dictionary]([
 { "sprite": NodePath("RoomArt/Cauldron"), "polygon": PackedVector2Array(234, 149, 300, 149, 300, 225, 234, 225), "depth": 218.0 },
-{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(267, 179, 295, 179, 295, 242, 267, 242), "depth": 236.0 },
-{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(295, 179, 325, 179, 325, 253, 295, 253), "depth": 247.0 },
-{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(325, 200, 345, 200, 345, 269, 325, 269), "depth": 261.0 },
-{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(345, 209, 365, 209, 365, 284, 345, 284), "depth": 274.0 },
-{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(365, 211, 422, 211, 422, 286, 365, 286), "depth": 281.0 },
-{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(422, 215, 439, 215, 439, 279, 422, 279), "depth": 265.0 },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(267, 179, 366, 179, 366, 286, 267, 286), "depth_range": Vector2(226, 278) },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(366, 205, 406, 205, 406, 287, 366, 287), "depth_range": Vector2(278, 283) },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(406, 211, 439, 211, 439, 287, 406, 287), "depth_range": Vector2(283, 257) },
 { "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(156, 222, 185, 222, 185, 276, 156, 276), "depth": 271.0 },
 { "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(211, 221, 274, 221, 274, 283, 211, 283), "depth": 278.0 },
-{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(280, 245, 318, 245, 318, 313, 280, 313), "depth": 307.0 },
-{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(318, 245, 354, 245, 354, 313, 318, 313), "depth": 303.0 },
+{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(280, 245, 309, 245, 309, 313, 280, 313), "depth_range": Vector2(292, 307) },
+{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(309, 245, 354, 245, 354, 313, 309, 313), "depth_range": Vector2(307, 301) },
 { "sprite": NodePath("RoomArt/HerbShelves"), "polygon": PackedVector2Array(424, 143, 460, 143, 460, 268, 424, 268), "depth": 254.0 },
 { "sprite": NodePath("RoomArt/HerbShelves"), "polygon": PackedVector2Array(460, 143, 487, 143, 487, 270, 460, 270), "depth": 263.0 }
 ])
@@ -120,13 +117,13 @@ mouse_filter = 2
 [node name="Automaton" parent="Interface/TrainingActors" instance=ExtResource("actor")]
 unique_name_in_owner = true
 modulate = Color(0.84, 0.88, 1, 1)
-offset_left = 180.0
-offset_top = 214.0
-offset_right = 223.0
-offset_bottom = 257.0
+offset_left = 170.5
+offset_top = 207.6875
+offset_right = 213.5
+offset_bottom = 250.6875
 texture = ExtResource("maiden")
 display_name = "机械姬（人造人）"
-patrol_offsets = PackedVector2Array(0, 0, -5, 11, 0, 26, 12, 32, 11, 29)
+patrol_offsets = PackedVector2Array(0, 0, -5, 11, 0, 26, 12, 32)
 patrol_speed = 19.0
 patrol_start_delay = 0.35
 
@@ -139,7 +136,7 @@ offset_right = 387.0
 offset_bottom = 295.0
 texture = ExtResource("npc")
 display_name = "守林人"
-patrol_offsets = PackedVector2Array(0, 0, 11, -5, 22, -7, 6, -2)
+patrol_offsets = PackedVector2Array(0, 0, 10, -4, 22, -4, 7, -2)
 patrol_speed = 16.0
 
 [node name="AmbientActors" type="Control" parent="Interface"]
@@ -155,7 +152,7 @@ offset_bottom = 295.0
 texture = ExtResource("npc")
 display_name = "魔药房学员"
 decorative = true
-patrol_offsets = PackedVector2Array(0, 0, 13, -4, 26, -13, 33, -19, 19, -9)
+patrol_offsets = PackedVector2Array(0, 0, 10, -4, 26, -4, 41, -11)
 patrol_speed = 19.0
 patrol_start_delay = 0.38
 

@@ -96,28 +96,22 @@ PackedVector2Array(184, 235, 226, 211, 294, 187, 298, 213, 260, 234, 202, 265, 1
 PackedVector2Array(334, 188, 363, 194, 397, 211, 461, 228, 461, 250, 426, 241, 379, 224, 334, 205)
 ])
 occluders = Array[Dictionary]([
-{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(182, 168, 225, 168, 225, 268, 182, 268), "depth": 263.0 },
-{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(225, 154, 264, 154, 264, 253, 225, 253), "depth": 243.0 },
-{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(264, 154, 305, 154, 305, 238, 264, 238), "depth": 229.0 },
-{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(331, 115, 389, 115, 389, 233, 331, 233), "depth": 222.0 },
-{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(389, 115, 428, 115, 428, 244, 389, 244), "depth": 238.0 },
-{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(428, 120, 463, 120, 463, 254, 428, 254), "depth": 248.0 },
+{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(182, 103, 305, 103, 305, 268, 182, 268), "depth_range": Vector2(263, 213) },
+{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(331, 115, 463, 115, 463, 254, 331, 254), "depth_range": Vector2(204, 250) },
 { "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(170, 228, 198, 228, 198, 276, 170, 276), "depth": 272.0 },
-{ "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(243, 192, 275, 192, 275, 271, 243, 271), "depth": 264.0 },
-{ "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(275, 192, 302, 192, 302, 284, 275, 284), "depth": 278.0 },
-{ "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(302, 192, 345, 192, 345, 297, 302, 297), "depth": 293.0 },
-{ "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(345, 206, 383, 206, 383, 285, 345, 285), "depth": 276.0 },
-{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(190, 254, 220, 254, 220, 322, 190, 322), "depth": 301.0 },
-{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(220, 254, 266, 254, 266, 322, 220, 322), "depth": 316.0 },
+{ "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(247, 195, 325, 195, 325, 297, 247, 297), "depth_range": Vector2(255, 294) },
+{ "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(325, 195, 381, 195, 381, 297, 325, 297), "depth_range": Vector2(294, 269) },
+{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(190, 254, 241, 254, 241, 322, 190, 322), "depth_range": Vector2(293, 317) },
+{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(241, 254, 266, 254, 266, 322, 241, 322), "depth_range": Vector2(317, 311) },
 { "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(337, 230, 381, 230, 381, 310, 337, 310), "depth": 305.0 },
 { "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(381, 230, 411, 230, 411, 326, 381, 326), "depth": 322.0 },
-{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(411, 230, 455, 230, 455, 322, 411, 322), "depth": 309.0 }
+{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(411, 230, 455, 230, 455, 322, 411, 322), "depth_range": Vector2(318, 280) }
 ])
 
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="WorkshopDeviceEffects" type="Node2D" parent="Interface"]
-z_index = -215
+z_index = -220
 position = Vector2(126, 9)
 scale = Vector2(1.5, 1.5)
 

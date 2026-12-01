@@ -95,19 +95,18 @@ occluders = Array[Dictionary]([
 { "sprite": NodePath("RoomArt/RightBookshelf"), "polygon": PackedVector2Array(300, 68, 358, 68, 358, 208, 300, 208), "depth": 196.0 },
 { "sprite": NodePath("RoomArt/RightBookshelf"), "polygon": PackedVector2Array(358, 68, 413, 68, 413, 224, 358, 224), "depth": 218.0 },
 { "sprite": NodePath("RoomArt/MirrorFrame"), "polygon": PackedVector2Array(407, 120, 477, 120, 477, 256, 407, 256), "depth": 253.0 },
-{ "sprite": NodePath("RoomArt/RearReadingTable"), "polygon": PackedVector2Array(208, 164, 254.5, 164, 254.5, 321, 208, 321), "depth": 270.5 },
-{ "sprite": NodePath("RoomArt/RearReadingTable"), "polygon": PackedVector2Array(254.5, 164, 287.5, 164, 287.5, 321, 254.5, 321), "depth": 264.5 },
-{ "sprite": NodePath("RoomArt/RearReadingTable"), "polygon": PackedVector2Array(287.5, 164, 334, 164, 334, 321, 287.5, 321), "depth": 249.5 },
-{ "sprite": NodePath("RoomArt/FrontReadingTable"), "polygon": PackedVector2Array(290.5, 164, 334, 164, 334, 321, 290.5, 321), "depth": 309.5 },
-{ "sprite": NodePath("RoomArt/FrontReadingTable"), "polygon": PackedVector2Array(334, 164, 373, 164, 373, 321, 334, 321), "depth": 299.0 },
-{ "sprite": NodePath("RoomArt/FrontReadingTable"), "polygon": PackedVector2Array(373, 164, 416.5, 164, 416.5, 321, 373, 321), "depth": 279.5 }
+{ "sprite": NodePath("RoomArt/RearReadingTable"), "polygon": PackedVector2Array(207, 164, 245, 164, 245, 276, 207, 276), "depth_range": Vector2(258, 273) },
+{ "sprite": NodePath("RoomArt/RearReadingTable"), "polygon": PackedVector2Array(245, 164, 335, 164, 335, 276, 245, 276), "depth_range": Vector2(273, 234) },
+{ "sprite": NodePath("RoomArt/FrontReadingTable"), "polygon": PackedVector2Array(289, 206, 322, 206, 322, 317, 289, 317), "depth_range": Vector2(299, 314) },
+{ "sprite": NodePath("RoomArt/FrontReadingTable"), "polygon": PackedVector2Array(322, 206, 417, 206, 417, 317, 322, 317), "depth_range": Vector2(314, 275) }
 ])
 
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="MirrorGlass" type="ColorRect" parent="Interface"]
 visible = false
-z_index = -260
+; Draw the masked reflection over the depth-sorted mirror frame (-259).
+z_index = -258
 material = SubResource("MirrorMaterial")
 offset_left = 424.0
 offset_top = 147.5

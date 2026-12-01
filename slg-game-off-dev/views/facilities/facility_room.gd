@@ -134,8 +134,8 @@ func _show_ambient_actors(show_actors: bool) -> void:
 		_ambient_actors.visible = show_actors
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"shift_world"):
+func _unhandled_input(event: InputEvent) -> void:
+	if not UIManager.has_modal() and event.is_action_pressed(&"shift_world"):
 		get_viewport().set_input_as_handled()
 		_shift_world()
 
