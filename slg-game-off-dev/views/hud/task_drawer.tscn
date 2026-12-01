@@ -92,12 +92,13 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
-text = "完成必做任务后可结束当天。"
+text = "完成主线后即可休息。"
 horizontal_alignment = 1
 
 [node name="RestAction" type="Button" parent="Contents"]
 unique_name_in_owner = true
 visible = false
+custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 11

@@ -6,6 +6,7 @@ extends Node2D
 const Art := preload("res://views/ui/ui_art.gd")
 const CompassApproach := preload("res://views/story/compass_approach.gd")
 const TowerPlaza := preload("res://views/story/tower_plaza.gd")
+const InteractionGuide := preload("res://views/facilities/interaction_guide.gd")
 
 @onready var _hud: FacilityHUD = $Interface/FacilityHUD
 @onready var _ambient_actors := get_node_or_null("Interface/AmbientActors") as Control
@@ -20,6 +21,7 @@ func _ready() -> void:
 	_hud.set_inner_world(world == SceneRouter.World.INNER)
 	_hud.back_requested.connect(_return_to_map)
 	_hud.shift_requested.connect(_shift_world)
+	InteractionGuide.attach(self, $Interface, _interaction_target)
 	if facility_id == SceneRouter.TOWER:
 		_story_control = Button.new()
 		_story_control.name = "LocalInteraction"
@@ -72,6 +74,42 @@ func _open_story_interaction() -> void:
 	GameSession.open_early_facility(facility_id)
 
 
+func _interaction_target() -> Control:
+	var objective := GameSession.main_objective()
+	var here: bool = objective.get("destination") == facility_id
+	var escort := get_node_or_null("Interface/EscortCast")
+	if is_instance_valid(escort):
+		for actor: Control in escort.get_children():
+			if actor.is_visible_in_tree():
+				return actor
+	if here and facility_id == SceneRouter.RESTAURANT:
+		var guests := get_node_or_null("Interface/TrainingActors")
+		if is_instance_valid(guests):
+			for actor: Control in guests.get_children():
+				if actor.name not in [&"Hunter", &"Sailor"] and actor.is_visible_in_tree():
+					return actor
+	for name_path in ["LocalInteraction", "InspectMirror", "TrainingDevice", "TowerBell", "Resident"]:
+		var target := get_node_or_null("Interface/" + name_path) as Control
+		if target != null and target.is_visible_in_tree() and target.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+			return target
+	var guests := get_node_or_null("Interface/TrainingActors")
+	if is_instance_valid(guests):
+		for actor: Control in guests.get_children():
+			if actor.is_visible_in_tree():
+				return actor
+	return null
+
+
+func operate_here() -> void:
+	if GameSession.open_early_facility(facility_id):
+		return
+	var target := _interaction_target()
+	if target is SpriteHotspot:
+		target.activated.emit()
+	elif target is BaseButton and not target.disabled:
+		target.pressed.emit()
+
+
 func play_compass_approach() -> void:
 	if facility_id != &"tower":
 		return
@@ -100,7 +138,5 @@ func _shift_world() -> void:
 
 func _return_to_map() -> void:
 	if not UIManager.has_modal() and GameSession.chapter_number() > 0:
-		if facility_id == SceneRouter.RESTAURANT and GameSession.play_pending_mirror_glimpse():
-			return
 		GameAudio.play(&"back_to_map", 0.9)
 		SceneRouter.return_to_map(world)

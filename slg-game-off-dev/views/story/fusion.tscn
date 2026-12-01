@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://views/story/fusion.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/art/map/airship.png" id="2_ship"]
+[ext_resource type="PackedScene" path="res://views/map/airship_rig.tscn" id="2_ship"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/chapter3_surface_wife_pixel.png" id="3_resident"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/chapter3_inner_husband_pixel.png" id="4_librarian"]
 [ext_resource type="Texture2D" path="res://assets/art/story/protagonist_walk.png" id="5_protagonist"]
@@ -17,19 +17,15 @@ position = Vector2(320, 180)
 [node name="Backdrop" type="Sprite2D" parent="."]
 centered = false
 
-[node name="DistantAirship" type="Sprite2D" parent="."]
-scale = Vector2(0.041, 0.041)
-modulate = Color(0.59, 0.68, 0.86, 0.62)
-flip_h = true
-texture = ExtResource("2_ship")
-region_enabled = true
-region_rect = Rect2(31, 96, 778, 567)
+[node name="DistantAirship" parent="." instance=ExtResource("2_ship")]
+modulate = Color(0.64, 0.73, 0.88, 0.60)
+show_wake = false
 
-[node name="Airship" type="Sprite2D" parent="."]
-modulate = Color(0.92, 0.90, 0.98, 1)
-texture = ExtResource("2_ship")
-region_enabled = true
-region_rect = Rect2(31, 96, 778, 567)
+[node name="Airship" parent="." instance=ExtResource("2_ship")]
+show_wake = false
+
+[node name="Foreground" type="Sprite2D" parent="."]
+centered = false
 
 [node name="Accents" type="Node2D" parent="."]
 
@@ -37,20 +33,20 @@ region_rect = Rect2(31, 96, 778, 567)
 visible = false
 
 [node name="Protagonist" type="Sprite2D" parent="BalconyCast"]
-position = Vector2(62, 311)
+position = Vector2(55, 314)
 offset = Vector2(0, -11)
 scale = Vector2(1.52, 1.52)
-modulate = Color(0.78, 0.74, 0.85, 1)
+modulate = Color(0.86, 0.83, 0.91, 1)
 texture = ExtResource("5_protagonist")
 hframes = 3
 vframes = 2
 frame = 4
 
 [node name="Maiden" type="Sprite2D" parent="BalconyCast"]
-position = Vector2(94, 316)
+position = Vector2(87, 318)
 offset = Vector2(0, -20)
 scale = Vector2(0.81, 0.81)
-modulate = Color(0.78, 0.74, 0.85, 1)
+modulate = Color(0.86, 0.83, 0.91, 1)
 texture = ExtResource("6_mechanical")
 hframes = 3
 vframes = 4

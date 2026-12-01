@@ -57,7 +57,7 @@ static func open_facility(state: Dictionary, facility: StringName) -> bool:
 		elif stage == "followup" and facility == SceneRouter.RESTAURANT:
 			actions.append(action("与助手交谈", _followup.bind(state, world)))
 		elif stage == MIRROR_OPEN_STAGE and facility == MIRROR:
-			return play_pending_glimpse(state, world)
+			return _start_glimpse_in_library(state)
 	actions.append_array(DayWork.actions_at(state, facility, world))
 
 	if facility == HUB and chapter in [1, 2] and GameSession.day_end_task() == &"rest":
@@ -84,10 +84,14 @@ static func choose_location(facility: StringName, world: int, actions: Array[Dic
 		actions[0]["started"].call()
 		return true
 
+	var inner := world == SceneRouter.World.INNER
+	var speaker := "炼金人偶" if inner else "值班人员"
 	var title := "前辈，有什么需要我做的吗？"
 	if facility == WORKSHOP:
+		speaker = "工坊值班员" if inner else "工作台"
 		title = "今天要处理哪一份工作？"
 	elif facility == SceneRouter.RESTAURANT:
+		speaker = "炼药师" if inner else "值班人员"
 		title = "您想先做什么？"
 	var choices: Array[Dictionary] = []
 	for item: Dictionary in actions:
@@ -95,7 +99,7 @@ static func choose_location(facility: StringName, world: int, actions: Array[Dic
 	choices.append({"zh_CN": "稍后再说", "next": "close", "refusal": true})
 	var data := {
 		"id": "facility_conversation",
-		"speaker_name": {"zh_CN": "工作台" if facility == WORKSHOP else "值班人员"},
+		"speaker_name": {"zh_CN": speaker},
 		"entry": "options",
 		"blocks": {
 			"options": {"lines": [{"zh_CN": title}], "choices": choices},
@@ -379,13 +383,13 @@ static func _followup(state: Dictionary, world: int) -> void:
 	)
 
 
-static func play_pending_glimpse(state: Dictionary, world: int) -> bool:
-	if state["story"]["chapter"] != 2 or state["story"]["stage"] != MIRROR_OPEN_STAGE:
+static func _start_glimpse_in_library(state: Dictionary) -> bool:
+	if not SceneRouter.is_at_location(MIRROR, SceneRouter.World.INNER):
 		return false
 	var early := _early(state)
 	if not early.get("glimpse_running", false):
 		if not early.has("glimpse_resume"):
-			early["glimpse_resume"] = {"step": 0, "origin": world}
+			early["glimpse_resume"] = {"step": 0, "origin": SceneRouter.World.INNER}
 		_play_glimpse_step(state)
 	return true
 

@@ -67,20 +67,28 @@ offset_bottom = -14.0
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DialogueBackdrop"
 
-[node name="Line" type="Label" parent="Panel"]
+[node name="TextArea" type="Control" parent="Panel"]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 114.0
-offset_top = 39.0
+offset_top = 25.0
 offset_right = -30.0
 offset_bottom = -20.0
+mouse_filter = 2
+
+[node name="Line" type="Label" parent="Panel/TextArea"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
 unique_name_in_owner = true
 mouse_filter = 2
 theme_type_variation = &"InkLabel"
 theme_override_colors/font_color = Color(0.227, 0.157, 0.105, 1)
 theme_override_font_sizes/font_size = 11
 theme_override_constants/line_spacing = 2
+horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3
 visible_characters_behavior = 1
 
@@ -211,10 +219,13 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"DialogueAction"
 text = "返回对话"
 
-[node name="HistoryLog" type="RichTextLabel" parent="HistoryPanel/HistoryBook/Pages"]
+[node name="Transcript" type="PanelContainer" parent="HistoryPanel/HistoryBook/Pages"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HistoryLog" type="RichTextLabel" parent="HistoryPanel/HistoryBook/Pages/Transcript"]
 layout_mode = 2
 unique_name_in_owner = true
-size_flags_vertical = 3
 focus_mode = 2
 theme_override_colors/default_color = Color(0.227, 0.157, 0.105, 1)
 theme_override_font_sizes/normal_font_size = 12
@@ -222,7 +233,7 @@ theme_override_constants/line_separation = 4
 autowrap_mode = 3
 selection_enabled = true
 
-[node name="EmptyHistory" type="Label" parent="HistoryPanel/HistoryBook/Pages/HistoryLog"]
+[node name="EmptyHistory" type="Label" parent="HistoryPanel/HistoryBook/Pages/Transcript/HistoryLog"]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0

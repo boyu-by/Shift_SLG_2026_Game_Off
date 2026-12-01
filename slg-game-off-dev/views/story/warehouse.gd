@@ -1,6 +1,7 @@
 extends Node2D
 
 const Art := preload("res://views/ui/ui_art.gd")
+const InteractionGuide := preload("res://views/facilities/interaction_guide.gd")
 const SURFACE := preload("res://assets/art/story/warehouse_surface.png")
 const INNER := preload("res://assets/art/story/warehouse_inner.png")
 const WAREHOUSE := &"warehouse"
@@ -23,6 +24,7 @@ func _ready() -> void:
 	_prompt.pressed.connect(_interact)
 	GameSession.state_changed.connect(_refresh)
 	_refresh()
+	InteractionGuide.attach(self, $Interaction, func() -> Control: return _prompt if _prompt.visible else null)
 
 
 func _refresh() -> void:
@@ -40,3 +42,8 @@ func _process(delta: float) -> void:
 
 func _interact() -> void:
 	GameSession.open_early_facility(WAREHOUSE)
+
+
+func operate_here() -> void:
+	if _prompt.visible:
+		_interact()

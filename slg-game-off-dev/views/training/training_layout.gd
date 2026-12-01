@@ -18,7 +18,7 @@ static func paint(panel: Control, exercise: StringName) -> void:
 	var exit_button: Button = panel.get_node("%ExitTraining")
 	Art.button_family(exit_button, "info/" + Art.world_folder(inner) + "/button_")
 	Art.button_text(exit_button, night if inner else DAY_INK)
-	for name in ["TrainingTitle", "CaseTitle", "CaseText", "Guide", "TrainingStatus", "TrainingFeedback"]:
+	for name in ["TrainingTitle", "CaseTitle", "CaseText", "CaseContextTitle", "CaseContextText", "Guide", "TrainingStatus", "TrainingFeedback"]:
 		var label: Label = panel.get_node("%" + name)
 		label.add_theme_color_override(&"font_color", night if inner else DAY_INK)
 		label.hide()
@@ -55,17 +55,16 @@ static func paint(panel: Control, exercise: StringName) -> void:
 		&"alchemy":
 			paint_panel(panel, "TrainingFrame", "alchemy/workshop_panel", alchemy_rect(Rect2(0, 0, 492, 295)))
 			place(panel, "TrainingTitle", alchemy_rect(Rect2(105, 29, 282, 20)))
-			paint_panel(panel, "CalibrationFrame", "alchemy/calibration_frame", alchemy_rect(Rect2(274, 52, 184, 76)))
+			paint_panel(panel, "CalibrationFrame", "alchemy/calibration_frame", alchemy_rect(Rect2(274, 52, 184, 85)))
 			place(panel, "Instrument", alchemy_rect(ALCHEMY_GRID))
-			paint_panel(panel, "CaseArt", "alchemy/consultation_panel", alchemy_rect(Rect2(274, 135, 184, 125)))
-			paint_panel(panel, "ConsultPaper", "alchemy/consultation_note", alchemy_rect(Rect2(280, 141, 172, 113)))
-			place(panel, "CaseTitle", alchemy_rect(Rect2(303, 144, 84, 15)))
-			place(panel, "ConsultDrawing", alchemy_rect(Rect2(389, 146, 51, 14)))
-			place(panel, "CaseText", alchemy_rect(Rect2(302, 160, 142, 41)))
+			paint_panel(panel, "CaseArt", "alchemy/consultation_panel", alchemy_rect(Rect2(274, 141, 184, 119)))
+			paint_panel(panel, "ConsultPaper", "alchemy/consultation_note", alchemy_rect(Rect2(280, 147, 172, 107)))
+			place(panel, "CaseTitle", alchemy_rect(Rect2(303, 150, 84, 15)))
+			place(panel, "ConsultDrawing", alchemy_rect(Rect2(389, 152, 51, 14)))
+			place(panel, "CaseText", alchemy_rect(Rect2(302, 166, 142, 40)))
 			for name in ["CaseTitle", "CaseText"]:
 				panel.get_node("%" + name).add_theme_color_override(&"font_color", NIGHT_INK)
-			place(panel, "TrainingFeedback", alchemy_rect(Rect2(292, 207, 150, 39)))
-			place(panel, "ResultIcon", alchemy_rect(Rect2(335, 263, 29, 29)), false)
+			place(panel, "TrainingFeedback", alchemy_rect(Rect2(292, 209, 150, 37)))
 			place(panel, "PrimaryAction", alchemy_rect(Rect2(184, 262, 122, 42)))
 			place(panel, "ExitTraining", alchemy_rect(Rect2(414, 28, 45, 20)))
 	var feedback: Label = panel.get_node("%TrainingFeedback")
@@ -81,11 +80,13 @@ static func ritual_screen(panel: Control, active: bool) -> void:
 		_ritual_note = Art.frame("info/inner/info_board", 9, Vector4.ZERO).duplicate() as StyleBoxTexture
 		# Keep the divider between the title and the expandable note body.
 		_ritual_note.texture_margin_top = 43.0
-	place(panel, "CaseArt", Rect2(17, 66, 155, 158)).add_theme_stylebox_override(&"panel", _ritual_note)
+	place(panel, "CaseArt", Rect2(17, 66, 155, 180)).add_theme_stylebox_override(&"panel", _ritual_note)
 	panel.get_node("%Choices").visible = not active
 	place(panel, "TrainingTitle", Rect2(212, 33, 214, 20), not active)
 	place(panel, "CaseTitle", Rect2(32, 83, 125, 19))
-	place(panel, "CaseText", Rect2(32, 114, 125, 94))
+	place(panel, "CaseText", Rect2(32, 113, 125, 52))
+	place(panel, "CaseContextTitle", Rect2(32, 172, 125, 14))
+	place(panel, "CaseContextText", Rect2(32, 187, 125, 48)).add_theme_constant_override(&"line_spacing", -2)
 	place(panel, "Instrument", Rect2(210, 77, 220, 219), active)
 	place(panel, "PrimaryAction", Rect2(476, 272, 124, 33))
 	place(panel, "ExitTraining", Rect2(476, 39, 62, 26))
@@ -97,8 +98,8 @@ static func ritual_screen(panel: Control, active: bool) -> void:
 static func alchemy_context(panel: Control, text_only_note: bool, drink: bool, has_sample: bool) -> void:
 	if text_only_note or drink:
 		panel.get_node("%ConsultDrawing").hide()
-		place(panel, "CaseTitle", alchemy_rect(Rect2(303, 144, 137, 14)))
-		place(panel, "CaseText", alchemy_rect(Rect2(302, 158, 142, 45)))
+		place(panel, "CaseTitle", alchemy_rect(Rect2(303, 150, 137, 14)))
+		place(panel, "CaseText", alchemy_rect(Rect2(302, 164, 142, 43)))
 	if drink:
 		panel.get_node("%Instrument").hide()
 		place(panel, "Guide", alchemy_rect(Rect2(286, 65, 160, 49)))

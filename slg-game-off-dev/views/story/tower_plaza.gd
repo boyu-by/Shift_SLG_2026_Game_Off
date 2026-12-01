@@ -69,10 +69,11 @@ func _build_view() -> void:
 	_second = _make_actor(self, Vector2(353, 202), 1.24)
 	_second.frame = 4
 	_mirror = Node2D.new()
-	_mirror.position = Vector2(332, 169)
+	_mirror.position = Vector2(319, 182)
+	_mirror.scale = Vector2.ONE * 0.78
 	_mirror.draw.connect(_draw_mirror)
 	add_child(_mirror)
-	_projection = _make_actor(_mirror, Vector2(0, 14), 0.77)
+	_projection = _make_actor(_mirror, Vector2(0, 11), 0.67)
 	_projection.frame = 4
 	var tone := ColorRect.new()
 	tone.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -94,8 +95,8 @@ func _process(delta: float) -> void:
 	_light.set_shader_parameter(&"key_strength", 0.15 if _couple else 0.12)
 	if _couple:
 		var ripple := sin(_time * 1.6)
-		_mirror.rotation = 0.011 + ripple * 0.043
-		_projection.self_modulate = Color(0.67, 0.83, 1.0, 0.63 + ripple * 0.085)
+		_mirror.rotation = 0.16 + ripple * 0.029
+		_projection.self_modulate = Color(0.71, 0.86, 1.0, 0.70 + ripple * 0.06)
 		_projection.position.x = roundf(sin(_time * 1.83))
 		_mirror.queue_redraw()
 	_effects.queue_redraw()
@@ -135,12 +136,17 @@ func _draw_shadow(at: Vector2, size: float) -> void:
 
 
 func _draw_mirror() -> void:
-	var handle := Color("#7e634e") if not _inner else Color("#756586")
-	_mirror.draw_rect(Rect2(-3, 14, 6, 10), handle)
-	_mirror.draw_colored_polygon(_lens, handle.lightened(0.26))
+	var metal := Color("#a87e4e") if not _inner else Color("#8171a0")
+	var light := Color("#efc68b") if not _inner else Color("#bdafd5")
+	var dark := metal.darkened(0.43)
+	_mirror.draw_line(Vector2(-1, 13), Vector2(-5, 23), dark, 6.0)
+	_mirror.draw_line(Vector2(-2, 14), Vector2(-6, 22), metal, 3.0)
+	_mirror.draw_colored_polygon(_lens, dark)
+	_mirror.draw_polyline(PackedVector2Array([_lens[7], _lens[0], _lens[1], _lens[2], _lens[3]]), light, 1.8)
+	_mirror.draw_polyline(PackedVector2Array([_lens[3], _lens[4], _lens[5], _lens[6], _lens[7]]), metal, 1.8)
 	_mirror.draw_set_transform(Vector2(0, -1), 0.0, Vector2(0.82, 0.88))
-	_mirror.draw_colored_polygon(_lens, Color("#284158"))
-	var gleam := Color(0.61, 0.85, 0.97, 0.25 + _resonance() * 0.22)
+	_mirror.draw_colored_polygon(_lens, Color("#31516c"))
+	var gleam := Color(0.61, 0.85, 0.97, 0.26 + _resonance() * 0.19)
 	_mirror.draw_line(Vector2(-11, -13), Vector2(6, -18), gleam, 1.0, true)
 	_mirror.draw_line(Vector2(-10, 13), Vector2(8, 6), gleam, 1.0)
 	_mirror.draw_set_transform(Vector2.ZERO)

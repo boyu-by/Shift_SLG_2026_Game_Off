@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://views/facilities/indoor_navigation.gd" id="indoor_nav"]
 
 [ext_resource type="Script" path="res://views/facilities/mirror/mirror_room.gd" id="1_room"]
-[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence.png" id="2_wall"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/library.png" id="3_opposite"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/chapter3_inner_husband_pixel.png" id="4_reflection"]
 [ext_resource type="Texture2D" path="res://assets/chapter3/resident_sprite.tres" id="5_actor"]
@@ -11,18 +10,33 @@
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="7_hud"]
 [ext_resource type="Shader" path="res://views/facilities/mirror/mirror_glass.gdshader" id="8_glass"]
 [ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="9_backdrop"]
-[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/mirror_glass_mask.png" id="10_glass_mask"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence/glass_mask.png" id="10_glass_mask"]
 [ext_resource type="PackedScene" path="res://views/facilities/mirror/portrait_mirror.tscn" id="11_portrait_mirror"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/chapter3_inner_husband.png" id="12_portrait"]
 [ext_resource type="PackedScene" path="res://views/facilities/art/room_art_hotspot.tscn" id="13_mirror_hotspot"]
-[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/mirror_frame_mask.png" id="14_frame_mask"]
+
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence/background.png" id="background"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence/fireplace.png" id="fireplace"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence/shelf.png" id="shelf"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence/mirror.png" id="mirror"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence/desk.png" id="desk"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence/table_dining.png" id="table_dining"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence/table_tea.png" id="table_tea"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence/armchair.png" id="armchair"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence/table_dining_depth.png" id="table_dining_depth"]
+
+[sub_resource type="AtlasTexture" id="MirrorSilhouette"]
+atlas = ExtResource("mirror")
+region = Rect2(194, 76, 44, 88)
+filter_clip = true
 
 [sub_resource type="ShaderMaterial" id="MirrorMaterial"]
+resource_local_to_scene = true
 shader = ExtResource("8_glass")
 shader_parameter/opposite_room = ExtResource("3_opposite")
 shader_parameter/opposite_actor = ExtResource("4_reflection")
 shader_parameter/glass_mask = ExtResource("10_glass_mask")
-shader_parameter/window_in_opposite_room = Vector4(0.29, 0.29, 0.34, 0.43)
+shader_parameter/window_in_opposite_room = Vector4(0.53, 0.44, 0.23, 0.42)
 
 [node name="Residence" type="Node2D"]
 texture_filter = 1
@@ -38,23 +52,75 @@ offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.18, 0.113, 0.087, 1)
 
-[node name="RoomArt" type="Sprite2D" parent="."]
+[node name="RoomArt" type="Node2D" parent="."]
 position = Vector2(118, 8)
 scale = Vector2(1.5, 1.5)
-texture = ExtResource("2_wall")
+
+[node name="Background" type="Sprite2D" parent="RoomArt"]
+texture = ExtResource("background")
+centered = false
+
+[node name="Fireplace" type="Sprite2D" parent="RoomArt"]
+texture = ExtResource("fireplace")
+centered = false
+
+[node name="Bookshelf" type="Sprite2D" parent="RoomArt"]
+texture = ExtResource("shelf")
+centered = false
+
+[node name="MirrorFrame" type="Sprite2D" parent="RoomArt"]
+texture = ExtResource("mirror")
+centered = false
+
+[node name="WritingDesk" type="Sprite2D" parent="RoomArt"]
+texture = ExtResource("desk")
+centered = false
+
+[node name="DiningTableAndRug" type="Sprite2D" parent="RoomArt"]
+texture = ExtResource("table_dining")
+centered = false
+
+[node name="TeaTable" type="Sprite2D" parent="RoomArt"]
+texture = ExtResource("table_tea")
+centered = false
+
+[node name="Armchair" type="Sprite2D" parent="RoomArt"]
+texture = ExtResource("armchair")
+centered = false
+
+[node name="DiningFurniture" type="Sprite2D" parent="RoomArt"]
+visible = false
+texture = ExtResource("table_dining_depth")
 centered = false
 
 [node name="IndoorNavigation" type="Node2D" parent="."]
 script = ExtResource("indoor_nav")
-floor = PackedVector2Array(146, 249, 215, 212, 295, 175, 376, 210, 480, 262, 471, 279, 346, 336, 236, 336, 147, 278)
-footprints = Array[PackedVector2Array]([PackedVector2Array(224, 209, 248, 174, 282, 173, 326, 193, 369, 210, 379, 230, 364, 253, 323, 257, 284, 232, 254, 218), PackedVector2Array(170, 253, 187, 234, 207, 230, 224, 239, 242, 257, 226, 273, 191, 279, 170, 270), PackedVector2Array(245, 293, 263, 268, 286, 264, 318, 270, 340, 292, 322, 310, 278, 322, 253, 310), PackedVector2Array(375, 279, 394, 252, 416, 251, 445, 262, 443, 288, 411, 305, 385, 299)])
-occluders = Array[Dictionary]([{ "sprite": NodePath("RoomArt"), "polygon": PackedVector2Array(225, 207, 230, 180, 257, 170, 287, 171, 328, 188, 366, 205, 379, 218, 378, 237, 361, 253, 323, 257, 283, 233, 258, 240, 245, 232, 245, 220), "depth": 251.0 }, { "sprite": NodePath("RoomArt"), "polygon": PackedVector2Array(166, 254, 166, 236, 174, 226, 190, 224, 203, 226, 207, 219, 220, 227, 233, 231, 243, 248, 241, 264, 226, 274, 194, 280, 170, 274), "depth": 274.0 }, { "sprite": NodePath("RoomArt"), "polygon": PackedVector2Array(247, 298, 250, 275, 264, 263, 277, 260, 291, 258, 315, 262, 332, 271, 342, 288, 337, 305, 308, 315, 277, 322, 254, 311), "depth": 313.0 }, { "sprite": NodePath("RoomArt"), "polygon": PackedVector2Array(373, 283, 379, 266, 384, 244, 391, 237, 409, 237, 424, 248, 438, 253, 447, 267, 447, 289, 412, 306, 385, 301), "depth": 301.0 }])
+floor = PackedVector2Array(133, 270.5, 164.5, 231.5, 208, 213.5, 241, 197, 292, 179, 335.5, 191, 382, 207.5, 415, 221, 479.5, 249.5, 484, 270.5, 379, 321.5, 334, 329, 280, 326, 241, 309.5)
+footprints = Array[PackedVector2Array]([
+PackedVector2Array(127, 236, 146.5, 233, 155.5, 243.5, 151, 258.5, 137.5, 261.5, 128.5, 255.5),
+PackedVector2Array(260.5, 201.5, 287.5, 197, 320.5, 206, 376, 225.5, 371.5, 246.5, 344.5, 257, 313, 252.5, 277, 243.5, 266.5, 233),
+PackedVector2Array(164.5, 258.5, 191.5, 248, 211, 245, 244, 249.5, 245.5, 264.5, 233.5, 272, 200.5, 273.5, 179.5, 281, 166, 276.5),
+PackedVector2Array(253, 282.5, 283, 278, 313, 282.5, 346, 285.5, 343, 303.5, 323.5, 309.5, 296.5, 314, 268, 305, 256, 299),
+PackedVector2Array(374.5, 279.5, 392.5, 261.5, 418, 267.5, 440.5, 278, 439, 294.5, 422.5, 302, 398.5, 305, 377.5, 294.5),
+PackedVector2Array(409, 220, 426, 223, 468, 240, 475, 249, 468, 255, 453, 249, 420, 235)
+])
+occluders = Array[Dictionary]([
+{ "sprite": NodePath("RoomArt/WritingDesk"), "polygon": PackedVector2Array(256, 164, 296.5, 164, 296.5, 321, 256, 321), "depth": 240.5 },
+{ "sprite": NodePath("RoomArt/WritingDesk"), "polygon": PackedVector2Array(296.5, 164, 337, 164, 337, 321, 296.5, 321), "depth": 255.5 },
+{ "sprite": NodePath("RoomArt/WritingDesk"), "polygon": PackedVector2Array(337, 164, 379, 164, 379, 321, 337, 321), "depth": 248.0 },
+{ "sprite": NodePath("RoomArt/DiningFurniture"), "polygon": PackedVector2Array(251.5, 164, 350.5, 164, 350.5, 321, 251.5, 321), "depth": 308.0 },
+{ "sprite": NodePath("RoomArt/TeaTable"), "polygon": PackedVector2Array(163, 164, 193, 164, 193, 321, 163, 321), "depth": 278.0 },
+{ "sprite": NodePath("RoomArt/TeaTable"), "polygon": PackedVector2Array(193, 164, 220, 164, 220, 321, 193, 321), "depth": 272.0 },
+{ "sprite": NodePath("RoomArt/TeaTable"), "polygon": PackedVector2Array(220, 164, 248.5, 164, 248.5, 321, 220, 321), "depth": 270.5 },
+{ "sprite": NodePath("RoomArt/Armchair"), "polygon": PackedVector2Array(373, 164, 406, 164, 406, 321, 373, 321), "depth": 300.5 },
+{ "sprite": NodePath("RoomArt/Armchair"), "polygon": PackedVector2Array(406, 164, 440.5, 164, 440.5, 321, 406, 321), "depth": 299.0 }
+])
 
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="MirrorGlass" type="ColorRect" parent="Interface"]
 visible = false
-z_index = -273
+z_index = -259
 material = SubResource("MirrorMaterial")
 offset_left = 424.0
 offset_top = 147.5
@@ -76,7 +142,7 @@ offset_left = 409.0
 offset_top = 122.0
 offset_right = 475.0
 offset_bottom = 254.0
-texture = ExtResource("14_frame_mask")
+texture = SubResource("MirrorSilhouette")
 
 [node name="Resident" parent="Interface" instance=ExtResource("6_actor")]
 offset_left = 235.0

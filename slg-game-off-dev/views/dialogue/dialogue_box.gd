@@ -14,6 +14,7 @@ const CHARACTER_INTERVAL := 1.0 / 44.0
 const PHRASE_BREAKS := "，、；：,;:"
 const SENTENCE_BREAKS := "。！？…!?\n"
 const MAX_NUMBERED_CHOICES := 9
+const SPEAKER_PLATE_WIDTH := 86.0
 
 var _focus_before_overlay: Control
 var _typing: Tween
@@ -99,16 +100,20 @@ func _exit_tree() -> void:
 func set_speaker(display_name: String) -> void:
 	_speaker.text = display_name
 	_speaker.tooltip_text = display_name
-	var plate := $SpeakerPlate as PanelContainer
-	plate.visible = not display_name.is_empty()
-	if not plate.visible:
+	_speaker_plate.visible = not display_name.is_empty()
+	if not _speaker_plate.visible:
 		return
-	var frame := plate.get_theme_stylebox(&"panel")
-	var width := plate.size.x - frame.get_minimum_size().x
+	var toolbar_width := maxf(_toolbar.size.x, _toolbar.get_combined_minimum_size().x)
+	var max_width := _speaker_plate.offset_right - _toolbar.offset_left - toolbar_width - 12.0
+	var padding := _speaker_plate.get_theme_stylebox(&"panel").get_minimum_size().x + 6.0
 	var font := _speaker.get_theme_font(&"font")
 	var scale := 12
-	while scale > 9 and font.get_string_size(display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, scale).x > width:
+	var text_width := font.get_string_size(display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, scale).x
+	while scale > 9 and text_width + padding > max_width:
 		scale -= 1
+		text_width = font.get_string_size(display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, scale).x
+	var width := clampf(ceilf(text_width + padding), SPEAKER_PLATE_WIDTH, maxf(SPEAKER_PLATE_WIDTH, max_width))
+	_speaker_plate.offset_left = _speaker_plate.offset_right - width
 	_speaker.add_theme_font_size_override(&"font_size", scale)
 
 
@@ -218,6 +223,14 @@ func _skin_world(world: int) -> void:
 	for label: Label in [title, %EmptyHistory]:
 		label.add_theme_color_override(&"font_color", text_colour)
 	_history_log.add_theme_color_override(&"default_color", text_colour)
+	var transcript := StyleBoxFlat.new()
+	transcript.bg_color = Color("#241e34") if _inner_art else Color("#50382b")
+	transcript.border_color = Color("#625180") if _inner_art else Color("#a88157")
+	transcript.set_border_width_all(1)
+	transcript.set_corner_radius_all(3)
+	transcript.anti_aliasing = false
+	transcript.set_content_margin_all(8.0)
+	_history_log.get_parent().add_theme_stylebox_override(&"panel", transcript)
 	Art.button_family(_history_close, info + "button_")
 	Art.button_text(_history_close, text_colour)
 	Art.button_focus(_history_close, _inner_art)
@@ -563,7 +576,7 @@ func _layout_actions(choice_count: int, has_background: bool) -> void:
 	var choice_floor := minf(-147.0, _panel.offset_top - 18.0) if has_background else -146.0
 	_actions.offset_top = choice_floor
 	_actions.offset_bottom = choice_floor
-	_next_button.position = _next_home if has_background else Vector2(_player_reply.continue_x(), size.y - 164.0)
+	_next_button.position = Vector2(_player_reply.continue_x(), size.y - 164.0) if _player_line else _next_home
 
 
 func _add_choice(caption: String, callback: Callable, refusal: bool) -> void:

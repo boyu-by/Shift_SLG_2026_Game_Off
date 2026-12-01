@@ -20,7 +20,8 @@ static func entries(state: Dictionary, world: int) -> Array[Dictionary]:
 	var task := _current_objective(state, world)
 	if task.is_empty() or story["completed"].has(String(task["id"])):
 		return []
-	task["destination_world"] = world
+	if not task.has("destination_world"):
+		task["destination_world"] = world
 	return [task]
 
 
@@ -73,13 +74,16 @@ static func _current_objective(state: Dictionary, world: int) -> Dictionary:
 		"2:followup":
 			return _entry(&"ST2-001", "followup", "到%s与%s谈谈刚才的异常。" % [restaurant, assistant], SceneRouter.RESTAURANT)
 		"2:glimpse":
-			return _entry(&"EV2-001", "glimpse", "返回主地图，继续观看镜中一瞥和后续演出。", &"map")
+			var summary := "前往图书馆，查看镜中的异动。" if inner else "翻转到里世界，前往图书馆查看镜中的异动。"
+			var glimpse := _entry(&"EV2-001", "glimpse", summary, &"mirror")
+			glimpse["destination_world"] = SceneRouter.World.INNER
+			return glimpse
 		"3:tea":
 			return _entry(&"ST3-001", "tea", "到%s和%s喝茶，聊聊近来的变化。" % [restaurant, assistant], SceneRouter.RESTAURANT)
 		"3:mirror":
 			return _entry(&"ST3-002", "mirror", "前往%s，听完镜子两端的对话。" % mirror, &"mirror")
 		"3:work":
-			var summary := "到炼金工坊启动镜框稳定术式。" if inner else "到机修所修好镜框支架和固定扣。两处故障都要检修。"
+			var summary := "到炼金工坊用加固术式稳住镜框。" if inner else "到机修所修好镜框支架和固定扣。两处故障都要检修。"
 			return _entry(&"M3-001", "work", summary, &"workshop")
 		"3:portable":
 			return _entry(&"M3-001-confirmation", "portable", "回%s，在镜前确认两侧的镜框都能随身携带。" % mirror, &"mirror")

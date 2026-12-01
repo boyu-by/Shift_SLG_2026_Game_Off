@@ -67,7 +67,18 @@ centered = false
 script = ExtResource("indoor_nav")
 floor = PackedVector2Array(154, 249, 227, 206, 303, 189, 387, 220, 469, 260, 336, 325, 249, 328, 155, 281)
 footprints = Array[PackedVector2Array]([PackedVector2Array(237, 191, 262, 184, 293, 192, 301, 205, 288, 220, 257, 227, 238, 212), PackedVector2Array(270, 215, 285, 203, 331, 213, 414, 238, 435, 250, 411, 271, 395, 284, 361, 276, 332, 257, 291, 236), PackedVector2Array(193, 254, 205, 237, 227, 233, 252, 240, 260, 252, 251, 269, 220, 280, 197, 274), PackedVector2Array(280, 284, 291, 267, 322, 260, 344, 266, 359, 281, 346, 302, 320, 312, 290, 310), PackedVector2Array(158, 255, 175, 253, 183, 270, 169, 277, 157, 272)])
-occluders = Array[Dictionary]([{ "sprite": NodePath("RoomArt/Cauldron"), "polygon": PackedVector2Array(234, 149, 300, 149, 300, 225, 234, 225), "depth": 218.0 }, { "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(267, 181, 439, 181, 439, 287, 267, 287), "depth": 272.0 }, { "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(187, 221, 266, 221, 266, 281, 187, 281), "depth": 275.0 }, { "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(272, 242, 367, 242, 367, 315, 272, 315), "depth": 308.0 }])
+occluders = Array[Dictionary]([
+{ "sprite": NodePath("RoomArt/Cauldron"), "polygon": PackedVector2Array(234, 149, 300, 149, 300, 225, 234, 225), "depth": 218.0 },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(267, 179, 295, 179, 295, 242, 267, 242), "depth": 236.0 },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(295, 179, 325, 179, 325, 253, 295, 253), "depth": 247.0 },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(325, 200, 345, 200, 345, 269, 325, 269), "depth": 261.0 },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(345, 209, 365, 209, 365, 284, 345, 284), "depth": 274.0 },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(365, 211, 422, 211, 422, 286, 365, 286), "depth": 281.0 },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(422, 215, 439, 215, 439, 279, 422, 279), "depth": 265.0 },
+{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(156, 222, 185, 222, 185, 276, 156, 276), "depth": 271.0 },
+{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(187, 221, 266, 221, 266, 281, 187, 281), "depth": 275.0 },
+{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(272, 242, 367, 242, 367, 315, 272, 315), "depth": 308.0 }
+])
 
 [node name="Interface" type="CanvasLayer" parent="."]
 

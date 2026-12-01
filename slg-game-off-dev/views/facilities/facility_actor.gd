@@ -10,6 +10,9 @@ const IndoorNavigation := preload("res://views/facilities/indoor_navigation.gd")
 
 const STOP_SECONDS := 0.52
 const STEP_SECONDS := 0.13
+const FOOT_ANCHOR := Vector2(0.5, 45.0 / 48.0)
+const ACTOR_SIZE := 34.0
+const AMBIENT_ACTOR_SIZE := 30.0
 
 var _atlas: AtlasTexture
 var _pose_cache: Dictionary[Vector2i, Dictionary] = {}
@@ -34,6 +37,10 @@ var _cinematic_speed := 92.0
 
 
 func _ready() -> void:
+	var starting_feet := _feet_at(position)
+	var sprite_size := AMBIENT_ACTOR_SIZE if decorative else ACTOR_SIZE
+	size = Vector2(sprite_size, sprite_size)
+	position = position_for_feet(starting_feet)
 	super._ready()
 	if decorative:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -162,7 +169,7 @@ func _route_to(destination: Vector2) -> PackedVector2Array:
 
 
 func _feet_at(origin: Vector2) -> Vector2:
-	return origin + size * Vector2(0.5, 0.94)
+	return origin + size * FOOT_ANCHOR
 
 
 func _place_feet(feet: Vector2) -> void:

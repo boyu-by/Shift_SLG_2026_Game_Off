@@ -16,9 +16,9 @@ void fragment() {
 	// Follow the angle of the glass in the isometric frame.
 	vec2 reflection = UV + vec2(wave, -xy.x * 0.09);
 	vec3 room = texture(opposite_room, window_in_opposite_room.xy + reflection * window_in_opposite_room.zw).rgb;
-	// Keep the sprite square in the narrow pane and anchor it near the bottom.
-	vec2 actor_size = vec2(1.0, mirror_size.x / mirror_size.y);
-	vec2 actor_uv = (reflection - vec2(actor_offset, 0.90 - actor_size.y)) / actor_size;
+	// Keep the figure upright and its feet on the reflected floor.
+	vec2 actor_size = vec2(0.78, 0.78 * mirror_size.x / mirror_size.y);
+	vec2 actor_uv = (UV - vec2(0.11 + actor_offset, 0.87 - actor_size.y)) / actor_size;
 	vec4 actor = texture(opposite_actor, (vec2(1.0, 0.0) + clamp(actor_uv, 0.0, 0.999)) / vec2(3.0, 4.0));
 	float inside_actor = step(0.0, actor_uv.x) * step(0.0, actor_uv.y) * step(actor_uv.x, 1.0) * step(actor_uv.y, 1.0);
 	vec3 scene = show_actor ? mix(room, actor.rgb, actor.a * inside_actor) : room;

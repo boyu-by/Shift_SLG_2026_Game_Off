@@ -36,7 +36,7 @@ void fragment() {
 	// The closing outline follows the game's cat emblem and snaps to two logical pixels.
 	vec2 pixel = floor(UV * GRID) + 0.5;
 	vec2 local = pixel - CENTER;
-	float radius = mix(260.0, 0.3, progress);
+	float radius = mix(211.0, 0.3, progress);
 	vec2 point = local / radius;
 	vec2 cheeks = abs((point - vec2(0.0, 0.13)) / vec2(1.0, 0.75));
 	float face = pow(cheeks.x, 3.0) + pow(cheeks.y, 2.5) - 1.0;

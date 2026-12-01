@@ -201,8 +201,12 @@ static func _load_portraits(paths: Variant, identity: String, id: String, locati
 		if character.is_empty():
 			continue
 		var path := CHARACTER_DIRECTORY + character + ".png"
-		# Direct references to the updated assets take precedence over the role default.
-		if authored == path or (authored.begins_with(CHARACTER_DIRECTORY) and authored.get_file().begins_with("chapter")):
+		# For other named roles, direct references to updated assets can override the role default.
+		if (
+			not _is_assistant(identity)
+			and authored.begins_with(CHARACTER_DIRECTORY)
+			and authored.get_file().begins_with("chapter")
+		):
 			path = authored
 		var portrait := ResourceLoader.load(path, "Texture2D") as Texture2D
 		if portrait == null:
@@ -212,7 +216,24 @@ static func _load_portraits(paths: Variant, identity: String, id: String, locati
 	return portraits
 
 
+static func _is_assistant(identity: String) -> bool:
+	return identity in ["机械姬", "机械姬（人造人）", "炼金人偶"]
+
+
 static func _portrait_character(identity: String, id: String, world: int, former_art: String) -> String:
+	if _is_assistant(identity):
+		# The assistants are still separate during the compass sacrifice in scene 06.
+		if id.begins_with("v2_4_07_") or id.begins_with("v2_4_09_"):
+			return "chapter4_assitant"
+		if (
+			identity in ["机械姬（人造人）", "炼金人偶"]
+			or former_art in ["mechanical_inner_portrait.png", "mechanical_inner_cloak_portrait.png"]
+		):
+			return "chapter2_inner_assitant"
+		if former_art in ["mechanical_surface_portrait.png", "mechanical_living_portrait.png"]:
+			return "chapter2_surface_assitant"
+		return "chapter2_inner_assitant" if world == SceneRouter.World.INNER else "chapter2_surface_assitant"
+
 	match identity:
 		"旁白", "工作台", "药剂配方":
 			return ""
@@ -228,15 +249,5 @@ static func _portrait_character(identity: String, id: String, world: int, former
 			return "chapter3_surface_wife"
 		"图书管理员", "丈夫":
 			return "chapter3_inner_husband"
-		"机械姬", "机械姬（人造人）", "炼金人偶":
-			if id.begins_with("v2_4_"):
-				return "chapter4_assitant"
-			if former_art in ["mechanical_inner_portrait.png", "mechanical_inner_cloak_portrait.png"]:
-				return "chapter2_inner_assitant"
-			if former_art == "mechanical_surface_portrait.png":
-				return "chapter2_surface_assitant"
-			return "chapter2_inner_assitant" if world == SceneRouter.World.INNER else "chapter2_surface_assitant"
-		"邻居":
-			return "npc_female"
 		_:
-			return "npc_male"
+			return "npc_female"

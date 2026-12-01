@@ -51,6 +51,10 @@
         {
           "speaker_id": "automaton",
           "zh_CN": "明白。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "也许图书馆有相关的旧记录。先回地图，再去图书馆看看。"
         }
       ]
     }

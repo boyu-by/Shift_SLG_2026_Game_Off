@@ -216,6 +216,10 @@ func _handle_modal_input(event: InputEvent) -> bool:
 		return _box.dismiss_overlay()
 	if event is InputEventKey and _box.handle_choice_shortcut(event):
 		return true
+	if event.is_action(&"gameplay_operate"):
+		if event.is_action_pressed(&"gameplay_operate") and not event.is_echo():
+			_box.request_advance()
+		return true
 	if event.is_action_pressed(&"ui_accept"):
 		var focus := _box.get_viewport().gui_get_focus_owner()
 		if focus is BaseButton and _box.is_ancestor_of(focus) and not focus.disabled:

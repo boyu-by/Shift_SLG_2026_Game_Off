@@ -65,7 +65,7 @@ func open_day_end() -> void:
 	_day_end_confirmation.confirmed.connect(_confirm_day_end)
 	UIManager.mount_modal(_day_end_confirmation, _day_end_input)
 	_day_end_confirmation.present(SceneRouter.current_world == SceneRouter.World.INNER,
-		"休息到明天？", "今天的主线已经完成。你可以休息到明天，也可以继续处理选做任务。", "休息", "继续今天")
+		"休息到明天？", "今天的主线已完成。还想做选做任务的话，可以留在今天。", "休息到明天", "继续今天")
 
 
 func _close_day_end() -> void:
@@ -139,7 +139,7 @@ func _open_pause_menu() -> void:
 	save_button.disabled = not can_access_save
 	load_button.disabled = not can_access_save
 	if not can_access_save:
-		_show_save_status("请回到聚落地图存读档" if not SceneRouter.is_on_map() else "请先关闭当前窗口")
+		_show_save_status("返回主地图后可保存或读取进度。" if not SceneRouter.is_on_map() else "请先关闭当前窗口。")
 	resume_button.pressed.connect(_resume_game)
 	settings_button.pressed.connect(open_settings.bind(_pause_menu))
 	save_button.pressed.connect(_save_game)

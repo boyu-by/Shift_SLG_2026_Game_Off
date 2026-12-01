@@ -4,6 +4,7 @@ const ConfirmationPanel := preload("res://views/ui/confirmation_panel.gd")
 const CONFIRMATION_PATH := "res://views/ui/confirmation_panel.tscn"
 const CLOCK_CUTAWAY := preload("res://views/facilities/mirror/clock_cutaway.gd")
 const CompassApproach := preload("res://views/story/compass_approach.gd")
+const TrainingRules := preload("res://views/training/training_rules.gd")
 const SURFACE := SceneRouter.World.SURFACE
 const INNER := SceneRouter.World.INNER
 const MIRROR := &"mirror"
@@ -50,9 +51,9 @@ const MIRROR_FAULTS := [
 const MIRROR_RITUAL := {
 	"title": "镜框术式维护",
 	"case": "便携镜框",
-	"brief": "调整固定术式，让镜框移动时仍能维持两侧的镜像连接。",
+	"brief": "施展加固术式，让镜框移动时仍能维持两侧的镜像连接。",
 	"action": "启动法阵",
-	"spell_key": "镜框稳定术式",
+	"spell_key": TrainingRules.REINFORCEMENT_SPELL,
 }
 
 

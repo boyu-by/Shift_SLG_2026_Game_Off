@@ -91,7 +91,9 @@ func _process(delta: float) -> void:
 func _update_walker_depth() -> void:
 	for walker: Sprite2D in _inner_walkers:
 		var depth := _ground_depth(walker.position.y)
-		walker.z_index = maxi(depth, _walker_min_depths.get(walker, depth))
+		var target := maxi(depth, _walker_min_depths.get(walker, depth))
+		if walker.z_index != target:
+			walker.z_index = target
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -187,7 +189,6 @@ func _apply_world(world: int) -> void:
 	_sky_material.set_shader_parameter(&"inner_world", inner)
 	_sky_material.set_shader_parameter(&"cloud_scroll", _cloud_scroll)
 	_inner_deck.visible = inner
-	_inner_pedestrians.process_mode = Node.PROCESS_MODE_INHERIT if inner else Node.PROCESS_MODE_DISABLED
 	_port.set_active(not inner)
 	_hud.set_location(SceneRouter.world_name(world), inner, true)
 	_refresh_objective_pin()
@@ -218,7 +219,7 @@ func _update_objective_pin() -> void:
 		return
 	var target := _objective_entrance.get_global_transform() * _objective_anchor
 	var drift := sin(_island_phase * 2.0) * 2.0
-	_objective_pin.global_position = (target + Vector2(0.0, -8.0 + drift)).round()
+	_objective_pin.global_position = target + Vector2(0.0, -8.0 + drift)
 
 
 func _draw_objective_pin() -> void:

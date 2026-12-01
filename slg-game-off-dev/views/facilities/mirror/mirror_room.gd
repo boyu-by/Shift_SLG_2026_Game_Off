@@ -1,6 +1,8 @@
 extends "res://views/facilities/facility_room.gd"
 
 const ChapterThree := preload("res://app/story/chapter_three.gd")
+const LIBRARY_MIRROR_FEET := Vector2(439, 274)
+const RESIDENCE_MIRROR_FEET := Vector2(451, 265)
 
 @export var opposite_portrait: Texture2D
 
@@ -57,19 +59,23 @@ func mirror_counterpart_portrait() -> Texture2D:
 
 
 func start_glimpse_approach() -> void:
-	var feet := Vector2(435, 252) if world == SceneRouter.World.INNER else Vector2(391, 242)
-	_actor.walk_cinematic_to(_actor.position_for_feet(feet))
+	_actor.walk_cinematic_to(_actor.position_for_feet(_mirror_feet()))
 
 
 func play_glimpse_reaction() -> void:
 	var start := _actor.position
-	_actor.walk_cinematic_to(start + Vector2(7, 0))
+	_actor.walk_cinematic_to(start + Vector2(-4, 5))
 	var motion := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	if world == SceneRouter.World.INNER:
-		motion.tween_interval(0.50)
-		motion.tween_callback(_actor.walk_cinematic_to.bind(start))
-	else:
+	if world == SceneRouter.World.SURFACE:
 		motion.tween_property(_glass.material, "shader_parameter/actor_offset", -0.12, 0.32)
+		motion.tween_property(_glass.material, "shader_parameter/actor_offset", 0.0, 0.26)
+	else:
+		motion.tween_interval(0.50)
+	motion.tween_callback(_actor.walk_cinematic_to.bind(start))
+
+
+func _mirror_feet() -> Vector2:
+	return LIBRARY_MIRROR_FEET if world == SceneRouter.World.INNER else RESIDENCE_MIRROR_FEET
 
 
 func _place_actor() -> void:
@@ -80,21 +86,15 @@ func _place_actor() -> void:
 	_at_mirror = beside_mirror
 	var origin: Vector2
 	var offsets: PackedVector2Array
-	if world == SceneRouter.World.INNER:
-		if _at_mirror:
-			origin = _actor.position_for_feet(Vector2(435, 253))
-			offsets = PackedVector2Array([Vector2.ZERO, Vector2(6, 5), Vector2(-4, 10), Vector2(-5, 2)])
-		else:
-			origin = Vector2(191, 241)
-			offsets = PackedVector2Array([
-				Vector2.ZERO, Vector2(35, -2), Vector2(59, 5), Vector2(30, 17),
-			])
-	elif _at_mirror:
-		origin = _actor.position_for_feet(Vector2(452, 266))
-		offsets = PackedVector2Array([Vector2.ZERO, Vector2(9, 0), Vector2(1, 12), Vector2(-2, 6)])
+	if _at_mirror:
+		origin = _actor.position_for_feet(_mirror_feet())
+		offsets = PackedVector2Array([Vector2.ZERO, Vector2(7, 0), Vector2(-5, 6)])
+	elif world == SceneRouter.World.INNER:
+		origin = _actor.position_for_feet(Vector2(211, 282.5))
+		offsets = PackedVector2Array([Vector2.ZERO, Vector2(17, 4), Vector2(28, 13), Vector2(38, -2)])
 	else:
-		origin = _actor.position_for_feet(Vector2(252, 248))
-		offsets = PackedVector2Array([Vector2.ZERO, Vector2(12, 2), Vector2(17, 10), Vector2(0, 10)])
+		origin = _actor.position_for_feet(Vector2(220, 285.5))
+		offsets = PackedVector2Array([Vector2.ZERO, Vector2(17, 2), Vector2(25, -4)])
 	if _patrol_placed:
 		_actor.move_patrol_to(origin, offsets)
 	else:

@@ -53,8 +53,12 @@ func _direction_row(person: Sprite2D, direction: Vector2) -> int:
 
 
 func _set_pose(person: Sprite2D, index: int, row: int, column: int) -> void:
-	person.frame_coords = Vector2i(column, row)
-	person.offset.y = _ground_offsets[index][person.frame]
+	var frame := row * person.hframes + column
+	if person.frame != frame:
+		person.frame = frame
+	var floor_offset: float = _ground_offsets[index][frame]
+	if not is_equal_approx(person.offset.y, floor_offset):
+		person.offset.y = floor_offset
 
 
 func _frame_ground_offsets(person: Sprite2D) -> PackedFloat32Array:

@@ -7,8 +7,11 @@ const RUNE_LIT := Color("#93ceae")
 const RUNE_MISS := Color("#db8d7a")
 const METAL_INK := Color("#816143")
 const BRASS_SPARK := Color("#f9d486")
-const REACTION_VIOLET := Color("#bbacee")
 const REACTION_GOLD := Color("#f6db92")
+const SPECTRUM_PASS := Color("#b8ffd0")
+const SPECTRUM_BELOW := Color("#b9d8ff")
+const SPECTRUM_ABOVE := Color("#ffc6ae")
+const SPECTRUM_OUTLINE := Color("#21192f")
 const SPECTRUM_CELL := Vector2(14, 10)
 const SPECTRUM_AXIS_MIN := -1.0
 const SPECTRUM_AXIS_MAX := 1.4
@@ -28,7 +31,6 @@ var ritual_armed := false
 var repair_device := &"fan"
 
 var _spectrum_target := Vector2.ZERO
-var _spectrum_origin := Vector2.ZERO
 var _spectrum_displayed := Vector2.ZERO
 var _spectrum_ready := false
 var _spectrum_tween: Tween
@@ -39,7 +41,6 @@ var _pulse_tween: Tween
 var _motion := 0.0
 var _motion_tween: Tween
 var _completion := false
-var _reaction := Color.TRANSPARENT
 var _rune_pulse_index := 0
 var _rune_pulse_color := RUNE_LIT
 var _fan_test := false
@@ -55,9 +56,7 @@ func reset_visuals() -> void:
 	_completion = false
 	_pulse = 0.0
 	_motion = 0.0
-	_reaction = Color.TRANSPARENT
 	_spectrum_target = Vector2.ZERO
-	_spectrum_origin = Vector2.ZERO
 	_spectrum_displayed = Vector2.ZERO
 	_spectrum_ready = false
 	queue_redraw()
@@ -79,28 +78,12 @@ func show_spectrum(value: Vector2, ready: bool, animated: bool) -> void:
 		return
 	if _spectrum_tween:
 		_spectrum_tween.kill()
-	_spectrum_origin = _spectrum_displayed if animated else value
 	_spectrum_target = value
 	if animated:
 		_spectrum_tween = create_tween()
-		_spectrum_tween.tween_method(_move_spectrum_point, _spectrum_origin, value, 0.24).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		_play_motion(0.28)
+		_spectrum_tween.tween_method(_move_spectrum_point, _spectrum_displayed, value, 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	else:
 		_move_spectrum_point(value)
-
-
-func pulse_spectrum() -> void:
-	_play_pulse(0.40)
-
-
-func show_alchemy_reaction(succeeded: bool) -> void:
-	_reaction = REACTION_GOLD if succeeded else REACTION_VIOLET
-	_play_pulse(0.55)
-
-
-func clear_reaction() -> void:
-	_reaction = Color.TRANSPARENT
-	queue_redraw()
 
 
 func play_completion(duration: float) -> void:
@@ -253,38 +236,53 @@ func _draw_meal_steam(center: Vector2) -> void:
 
 func _draw_spectrum() -> void:
 	_stamp("alchemy/color_grid", size * 0.5, size)
-	var value := _spectrum_displayed
-	var inside := _spectrum_ready and Rules.spectrum_offset(_spectrum_target) == Vector2i.ZERO and (
-		Rules.spectrum_offset(value) == Vector2i.ZERO
+	var offsets := Rules.spectrum_offset(_spectrum_target)
+	var inside := _spectrum_ready and offsets == Vector2i.ZERO and (
+		Rules.spectrum_offset(_spectrum_displayed) == Vector2i.ZERO
 	)
-	var accent := Color("#9fe6ba") if inside else REACTION_GOLD
+	var accent := SPECTRUM_PASS if inside else REACTION_GOLD
 	var target := _spectrum_target_rect()
-	draw_rect(target, Color(accent, 0.34))
-	draw_rect(target, Color("#1d1630"), false, 3.0)
-	draw_rect(target, accent, false, 1.0)
+	draw_rect(target, Color(accent, 0.29))
 
-	var point := _spectrum_point(value)
+	var point := _spectrum_point(_spectrum_displayed).round()
 	var last_cell := size / SPECTRUM_CELL - Vector2.ONE
 	var cell := (point / SPECTRUM_CELL).floor().clamp(Vector2.ZERO, last_cell) * SPECTRUM_CELL
-	var tint := Color("#e6ffde") if inside else Color("#e4d9fa")
-	if not _spectrum_ready:
-		tint.a = 0.6
-	if _pulse > 0.0:
-		var scan_color := REACTION_VIOLET if _reaction.a == 0.0 else _reaction
-		draw_rect(Rect2(cell, SPECTRUM_CELL), Color(scan_color, _pulse * 0.58))
+	var tint := Color("#f3ffee") if inside else Color("#f1e9ff")
+	tint.a = 1.0 if _spectrum_ready else 0.6
+	if _spectrum_ready:
+		draw_dashed_line(Vector2(point.x, size.y), point, Color(tint, 0.72), 1.0, 2.0)
+		draw_dashed_line(Vector2(0.0, point.y), point, Color(tint, 0.72), 1.0, 2.0)
 	_stamp("alchemy/color_cell_focus", cell + SPECTRUM_CELL * 0.5, SPECTRUM_CELL, tint)
-
-	var origin := _spectrum_point(_spectrum_origin)
-	if not _completion and _motion > 0.0 and origin.distance_squared_to(point) > 4.0:
-		draw_line(origin.lerp(point, 1.0 - _motion), point, Color(tint, _motion * 0.62), 1.5, true)
-	# Keep the pinned tip on the measured value, flipping the marker away from the header.
+	draw_rect(target, SPECTRUM_OUTLINE, false, 3.0)
+	draw_rect(target, accent, false, 1.0)
+	# Keep the marker tip aligned without covering the calibration header.
 	var flip_y := -1.0 if point.y < size.y * 0.5 else 1.0
-	draw_set_transform(point.round(), 0.0, Vector2(1.0, flip_y))
+	draw_set_transform(point, 0.0, Vector2(0.72, 0.72 * flip_y))
 	_stamp("alchemy/spectrum_marker", Vector2(10.5, 14.0) - SPECTRUM_TIP, Vector2(21, 28), tint)
 	draw_set_transform(Vector2.ZERO)
-	var readout := "活性 %.2f  ·  调和度 %.2f" % [value.x, value.y]
-	_draw_centered_text(get_theme_default_font(), Vector2(size.x * 0.5, size.y + 8.0), readout, 9,
-		accent if inside else Art.INNER_LIGHT)
+	if _spectrum_ready:
+		draw_circle(point, 2.25, SPECTRUM_OUTLINE)
+		draw_circle(point, 1.25, tint)
+	_draw_spectrum_readout("活性→", _spectrum_target.x, offsets.x, size.x * 0.24)
+	_draw_spectrum_readout("调和度↑", _spectrum_target.y, offsets.y, size.x * 0.75)
+
+
+func _draw_spectrum_readout(axis: String, value: float, offset: int, center_x: float) -> void:
+	var status := ""
+	var ink := Art.INNER_LIGHT
+	if _spectrum_ready:
+		match offset:
+			-1:
+				status = " 偏低"
+				ink = SPECTRUM_BELOW
+			1:
+				status = " 偏高"
+				ink = SPECTRUM_ABOVE
+			_:
+				status = " 合格"
+				ink = SPECTRUM_PASS
+	_draw_centered_text(get_theme_default_font(), Vector2(center_x, size.y + 8.0),
+		"%s %.2f%s" % [axis, value, status], 9, ink)
 
 
 func _spectrum_target_rect() -> Rect2:

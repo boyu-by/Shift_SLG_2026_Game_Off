@@ -75,11 +75,12 @@ func _update_ghosts() -> void:
 	var map_zoom: Vector3 = SceneRouter.map_view if _site == &"map" else Vector3(0.0, 0.0, 1.0)
 	position = Vector2(map_zoom.x, map_zoom.y)
 	scale = Vector2.ONE * map_zoom.z
+	var intensity := 1.0 if _site == &"map" else 0.78
 	for index in _ghosts.size():
 		var wave := _phase + index * 0.63
 		var overlap := 0.5 + 0.5 * cos(wave * 1.46)
-		var offset := Vector2(3.0 + overlap * 10.0, -2.0 + sin(wave * 1.06) * 3.0)
-		_ghosts[index].position = (_origins[index] + offset).round()
+		var offset := Vector2(3.0 + overlap * 7.0, -2.0 + sin(wave * 1.06) * 2.2)
+		_ghosts[index].position = _origins[index] + offset
 		var echo := _ghosts[index].material as ShaderMaterial
 		echo.set_shader_parameter(&"phase", _phase)
-		echo.set_shader_parameter(&"echo_opacity", 0.24 + overlap * 0.26)
+		echo.set_shader_parameter(&"echo_opacity", (0.21 + overlap * 0.22) * intensity)

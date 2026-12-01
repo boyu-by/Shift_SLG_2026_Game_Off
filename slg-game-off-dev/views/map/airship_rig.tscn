@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://views/map/airship_rig.gd" id="rig_script"]
+[ext_resource type="Script" path="res://views/map/propeller.gd" id="2_propeller"]
+[ext_resource type="Shader" path="res://views/map/wing_tip.gdshader" id="4_wing_shader"]
+[ext_resource type="Shader" path="res://views/map/airship_wake.gdshader" id="5_airship_wake"]
+[ext_resource type="Texture2D" path="res://assets/art/map/airflow_frames.png" id="tex_41"]
+[ext_resource type="Texture2D" path="res://assets/art/map/airship.png" id="tex_42"]
+[ext_resource type="Texture2D" path="res://assets/art/map/airship_fan_blade.png" id="art_ship_blade"]
+[ext_resource type="Texture2D" path="res://assets/art/map/airship_fan_hub.png" id="art_ship_hub"]
+[ext_resource type="Texture2D" path="res://assets/art/map/airship_wing_far.png" id="art_wing_far"]
+[ext_resource type="Texture2D" path="res://assets/art/map/airship_wing_near.png" id="art_wing_near"]
+
+[sub_resource type="ShaderMaterial" id="FarWingMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("4_wing_shader")
+shader_parameter/tip_on_left = true
+
+[sub_resource type="ShaderMaterial" id="NearWingMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("4_wing_shader")
+shader_parameter/bend_start = 0.57
+
+[sub_resource type="ShaderMaterial" id="WakeMaterial"]
+shader = ExtResource("5_airship_wake")
+
+[node name="Airship" type="Node2D"]
+texture_filter = 2
+script = ExtResource("rig_script")
+
+[node name="Airflow" type="Sprite2D" parent="."]
+material = SubResource("WakeMaterial")
+position = Vector2(677, 397)
+scale = Vector2(0.74, 0.78)
+texture = ExtResource("tex_41")
+centered = false
+hframes = 7
+vframes = 12
+
+[node name="FarWing" type="Node2D" parent="."]
+position = Vector2(156, 484)
+
+[node name="Art" type="Sprite2D" parent="FarWing"]
+position = Vector2(-156, -89)
+texture = ExtResource("art_wing_far")
+centered = false
+material = SubResource("FarWingMaterial")
+
+[node name="Rotor" type="Node2D" parent="."]
+position = Vector2(655, 498)
+script = ExtResource("2_propeller")
+blade = ExtResource("art_ship_blade")
+hub = ExtResource("art_ship_hub")
+hub_size = Vector2(37, 36)
+hub_offset = Vector2(-1, 0)
+radius = 79.0
+plane_ratio = 0.70
+plane_tilt = -8.0
+turns_per_minute = -40.0
+start_degrees = 16.0
+
+[node name="Hull" type="Sprite2D" parent="."]
+texture = ExtResource("tex_42")
+centered = false
+
+[node name="NearWing" type="Node2D" parent="."]
+position = Vector2(432, 598)
+
+[node name="Art" type="Sprite2D" parent="NearWing"]
+position = Vector2(-34, -50)
+texture = ExtResource("art_wing_near")
+centered = false
+material = SubResource("NearWingMaterial")

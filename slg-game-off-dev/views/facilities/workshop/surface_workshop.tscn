@@ -86,8 +86,19 @@ libraries = {&"": SubResource("RepairAnimations")}
 [node name="IndoorNavigation" type="Node2D" parent="."]
 script = ExtResource("indoor_nav")
 floor = PackedVector2Array(150, 251, 222, 202, 298, 193, 383, 214, 467, 258, 463, 288, 396, 324, 240, 326, 153, 288)
-footprints = Array[PackedVector2Array]([PackedVector2Array(213, 235, 243, 221, 277, 223, 298, 241, 355, 245, 384, 259, 402, 279, 395, 290, 355, 304, 302, 288, 257, 269, 243, 250, 214, 252), PackedVector2Array(176, 274, 202, 267, 225, 282, 231, 305, 214, 316, 190, 305, 175, 293), PackedVector2Array(381, 301, 393, 280, 415, 272, 446, 284, 453, 297, 434, 310, 412, 319, 393, 318)])
-occluders = Array[Dictionary]([{ "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(209, 195, 407, 195, 407, 309, 209, 309), "depth": 296.0 }, { "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(170, 252, 239, 252, 239, 320, 170, 320), "depth": 312.0 }, { "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(378, 244, 456, 244, 456, 320, 378, 320), "depth": 316.0 }])
+footprints = Array[PackedVector2Array]([
+PackedVector2Array(251, 247, 272, 230, 289, 228, 314, 236, 345, 246, 374, 250, 380, 267, 345, 284, 322, 295, 301, 285, 271, 273, 251, 263),
+PackedVector2Array(176, 274, 202, 267, 225, 282, 231, 305, 214, 316, 190, 305, 175, 293),
+PackedVector2Array(381, 301, 393, 280, 415, 272, 446, 284, 453, 297, 434, 310, 412, 319, 393, 318)
+])
+occluders = Array[Dictionary]([
+{ "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(243, 192, 275, 192, 275, 271, 243, 271), "depth": 264.0 },
+{ "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(275, 192, 302, 192, 302, 284, 275, 284), "depth": 278.0 },
+{ "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(302, 192, 345, 192, 345, 297, 302, 297), "depth": 293.0 },
+{ "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(345, 206, 383, 206, 383, 285, 345, 285), "depth": 276.0 },
+{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(170, 252, 239, 252, 239, 320, 170, 320), "depth": 312.0 },
+{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(378, 244, 456, 244, 456, 320, 378, 320), "depth": 316.0 }
+])
 
 [node name="Interface" type="CanvasLayer" parent="."]
 

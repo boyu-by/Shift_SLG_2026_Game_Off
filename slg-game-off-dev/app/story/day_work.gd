@@ -314,8 +314,8 @@ static func _crop_profile() -> Dictionary:
 	return {
 		"title": "菜地冻伤调和",
 		"case": "霜伤叶片",
-		"brief": "这几天菜地反复结霜。取一份受冻叶样确认药剂的活性与稳定性。",
-		"guide": "更换基底药材和调和辅料，观察光谱的变化。",
+		"brief": "菜地反复结霜。参考冻伤叶样，让药剂的活性和调和度都达标。",
+		"guide": "每次换一种材料，观察光点的移动。",
 		"correct": {"base": 0, "catalyst": 0},
 		"wrong": "叶上的薄霜仍在扩散。换一组材料看看。",
 		"options": [
@@ -618,7 +618,7 @@ static func _brew_book(state: Dictionary) -> void:
 	choices.append({"zh_CN": "合上配方簿", "next": "close", "refusal": true})
 	var data := {
 		"id": "brew_recipes",
-		"speaker_name": {"zh_CN": "药剂配方"},
+		"speaker_name": {"zh_CN": "炼药师"},
 		"entry": "selection",
 		"blocks": {
 			"selection": {"lines": [{"zh_CN": "今天想调制哪一种？"}], "choices": choices},
@@ -644,8 +644,8 @@ static func _brew_free(recipe: String, label: String) -> void:
 		"sleep":
 			config = {
 				"case": "药剂配方",
-				"brief": "选材时观察光谱的活性与稳定区间。",
-				"guide": "更换基底药材和调和辅料，观察光点向哪里移动。",
+				"brief": "安神药剂的活性和调和度都需达标。",
+				"guide": "更换材料，让光点落入合格区。",
 				"correct": {"base": 1, "catalyst": 0},
 				"options": [
 					{"id": "base", "label": "基底药材", "choices": ["雾铃花", "安神草", "雾露草"]},

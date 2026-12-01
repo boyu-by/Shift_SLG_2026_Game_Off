@@ -31,7 +31,6 @@ const PROFILES := {
 }
 
 var _phase := 0.0
-var _display_hz := 0.0
 var _skin: ShaderMaterial
 
 
@@ -65,7 +64,4 @@ func update_view(site: StringName, inner: bool, evening: bool, windy: bool, towe
 
 func _process(delta: float) -> void:
 	_phase += delta
-	_display_hz += delta
-	if _display_hz >= 1.0 / 30.0:
-		_display_hz = fmod(_display_hz, 1.0 / 30.0)
-		_skin.set_shader_parameter(&"phase", _phase)
+	_skin.set_shader_parameter(&"phase", _phase)

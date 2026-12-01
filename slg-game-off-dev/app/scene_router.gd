@@ -203,6 +203,7 @@ func _open_facility_in_world(facility_id: StringName, world: int, play_shift := 
 	var motion := Motion.TRAVEL if is_in_game() else Motion.IMMEDIATE
 	if await _change_scene(scene_path, world, Motion.SHIFT if play_shift else motion):
 		GameAudio.enter_facility(facility_id, world == World.INNER, play_shift)
+		GameSession.on_facility_arrival(facility_id)
 
 
 func _change_scene(scene_path: String, world: int, motion := Motion.IMMEDIATE) -> bool:

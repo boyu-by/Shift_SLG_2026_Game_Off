@@ -7,11 +7,38 @@
 [ext_resource type="Texture2D" path="res://assets/art/ui/info/surface/float_card.png" id="3_surface"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/info/inner/float_card.png" id="4_inner"]
 
+[sub_resource type="Gradient" id="EndingGradient"]
+offsets = PackedFloat32Array(0, 0.56, 1)
+colors = PackedColorArray(0.081, 0.075, 0.139, 0.16, 0.081, 0.075, 0.139, 0.08, 0.081, 0.075, 0.139, 0.78)
+
+[sub_resource type="GradientTexture2D" id="EndingShade"]
+gradient = SubResource("EndingGradient")
+width = 16
+height = 256
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="EndingPanel"]
+content_margin_left = 14.0
+content_margin_top = 9.0
+content_margin_right = 14.0
+content_margin_bottom = 9.0
+bg_color = Color(0.13, 0.112, 0.18, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.53, 0.50, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+anti_aliasing = false
+
 [sub_resource type="StyleBoxTexture" id="SurfaceCard"]
 content_margin_left = 14.0
 content_margin_top = 5.0
 content_margin_right = 14.0
-content_margin_bottom = 8.0
+content_margin_bottom = 6.0
 texture = ExtResource("3_surface")
 texture_margin_left = 10.0
 texture_margin_top = 10.0
@@ -22,7 +49,7 @@ texture_margin_bottom = 10.0
 content_margin_left = 14.0
 content_margin_top = 5.0
 content_margin_right = 14.0
-content_margin_bottom = 8.0
+content_margin_bottom = 6.0
 texture = ExtResource("4_inner")
 texture_margin_left = 10.0
 texture_margin_top = 10.0
@@ -50,40 +77,57 @@ texture = ExtResource("5_panorama")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.06, 0.05, 0.10, 0.62)
+texture_filter = 2
+expand_mode = 1
+texture = SubResource("EndingShade")
+
+[node name="Heading" type="VBoxContainer" parent="."]
+offset_left = 26.0
+offset_top = 23.0
+offset_right = 178.0
+offset_bottom = 98.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Finished" type="Label" parent="Heading"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.72, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 0.08, 0.15, 0.95)
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "第四章完"
+
+[node name="Title" type="Label" parent="Heading"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.83, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 0.08, 0.15, 0.95)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 28
+text = "新世界"
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
-anchors_preset = 15
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -127.0
+offset_bottom = -11.0
 mouse_filter = 2
 
 [node name="Frame" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(530, 0)
+custom_minimum_size = Vector2(544, 0)
 layout_mode = 2
+theme_override_styles/panel = SubResource("EndingPanel")
 
 [node name="Contents" type="VBoxContainer" parent="Center/Frame"]
 layout_mode = 2
-theme_override_constants/separation = 11
-
-[node name="Finished" type="Label" parent="Center/Frame/Contents"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.607, 0.406, 1)
-text = "第四章完"
-horizontal_alignment = 1
-
-[node name="Title" type="Label" parent="Center/Frame/Contents"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 29
-text = "新世界"
-horizontal_alignment = 1
+theme_override_constants/separation = 6
 
 [node name="Outcomes" type="HBoxContainer" parent="Center/Frame/Contents"]
 layout_mode = 2
@@ -96,7 +140,7 @@ theme_override_styles/panel = SubResource("SurfaceCard")
 
 [node name="SurfaceCopy" type="VBoxContainer" parent="Center/Frame/Contents/Outcomes/Surface"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 2
 
 [node name="Heading" type="Label" parent="Center/Frame/Contents/Outcomes/Surface/SurfaceCopy"]
 layout_mode = 2
@@ -107,8 +151,9 @@ text = "钟楼下"
 [node name="Summary" type="Label" parent="Center/Frame/Contents/Outcomes/Surface/SurfaceCopy"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.16, 0.11, 1)
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 text = "他们终于站在同一片土地上。"
+autowrap_mode = 3
 
 [node name="Inner" type="PanelContainer" parent="Center/Frame/Contents/Outcomes"]
 layout_mode = 2
@@ -117,7 +162,7 @@ theme_override_styles/panel = SubResource("InnerCard")
 
 [node name="InnerCopy" type="VBoxContainer" parent="Center/Frame/Contents/Outcomes/Inner"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 2
 
 [node name="Heading" type="Label" parent="Center/Frame/Contents/Outcomes/Inner/InnerCopy"]
 layout_mode = 2
@@ -128,45 +173,47 @@ text = "空港与驿站"
 [node name="Summary" type="Label" parent="Center/Frame/Contents/Outcomes/Inner/InnerCopy"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.879, 0.818, 0.954, 1)
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 text = "新的世界里，两种文明共同生活。"
+autowrap_mode = 3
 
 [node name="Epilogue" type="Label" parent="Center/Frame/Contents"]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 13
 text = "罗盘完成了自己的使命。接下来的路，一起慢慢走。"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="SaveStatus" type="Label" parent="Center/Frame/Contents"]
+[node name="Footer" type="HBoxContainer" parent="Center/Frame/Contents"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SaveStatus" type="Label" parent="Center/Frame/Contents/Footer"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.607, 0.406, 1)
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.86, 0.75, 0.63, 1)
 theme_override_font_sizes/font_size = 11
-horizontal_alignment = 1
 
-[node name="Buttons" type="HBoxContainer" parent="Center/Frame/Contents"]
-layout_mode = 2
-theme_override_constants/separation = 9
-alignment = 1
-
-[node name="RetrySave" type="Button" parent="Center/Frame/Contents/Buttons"]
+[node name="RetrySave" type="Button" parent="Center/Frame/Contents/Footer"]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(100, 30)
+custom_minimum_size = Vector2(88, 24)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "重试保存"
 
-[node name="ReturnHome" type="Button" parent="Center/Frame/Contents/Buttons"]
+[node name="ReturnHome" type="Button" parent="Center/Frame/Contents/Footer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 30)
+custom_minimum_size = Vector2(88, 24)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "返回首页"
 
-[node name="Quit" type="Button" parent="Center/Frame/Contents/Buttons"]
+[node name="Quit" type="Button" parent="Center/Frame/Contents/Footer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 30)
+custom_minimum_size = Vector2(88, 24)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "退出游戏"

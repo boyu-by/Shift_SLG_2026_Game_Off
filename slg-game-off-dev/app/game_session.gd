@@ -185,7 +185,7 @@ func is_mirror_entrance_open() -> bool:
 
 
 func is_mirror_interaction_available() -> bool:
-	return (chapter_number() == 2 and story_stage() == "glimpse") or (
+	return (chapter_number() == 2 and story_stage() == "glimpse" and SceneRouter.current_world == SceneRouter.World.INNER) or (
 		chapter_number() == 3 and story_stage() in ["mirror", "portable", "visit"]
 	)
 
@@ -254,6 +254,8 @@ func task_action_label(entry: Dictionary) -> String:
 	if SceneRouter.is_at_location(destination, world):
 		if destination == SceneRouter.STATION:
 			return "查看" + place
+		if entry["id"] == &"EV2-001":
+			return "查看镜子"
 		return "继续剧情" if entry["required"] else "查看现场指引"
 	if world != SceneRouter.current_world:
 		return "翻转并前往" + place
@@ -403,12 +405,9 @@ func open_mirror_interaction() -> void:
 	open_early_facility(&"mirror")
 
 
-func play_pending_mirror_glimpse() -> bool:
-	if chapter_number() != 2 or not _can_interact():
-		return false
-	if not SceneRouter.is_in_facility(SceneRouter.RESTAURANT, SceneRouter.current_world):
-		return false
-	return EarlyChapters.play_pending_glimpse(_state, SceneRouter.current_world)
+func on_facility_arrival(facility: StringName) -> void:
+	if facility == &"mirror" and SceneRouter.current_world == SceneRouter.World.INNER and chapter_number() == 2 and story_stage() == "glimpse":
+		open_early_facility(facility)
 
 
 func facility_prompt(facility: StringName) -> String:
@@ -486,8 +485,6 @@ func on_map_arrival() -> void:
 		return
 	if chapter_number() == 1 and story_stage() == "escort":
 		EarlyChapters.open_escort_guidance(_state, SceneRouter.current_world)
-	elif chapter_number() == 2:
-		EarlyChapters.play_pending_glimpse(_state, SceneRouter.current_world)
 	elif chapter_number() == 3:
 		if story_stage() == "bell":
 			LaterChapters.open_bell(_state["story"])
@@ -579,7 +576,7 @@ func open_story_exercise(mode: StringName, config: Dictionary, on_solved: Callab
 	if mode == &"ritual" and not is_story_node_complete(&"M3-001") and config.get("spell_key", "").is_empty():
 		config = config.duplicate()
 		var spells := TrainingRules.SPELLS.duplicate()
-		spells.erase("镜框稳定术式")
+		spells.erase(TrainingRules.REINFORCEMENT_SPELL)
 		config["options"] = [{"id": "spell", "label": "术式", "choices": spells}]
 	var scene := load(TRAINING_PANEL_PATH) as PackedScene
 	if scene == null:

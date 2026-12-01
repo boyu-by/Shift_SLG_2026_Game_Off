@@ -7,7 +7,7 @@ const NEIGHBORS := [Vector2i.RIGHT, Vector2i.DOWN, Vector2i(1, 1), Vector2i(-1, 
 
 @export var floor: PackedVector2Array
 @export var footprints: Array[PackedVector2Array]
-## Each occluder samples an existing room-art sprite using a viewport polygon.
+## Each occluder uses the alpha of a room-art sprite inside a viewport polygon.
 @export var occluders: Array[Dictionary]
 
 var _paths := AStar2D.new()
@@ -69,6 +69,7 @@ func install_occluders(parent: CanvasLayer) -> void:
 		var polygon: PackedVector2Array = definition["polygon"]
 		var depth: float = definition["depth"]
 		var inverse := sprite.get_global_transform().affine_inverse()
+		inverse.origin -= sprite.get_rect().position
 		var uv := PackedVector2Array()
 		for point in polygon:
 			uv.append(inverse * point)
@@ -158,11 +159,22 @@ func find_route(start: Vector2, destination: Vector2) -> PackedVector2Array:
 
 
 func can_cross(start: Vector2, finish: Vector2) -> bool:
-	var samples := maxi(1, ceili(start.distance_to(finish) / 1.5))
-	for index in range(samples + 1):
-		if not can_stand(start.lerp(finish, float(index) / samples)):
+	if not can_stand(start) or not can_stand(finish) or _crosses_boundary(start, finish, floor):
+		return false
+	for footprint in footprints:
+		if _crosses_boundary(start, finish, footprint):
 			return false
 	return true
+
+
+func _crosses_boundary(start: Vector2, finish: Vector2, polygon: PackedVector2Array) -> bool:
+	for index in polygon.size():
+		var edge_start := polygon[index]
+		var edge_end := polygon[(index + 1) % polygon.size()]
+		var closest := Geometry2D.get_closest_points_between_segments(start, finish, edge_start, edge_end)
+		if closest[0].distance_squared_to(closest[1]) < FOOT_CLEARANCE * FOOT_CLEARANCE:
+			return true
+	return false
 
 
 func _nearest_point(point: Vector2, points: PackedInt64Array, check_approach := false) -> int:

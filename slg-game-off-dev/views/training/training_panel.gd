@@ -58,12 +58,13 @@ const ALCHEMY_CHOICE_ART := {
 const GUIDE := {
 	&"repair": "根据新的症状调整零件与工具，然后再次检修。",
 	&"meal": "听听船员怎么说，根据他的反馈调整餐食。",
-	&"ritual": "按空格或点击「引导符文」。错过时机可重试，已点亮的符文会保留。",
-	&"alchemy": "更换材料时，观察光点向哪里移动。表之质也可以不添加。",
+	&"ritual": "光标进入亮弧时，\n按空格或点击下方按钮。\n重试保留已点亮的符文。",
+	&"alchemy": "更换材料，让光点落入合格区。",
 }
 const COMPLETION_BEATS := {&"repair": 0.48, &"meal": 0.55, &"ritual": 0.56, &"alchemy": 0.70}
-const FIRST_HINT_DELAY := 22.0
-const REPEAT_HINT_DELAY := 12.0
+const FIRST_HINT_DELAY := 10.0
+const REPEAT_HINT_DELAY := FIRST_HINT_DELAY
+const HINT_ERROR_LIMIT := 3
 
 @export var ritual_ready_style: StyleBox
 
@@ -99,6 +100,7 @@ var _fault_caption := ""
 var _stamp_tween: Tween
 var _completion_beat: Tween
 var _hint_time := FIRST_HINT_DELAY
+var _hint_errors := 0
 var _hint_overlay: Panel
 
 
@@ -129,6 +131,7 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 	_browsing_ritual_recipes = false
 	_clear_hint()
 	_hint_time = FIRST_HINT_DELAY
+	_hint_errors = 0
 	set_process(false)
 	if is_instance_valid(_preview_button):
 		_preview_button.get_parent().remove_child(_preview_button)
@@ -172,7 +175,10 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 	_case_text.tooltip_text = _lesson["brief"]
 	if exercise == &"ritual":
 		_title.text = "法术配方"
-		_case_title.text = _lesson["title"]
+		_case_text.add_theme_font_size_override(&"font_size", 11)
+		%CaseContextTitle.text = _lesson["title"]
+		%CaseContextText.text = _lesson["brief"]
+		%CaseContextText.tooltip_text = _lesson["brief"]
 	elif exercise == &"repair":
 		_title.text = "维修工单 · " + String(_lesson["title"])
 		_case_title.text = "当前故障"
@@ -192,7 +198,8 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 		_guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_guide.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_primary.text = _lesson["action"]
-	_guide.text = _lesson.get("guide", GUIDE[exercise])
+	var default_guide := "选好基底和辅料，再开始调制。" if _is_drink() else GUIDE[exercise] as String
+	_guide.text = _lesson.get("guide", default_guide)
 	_inspect.visible = exercise == &"repair"
 	_inspect.text = "观察设备"
 	_fault_caption = ""
@@ -220,6 +227,7 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 			_primary.text = _ritual_start_text()
 		else:
 			_draft["ritual_hits"] = 0
+		_refresh_spell_description()
 	_refresh_instrument(false)
 	_set_feedback("")
 	set_process(true)
@@ -251,6 +259,13 @@ func handle_input(event: InputEvent) -> bool:
 		if not _done and event.is_action_pressed(&"shift_world"):
 			_set_feedback("请先离开当前操作，再切换世界。", true)
 		return true
+	if event.is_action(&"gameplay_operate"):
+		if not _done and event.is_action_pressed(&"gameplay_operate"):
+			if _inspect.visible and not _draft.get("inspected", false):
+				_inspect_fan()
+			else:
+				_perform()
+		return true
 	if _done:
 		return event.is_action(&"ui_accept") or event.is_action(&"ui_cancel")
 	var focused := get_viewport().gui_get_focus_owner()
@@ -270,8 +285,20 @@ func _process(delta: float) -> void:
 		return
 	_hint_time -= delta
 	if _hint_time <= 0.0:
-		_flash_hint(_hint_target())
-		_hint_time = REPEAT_HINT_DELAY
+		_show_operation_hint()
+
+
+func _show_operation_hint() -> void:
+	_hint_errors = 0
+	_hint_time = REPEAT_HINT_DELAY
+	_flash_hint(_hint_target())
+
+
+func _register_mistake(message: String) -> void:
+	_set_feedback(message, true)
+	_hint_errors += 1
+	if _hint_errors >= HINT_ERROR_LIMIT:
+		_show_operation_hint()
 
 
 func _hint_target() -> Button:
@@ -432,9 +459,6 @@ func _add_alchemy_preview() -> void:
 
 
 func _preview_spectrum() -> void:
-	_instrument.clear_reaction()
-	_instrument.pulse_spectrum()
-	%ResultIcon.hide()
 	var offset := Rules.spectrum_offset(Rules.spectrum(_draft, _lesson))
 	var directions: PackedStringArray = []
 	if offset.x != 0:
@@ -442,11 +466,11 @@ func _preview_spectrum() -> void:
 	if offset.y != 0:
 		directions.append("调和度偏低" if offset.y < 0 else "调和度偏高")
 	if not directions.is_empty():
-		_set_feedback("%s。换一项材料再检查光谱。" % "、".join(directions), true)
+		_set_feedback("%s。\n换一种材料后再检查光谱。" % "、".join(directions), true)
 	elif Rules.evaluate(_exercise, _draft, _lesson).is_empty():
 		_set_feedback("光谱已达标，可以炼成。")
 	else:
-		_set_feedback("光谱已达标。再核对问诊记录中的材料要求。", true)
+		_set_feedback("光谱已达标。\n再核对问诊记录中的材料要求。", true)
 
 
 func _build_choice_row(row: Dictionary, selected: int) -> void:
@@ -466,8 +490,8 @@ func _build_choice_row(row: Dictionary, selected: int) -> void:
 	match _exercise:
 		&"repair":
 			var title_key := "training/repair-part-title" if field == "part" else "training/repair-tool-title"
-			_add_texture(row_control, title_key, Rect2(0, 0, 64, 21))
-			_add_caption(row_control, row["label"], Rect2(23, 2, 40, 15), Art.TEXT_LIGHT, 10)
+			_add_texture(row_control, title_key, Rect2(0, 0, 75, 26))
+			_add_caption(row_control, row["label"], Rect2(25, 4, 43, 18), Art.TEXT_LIGHT, 10)
 			tile_size = Vector2(45, 61)
 			stride = Vector2(48, 0)
 			space.y = 28
@@ -552,9 +576,10 @@ func _skin_choice(button: Button, tile_size: Vector2, icon: String) -> void:
 				icon_box = Rect2(7, 3, 26, 23)
 			else:
 				caption_box = Rect2(Vector2.ZERO, tile_size)
-	var hover := normal if _exercise == &"alchemy" else selected
+	var subtle_hover := _exercise in [&"alchemy", &"ritual"]
+	var hover := normal if subtle_hover else selected
 	Art.button(button, [normal, hover, selected], 0, Vector4.ZERO)
-	if _exercise == &"alchemy":
+	if subtle_hover:
 		Art.apply_badge_feedback(button, normal, true)
 	_add_texture(button, icon, icon_box)
 	var font_size := 10
@@ -565,6 +590,7 @@ func _skin_choice(button: Button, tile_size: Vector2, icon: String) -> void:
 	var label := _add_caption(button, caption, caption_box, ink, font_size)
 	if _exercise == &"ritual":
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.tooltip_text = Rules.SPELL_DESCRIPTIONS.get(caption, "")
 	elif _exercise == &"alchemy":
 		label.add_theme_color_override(&"font_outline_color", Color("#201a36"))
 		label.add_theme_constant_override(&"outline_size", 2)
@@ -617,12 +643,11 @@ func _select(field: String, index: int) -> void:
 		_ritual_failed = false
 		_set_ritual_mask(Rules.random_ritual_mask())
 		_primary.text = _ritual_start_text()
-	_instrument.clear_reaction()
-	if _exercise == &"alchemy":
-		%ResultIcon.hide()
+		_refresh_spell_description()
 	_publish_draft()
 	_refresh_instrument()
-	_pulse_choice(field, index)
+	if _exercise != &"alchemy":
+		_pulse_choice(field, index)
 	if not _ritual_running:
 		_set_feedback("")
 
@@ -671,7 +696,7 @@ func _perform() -> void:
 		return
 	var missing := _missing_requirement()
 	if not missing.is_empty():
-		_set_feedback(missing, true)
+		_register_mistake(missing)
 		return
 	if not _ritual_running and _before_attempt.is_valid() and _before_attempt.call(get_draft()):
 		return
@@ -685,13 +710,9 @@ func _perform() -> void:
 	if problem.is_empty():
 		_complete()
 	else:
-		_set_feedback(problem, true)
+		_register_mistake(problem)
 		if _exercise == &"repair":
 			_instrument.pulse_repair(true)
-		elif _exercise == &"alchemy" and not _is_drink():
-			var reaction := "result_surge_green" if Rules.spectrum(_draft, _lesson).x > Rules.SPECTRUM_MAX.x else "result_standard_yellow"
-			_instrument.show_alchemy_reaction(false)
-			_show_stamp("alchemy/" + reaction)
 
 
 func _missing_requirement() -> String:
@@ -730,6 +751,19 @@ func _ritual_start_text() -> String:
 	return "继续引导" if _ritual_hits() > 0 else _lesson["action"]
 
 
+func _refresh_spell_description() -> void:
+	var selected: int = _draft.get("spell", -1)
+	if selected < 0:
+		_case_title.text = "选择术式"
+		_case_text.text = "从配方簿选择一种术式，查看它的作用。"
+	else:
+		var options: Array = _lesson["options"]
+		var label: String = options[0]["choices"][selected]
+		_case_title.text = label
+		_case_text.text = Rules.SPELL_DESCRIPTIONS.get(label, "")
+	_case_text.tooltip_text = _case_text.text
+
+
 func _strike_rune() -> void:
 	if not _in_ritual_window():
 		_miss_rune("魔力没有对准符文。")
@@ -745,8 +779,8 @@ func _strike_rune() -> void:
 			_draft["ritual_hits"] = 0
 			_publish_draft()
 			_primary.text = _lesson["action"]
-			_set_feedback(problem, true)
 			_refresh_instrument()
+			_register_mistake(problem)
 			return
 		_refresh_instrument()
 		_complete()
@@ -759,9 +793,9 @@ func _miss_rune(message: String) -> void:
 	_ritual_running = false
 	_ritual_failed = true
 	_primary.text = "继续引导" if _ritual_hits() > 0 else "重新引导"
-	_set_feedback(message + (" 已点亮的符文会保留。" if _ritual_hits() > 0 else " 可以重试。"), true)
 	_instrument.pulse_rune(_ritual_slots[_ritual_hits()], false)
 	_refresh_instrument()
+	_register_mistake(message + (" 已点亮的符文会保留。" if _ritual_hits() > 0 else " 可以重试。"))
 
 
 func _next_beat() -> float:
@@ -851,7 +885,7 @@ func _ready_feedback() -> String:
 			return "餐食已选好，可以上菜。"
 		&"alchemy":
 			if not _is_drink():
-				return "选材已齐。点击「光谱」查看是否达标。"
+				return "选材已齐，点击「光谱」查看结果。"
 		&"ritual":
 			if _ritual_hits() > 0:
 				return "已点亮的符文会保留，可以继续引导。"
@@ -916,12 +950,10 @@ func _complete() -> void:
 			GameAudio.play(&"ritual_complete")
 	_set_feedback(_success_feedback(), false, true)
 	var duration: float = COMPLETION_BEATS[_exercise]
-	_instrument.play_completion(duration)
+	if _exercise != &"alchemy":
+		_instrument.play_completion(duration)
 	if _exercise in [&"meal", &"repair"]:
 		_show_stamp("training/" + String(_exercise) + "-done")
-	if _exercise == &"alchemy" and not _is_drink():
-		_instrument.show_alchemy_reaction(true)
-		_show_stamp("alchemy/result_iridescent_gold")
 	_completion_beat = create_tween()
 	_completion_beat.tween_interval(duration)
 	await _completion_beat.finished

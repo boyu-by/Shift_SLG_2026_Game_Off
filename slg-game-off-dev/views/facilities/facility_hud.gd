@@ -20,8 +20,6 @@ extends "res://views/hud/game_hud.gd"
 		if is_node_ready():
 			set_location_colors(title_color, detail_color)
 
-@export var feedback_at_top := false
-
 var _inner_world := false
 
 
@@ -29,13 +27,6 @@ func _ready() -> void:
 	super._ready()
 	$EndDay.offset_top = -86.0
 	$EndDay.offset_bottom = -29.0
-	if not feedback_at_top:
-		%Feedback.anchor_left = 1.0
-		%Feedback.anchor_right = 1.0
-		%Feedback.offset_left = -218.0
-		%Feedback.offset_top = 70.0
-		%Feedback.offset_right = -10.0
-		%Feedback.offset_bottom = 115.0
 	set_location(facility_title, _inner_world)
 	set_location_colors(title_color, detail_color)
 
@@ -46,4 +37,4 @@ func set_inner_world(is_inner_world: bool) -> void:
 
 
 func _has_back_button() -> bool:
-	return true
+	return not Engine.is_editor_hint() and GameSession.chapter_number() > 0

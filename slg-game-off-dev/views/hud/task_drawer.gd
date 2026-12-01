@@ -6,6 +6,10 @@ signal task_requested(task_id: StringName)
 const Art := preload("res://views/ui/ui_art.gd")
 const ENTRY_SCENE := preload("res://views/hud/task_drawer_entry.tscn")
 const SLIDE_DISTANCE := 8.0
+const INNER_SCROLL_COLORS := {
+	&"scroll": Color("#c7ace444"), &"grabber": Color("#a28bcc"),
+	&"grabber_highlight": Color("#d7c2f1"), &"grabber_pressed": Color("#d7c2f1"),
+}
 
 static var _saved_scroll := 0
 
@@ -58,8 +62,19 @@ func set_inner_art(inner: bool) -> void:
 	var art := "new_hud/" + Art.world_folder(inner) + "/"
 	Art.panel(self, art + "task_panel", 48, Vector4(16, 21, 16, 16))
 	Art.badge(close_button, art + "close", inner)
+	_skin_scrollbar(inner)
 	if switched:
 		_render_entries()
+
+
+func _skin_scrollbar(inner: bool) -> void:
+	var bar := _scroll.get_v_scroll_bar()
+	for part: StringName in INNER_SCROLL_COLORS:
+		bar.remove_theme_stylebox_override(part)
+		if inner:
+			var style := bar.get_theme_stylebox(part).duplicate() as StyleBoxFlat
+			style.bg_color = INNER_SCROLL_COLORS[part]
+			bar.add_theme_stylebox_override(part, style)
 
 
 func open_drawer(reset_scroll := false) -> void:
@@ -124,6 +139,7 @@ func reset_memory() -> void:
 func set_rest_locked(locked: bool, available: bool) -> void:
 	_rest_hint.visible = locked
 	_rest_action.visible = available
+	%RequiredEmpty.text = "今日主线已完成。" if available else "暂无必做任务。"
 
 
 func set_entries(entries: Array[Dictionary]) -> void:

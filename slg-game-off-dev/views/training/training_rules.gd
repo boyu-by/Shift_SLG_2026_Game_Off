@@ -8,7 +8,22 @@ const LEGACY_RITUAL_MASK := 0b01010101
 const RITUAL_PERIOD := 5.2
 const RITUAL_LEAD := 0.125
 const RITUAL_WINDOW := 0.061
-const SPELLS := ["止风术式", "催长术", "安眠术", "放晴术", "甘霖术", "镜框稳定术式"]
+const GUIDING_SPELL := "引导术式"
+const REINFORCEMENT_SPELL := "加固术式"
+# Saved ritual drafts record the index in this list.
+const SPELLS := [GUIDING_SPELL, "催长术", "安眠术", "放晴术", "甘霖术", REINFORCEMENT_SPELL]
+const SPELL_DESCRIPTIONS := {
+	GUIDING_SPELL: "引导紊乱的气流改道，减弱航线和设备周围的强风。",
+	"催长术": "激发植物的生机，促进植物萌发和生长。",
+	"安眠术": "安抚附近躁动的生物，帮助它们安静入睡。",
+	"放晴术": "驱散阴云和湿气，让周围恢复晴朗、干燥。",
+	"甘霖术": "在缺水区域降下温和的雨，为土壤和作物补水。",
+	REINFORCEMENT_SPELL: "固定便携镜框的术式连接，让镜子在移动时仍能映出另一侧。",
+}
+const REPAIR_MISMATCH := {
+	"part": "零件与故障不符。请对照观察记录，更换零件。",
+	"tool": "工具与固定方式不符。请对照观察记录，更换工具。",
+}
 
 const LESSONS := {
 	&"repair": {
@@ -33,7 +48,7 @@ const LESSONS := {
 		],
 	},
 	&"ritual": {
-		"title": "止风术式",
+		"title": "术式练习",
 		"case": "符文法阵",
 		"brief": "跟随光标的节奏。光标靠近亮起的符文时引导魔力。",
 		"action": "启动法阵",
@@ -126,7 +141,10 @@ static func evaluate(exercise: StringName, draft: Dictionary, lesson: Dictionary
 	if not correct.is_empty():
 		for field: String in correct:
 			if draft.get(field, -1) != correct[field]:
-				return lesson.get("wrong_" + field, lesson.get("wrong", "效果与委托要求不同。可以调整后重试。"))
+				var default_feedback := "效果与委托要求不同。可以调整后重试。"
+				if exercise == &"repair":
+					default_feedback = REPAIR_MISMATCH.get(field, default_feedback)
+				return lesson.get("wrong_" + field, lesson.get("wrong", default_feedback))
 		if exercise != &"alchemy":
 			return ""
 	match exercise:

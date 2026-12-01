@@ -24,6 +24,14 @@ func has_modal(ignored_modal: Control = null) -> bool:
 
 func _input(event: InputEvent) -> void:
 	if not has_modal():
+		if event.is_action(&"gameplay_operate") and not SceneRouter.is_changing_scene():
+			get_viewport().set_input_as_handled()
+			var hud := get_tree().get_first_node_in_group(&"game_hud")
+			if hud != null and hud.is_task_drawer_open():
+				return
+			var scene := get_tree().current_scene
+			if not get_tree().paused and event.is_action_pressed(&"gameplay_operate") and not event.is_echo() and scene != null and scene.has_method(&"operate_here"):
+				scene.call(&"operate_here")
 		return
 
 	var top_modal := _modal_layer.get_child(-1) as Control

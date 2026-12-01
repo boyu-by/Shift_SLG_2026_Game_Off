@@ -6,7 +6,7 @@ signal advance_requested
 @onready var _nameplate: Panel = $PortraitFrame/PlayerNameplate
 @onready var _player_name: Label = %PlayerName
 @onready var _bubble: Panel = $Bubble
-@onready var _text: Label = $Bubble/Text
+@onready var _text: Label = $Bubble/TextArea/Text
 @onready var _frame_home := _frame.position
 @onready var _bubble_home := _bubble.position
 
@@ -97,8 +97,10 @@ func continue_x() -> float:
 
 
 static func paginate(label: Label, text: String) -> PackedStringArray:
+	# A wrapped Label may grow to fit the previous page. Measure against its fixed text area.
+	var area := label.get_parent_area_size()
 	var paragraph := wrap_text(
-		text, label.get_theme_font(&"font"), label.get_theme_font_size(&"font_size"), label.size.x
+		text, label.get_theme_font(&"font"), label.get_theme_font_size(&"font_size"), area.x
 	)
 	var pages := PackedStringArray()
 	var page_start := 0
@@ -108,7 +110,7 @@ static func paginate(label: Label, text: String) -> PackedStringArray:
 	for row in paragraph.get_line_count():
 		var row_range := paragraph.get_line_range(row)
 		var row_height := maxf(paragraph.get_line_size(row).y, float(label.get_line_height()))
-		if page_height > 0.0 and page_height + spacing + row_height > label.size.y:
+		if page_height > 0.0 and page_height + spacing + row_height > area.y:
 			pages.append(text.substr(page_start, page_end - page_start).strip_edges())
 			page_start = row_range.x
 			page_height = 0.0

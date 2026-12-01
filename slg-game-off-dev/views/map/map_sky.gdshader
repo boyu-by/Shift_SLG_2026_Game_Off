@@ -2,7 +2,7 @@ shader_type canvas_item;
 render_mode unshaded;
 
 uniform bool inner_world = false;
-uniform sampler2D cloud_atlas : filter_nearest, repeat_disable;
+uniform sampler2D cloud_atlas : filter_linear, repeat_disable;
 uniform sampler2D moon_atlas : filter_nearest, repeat_disable;
 uniform vec2 cloud_scroll = vec2(0.0);
 
@@ -25,7 +25,9 @@ vec4 cloud(vec2 uv, vec2 origin, vec2 size, float scroll, vec4 crop, float backg
 	vec3 empty_sky = texture(cloud_atlas, vec2(background_x, source.y) / SOURCE_SIZE).rgb;
 	// Key each cloud against the source sky on the same row to keep its pixel edges.
 	vec3 difference = daylight - empty_sky;
-	float opacity = smoothstep(0.029, 0.115, length(difference));
+	vec2 edge = min(local, 1.0 - local);
+	float fade = smoothstep(0.0, 0.065, edge.x) * smoothstep(0.0, 0.045, edge.y);
+	float opacity = smoothstep(0.029, 0.115, length(difference)) * fade;
 	float light = smoothstep(-0.08, 0.16, dot(difference, vec3(0.299, 0.587, 0.114)));
 	vec3 color = inner_world
 		? mix(vec3(0.28, 0.34, 0.51), vec3(0.54, 0.63, 0.83), light)
