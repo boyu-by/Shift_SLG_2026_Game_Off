@@ -170,6 +170,8 @@ func _skin_pause_menu() -> void:
 	_pause_menu.get_node("Center/Panel/Contents/Rule").color = Color("#736689") if inner else Color("#9b724e")
 	var title: Label = _pause_menu.get_node("Center/Panel/Contents/Title")
 	title.add_theme_color_override(&"font_color", Art.INNER_LIGHT if inner else Art.TEXT_LIGHT)
+	var save_status: Label = _pause_menu.get_node("%SaveStatus")
+	save_status.add_theme_color_override(&"font_color", Art.INNER_LIGHT if inner else Art.TEXT_LIGHT)
 	_pause_menu.get_node("Center/Panel/Contents/TitleArtwork").texture = Art.texture(folder + "pause_title")
 	for entry in PAUSE_BUTTON_ART:
 		var button: Button = _pause_menu.get_node(entry[0])

@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/background.png" id="3_bg"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/surface_preview.png" id="4_surface"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/inner_preview.png" id="5_inner"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/home/shift_title_cn.png" id="6_title"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/shift_title_en.png" id="12_title_en"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/divider.png" id="7_divider"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/menu_panel.png" id="8_panel"]
@@ -56,20 +55,10 @@ texture = ExtResource("8_panel")
 expand_mode = 1
 
 [node name="Title" type="TextureRect" parent="Layout/MenuFrame"]
-offset_left = 27.0
-offset_top = 34.0
+offset_left = 26.0
+offset_top = 41.0
 offset_right = 201.0
-offset_bottom = 94.0
-mouse_filter = 2
-texture = ExtResource("6_title")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="TitleEnglish" type="TextureRect" parent="Layout/MenuFrame"]
-offset_left = 39.0
-offset_top = 97.0
-offset_right = 189.0
-offset_bottom = 139.0
+offset_bottom = 123.0
 mouse_filter = 2
 texture = ExtResource("12_title_en")
 expand_mode = 1
@@ -199,6 +188,16 @@ theme_override_font_sizes/font_size = 12
 text = "阿美希特"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="DeveloperCredits" type="Button" parent="Layout"]
+unique_name_in_owner = true
+offset_left = 491.0
+offset_top = 16.0
+offset_right = 623.0
+offset_bottom = 42.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 12
+text = "开发者名单"
 
 [node name="ReplaceSave" parent="." instance=ExtResource("11_confirm")]
 unique_name_in_owner = true

@@ -318,8 +318,6 @@ static func _crop_profile() -> Dictionary:
 		"case": "霜伤叶片",
 		"brief": "菜地反复结霜。参考冻伤叶样，让药剂的活性和调和度都达标。",
 		"guide": "每次换一种材料，观察光点的移动。",
-		"correct": {"base": 0, "catalyst": 0},
-		"wrong": "叶上的薄霜仍在扩散。换一组材料看看。",
 		"options": [
 			{
 				"id": "base", "label": "基底药材", "choices": ["火绒花", "雾铃花", "月露草"],
@@ -648,7 +646,6 @@ static func _brew_free(recipe: String, label: String) -> void:
 				"case": "药剂配方",
 				"brief": "安神药剂的活性和调和度都需达标。",
 				"guide": "更换材料，让光点落入合格区。",
-				"correct": {"base": 1, "catalyst": 0},
 				"options": [
 					{"id": "base", "label": "基底药材", "choices": ["雾铃花", "安神草", "雾露草"]},
 					{"id": "catalyst", "label": "调和辅料", "choices": ["苦胆汁", "月伞菇", "霜棱晶"]},

@@ -34,9 +34,9 @@ mouse_filter = 2
 
 [node name="Panel" type="PanelContainer" parent="Center"]
 offset_left = -144.0
-offset_top = -139.0
+offset_top = -145.0
 offset_right = 144.0
-offset_bottom = 139.0
+offset_bottom = 145.0
 
 [node name="Contents" type="Control" parent="Center/Panel"]
 layout_mode = 2
@@ -106,27 +106,26 @@ offset_bottom = 206.0
 mouse_default_cursor_shape = 2
 text = "读取"
 
+[node name="SaveStatus" type="Label" parent="Center/Panel/Contents"]
+unique_name_in_owner = true
+offset_left = 15.0
+offset_top = 208.0
+offset_right = 273.0
+offset_bottom = 225.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+visible = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="ReturnHome" type="Button" parent="Center/Panel/Contents"]
 unique_name_in_owner = true
 offset_left = 15.0
-offset_top = 217.0
+offset_top = 230.0
 offset_right = 273.0
-offset_bottom = 255.0
+offset_bottom = 268.0
 mouse_default_cursor_shape = 2
 text = "返回首页"
-
-[node name="SaveStatus" type="Label" parent="Center"]
-unique_name_in_owner = true
-offset_left = -160.0
-offset_top = 141.0
-offset_right = 160.0
-offset_bottom = 159.0
-mouse_filter = 2
-theme_override_font_sizes/font_size = 11
-text = ""
-vertical_alignment = 1
-visible = false
-horizontal_alignment = 1
 
 [node name="ReturnError" type="Label" parent="Center"]
 unique_name_in_owner = true

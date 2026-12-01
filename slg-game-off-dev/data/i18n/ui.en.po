@@ -10,6 +10,48 @@ msgstr ""
 msgid "交界异站"
 msgstr "SHIFTING at CrossWorlds"
 
+msgid "开发者名单"
+msgstr "Developer Credits"
+
+msgid "CSM工作室"
+msgstr "CSM Studio"
+
+msgid "职位"
+msgstr "Role"
+
+msgid "昵称"
+msgstr "Nickname"
+
+msgid "主策划"
+msgstr "Lead Game Design"
+
+msgid "玩法设计"
+msgstr "Gameplay Design"
+
+msgid "叙事策划"
+msgstr "Narrative Design"
+
+msgid "程序"
+msgstr "Program"
+
+msgid "测试"
+msgstr "QA Test"
+
+msgid "游戏文案"
+msgstr "Copywriting"
+
+msgid "UI设计"
+msgstr "UI Design"
+
+msgid "人物设计"
+msgstr "Character Design"
+
+msgid "场景设计"
+msgstr "Scene Design"
+
+msgid "贴图绘制"
+msgstr "Texture Artist"
+
 msgid "今天的主线已完成。可以继续做选做任务，或休息到明天。"
 msgstr "Today's story is complete. Take on optional tasks or rest until tomorrow."
 

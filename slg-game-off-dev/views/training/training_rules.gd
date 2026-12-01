@@ -131,6 +131,18 @@ static func spectrum_offset(point: Vector2) -> Vector2i:
 	return Vector2i((point - point.clamp(SPECTRUM_MIN, SPECTRUM_MAX)).sign())
 
 
+static func spectrum_feedback(draft: Dictionary, lesson: Dictionary) -> String:
+	var offset := spectrum_offset(spectrum(draft, lesson))
+	var directions: PackedStringArray = []
+	if offset.x != 0:
+		directions.append(TranslationServer.translate("活性偏低") if offset.x < 0 else TranslationServer.translate("活性偏高"))
+	if offset.y != 0:
+		directions.append(TranslationServer.translate("调和度偏低") if offset.y < 0 else TranslationServer.translate("调和度偏高"))
+	if directions.is_empty():
+		return ""
+	return TranslationServer.translate("%s。\n换一种材料后再检查光谱。") % String(TranslationServer.translate("、")).join(directions)
+
+
 static func evaluate(exercise: StringName, draft: Dictionary, lesson: Dictionary = {}) -> String:
 	if lesson.get("accept_any", false):
 		return ""
@@ -165,11 +177,5 @@ static func evaluate(exercise: StringName, draft: Dictionary, lesson: Dictionary
 			if draft["seasoning"] not in [0, 3]:
 				return "船员：汤是热的，可这个味道太重了。清淡一些就好。"
 		&"alchemy":
-			var offset := spectrum_offset(spectrum(draft, lesson))
-			if offset.y != 0:
-				var balance := "低" if offset.y < 0 else "高"
-				return TranslationServer.translate("药液仍然浑浊。调和度偏%s，可以调整样本或辅料。") % TranslationServer.translate(balance)
-			if offset.x != 0:
-				var activity := "低" if offset.x < 0 else "高"
-				return TranslationServer.translate("叶片的锈斑没有完全消退。药剂活性偏%s，试着换一种配料。") % TranslationServer.translate(activity)
+			return spectrum_feedback(draft, lesson)
 	return ""

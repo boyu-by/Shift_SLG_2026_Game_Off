@@ -499,14 +499,9 @@ func _add_alchemy_preview() -> void:
 
 
 func _preview_spectrum() -> void:
-	var offset := Rules.spectrum_offset(Rules.spectrum(_draft, _lesson))
-	var directions: PackedStringArray = []
-	if offset.x != 0:
-		directions.append(tr("活性偏低") if offset.x < 0 else tr("活性偏高"))
-	if offset.y != 0:
-		directions.append(tr("调和度偏低") if offset.y < 0 else tr("调和度偏高"))
-	if not directions.is_empty():
-		_set_feedback(tr("%s。\n换一种材料后再检查光谱。") % tr("、").join(directions), true)
+	var spectrum_problem := Rules.spectrum_feedback(_draft, _lesson)
+	if not spectrum_problem.is_empty():
+		_set_feedback(spectrum_problem, true)
 	elif Rules.evaluate(_exercise, _draft, _lesson).is_empty():
 		_set_feedback("光谱已达标，可以炼成。")
 	else:
