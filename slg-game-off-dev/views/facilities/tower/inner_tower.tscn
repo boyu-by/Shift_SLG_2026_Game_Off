@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://views/facilities/indoor_navigation.gd" id="indoor_nav"]
+
 [ext_resource type="Script" path="res://views/facilities/facility_room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="3_hud"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="4_actor"]
@@ -67,6 +69,12 @@ centered = false
 [node name="LowerRailings" type="Sprite2D" parent="RoomArt"]
 texture = ExtResource("art_railings")
 centered = false
+
+[node name="IndoorNavigation" type="Node2D" parent="."]
+script = ExtResource("indoor_nav")
+floor = PackedVector2Array(242, 288, 286, 277, 321, 274, 366, 281, 394, 293, 378, 304, 321, 327, 248, 304)
+footprints = Array[PackedVector2Array]([PackedVector2Array(245, 286, 269, 278, 286, 283, 282, 297, 266, 300, 250, 294), PackedVector2Array(362, 279, 374, 277, 390, 283, 394, 296, 379, 299, 367, 291)])
+occluders = Array[Dictionary]([{ "sprite": NodePath("RoomArt/LowerRailings"), "polygon": PackedVector2Array(240, 198, 397, 198, 397, 249, 240, 249), "depth": 280.0 }])
 
 [node name="Interface" type="CanvasLayer" parent="."]
 

@@ -1,10 +1,13 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://views/facilities/indoor_navigation.gd" id="indoor_nav"]
+
 [ext_resource type="Script" path="res://views/facilities/training_room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="actor"]
 [ext_resource type="Texture2D" path="res://assets/chapter2/automaton_sprite.tres" id="maiden"]
 [ext_resource type="Texture2D" path="res://assets/chapter1/apprentice_sprite.tres" id="apprentice"]
+[ext_resource type="Texture2D" path="res://assets/chapter3/resident_sprite.tres" id="warden"]
 [ext_resource type="PackedScene" path="res://views/facilities/art/room_art_hotspot.tscn" id="hotspot"]
 [ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="backdrop"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/potion/base.png" id="base"]
@@ -61,6 +64,12 @@ centered = false
 texture = ExtResource("tables")
 centered = false
 
+[node name="IndoorNavigation" type="Node2D" parent="."]
+script = ExtResource("indoor_nav")
+floor = PackedVector2Array(154, 249, 227, 206, 303, 189, 387, 220, 469, 260, 336, 325, 249, 328, 155, 281)
+footprints = Array[PackedVector2Array]([PackedVector2Array(237, 191, 262, 184, 293, 192, 301, 205, 288, 220, 257, 227, 238, 212), PackedVector2Array(270, 215, 285, 203, 331, 213, 414, 238, 435, 250, 411, 271, 395, 284, 361, 276, 332, 257, 291, 236), PackedVector2Array(193, 254, 205, 237, 227, 233, 252, 240, 260, 252, 251, 269, 220, 280, 197, 274), PackedVector2Array(280, 284, 291, 267, 322, 260, 344, 266, 359, 281, 346, 302, 320, 312, 290, 310), PackedVector2Array(158, 255, 175, 253, 183, 270, 169, 277, 157, 272)])
+occluders = Array[Dictionary]([{ "sprite": NodePath("RoomArt/Cauldron"), "polygon": PackedVector2Array(234, 149, 300, 149, 300, 225, 234, 225), "depth": 218.0 }, { "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(267, 181, 439, 181, 439, 287, 267, 287), "depth": 272.0 }, { "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(187, 221, 266, 221, 266, 281, 187, 281), "depth": 275.0 }, { "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(272, 242, 367, 242, 367, 315, 272, 315), "depth": 308.0 }])
+
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="TrainingDevice" parent="Interface" instance=ExtResource("hotspot")]
@@ -107,6 +116,18 @@ display_name = "机械姬（人造人）"
 patrol_offsets = PackedVector2Array(0, 0, -5, 11, 0, 18, 14, 25, 21, 22)
 patrol_speed = 19.0
 patrol_start_delay = 0.35
+
+[node name="Hunter" parent="Interface/TrainingActors" instance=ExtResource("actor")]
+visible = false
+modulate = Color(0.71, 0.9, 0.95, 1)
+offset_left = 344.0
+offset_top = 252.0
+offset_right = 387.0
+offset_bottom = 295.0
+texture = ExtResource("warden")
+display_name = "守林人"
+patrol_offsets = PackedVector2Array(0, 0, 11, -5, 22, -7, 6, -2)
+patrol_speed = 16.0
 
 [node name="AmbientActors" type="Control" parent="Interface"]
 offset_right = 640.0

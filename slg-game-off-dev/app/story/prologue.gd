@@ -105,9 +105,11 @@ static func _switch_warehouse(story: Dictionary, next: String) -> void:
 
 
 static func _finish(story: Dictionary) -> void:
+	await SceneRouter.return_to_map(SURFACE)
 	story["chapter"] = 1
 	story["stage"] = "escort"
 	GameSession.record_story_node(&"T0-001")
-	await SceneRouter.return_to_map(SURFACE)
 	GameSession.story_checkpoint()
-	DialogueSystem.start(&"v2_p_controls", &"hub", SURFACE, {}, Callable(), false, {"allow_shift": false})
+	DialogueSystem.start(&"v2_p_controls", &"hub", SURFACE, {}, GameSession.on_map_arrival, false, {
+		"allow_shift": false, "on_cancel": GameSession.on_map_arrival,
+	})

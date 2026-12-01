@@ -2,13 +2,14 @@
 
 [ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://views/menus/chapter_ending.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/art/story/fusion_panorama.png" id="5_panorama"]
 
 [ext_resource type="Texture2D" path="res://assets/art/ui/info/surface/float_card.png" id="3_surface"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/info/inner/float_card.png" id="4_inner"]
 
 [sub_resource type="StyleBoxTexture" id="SurfaceCard"]
 content_margin_left = 14.0
-content_margin_top = 8.0
+content_margin_top = 5.0
 content_margin_right = 14.0
 content_margin_bottom = 8.0
 texture = ExtResource("3_surface")
@@ -19,7 +20,7 @@ texture_margin_bottom = 10.0
 
 [sub_resource type="StyleBoxTexture" id="InnerCard"]
 content_margin_left = 14.0
-content_margin_top = 8.0
+content_margin_top = 5.0
 content_margin_right = 14.0
 content_margin_bottom = 8.0
 texture = ExtResource("4_inner")
@@ -38,13 +39,24 @@ grow_vertical = 2
 theme = ExtResource("1_theme")
 script = ExtResource("2_script")
 
+[node name="Panorama" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("5_panorama")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.102, 0.079, 0.068, 1)
+color = Color(0.06, 0.05, 0.10, 0.62)
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -82,20 +94,42 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("SurfaceCard")
 
-[node name="SurfaceText" type="Label" parent="Center/Frame/Contents/Outcomes/Surface"]
+[node name="SurfaceCopy" type="VBoxContainer" parent="Center/Frame/Contents/Outcomes/Surface"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heading" type="Label" parent="Center/Frame/Contents/Outcomes/Surface/SurfaceCopy"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.16, 0.11, 1)
-text = "钟楼下\n他们终于站在同一片土地上。"
+theme_override_font_sizes/font_size = 12
+text = "钟楼下"
+
+[node name="Summary" type="Label" parent="Center/Frame/Contents/Outcomes/Surface/SurfaceCopy"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.16, 0.11, 1)
+theme_override_font_sizes/font_size = 12
+text = "他们终于站在同一片土地上。"
 
 [node name="Inner" type="PanelContainer" parent="Center/Frame/Contents/Outcomes"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("InnerCard")
 
-[node name="InnerText" type="Label" parent="Center/Frame/Contents/Outcomes/Inner"]
+[node name="InnerCopy" type="VBoxContainer" parent="Center/Frame/Contents/Outcomes/Inner"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heading" type="Label" parent="Center/Frame/Contents/Outcomes/Inner/InnerCopy"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.879, 0.818, 0.954, 1)
-text = "空港与驿站\n新的世界里，两种文明共同生活。"
+theme_override_font_sizes/font_size = 12
+text = "空港与驿站"
+
+[node name="Summary" type="Label" parent="Center/Frame/Contents/Outcomes/Inner/InnerCopy"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.879, 0.818, 0.954, 1)
+theme_override_font_sizes/font_size = 12
+text = "新的世界里，两种文明共同生活。"
 
 [node name="Epilogue" type="Label" parent="Center/Frame/Contents"]
 layout_mode = 2
@@ -143,4 +177,4 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.059, 0.046, 0.038, 1)
+color = Color(0.06, 0.05, 0.10, 1)

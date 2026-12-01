@@ -32,7 +32,7 @@ func play(reverse_hand := true) -> void:
 
 
 func _strike(volume: float) -> void:
-	BellSound.ring(self, volume)
+	BellSound.ring(get_tree().current_scene, volume)
 	_set_resonance(0.0)
 	var shimmer := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	shimmer.tween_method(_set_resonance, 0.0, 1.0, 0.70)

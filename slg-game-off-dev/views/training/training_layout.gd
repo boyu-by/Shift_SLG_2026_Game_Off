@@ -7,6 +7,7 @@ const NIGHT_INK := Color("#2f2b48")
 const ALCHEMY_TRACK := Rect2(117, 74, 402, 25)
 const RECIPE_BOOK := Rect2(197, 17, 247, 326)
 const RITUAL_BOARD := Rect2(180, 24, 282, 309)
+static var _ritual_note: StyleBoxTexture
 
 static func paint(panel: Control, exercise: StringName) -> void:
 	var inner := exercise in [&"ritual", &"alchemy"]
@@ -30,7 +31,7 @@ static func paint(panel: Control, exercise: StringName) -> void:
 			place(panel, "Instrument", Rect2(149, 76, 47, 50))
 			place(panel, "CaseTitle", Rect2(210, 78, 244, 16))
 			place(panel, "CaseText", Rect2(210, 98, 257, 33))
-			place(panel, "TrainingFeedback", Rect2(105, 333, 386, 26))
+			place(panel, "TrainingFeedback", Rect2(105, 312, 305, 18))
 			place(panel, "PrimaryAction", Rect2(424, 222, 142, 130))
 			place(panel, "ExitTraining", Rect2(516, 30, 42, 23))
 			place(panel, "ResultIcon", Rect2(480, 89, 25, 25), false)
@@ -50,6 +51,7 @@ static func paint(panel: Control, exercise: StringName) -> void:
 			ritual_screen(panel, false)
 		&"alchemy":
 			paint_panel(panel, "TrainingFrame", "alchemy/workshop_panel", Rect2(50, 19, 536, 325))
+			place(panel, "TrainingTitle", Rect2(112, 55, 380, 17))
 			paint_panel(panel, "CaseArt", "alchemy/consultation_panel", Rect2(383, 124, 171, 165))
 			place(panel, "Instrument", ALCHEMY_TRACK)
 			paint_panel(panel, "ConsultPaper", "alchemy/consultation_note", Rect2(394, 136, 150, 143))
@@ -58,7 +60,7 @@ static func paint(panel: Control, exercise: StringName) -> void:
 			place(panel, "CaseText", Rect2(407, 186, 126, 83))
 			for name in ["CaseTitle", "CaseText"]:
 				panel.get_node("%" + name).add_theme_color_override(&"font_color", NIGHT_INK)
-			place(panel, "TrainingFeedback", Rect2(93, 291, 180, 37))
+			place(panel, "TrainingFeedback", Rect2(93, 294, 225, 35))
 			place(panel, "ResultIcon", Rect2(322, 288, 34, 40), false)
 			place(panel, "PrimaryAction", Rect2(433, 302, 119, 27))
 			place(panel, "ExitTraining", Rect2(521, 53, 45, 24))
@@ -71,14 +73,29 @@ static func paint(panel: Control, exercise: StringName) -> void:
 static func ritual_screen(panel: Control, active: bool) -> void:
 	paint_panel(panel, "TrainingFrame", "rhythm/qte_panel" if active else "recipe/recipe_panel",
 		RITUAL_BOARD if active else RECIPE_BOOK)
-	panel.get_node("%CaseArt").hide()
+	if _ritual_note == null:
+		_ritual_note = Art.frame("info/inner/info_board", 9, Vector4.ZERO).duplicate() as StyleBoxTexture
+		# Keep the divider between the title and the expandable note body.
+		_ritual_note.texture_margin_top = 43.0
+	place(panel, "CaseArt", Rect2(17, 66, 155, 158)).add_theme_stylebox_override(&"panel", _ritual_note)
 	panel.get_node("%Choices").visible = not active
 	place(panel, "TrainingTitle", Rect2(212, 33, 214, 20), not active)
+	place(panel, "CaseTitle", Rect2(32, 83, 125, 19))
+	place(panel, "CaseText", Rect2(32, 114, 125, 94))
 	place(panel, "Instrument", Rect2(210, 77, 220, 219), active)
 	place(panel, "PrimaryAction", Rect2(476, 272, 124, 33))
 	place(panel, "ExitTraining", Rect2(476, 39, 62, 26))
 	place(panel, "Guide", Rect2(476, 122, 135, 78), active)
 	place(panel, "TrainingFeedback", Rect2(476, 210, 130, 60))
+
+
+static func alchemy_context(panel: Control, extended_note: bool, drink: bool) -> void:
+	if extended_note or drink:
+		panel.get_node("%ConsultDrawing").hide()
+		place(panel, "CaseText", Rect2(405, 165, 129, 107))
+	if drink:
+		panel.get_node("%Instrument").hide()
+		place(panel, "Guide", Rect2(117, 78, 402, 24))
 
 
 static func paint_panel(panel: Control, name: String, art: String, rect: Rect2) -> void:

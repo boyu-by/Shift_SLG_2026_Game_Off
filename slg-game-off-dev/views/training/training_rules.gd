@@ -27,7 +27,7 @@ const LESSONS := {
 		"action": "上菜",
 		"options": [
 			{"id": "dish", "label": "主菜", "choices": ["清炖热汤", "炙烤", "凉拌", "热汤面"]},
-			{"id": "seasoning", "label": "佐料", "choices": ["海盐", "辣油", "香醋", "不加调味"]},
+			{"id": "seasoning", "label": "佐料", "choices": ["海盐", "辣油", "香醋", "不加佐料"]},
 		],
 	},
 	&"ritual": {

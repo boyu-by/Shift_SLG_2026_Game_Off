@@ -1,7 +1,6 @@
 shader_type canvas_item;
 render_mode unshaded;
 
-uniform sampler2D scene_pixels : hint_screen_texture, filter_nearest, repeat_disable;
 uniform float progress : hint_range(0.0, 1.0) = 0.0;
 uniform float needle_angle = 0.0;
 uniform vec4 curtain_color : source_color = vec4(0.041, 0.036, 0.064, 1.0);
@@ -80,13 +79,9 @@ void fragment() {
 	dark = mix(dark, along >= 0.0 ? edge_color.rgb : trail_color.rgb, needle * seal * 0.93);
 
 	if (covered < 0.5) {
-		// Refraction remains confined to the moving rim so text is readable between cuts.
-		float refraction = (1.0 - smoothstep(0.8, 9.0, -contour)) * edge_appear;
-		vec2 ripple = normalize(local + vec2(0.001)) * refraction * 1.9 / GRID;
-		vec3 scene = texture(scene_pixels, clamp(SCREEN_UV + ripple, vec2(0.0), vec2(1.0))).rgb;
-		vec3 spark = mix(scene, edge_color.rgb, edge * 0.32)
-			+ trail_color.rgb * (refraction * 0.06);
-		COLOR = vec4(spark, min(1.0, refraction * 2.4));
+		// Lighting the rim leaves the map and text in their original positions.
+		float glow = (1.0 - smoothstep(0.5, 5.0, -contour)) * edge_appear;
+		COLOR = vec4(mix(trail_color.rgb, edge_color.rgb, edge), max(edge * 0.58, glow * 0.28));
 	} else {
 		COLOR = vec4(dark, 1.0);
 	}

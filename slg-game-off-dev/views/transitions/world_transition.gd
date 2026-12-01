@@ -57,19 +57,23 @@ func _set_palette(inner: bool) -> void:
 
 func _set_shift_cover(value: float) -> void:
 	_curtain.set_shader_parameter(&"progress", value)
-	_curtain.set_shader_parameter(&"needle_angle", lerpf(-0.65, 1.3, value))
+	_aim_needle(lerpf(-0.65, 1.3, value))
 
 
 func _set_shift_palette(ratio: float) -> void:
 	var forward := ratio if _target_inner else 1.0 - ratio
 	_curtain.set_shader_parameter(&"edge_color", SURFACE_EDGE.lerp(INNER_EDGE, forward))
 	_curtain.set_shader_parameter(&"trail_color", INNER_EDGE.lerp(SURFACE_EDGE, forward))
-	_curtain.set_shader_parameter(&"needle_angle", lerpf(1.3, 2.42, ratio))
+	_aim_needle(lerpf(1.3, 2.42, ratio))
 
 
 func _set_shift_reveal(value: float) -> void:
 	_curtain.set_shader_parameter(&"progress", value)
-	_curtain.set_shader_parameter(&"needle_angle", lerpf(3.68, 2.42, value))
+	_aim_needle(lerpf(3.68, 2.42, value))
+
+
+func _aim_needle(angle: float) -> void:
+	_curtain.set_shader_parameter(&"needle_angle", angle if _target_inner else -angle)
 
 
 func _set_travel(value: float) -> void:

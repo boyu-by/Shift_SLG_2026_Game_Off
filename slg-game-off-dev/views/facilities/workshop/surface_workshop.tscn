@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://views/facilities/indoor_navigation.gd" id="indoor_nav"]
+
 [ext_resource type="Script" path="res://views/facilities/training_room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="3_hud"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="4_actor"]
@@ -26,20 +28,20 @@ shader_parameter/phase = 0.0
 [sub_resource type="Animation" id="EquipmentReset"]
 length = 0.01
 tracks/0/type = "value"
-tracks/0/path = NodePath("RoomArt/Rotor:visible")
+tracks/0/path = NodePath("Interface/WorkshopDeviceEffects/Rotor:visible")
 tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [false]}
 tracks/1/type = "value"
-tracks/1/path = NodePath("RoomArt/Rotor:material:shader_parameter/phase")
+tracks/1/path = NodePath("Interface/WorkshopDeviceEffects/Rotor:material:shader_parameter/phase")
 tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
 
 [sub_resource type="Animation" id="EquipmentRunning"]
 length = 2.8
 loop_mode = 1
 tracks/0/type = "value"
-tracks/0/path = NodePath("RoomArt/Rotor:visible")
+tracks/0/path = NodePath("Interface/WorkshopDeviceEffects/Rotor:visible")
 tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [true]}
 tracks/1/type = "value"
-tracks/1/path = NodePath("RoomArt/Rotor:material:shader_parameter/phase")
+tracks/1/path = NodePath("Interface/WorkshopDeviceEffects/Rotor:material:shader_parameter/phase")
 tracks/1/keys = {"times": PackedFloat32Array(0, 2.8), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 6.2831853]}
 
 [sub_resource type="AnimationLibrary" id="RepairAnimations"]
@@ -74,11 +76,6 @@ centered = false
 texture = ExtResource("art_equipment")
 centered = false
 
-[node name="Rotor" type="Polygon2D" parent="RoomArt"]
-visible = false
-material = SubResource("RotorMaterial")
-polygon = PackedVector2Array(113, 141, 117.5, 136.5, 121.8, 136.75, 125.75, 140.25, 127.25, 144, 126.75, 148.5, 124.75, 147.25, 120.75, 146.75, 118.25, 150, 116.75, 155.75, 113.75, 154.75, 112, 151.75, 111.75, 146.5)
-
 [node name="Workbenches" type="Sprite2D" parent="RoomArt"]
 texture = ExtResource("art_front")
 centered = false
@@ -86,7 +83,23 @@ centered = false
 [node name="RepairMotion" type="AnimationPlayer" parent="."]
 libraries = {&"": SubResource("RepairAnimations")}
 
+[node name="IndoorNavigation" type="Node2D" parent="."]
+script = ExtResource("indoor_nav")
+floor = PackedVector2Array(150, 251, 222, 202, 298, 193, 383, 214, 467, 258, 463, 288, 396, 324, 240, 326, 153, 288)
+footprints = Array[PackedVector2Array]([PackedVector2Array(213, 235, 243, 221, 277, 223, 298, 241, 355, 245, 384, 259, 402, 279, 395, 290, 355, 304, 302, 288, 257, 269, 243, 250, 214, 252), PackedVector2Array(176, 274, 202, 267, 225, 282, 231, 305, 214, 316, 190, 305, 175, 293), PackedVector2Array(381, 301, 393, 280, 415, 272, 446, 284, 453, 297, 434, 310, 412, 319, 393, 318)])
+occluders = Array[Dictionary]([{ "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(209, 195, 407, 195, 407, 309, 209, 309), "depth": 296.0 }, { "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(170, 252, 239, 252, 239, 320, 170, 320), "depth": 312.0 }, { "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(378, 244, 456, 244, 456, 320, 378, 320), "depth": 316.0 }])
+
 [node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="WorkshopDeviceEffects" type="Node2D" parent="Interface"]
+z_index = -215
+position = Vector2(126, 9)
+scale = Vector2(1.5, 1.5)
+
+[node name="Rotor" type="Polygon2D" parent="Interface/WorkshopDeviceEffects"]
+visible = false
+material = SubResource("RotorMaterial")
+polygon = PackedVector2Array(113, 141, 117.5, 136.5, 121.8, 136.75, 125.75, 140.25, 127.25, 144, 126.75, 148.5, 124.75, 147.25, 120.75, 146.75, 118.25, 150, 116.75, 155.75, 113.75, 154.75, 112, 151.75, 111.75, 146.5)
 
 [node name="Mechanic" parent="Interface" instance=ExtResource("4_actor")]
 unique_name_in_owner = true

@@ -107,6 +107,10 @@ func is_open_for(facility_id: StringName) -> bool:
 	return is_open() and _facility_id == facility_id
 
 
+func is_open_id(dialogue_id: StringName) -> bool:
+	return is_open() and _dialogue_id == dialogue_id
+
+
 func close() -> void:
 	if not is_open():
 		return
@@ -137,12 +141,15 @@ func _show_line(refresh_current := false) -> void:
 		_on_line.call(_world, _session.current_line_index())
 	var player_line := _session.is_player_line()
 	if not player_line:
-		_box.set_speaker(_session.current_speaker_name())
+		_box.set_speaker(_with_player_name(_session.current_speaker_name()))
 		_box.set_portrait(_session.portrait_for(_world))
+	var labels := _session.option_labels()
+	for index in labels.size():
+		labels[index] = _with_player_name(labels[index])
 	_box.show_line(
-		_session.current_text(),
+		_with_player_name(_session.current_text()),
 		player_line,
-		_session.option_labels(),
+		labels,
 		_session.has_next_line(),
 		_session.refusal_indices(),
 		refresh_current,
@@ -172,7 +179,13 @@ func _restore_player_background() -> void:
 	if _session.is_player_line():
 		var background := _session.previous_non_player_line(_world)
 		if not background.is_empty():
-			_box.restore_previous_line(background["speaker"], background["portrait"], background["text"])
+			_box.restore_previous_line(
+				_with_player_name(background["speaker"]), background["portrait"], _with_player_name(background["text"])
+			)
+
+
+func _with_player_name(authored_text: String) -> String:
+	return authored_text.replace(GameSession.DEFAULT_PLAYER_NAME, GameSession.player_name())
 
 
 func _finish_dialogue() -> void:

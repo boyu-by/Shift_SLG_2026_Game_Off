@@ -18,17 +18,23 @@ const ESCORT_CAST := {
 @onready var _device := get_node_or_null("Interface/TrainingDevice") as Control
 @onready var _repair_motion := get_node_or_null("RepairMotion") as AnimationPlayer
 @onready var _sailor := get_node_or_null("Interface/TrainingActors/Sailor") as SpriteHotspot
+@onready var _hunter := get_node_or_null("Interface/TrainingActors/Hunter") as SpriteHotspot
 var _escort_group: Control
 
 
 func _ready() -> void:
 	super._ready()
 	for actor: SpriteHotspot in _actors.get_children():
-		actor.activated.connect(GameSession.talk_to_sailor if actor == _sailor else _open_training)
+		if actor == _sailor:
+			actor.activated.connect(GameSession.talk_to_sailor)
+		elif actor == _hunter:
+			actor.activated.connect(GameSession.talk_to_hunter)
+		else:
+			actor.activated.connect(_open_training)
 	if _device is SpriteHotspot:
-		_device.activated.connect(_open_training)
+		_device.activated.connect(_open_device)
 	elif _device is BaseButton:
-		_device.pressed.connect(_open_training)
+		_device.pressed.connect(_open_device)
 	if facility_id == SceneRouter.RESTAURANT:
 		_add_escort_cast()
 	GameSession.state_changed.connect(_refresh_training)
@@ -37,6 +43,13 @@ func _ready() -> void:
 
 func _open_training() -> void:
 	GameSession.open_early_facility(facility_id)
+
+
+func _open_device() -> void:
+	if training_stage == &"alchemy":
+		GameSession.open_potion_workbench()
+	else:
+		_open_training()
 
 
 func play_workbench_anomaly() -> void:
@@ -75,14 +88,16 @@ func _add_escort_cast() -> void:
 	_escort_group.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$Interface.add_child(_escort_group)
 	$Interface.move_child(_escort_group, _hud.get_index())
-	var origin := Vector2(331, 219) if world == SceneRouter.World.SURFACE else Vector2(335, 225)
+	var positions := [Vector2(374, 286), Vector2(439, 256)] if world == SceneRouter.World.SURFACE else [
+		Vector2(267, 269), Vector2(377, 289),
+	]
 	for index in ESCORT_CAST[world].size():
 		var entry: Array = ESCORT_CAST[world][index]
 		var actor := ACTOR_SCENE.instantiate() as FacilityActor
 		actor.display_name = entry[0]
 		actor.texture = entry[1]
-		actor.position = origin + Vector2(index * 51, index * 8)
 		actor.size = Vector2(45, 45)
+		actor.position = actor.position_for_feet(positions[index])
 		actor.patrol_offsets = PackedVector2Array([Vector2.ZERO, Vector2(9, -4), Vector2(5, 5)])
 		actor.patrol_speed = 14.0
 		actor.patrol_start_delay = index * 0.55
@@ -93,6 +108,8 @@ func _add_escort_cast() -> void:
 func _refresh_training() -> void:
 	var local_prompt := GameSession.facility_prompt(facility_id)
 	var chapter := GameSession.chapter_number()
+	if chapter > 0 and training_stage == &"alchemy":
+		local_prompt = "炼药台"
 	var stage := GameSession.story_stage()
 	var has_escort := _escort_group != null and chapter == 1 and stage == "escort"
 	if _escort_group != null:
@@ -103,12 +120,15 @@ func _refresh_training() -> void:
 		)
 	)
 	var sailor_present := _sailor != null and not has_escort and GameSession.sailor_visit_active()
-	if _sailor != null:
-		_sailor.visible = sailor_present
-		for actor: Control in _actors.get_children():
-			if actor != _sailor:
-				actor.visible = assistant_present
-	_actors.visible = not has_escort and (assistant_present or sailor_present)
+	var hunter_present := _hunter != null and not has_escort and GameSession.hunter_visit_active(world)
+	for actor: Control in _actors.get_children():
+		if actor == _sailor:
+			actor.visible = sailor_present
+		elif actor == _hunter:
+			actor.visible = hunter_present
+		else:
+			actor.visible = assistant_present
+	_actors.visible = not has_escort and (assistant_present or sailor_present or hunter_present)
 	_show_ambient_actors(not _actors.visible and not has_escort)
 	if _device != null:
 		_device.visible = not local_prompt.is_empty()

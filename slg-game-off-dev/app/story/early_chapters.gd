@@ -5,6 +5,8 @@ const HUB := &"hub"
 const WORKSHOP := &"workshop"
 const MIRROR := &"mirror"
 const MIRROR_OPEN_STAGE := "glimpse"
+const SURFACE_ESCORT_TAIL := &"v2_ch1_surface_escort"
+const SURFACE_RECORDS_FIRST_LINE := 41
 
 
 static func facility_prompt(state: Dictionary, facility: StringName) -> String:
@@ -14,14 +16,14 @@ static func facility_prompt(state: Dictionary, facility: StringName) -> String:
 	var stage: String = story["stage"]
 	var inner := world == SceneRouter.World.INNER
 	if facility == HUB:
-		if chapter == 2 and stage == "briefing":
+		if chapter == 2 and stage in ["briefing", "work"] and not _profile(state, world).get("briefed", false):
 			return "驿站委托记录" if inner else "站房早间记录"
 		if chapter in [1, 2] or not DayWork.actions_at(state, facility, world).is_empty():
 			return "和炼金人偶交谈" if inner else "和机械姬交谈"
 	if facility == SceneRouter.RESTAURANT:
 		if chapter == 1 and stage == "escort":
 			return "与等车的客人交谈" if inner else "与等候飞艇的客人交谈"
-		if chapter == 2 and stage in ["followup", MIRROR_OPEN_STAGE]:
+		if chapter == 2 and stage == "followup":
 			return "和炼金人偶交谈" if inner else "和机械姬交谈"
 		return "炼药台" if inner else "餐馆柜台"
 	if facility == WORKSHOP:
@@ -41,25 +43,19 @@ static func open_facility(state: Dictionary, facility: StringName) -> bool:
 	if chapter == 1 and stage == "escort" and facility == SceneRouter.RESTAURANT:
 		return _open_escort(state, world)
 	if chapter == 2:
-		if stage == "briefing" and facility == HUB:
+		var local := _profile(state, world)
+		if stage in ["briefing", "work"] and facility == HUB and not local.get("briefed", false):
 			actions.append(action("查看早间记录", _briefing.bind(state, world)))
-		elif stage == "work" and facility == WORKSHOP:
+		elif stage == "work" and facility == WORKSHOP and (local.get("briefed", false) or local.get("work_intro", false)):
 			actions.append(action("检查设备" if world == SceneRouter.World.SURFACE else "检查法阵", _work.bind(state, world)))
 		elif stage == "followup" and facility == SceneRouter.RESTAURANT:
 			actions.append(action("与助手交谈", _followup.bind(state, world)))
-		elif stage == MIRROR_OPEN_STAGE:
-			if facility == MIRROR:
-				_begin_glimpse(state, world)
-				return true
-			if facility == SceneRouter.RESTAURANT:
-				actions.append(action("继续交谈", _begin_glimpse.bind(state, world)))
+		elif stage == MIRROR_OPEN_STAGE and facility == MIRROR:
+			return play_pending_glimpse(state, world)
 	actions.append_array(DayWork.actions_at(state, facility, world))
 
-	if facility == HUB and chapter in [1, 2]:
-		if stage == "rest":
-			actions.append(action("结束今天的工作", _offer_rest.bind(state, world)))
-		elif actions.is_empty():
-			actions.append(action("休息", MenuSystem.open_day_end))
+	if facility == HUB and chapter in [1, 2] and GameSession.day_end_task() == &"rest":
+		actions.append(action("结束今天的工作", _offer_rest.bind(state, world)))
 	return choose_location(facility, world, actions)
 
 
@@ -122,13 +118,42 @@ static func _profile(state: Dictionary, world: int) -> Dictionary:
 	return early[key]
 
 
+static func open_escort_guidance(
+	state: Dictionary, world: int, facility := HUB, finished := Callable(),
+) -> bool:
+	var local := _profile(state, world)
+	if local.get("escort_guidance_shown", false):
+		return false
+	var lines: Dictionary = local.get("lines", {})
+	var intro_id := String(_escort_intro_id(world))
+	if lines.has(intro_id) or local.get("escort_step", "intro") != "intro":
+		# Older saves include the guidance as line zero of the facility dialogue.
+		if lines.has(intro_id):
+			lines[intro_id] = maxi(0, int(lines[intro_id]) - 1)
+		local["escort_guidance_shown"] = true
+		return false
+	var started := DialogueSystem.start(&"v2_ch1_guidance", facility, world, {}, finished, false, {
+		"allow_shift": false,
+	})
+	if started:
+		local["escort_guidance_shown"] = true
+	return started
+
+
+static func _escort_intro_id(world: int) -> StringName:
+	return &"v2_ch1_surface_intro" if world == SceneRouter.World.SURFACE else &"v2_ch1_inner_escort"
+
+
 static func _open_escort(state: Dictionary, world: int) -> bool:
+	var facility := SceneRouter.RESTAURANT
+	if open_escort_guidance(state, world, facility, _open_escort.bind(state, world)):
+		return true
 	if world == SceneRouter.World.INNER:
-		return _read(state, &"v2_ch1_inner_escort", SceneRouter.RESTAURANT, world, _finish_escort.bind(state, world))
+		return _read(state, _escort_intro_id(world), facility, world, _finish_escort.bind(state, world))
 	var local := _profile(state, world)
 	match String(local.get("escort_step", "intro")):
 		"intro":
-			return _read(state, &"v2_ch1_surface_intro", SceneRouter.RESTAURANT, world, _offer_lunch.bind(state))
+			return _read(state, _escort_intro_id(world), facility, world, _offer_lunch.bind(state))
 		"offer":
 			_offer_lunch(state)
 		_:
@@ -150,8 +175,12 @@ static func _mark_acquaintance(state: Dictionary, world: int) -> void:
 static func _offer_lunch(state: Dictionary) -> void:
 	var world := SceneRouter.World.SURFACE
 	_mark_acquaintance(state, world)
-	_profile(state, world)["escort_step"] = "offer"
-	DialogueSystem.start(&"v2_ch1_surface_lunch", SceneRouter.RESTAURANT, world, {}, Callable(), true, {
+	var local := _profile(state, world)
+	var first_offer: bool = local.get("escort_step") != "offer"
+	local["escort_step"] = "offer"
+	if not local.has("police_lunch_status"):
+		local["police_lunch_status"] = "ACTIVE" if local.has("lunch_draft") else "OFFERED"
+	var started := DialogueSystem.start(&"v2_ch1_surface_lunch", SceneRouter.RESTAURANT, world, {}, Callable(), true, {
 		"finish_on_choice": true,
 		"on_choice": func(index: int) -> void:
 			if index == 0:
@@ -159,6 +188,8 @@ static func _offer_lunch(state: Dictionary) -> void:
 			else:
 				_open_escort_tail(state),
 	})
+	if started and first_offer:
+		GameSession.state_changed.emit()
 
 
 static func _lunch(state: Dictionary) -> void:
@@ -166,14 +197,16 @@ static func _lunch(state: Dictionary) -> void:
 	var config := {
 		"title": "警察的午餐",
 		"case": "警察的点餐",
-		"brief": "警察：请给我来点顶饿的东西再配一杯啤酒，谢谢。",
+		"brief": "请给我来点顶饿的东西再配一杯啤酒谢谢",
+		"guide": "选一份主菜和一种佐料。啤酒随餐供应。",
 		"accept_any": true,
 		"draft": local.get("lunch_draft", {}),
 		"on_draft": func(draft: Dictionary) -> void: local["lunch_draft"] = draft,
 	}
-	GameSession.open_story_exercise(&"meal", config, func(draft: Dictionary) -> void:
+	var opened := GameSession.open_story_exercise(&"meal", config, func(draft: Dictionary) -> void:
 		local["police_meal"] = draft
 		local["police_meal_npc"] = "NPC_POLICE_01"
+		local["police_meal_served"] = true
 		local.erase("lunch_draft")
 		local["police_lunch_status"] = "COMPLETED"
 		local["escort_step"] = "escort"
@@ -185,12 +218,26 @@ static func _lunch(state: Dictionary) -> void:
 			feedback = "嘶，挺辣。正好还有啤酒。谢了。"
 		DayWork.say("警察", feedback, &"restaurant", SceneRouter.World.SURFACE, _open_escort_tail.bind(state)),
 	)
+	if opened and local.get("police_lunch_status") != "ACTIVE":
+		local["police_lunch_status"] = "ACTIVE"
+		GameSession.state_changed.emit()
 
 
 static func _open_escort_tail(state: Dictionary) -> void:
 	var world := SceneRouter.World.SURFACE
-	_profile(state, world)["escort_step"] = "escort"
-	_read(state, &"v2_ch1_surface_escort", SceneRouter.RESTAURANT, world, _finish_escort.bind(state, world))
+	var local := _profile(state, world)
+	var lunch_was_available: bool = local.get("escort_step") == "offer"
+	local["escort_step"] = "escort"
+	if lunch_was_available:
+		GameSession.state_changed.emit()
+	if not local.get("escort_records_revision", false):
+		# Existing cursors past this point have not seen the newly added records scene.
+		var lines: Dictionary = local.get("lines", {})
+		var id := String(SURFACE_ESCORT_TAIL)
+		if lines.has(id):
+			lines[id] = mini(int(lines[id]), SURFACE_RECORDS_FIRST_LINE)
+		local["escort_records_revision"] = true
+	_read(state, SURFACE_ESCORT_TAIL, SceneRouter.RESTAURANT, world, _finish_escort.bind(state, world))
 
 
 static func _finish_escort(state: Dictionary, world: int) -> void:
@@ -202,7 +249,7 @@ static func _finish_escort(state: Dictionary, world: int) -> void:
 		surface["police_lunch_status"] = "EXPIRED"
 	state["story"]["stage"] = "rest"
 	GameSession.record_story_node(&"ST1-001")
-	GameSession.state_changed.emit()
+	GameSession.story_checkpoint()
 
 
 static func _briefing(state: Dictionary, world: int) -> void:
@@ -256,6 +303,7 @@ static func _interrupt_work(draft: Dictionary, state: Dictionary, world: int) ->
 	GameSession.close_story_exercise()
 	var resume := func() -> void:
 		local["work_interrupted"] = true
+		local[_work_anomaly_id(world)] = "SEEN"
 		_open_workbench(state, world)
 	_read(state, _chapter_two_line(world, "interrupt"), WORKSHOP, world, resume, {
 		"allow_shift": false, "allow_cancel": false,
@@ -277,49 +325,48 @@ static func _finish_work(_draft: Dictionary, state: Dictionary, world: int) -> v
 		return
 	var local := _profile(state, world)
 	local.erase("work_draft")
+	local[_work_anomaly_id(world)] = "SEEN"
 	if world == SceneRouter.World.SURFACE:
 		local["DEV_CH2_STEAM_UNIT_01"] = "NORMAL"
 		local["FP_STEAM_VALVE_01"] = true
-		local["EV_CH2_MECH_ARM_STEAM"] = "SEEN"
 	else:
 		local["ritual_circle_stable"] = true
-		local["EV_CH2_AUTOMATON_MAGIC"] = "SEEN"
 	state["story"]["stage"] = "followup"
 	GameSession.record_story_node(&"M2-001")
-	GameSession.state_changed.emit()
+	GameSession.story_checkpoint()
 	_read(state, _chapter_two_line(world, "restored"), WORKSHOP, world)
+
+
+static func _work_anomaly_id(world: int) -> String:
+	return "EV_CH2_MECH_ARM_STEAM" if world == SceneRouter.World.SURFACE else "EV_CH2_AUTOMATON_MAGIC"
 
 
 static func _followup(state: Dictionary, world: int) -> void:
 	var facility := SceneRouter.RESTAURANT
 	var local := _profile(state, world)
-	var begin := func() -> void:
-		_read(state, _chapter_two_line(world, "followup"), facility, world, func() -> void:
-			local["discussed_anomaly"] = true
-			state["story"]["stage"] = MIRROR_OPEN_STAGE
-			DayWork.unlock_iron_sample(state)
-			GameSession.record_story_node(&"ST2-001")
-			GameSession.state_changed.emit()
-			open_facility(state, facility),
-		)
-	if local.get("work_interrupted", false):
-		begin.call()
-	else:
-		var speaker := "机械姬" if world == SceneRouter.World.SURFACE else "炼金人偶"
-		var cause := "蒸汽刚才擦过我的手臂，感觉和温度警报不太一样。" if world == SceneRouter.World.SURFACE else "刚才有一股魔力擦过我的胳膊，我没来得及想，手已经缩回来了。"
-		DayWork.say(speaker, "前辈，有件事想告诉您。" + cause, facility, world, begin)
+	var seen_here: bool = local.get("work_interrupted", false)
+	var beat := "followup" if seen_here else "followup_remote"
+	_read(state, _chapter_two_line(world, beat), facility, world, func() -> void:
+		local["discussed_anomaly"] = true
+		state["story"]["stage"] = MIRROR_OPEN_STAGE
+		DayWork.unlock_iron_sample(state)
+		GameSession.record_story_node(&"ST2-001")
+		GameSession.story_checkpoint()
+	)
+
+
+static func play_pending_glimpse(state: Dictionary, world: int) -> bool:
+	if state["story"]["stage"] != MIRROR_OPEN_STAGE:
+		return false
+	if not _early(state).get("glimpse_running", false):
+		_begin_glimpse(state, world)
+	return true
 
 
 static func _begin_glimpse(state: Dictionary, origin: int) -> void:
-	if _early(state).get("glimpse_running", false):
-		return
 	_early(state)["glimpse_running"] = true
-	var source := SceneRouter.current_world
 	if not SceneRouter.is_at_location(MIRROR, SceneRouter.World.INNER):
-		if source == SceneRouter.World.INNER:
-			await SceneRouter.open_facility(MIRROR, SceneRouter.World.INNER)
-		else:
-			await SceneRouter.shift_facility(MIRROR, source, true)
+		await SceneRouter.open_story_cutaway(MIRROR, SceneRouter.World.INNER)
 	_show_glimpse(state, SceneRouter.World.INNER, origin)
 
 
@@ -329,13 +376,14 @@ static func _show_glimpse(state: Dictionary, world: int, origin: int) -> void:
 		return
 	var scene := SceneRouter.get_tree().current_scene
 	var resident := scene.get_node_or_null("Interface/Resident") as FacilityActor
-	var glass := scene.get_node_or_null("Interface/MirrorGlass") as Control
-	if resident != null and glass != null:
-		var target := Vector2(glass.position.x - resident.size.x - 12, resident.position.y)
+	if resident != null and scene.has_method(&"start_glimpse_approach"):
 		var walk_overlay := Control.new()
 		UIManager.mount_modal(walk_overlay, func(_event: InputEvent) -> bool: return true)
 		walk_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		await resident.walk_cinematic_to(target)
+		scene.call(&"start_glimpse_approach")
+		var tree := SceneRouter.get_tree()
+		while is_instance_valid(resident) and tree.current_scene == scene and resident.is_walking_cinematically():
+			await tree.process_frame
 		UIManager.unmount_modal(walk_overlay)
 		walk_overlay.queue_free()
 		if not is_instance_valid(scene) or SceneRouter.get_tree().current_scene != scene:
@@ -344,11 +392,13 @@ static func _show_glimpse(state: Dictionary, world: int, origin: int) -> void:
 	var options := {
 		"allow_shift": false,
 		"on_cancel": _reset_glimpse.bind(state),
-		"on_line": func(_line_world: int, line: int) -> void:
+		"on_line": func(line_world: int, line: int) -> void:
 			var visible := line > 0 and line < 5
 			if _early(state).get("glimpse_visible", false) != visible:
 				_early(state)["glimpse_visible"] = visible
-				GameSession.state_changed.emit(),
+				GameSession.state_changed.emit()
+			if line == (2 if line_world == SceneRouter.World.INNER else 1):
+				scene.call(&"play_glimpse_reaction"),
 	}
 	var advance := _glimpse_world_shift.bind(state, origin) if world == SceneRouter.World.INNER else _glimpse_to_after.bind(state, SceneRouter.World.SURFACE, origin)
 	if not DialogueSystem.start(_chapter_two_line(world, "glimpse"), MIRROR, world, {}, advance, false, options):
@@ -363,7 +413,7 @@ static func _glimpse_world_shift(state: Dictionary, origin: int) -> void:
 
 static func _glimpse_to_after(state: Dictionary, world: int, origin: int) -> void:
 	var facility := SceneRouter.RESTAURANT
-	await SceneRouter.open_facility(facility, world)
+	await SceneRouter.open_story_cutaway(facility, world)
 	if not SceneRouter.is_at_location(facility, world):
 		_reset_glimpse(state)
 		return
@@ -379,9 +429,8 @@ static func _finish_glimpse(state: Dictionary, origin: int) -> void:
 	_reset_glimpse(state)
 	state["story"]["stage"] = "rest"
 	GameSession.record_story_node(&"EV2-001")
-	GameSession.state_changed.emit()
-	if SceneRouter.current_world != origin:
-		await SceneRouter.return_to_map(origin)
+	await SceneRouter.return_to_map(origin)
+	GameSession.story_checkpoint()
 
 
 static func _reset_glimpse(state: Dictionary) -> void:

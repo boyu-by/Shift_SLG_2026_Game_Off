@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://views/facilities/indoor_navigation.gd" id="indoor_nav"]
+
 [ext_resource type="Script" path="res://views/facilities/mirror/mirror_room.gd" id="1_room"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/library.png" id="2_wall"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence.png" id="3_opposite"]
@@ -43,10 +45,17 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_wall")
 centered = false
 
+[node name="IndoorNavigation" type="Node2D" parent="."]
+script = ExtResource("indoor_nav")
+floor = PackedVector2Array(146, 246, 205, 216, 294, 175, 379, 211, 480, 259, 470, 281, 348, 335, 229, 335, 147, 279)
+footprints = Array[PackedVector2Array]([PackedVector2Array(194, 202, 292, 151, 398, 193, 407, 224, 392, 235, 297, 189, 208, 234, 194, 227), PackedVector2Array(205, 251, 225, 220, 299, 185, 333, 184, 348, 200, 335, 220, 265, 259, 228, 274, 209, 264), PackedVector2Array(287, 280, 308, 248, 374, 216, 410, 217, 421, 231, 411, 255, 361, 282, 325, 310, 300, 313, 288, 303)])
+occluders = Array[Dictionary]([{ "sprite": NodePath("RoomArt"), "polygon": PackedVector2Array(197, 232, 197, 216, 212, 206, 226, 206, 286, 177, 310, 176, 330, 185, 339, 184, 348, 196, 349, 218, 331, 229, 270, 255, 255, 260, 233, 274, 214, 274, 205, 262, 205, 241), "depth": 266.0 }, { "sprite": NodePath("RoomArt"), "polygon": PackedVector2Array(287, 288, 288, 270, 301, 260, 313, 258, 364, 226, 373, 213, 393, 211, 411, 217, 423, 226, 424, 252, 414, 261, 397, 265, 366, 286, 354, 297, 322, 314, 302, 316, 289, 306), "depth": 307.0 }])
+
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="MirrorGlass" type="ColorRect" parent="Interface"]
 visible = false
+z_index = -273
 material = SubResource("MirrorMaterial")
 offset_left = 424.0
 offset_top = 147.5

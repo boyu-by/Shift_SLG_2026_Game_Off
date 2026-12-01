@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://views/facilities/indoor_navigation.gd" id="indoor_nav"]
+
 [ext_resource type="Script" path="res://views/facilities/training_room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="3_hud"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="4_actor"]
@@ -56,6 +58,29 @@ centered = false
 texture = ExtResource("art_front")
 centered = false
 
+[node name="IndoorNavigation" type="Node2D" parent="."]
+script = ExtResource("indoor_nav")
+floor = PackedVector2Array(150, 245, 193, 223, 241, 196, 283, 184, 315, 176, 362, 194, 400, 217, 437, 230, 477, 253, 386, 293, 363, 309, 294, 311, 249, 300, 151, 263)
+footprints = Array[PackedVector2Array]([
+PackedVector2Array(259, 208, 267, 201, 313, 221, 372, 246, 412, 235, 429, 235, 428, 251, 420, 255, 421, 272, 401, 275, 396, 269, 384, 277, 353, 273, 349, 261, 325, 253, 314, 245, 290, 238, 282, 229, 260, 223),
+PackedVector2Array(208, 249, 214, 240, 232, 235, 255, 238, 267, 248, 261, 263, 248, 270, 220, 267, 208, 259),
+PackedVector2Array(277, 270, 287, 255, 309, 253, 337, 262, 350, 275, 349, 289, 334, 298, 298, 301, 277, 297),
+PackedVector2Array(190, 216, 204, 208, 229, 213, 236, 226, 224, 234, 199, 234, 188, 226),
+PackedVector2Array(150, 243, 156, 235, 170, 236, 178, 248, 174, 256, 153, 256)
+])
+occluders = Array[Dictionary]([
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(258, 157, 281, 157, 281, 234, 258, 234), "depth": 225.0 },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(281, 157, 306, 157, 306, 246, 281, 246), "depth": 237.0 },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(306, 177, 332, 177, 332, 260, 306, 260), "depth": 250.0 },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(332, 185, 352, 185, 352, 271, 332, 271), "depth": 259.0 },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(352, 194, 374, 194, 374, 281, 352, 281), "depth": 272.0 },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(374, 193, 429, 193, 429, 281, 374, 281), "depth": 274.0 },
+{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(145, 207, 182, 207, 182, 261, 145, 261), "depth": 254.0 },
+{ "sprite": NodePath("RoomArt/Shelves"), "polygon": PackedVector2Array(185, 186, 236, 186, 236, 235, 185, 235), "depth": 232.0 },
+{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(205, 208, 268, 208, 268, 274, 205, 274), "depth": 269.0 },
+{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(271, 236, 352, 236, 352, 304, 271, 304), "depth": 299.0 }
+])
+
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="TrainingDevice" parent="Interface" instance=ExtResource("hotspot")]
@@ -80,27 +105,38 @@ mouse_filter = 2
 
 [node name="MechanicalMaiden" parent="Interface/TrainingActors" instance=ExtResource("4_actor")]
 unique_name_in_owner = true
-offset_left = 230.0
-offset_top = 238.0
-offset_right = 278.0
-offset_bottom = 286.0
+offset_left = 228.0
+offset_top = 231.0
+offset_right = 276.0
+offset_bottom = 279.0
 texture = ExtResource("maiden")
 display_name = "机械姬"
-patrol_offsets = PackedVector2Array(0, 0, -20, 7, -33, -2, -12, 13, 14, 14)
+patrol_offsets = PackedVector2Array(0, 0, -18, 5, -32, -2, -11, 8)
 patrol_speed = 19.0
 patrol_start_delay = 0.3
 
 [node name="Sailor" parent="Interface/TrainingActors" instance=ExtResource("4_actor")]
 unique_name_in_owner = true
-offset_left = 396.0
-offset_top = 237.0
-offset_right = 432.0
-offset_bottom = 273.0
+offset_left = 422.0
+offset_top = 220.0
+offset_right = 458.0
+offset_bottom = 256.0
 texture = ExtResource("sailor")
 display_name = "船员"
-patrol_offsets = PackedVector2Array(0, 0, 17, -11, 31, -18, 33, -14, 12, -1, -17, 8)
+patrol_offsets = PackedVector2Array(0, 0, 3, 6, -2, 12, -10, 18, -15, 22)
 patrol_speed = 22.0
 patrol_start_delay = 0.85
+
+[node name="Hunter" parent="Interface/TrainingActors" instance=ExtResource("4_actor")]
+visible = false
+offset_left = 353.0
+offset_top = 246.0
+offset_right = 395.0
+offset_bottom = 288.0
+texture = ExtResource("patrol_ambient_texture")
+display_name = "猎户"
+patrol_offsets = PackedVector2Array(0, 0, -9, 5, -16, 8)
+patrol_speed = 16.0
 
 [node name="AmbientActors" type="Control" parent="Interface"]
 offset_right = 640.0
@@ -108,14 +144,14 @@ offset_bottom = 360.0
 mouse_filter = 2
 
 [node name="Walker" parent="Interface/AmbientActors" instance=ExtResource("4_actor")]
-offset_left = 393.0
-offset_top = 233.0
-offset_right = 435.0
-offset_bottom = 275.0
+offset_left = 420.0
+offset_top = 216.0
+offset_right = 462.0
+offset_bottom = 258.0
 texture = ExtResource("patrol_ambient_texture")
 display_name = "餐馆客人"
 decorative = true
-patrol_offsets = PackedVector2Array(0, 0, 19, -12, 35, -20, 42, -18, 13, -1, -17, 7)
+patrol_offsets = PackedVector2Array(0, 0, 2, 5, -2, 11, -10, 17, -16, 21)
 patrol_speed = 19.0
 patrol_start_delay = 0.35
 

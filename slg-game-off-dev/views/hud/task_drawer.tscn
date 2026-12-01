@@ -19,7 +19,7 @@ size_flags_horizontal = 3
 theme_type_variation = &"DisplayLabel"
 theme_override_colors/font_color = Color(0.227, 0.157, 0.105, 1)
 theme_override_font_sizes/font_size = 13
-text = "工作记录"
+text = "任务簿"
 
 [node name="CloseTasks" type="Button" parent="Contents/Header"]
 unique_name_in_owner = true
@@ -27,14 +27,13 @@ custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_type_variation = &"CloseBadge"
-tooltip_text = "关闭工作记录"
+tooltip_text = "关闭任务簿"
 
 [node name="Rule" type="HSeparator" parent="Contents"]
 layout_mode = 2
 
 [node name="TaskScroll" type="ScrollContainer" parent="Contents"]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 size_flags_vertical = 3
 follow_focus = true
@@ -44,15 +43,54 @@ horizontal_scroll_mode = 0
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 5
+theme_override_constants/separation = 8
 
-[node name="EmptyTasks" type="Label" parent="Contents"]
+[node name="RequiredTasks" type="VBoxContainer" parent="Contents/TaskScroll/TaskList"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RequiredHeading" type="Label" parent="Contents/TaskScroll/TaskList/RequiredTasks"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
-theme_type_variation = &"InkLabel"
+theme_override_font_sizes/font_size = 14
+text = "必做任务"
+
+[node name="RequiredEntries" type="VBoxContainer" parent="Contents/TaskScroll/TaskList/RequiredTasks"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RequiredEmpty" type="Label" parent="Contents/TaskScroll/TaskList/RequiredTasks"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "暂无必做任务。"
+
+[node name="OptionalTasks" type="VBoxContainer" parent="Contents/TaskScroll/TaskList"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="OptionalHeading" type="Label" parent="Contents/TaskScroll/TaskList/OptionalTasks"]
+unique_name_in_owner = true
+layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "暂无已完成的工作。"
+text = "选做任务"
+
+[node name="OptionalEntries" type="VBoxContainer" parent="Contents/TaskScroll/TaskList/OptionalTasks"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="OptionalEmpty" type="Label" parent="Contents/TaskScroll/TaskList/OptionalTasks"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "暂无选做任务。"
+
+[node name="RestHint" type="Label" parent="Contents"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "完成必做任务后可结束当天。"
 horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://views/facilities/indoor_navigation.gd" id="indoor_nav"]
+
 [ext_resource type="Script" path="res://views/facilities/training_room.gd" id="1_room"]
 [ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="backdrop"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="3_hud"]
@@ -55,6 +57,12 @@ centered = false
 [node name="ForegroundTables" type="Sprite2D" parent="RoomArt"]
 texture = ExtResource("art_tables")
 centered = false
+
+[node name="IndoorNavigation" type="Node2D" parent="."]
+script = ExtResource("indoor_nav")
+floor = PackedVector2Array(152, 253, 223, 215, 299, 184, 386, 213, 467, 257, 468, 286, 390, 327, 241, 326, 153, 289)
+footprints = Array[PackedVector2Array]([PackedVector2Array(274, 257, 295, 238, 336, 222, 373, 222, 414, 240, 413, 257, 385, 275, 342, 291, 305, 290, 286, 281), PackedVector2Array(172, 267, 194, 256, 223, 261, 249, 283, 235, 309, 218, 319, 186, 306, 171, 287), PackedVector2Array(400, 307, 418, 275, 438, 265, 458, 270, 465, 289, 446, 310, 420, 322), PackedVector2Array(394, 220, 396, 194, 423, 192, 451, 210, 465, 234, 450, 244, 428, 239)])
+occluders = Array[Dictionary]([{ "sprite": NodePath("RoomArt/RitualArch"), "polygon": PackedVector2Array(272, 155, 416, 155, 416, 293, 272, 293), "depth": 288.0 }, { "sprite": NodePath("RoomArt/ForegroundTables"), "polygon": PackedVector2Array(165, 240, 255, 240, 255, 322, 165, 322), "depth": 316.0 }, { "sprite": NodePath("RoomArt/ForegroundTables"), "polygon": PackedVector2Array(398, 244, 470, 244, 470, 324, 398, 324), "depth": 317.0 }, { "sprite": NodePath("RoomArt/EastWorkbench"), "polygon": PackedVector2Array(394, 143, 469, 143, 469, 248, 394, 248), "depth": 241.0 }])
 
 [node name="Interface" type="CanvasLayer" parent="."]
 

@@ -14,6 +14,9 @@ var _story_control: Button
 var _plaza: Node2D
 
 func _ready() -> void:
+	var navigation := get_node_or_null("IndoorNavigation")
+	if navigation != null:
+		navigation.install_occluders($Interface)
 	_hud.set_inner_world(world == SceneRouter.World.INNER)
 	_hud.back_requested.connect(_return_to_map)
 	_hud.shift_requested.connect(_shift_world)
@@ -30,14 +33,18 @@ func _ready() -> void:
 		Art.button_text(_story_control, Art.INNER_LIGHT if inner else Art.INK)
 		_story_control.pressed.connect(_open_story_interaction)
 		GameSession.state_changed.connect(_refresh_story_control)
+		DialogueSystem.dialogue_visibility_changed.connect(_refresh_story_control_visibility)
 		_refresh_story_control()
 
 
 func _refresh_story_control() -> void:
-	var label := GameSession.facility_prompt(facility_id)
-	_story_control.text = label
-	_story_control.visible = not label.is_empty()
+	_story_control.text = GameSession.facility_prompt(facility_id)
+	_refresh_story_control_visibility()
 	_refresh_plaza()
+
+
+func _refresh_story_control_visibility() -> void:
+	_story_control.visible = not _story_control.text.is_empty() and not DialogueSystem.is_open()
 
 
 func _refresh_plaza() -> void:
@@ -89,4 +96,6 @@ func _shift_world() -> void:
 
 func _return_to_map() -> void:
 	if not UIManager.has_modal() and GameSession.chapter_number() > 0:
+		if facility_id == SceneRouter.RESTAURANT and GameSession.play_pending_mirror_glimpse():
+			return
 		SceneRouter.return_to_map(world)

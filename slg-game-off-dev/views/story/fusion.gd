@@ -1,6 +1,7 @@
 extends Node2D
 
 const LIGHT_SHADER := preload("res://views/story/cinema_light.gdshader")
+const BellSound := preload("res://views/story/bell_sound.gd")
 const BALCONY := preload("res://assets/art/story/fusion_balcony.png")
 const PLAZA := preload("res://assets/art/story/fusion_plaza.png")
 const PANORAMA := preload("res://assets/art/story/fusion_panorama.png")
@@ -28,6 +29,8 @@ var _line := -1
 var _husband_steps := 0.0
 var _wife_steps := 0.0
 var _light: ShaderMaterial
+var _shot_presented := false
+var _bell: AudioStreamPlayer
 
 @onready var _camera: Camera2D = $Camera
 @onready var _backdrop: Sprite2D = $Backdrop
@@ -40,6 +43,7 @@ var _light: ShaderMaterial
 @onready var _mirror_glass: Polygon2D = $Couple/Wife/MirrorRim/MirrorGlass
 @onready var _balcony_cast: Node2D = $BalconyCast
 @onready var _accents: Node2D = $Accents
+@onready var _shot_shade: ColorRect = $ShotTransition/Shade
 
 
 func _ready() -> void:
@@ -70,6 +74,29 @@ func set_fusion_scene(number: int) -> void:
 	_light.set_shader_parameter(&"edge_strength", 0.37 if number == 8 else 0.28)
 	_ship.self_modulate = Color("#dce0f2") if number == 7 else Color("#f5e6d0")
 	_process(0.0)
+
+
+func present_fusion_scene(number: int) -> void:
+	if not _shot_presented:
+		_shot_presented = true
+		set_fusion_scene(number)
+		return
+	var input_guard := Control.new()
+	UIManager.mount_modal(input_guard, func(_event: InputEvent) -> bool: return true)
+	var cut := create_tween().set_trans(Tween.TRANS_SINE)
+	cut.tween_property(_shot_shade, "color:a", 1.0, 0.18)
+	cut.tween_callback(set_fusion_scene.bind(number))
+	cut.tween_property(_shot_shade, "color:a", 0.0, 0.27)
+	await cut.finished
+	UIManager.unmount_modal(input_guard)
+	input_guard.queue_free()
+
+
+func ring_bell() -> void:
+	if is_instance_valid(_bell):
+		_bell.stop()
+		_bell.queue_free()
+	_bell = BellSound.ring(self)
 
 
 func show_fusion_line(index: int) -> void:

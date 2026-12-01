@@ -51,10 +51,18 @@ func open_facility(facility_id: StringName, world := -1) -> void:
 	await _open_facility_in_world(facility_id, target, target != current_world)
 
 
+func open_story_cutaway(facility_id: StringName, world: int) -> void:
+	var scene_path: String = FACILITY_SCENES.get(facility_id, {}).get(world, "")
+	if not scene_path.is_empty():
+		await _change_scene(scene_path, world)
+
+
 func shift_map_world() -> void:
 	# An empty scene path updates the loaded map without reloading it.
 	if is_on_map() and GameSession.is_shift_enabled():
-		await _change_scene("", _other_world(current_world), Motion.SHIFT)
+		var shifted := await _change_scene("", _other_world(current_world), Motion.SHIFT)
+		if shifted and GameSession.chapter_number() == 1:
+			GameSession.on_map_arrival()
 
 
 func world_name(world: int) -> String:
@@ -77,8 +85,8 @@ func return_to_map(world: int) -> void:
 	GameSession.on_map_arrival()
 
 
-func open_story_view() -> void:
-	await _change_scene(FUSION_SCENE, current_world, Motion.TRAVEL)
+func open_story_view(world := -1) -> void:
+	await _change_scene(FUSION_SCENE, current_world if world == -1 else world, Motion.TRAVEL)
 
 
 func open_home() -> bool:
