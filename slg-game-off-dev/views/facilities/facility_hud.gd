@@ -27,7 +27,6 @@ var _inner_world := false
 
 func _ready() -> void:
 	super._ready()
-	$BackButton.show()
 	$EndDay.offset_top = -86.0
 	$EndDay.offset_bottom = -29.0
 	if not feedback_at_top:
@@ -44,3 +43,7 @@ func _ready() -> void:
 func set_inner_world(is_inner_world: bool) -> void:
 	_inner_world = is_inner_world
 	set_location(facility_title, _inner_world)
+
+
+func _has_back_button() -> bool:
+	return true

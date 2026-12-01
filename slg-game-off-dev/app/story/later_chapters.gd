@@ -15,6 +15,7 @@ const MIRROR_SHARED_START := 4
 const MIRROR_SHARED_END := 38
 const VISIT_SHARED_START := 1
 const VISIT_SHARED_END := 13
+const TOWER_PARALLEL_SCENES := ["v2_4_03", "v2_4_04", "v2_4_05"]
 
 const MIRROR_FAULTS := [
 	{
@@ -112,18 +113,19 @@ static func open_interaction(story: Dictionary, facility: StringName) -> bool:
 		"plaza":
 			var known: Dictionary = story["met_escort"]
 			var unmet := "_unmet" if not known.get(_world_key(world), false) else ""
-			return _show(story, "v2_4_02", facility, _advance.bind(story, "interior", &""), true, unmet)
+			return _show(story, "v2_4_02", facility, _change_tower_view.bind(story, "interior"), true, unmet)
 		"interior":
-			return _show(story, "v2_4_03", facility, _advance.bind(story, "couple", &""))
+			return _show(story, "v2_4_03", facility, _change_tower_view.bind(story, "couple"))
 		"couple":
-			return _show(story, "v2_4_04", facility, _advance.bind(story, "core", &""))
+			return _show(story, "v2_4_04", facility, _change_tower_view.bind(story, "core"))
 		"core":
 			return _show(story, "v2_4_05", facility, _advance.bind(story, "confirm", &""))
 		"confirm":
 			_confirm_compass(story)
 			return true
 		"sacrifice":
-			return _show(story, "v2_4_06", facility, _fuse.bind(story), false)
+			play_sacrifice(story)
+			return true
 	return false
 
 
@@ -132,12 +134,20 @@ static func chapter_four_location(stage: String) -> StringName:
 
 
 static func open_morning(story: Dictionary) -> void:
+	if story["stage"] not in ["tea", "visit"]:
+		return
 	var world := SceneRouter.current_world
 	var visiting: bool = story["stage"] == "visit"
+	var seen_key := "visit_prompted" if visiting else "tea_prompted"
+	if story.get(seen_key, false):
+		return
 	var id := "v2_3_morning_visit" if visiting else "v2_3_morning_tea"
 	var key := StringName(id + "_" + _world_key(world))
-	if DialogueSystem.start(key, STREET, world, {}, Callable(), false) and visiting:
-		story["visit_prompted"] = true
+	var mark_seen := func() -> void: story[seen_key] = true
+	DialogueSystem.start(key, STREET, world, {}, mark_seen, false, {
+		"allow_shift": false,
+		"on_cancel": mark_seen,
+	})
 
 
 static func open_bell(story: Dictionary) -> void:
@@ -206,6 +216,7 @@ static func _mirror_repaired(story: Dictionary) -> void:
 
 static func _finish_visit(story: Dictionary) -> void:
 	_advance(story, "bell", &"ST3-003")
+	await SceneRouter.return_to_map(SceneRouter.current_world)
 
 
 static func _finish_bell(story: Dictionary) -> void:
@@ -249,10 +260,13 @@ static func _shift_compass_confirmation(story: Dictionary) -> void:
 
 
 static func play_sacrifice(story: Dictionary) -> void:
+	if not SceneRouter.is_at_location(TOWER, SceneRouter.current_world) or UIManager.has_modal():
+		return
 	var scene := GameSession.get_tree().current_scene
 	if scene.has_method(&"play_compass_approach"):
 		await scene.call(&"play_compass_approach")
-	open_interaction(story, TOWER)
+	if is_instance_valid(scene) and GameSession.get_tree().current_scene == scene:
+		_show(story, "v2_4_06", TOWER, _fuse.bind(story), false)
 
 
 static func _fuse(story: Dictionary) -> void:
@@ -273,6 +287,8 @@ static func resume_fusion(story: Dictionary) -> void:
 	var scene := GameSession.get_tree().current_scene
 	if scene != null and scene.has_method(&"present_fusion_scene"):
 		await scene.call(&"present_fusion_scene", int(stage.right(2)))
+		if not is_instance_valid(scene) or GameSession.get_tree().current_scene != scene:
+			return
 		if stage in ["fusion_07", "fusion_09"]:
 			scene.call(&"ring_bell")
 	var next: String = {"fusion_07": "fusion_08", "fusion_08": "fusion_09", "fusion_09": "complete"}[stage]
@@ -284,6 +300,10 @@ static func resume_fusion(story: Dictionary) -> void:
 			_advance(story, next, &"")
 			resume_fusion(story)
 	, false)
+
+
+static func _change_tower_view(story: Dictionary, stage: String) -> void:
+	await SceneRouter.present_story_transition(_advance.bind(story, stage, &""))
 
 
 static func _advance(story: Dictionary, stage: String, id: StringName) -> void:
@@ -319,7 +339,7 @@ static func _show(story: Dictionary, name: String, facility: StringName, done: C
 			else:
 				var line := int(local.get(cursor_key, 0))
 				var target_local: Dictionary = story["local"][_world_key(target)]
-				if name == "v2_4_04":
+				if name in TOWER_PARALLEL_SCENES:
 					target_local[cursor_key] = line
 				elif name == "v2_3_mirror" and line >= MIRROR_SHARED_START:
 					target_local[cursor_key] = maxi(int(target_local.get(cursor_key, 0)), mini(line, MIRROR_SHARED_END))

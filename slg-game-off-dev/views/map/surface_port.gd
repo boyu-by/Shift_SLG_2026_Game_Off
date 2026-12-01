@@ -27,6 +27,13 @@ func set_active(active: bool) -> void:
 		_airflow.frame = int(_wake_frame)
 
 
+func entrance_for(facility_id: StringName) -> Control:
+	for entrance: Control in $Entrances.get_children():
+		if entrance.get_meta(&"facility_id") == facility_id:
+			return entrance
+	return null
+
+
 func _process(delta: float) -> void:
 	var frame_count := _airflow.hframes * _airflow.vframes
 	_wake_frame = fposmod(_wake_frame + delta * AIRFLOW_FPS, frame_count)

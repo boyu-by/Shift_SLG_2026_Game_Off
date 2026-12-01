@@ -67,26 +67,19 @@ offset_bottom = -14.0
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DialogueBackdrop"
 
-[node name="LineScroll" type="ScrollContainer" parent="Panel"]
+[node name="Line" type="Label" parent="Panel"]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 104.0
-offset_top = 21.0
-offset_right = -16.0
+offset_left = 114.0
+offset_top = 39.0
+offset_right = -30.0
 offset_bottom = -20.0
 unique_name_in_owner = true
-mouse_default_cursor_shape = 2
-horizontal_scroll_mode = 0
-
-[node name="Line" type="Label" parent="Panel/LineScroll"]
-layout_mode = 2
-unique_name_in_owner = true
-size_flags_horizontal = 3
 mouse_filter = 2
 theme_type_variation = &"InkLabel"
 theme_override_colors/font_color = Color(0.227, 0.157, 0.105, 1)
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 theme_override_constants/line_spacing = 2
 autowrap_mode = 3
 visible_characters_behavior = 1
@@ -154,15 +147,27 @@ tooltip_text = "跳到下一组选项，或结束当前对话"
 layout_mode = 1
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 432.0
-offset_top = -48.0
-offset_right = 448.0
-offset_bottom = -37.0
+offset_left = 285.0
+offset_top = -147.0
+offset_right = 619.0
+offset_bottom = -147.0
 unique_name_in_owner = true
 mouse_filter = 2
 grow_vertical = 0
 theme_override_constants/h_separation = 5
 theme_override_constants/v_separation = 3
+
+[node name="NextPage" type="Button" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 435.0
+offset_top = -43.0
+offset_right = 451.0
+offset_bottom = -33.0
+unique_name_in_owner = true
+theme_type_variation = &"DialogueAction"
+mouse_default_cursor_shape = 2
 
 [node name="HistoryPanel" type="ColorRect" parent="."]
 layout_mode = 1

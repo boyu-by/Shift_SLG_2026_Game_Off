@@ -19,6 +19,8 @@ const ESCORT_CAST := {
 @onready var _repair_motion := get_node_or_null("RepairMotion") as AnimationPlayer
 @onready var _sailor := get_node_or_null("Interface/TrainingActors/Sailor") as SpriteHotspot
 @onready var _hunter := get_node_or_null("Interface/TrainingActors/Hunter") as SpriteHotspot
+@onready var _potion_sample := get_node_or_null("Interface/TrainingDevice/Workbench/SampleDish") as CanvasItem
+@onready var _rust_leaves := get_node_or_null("Interface/TrainingDevice/Workbench/RustLeaves") as CanvasItem
 var _escort_group: Control
 
 
@@ -135,5 +137,8 @@ func _refresh_training() -> void:
 		_device.tooltip_text = local_prompt
 		if _device is SpriteHotspot:
 			_device.display_name = local_prompt
+	if _potion_sample != null:
+		_potion_sample.visible = GameSession.iron_sample_active()
+		_rust_leaves.visible = _potion_sample.visible
 	if _repair_motion != null and GameSession.is_story_node_complete(&"M2-001") and not _repair_motion.is_playing():
 		_repair_motion.play(&"running")

@@ -12,8 +12,8 @@ const INNER_DECK_SCALE := 1.335
 # Center the visible island art below the HUD at the default zoom.
 const SURFACE_CENTER_OFFSET := Vector2(-72.0, 2.0)
 const INNER_CENTER_OFFSET := Vector2(320.0, 200.0) - Vector2(376.0, 202.0) * INNER_DECK_SCALE
-const ISLAND_BOB_HEIGHT := 1.8
-const ISLAND_BOB_RATE := TAU / 14.4
+const ISLAND_BOB_HEIGHT := 6.0
+const ISLAND_BOB_RATE := TAU / 7.2
 const CLOUD_SCROLL_RATES := Vector2(0.0055, 0.011)
 
 # Retain the map's animation positions when leaving for a facility or a cutaway.
@@ -37,6 +37,9 @@ var _zoom_tween: Tween
 var _pan_button: MouseButton = MOUSE_BUTTON_NONE
 var _pan_cursor := Vector2.ZERO
 var _walker_min_depths: Dictionary[Sprite2D, int] = {}
+var _objective_entrance: Control
+var _objective_anchor := Vector2.ZERO
+var _objective_pin: Node2D
 
 
 func _ready() -> void:
@@ -61,8 +64,15 @@ func _ready() -> void:
 	# Read each walker's updated transform after its group animates it.
 	process_priority = 1
 	SceneRouter.world_changed.connect(_apply_world)
+	GameSession.state_changed.connect(_refresh_objective_pin)
+	DialogueSystem.dialogue_visibility_changed.connect(_update_map_controls)
 	_hud.shift_requested.connect(SceneRouter.shift_map_world)
 	_port.facility_selected.connect(_on_facility_selected.bind(""))
+	_objective_pin = Node2D.new()
+	_objective_pin.name = "ObjectivePin"
+	_objective_pin.z_index = -2
+	_objective_pin.draw.connect(_draw_objective_pin)
+	add_child(_objective_pin)
 	_apply_map_transform(SceneRouter.map_view)
 	_zoom_goal = _map_zoom
 	_apply_world(SceneRouter.current_world)
@@ -75,6 +85,7 @@ func _process(delta: float) -> void:
 	_sky_material.set_shader_parameter(&"cloud_scroll", _cloud_scroll)
 	if _inner_deck.visible:
 		_update_walker_depth()
+	_update_objective_pin()
 
 
 func _update_walker_depth() -> void:
@@ -179,6 +190,44 @@ func _apply_world(world: int) -> void:
 	_inner_pedestrians.process_mode = Node.PROCESS_MODE_INHERIT if inner else Node.PROCESS_MODE_DISABLED
 	_port.set_active(not inner)
 	_hud.set_location(SceneRouter.world_name(world), inner, true)
+	_refresh_objective_pin()
+
+
+func _refresh_objective_pin() -> void:
+	_objective_entrance = null
+	var objective := GameSession.main_objective()
+	if objective.get("destination_world", -1) == SceneRouter.current_world:
+		var facility: StringName = objective["destination"]
+		if SceneRouter.current_world == SceneRouter.World.INNER:
+			for hotspot: FacilityHotspot in _hotspots:
+				if hotspot.facility_id == facility:
+					_objective_entrance = hotspot
+					break
+		else:
+			_objective_entrance = _port.entrance_for(facility)
+		if is_instance_valid(_objective_entrance):
+			_objective_anchor = _objective_entrance.call(&"guide_anchor")
+	_objective_pin.queue_redraw()
+	_update_objective_pin()
+
+
+func _update_objective_pin() -> void:
+	var show_pin := is_instance_valid(_objective_entrance) and not UIManager.has_modal() and not SceneRouter.is_changing_scene() and not _hud.is_task_drawer_open()
+	_objective_pin.visible = show_pin
+	if not show_pin:
+		return
+	var target := _objective_entrance.get_global_transform() * _objective_anchor
+	var drift := sin(_island_phase * 2.0) * 2.0
+	_objective_pin.global_position = (target + Vector2(0.0, -8.0 + drift)).round()
+
+
+func _draw_objective_pin() -> void:
+	var ink := Color("#c8b4ff") if SceneRouter.current_world == SceneRouter.World.INNER else Color("#ffd680")
+	var edge := PackedVector2Array([Vector2(0, -8), Vector2(8, 0), Vector2(0, 8), Vector2(-8, 0), Vector2(0, -8)])
+	_objective_pin.draw_colored_polygon(edge.slice(0, 4), Color("#252139"))
+	_objective_pin.draw_polyline(edge, ink, 1.0, true)
+	_objective_pin.draw_line(Vector2(0, -4), Vector2(0, 1), ink, 2.0)
+	_objective_pin.draw_rect(Rect2(-1, 3, 2, 2), ink)
 
 
 func _match_facility_input_order() -> void:
@@ -221,7 +270,11 @@ func _apply_map_transform(view: Vector3) -> void:
 	_port.scale = map_scale
 	_inner_deck.scale = map_scale * INNER_DECK_SCALE
 	_update_deck_positions()
-	_map_controls.visible = _map_zoom > 1.01
+	_update_map_controls()
+
+
+func _update_map_controls() -> void:
+	_map_controls.visible = _map_zoom > 1.01 and not DialogueSystem.is_open()
 
 
 func _update_deck_positions() -> void:
@@ -240,6 +293,7 @@ func _on_facility_selected(facility_id: StringName, _display_name: String) -> vo
 		GameSession.show_feedback("%s的门暂时关着。" % facility_name)
 		return
 	if facility_id == SceneRouter.STATION:
-		GameSession.open_early_facility(SceneRouter.STATION)
+		if not GameSession.open_early_facility(SceneRouter.STATION):
+			GameSession.show_feedback("%s目前没有新消息。可在任务簿查看下一步。" % SceneRouter.location_name(facility_id, SceneRouter.current_world))
 	else:
 		SceneRouter.open_facility(facility_id)

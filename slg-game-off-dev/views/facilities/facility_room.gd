@@ -9,14 +9,14 @@ const TowerPlaza := preload("res://views/story/tower_plaza.gd")
 
 @onready var _hud: FacilityHUD = $Interface/FacilityHUD
 @onready var _ambient_actors := get_node_or_null("Interface/AmbientActors") as Control
+@onready var _navigation := get_node_or_null("IndoorNavigation")
 
 var _story_control: Button
 var _plaza: Node2D
 
 func _ready() -> void:
-	var navigation := get_node_or_null("IndoorNavigation")
-	if navigation != null:
-		navigation.install_occluders($Interface)
+	if _navigation != null:
+		_navigation.install_occluders($Interface)
 	_hud.set_inner_world(world == SceneRouter.World.INNER)
 	_hud.back_requested.connect(_return_to_map)
 	_hud.shift_requested.connect(_shift_world)
@@ -58,6 +58,10 @@ func _refresh_plaza() -> void:
 		_plaza.visible = outdoors
 		if outdoors:
 			_plaza.call(&"set_view", world == SceneRouter.World.INNER, stage == "couple")
+	$Backdrop.visible = not outdoors
+	$RoomArt.visible = not outdoors
+	if _navigation != null:
+		_navigation.set_occluders_visible(not outdoors)
 	_show_ambient_actors(not outdoors)
 	var bell := get_node_or_null("Interface/TowerBell") as Control
 	if bell != null:

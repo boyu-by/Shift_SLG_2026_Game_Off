@@ -65,7 +65,7 @@ func open_day_end() -> void:
 	_day_end_confirmation.confirmed.connect(_confirm_day_end)
 	UIManager.mount_modal(_day_end_confirmation, _day_end_input)
 	_day_end_confirmation.present(SceneRouter.current_world == SceneRouter.World.INNER,
-		"休息到明天？", "确认后进入下一个游戏日。", "休息", "继续今天")
+		"休息到明天？", "今天的主线已经完成。你可以休息到明天，也可以继续处理选做任务。", "休息", "继续今天")
 
 
 func _close_day_end() -> void:
@@ -180,11 +180,8 @@ func _save_game() -> void:
 func _load_game() -> void:
 	var result: Dictionary = GameSession.load_game(_pause_menu)
 	if result["ok"]:
-		if result["game_complete"]:
-			_close_pause_menu()
-			_focus_before_pause = null
-			return
-		_show_save_status("已读取备份存档" if result["used_backup"] else "已读取进度")
+		_close_pause_menu()
+		_focus_before_pause = null
 		return
 
 	match result["reason"]:

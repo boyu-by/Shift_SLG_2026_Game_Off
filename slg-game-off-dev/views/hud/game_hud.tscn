@@ -121,35 +121,14 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"ShiftBadge"
 tooltip_text = "翻转（flip），快捷键 Shift"
 
-[node name="GoldPlate" type="PanelContainer" parent="."]
-layout_mode = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -115.0
-offset_top = 3.0
-offset_right = -16.0
-offset_bottom = 38.0
-mouse_filter = 2
-theme_type_variation = &"GoldPlate"
-
-[node name="Gold" type="Label" parent="GoldPlate"]
-layout_mode = 2
-unique_name_in_owner = true
-mouse_filter = 2
-theme_type_variation = &"HUDLabel"
-theme_override_font_sizes/font_size = 13
-text = "0"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="QuestToggle" type="Button" parent="."]
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -103.0
-offset_top = 39.0
+offset_top = 17.0
 offset_right = -16.0
-offset_bottom = 64.0
+offset_bottom = 42.0
 unique_name_in_owner = true
 mouse_default_cursor_shape = 2
 theme_type_variation = &"TaskBadge"
@@ -180,7 +159,7 @@ layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -244.0
-offset_top = 65.0
+offset_top = 45.0
 offset_right = -10.0
 offset_bottom = 273.0
 unique_name_in_owner = true

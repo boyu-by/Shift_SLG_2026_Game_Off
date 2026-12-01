@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/rooms/workshop/front.png" id="art_front"]
 [ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="backdrop"]
 [ext_resource type="Shader" path="res://views/facilities/art/workshop_rotor.gdshader" id="rotor"]
-[ext_resource type="Texture2D" path="res://assets/chapter1/operator_sprite.tres" id="patrol_ambient_texture"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/npc_sprite.tres" id="patrol_ambient_texture"]
 
 [sub_resource type="AtlasTexture" id="CompressorSilhouette"]
 atlas = ExtResource("art_equipment")

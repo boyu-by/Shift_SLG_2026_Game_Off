@@ -26,6 +26,19 @@ func _has_point(point: Vector2) -> bool:
 	return false
 
 
+func guide_anchor() -> Vector2:
+	var largest := Rect2()
+	for footprint in footprints:
+		if footprint.is_empty():
+			continue
+		var bounds := Rect2(footprint[0], Vector2.ZERO)
+		for point in footprint:
+			bounds = bounds.expand(point)
+		if bounds.get_area() > largest.get_area():
+			largest = bounds
+	return largest.get_center() if largest.has_area() else size * 0.5
+
+
 func _refresh_highlight() -> void:
 	_name_tag.visible = is_visible_in_tree() and (is_hovered() or has_focus())
 	queue_redraw()

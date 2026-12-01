@@ -15,6 +15,16 @@ const DEFAULT_MAP_VIEW := Vector3(0, 0, 1)
 const STATION := &"hub"
 const TOWER := &"tower"
 const RESTAURANT := &"restaurant"
+const LOCATION_NAMES := {
+	&"map": ["主地图", "主地图"],
+	STATION: ["空港站房", "驿站"],
+	TOWER: ["钟楼", "钟楼"],
+	RESTAURANT: ["餐馆", "魔药房"],
+	&"workshop": ["机修所", "炼金工坊"],
+	&"mirror": ["住宅", "图书馆"],
+	&"warehouse": ["维修所仓库", "维修所仓库"],
+	&"fusion": ["融合演出", "融合演出"],
+}
 const FACILITY_SCENES := {
 	&"warehouse": {World.SURFACE: WAREHOUSE_SCENE, World.INNER: WAREHOUSE_SCENE},
 	&"mirror": {
@@ -54,7 +64,7 @@ func open_facility(facility_id: StringName, world := -1) -> void:
 func open_story_cutaway(facility_id: StringName, world: int) -> void:
 	var scene_path: String = FACILITY_SCENES.get(facility_id, {}).get(world, "")
 	if not scene_path.is_empty():
-		await _change_scene(scene_path, world)
+		await _change_scene(scene_path, world, Motion.TRAVEL)
 
 
 func shift_map_world() -> void:
@@ -67,6 +77,10 @@ func shift_map_world() -> void:
 
 func world_name(world: int) -> String:
 	return "阿美希特" if world == World.INNER else "卡格维尔"
+
+func location_name(facility_id: StringName, world: int) -> String:
+	return LOCATION_NAMES.get(facility_id, ["目的地", "目的地"])[int(world == World.INNER)]
+
 
 
 func shift_facility(facility_id: StringName, source_world: int, scripted := false) -> void:
@@ -81,8 +95,10 @@ func shift_facility(facility_id: StringName, source_world: int, scripted := fals
 func return_to_map(world: int) -> void:
 	var already_on_map := is_on_map()
 	var motion := Motion.TRAVEL if is_in_game() and not already_on_map else Motion.IMMEDIATE
-	await _change_scene("" if already_on_map else MAP_SCENE, world, motion)
-	GameSession.on_map_arrival()
+	if already_on_map and world != current_world:
+		motion = Motion.SHIFT
+	if await _change_scene("" if already_on_map else MAP_SCENE, world, motion):
+		GameSession.on_map_arrival()
 
 
 func open_story_view(world := -1) -> void:
@@ -146,6 +162,16 @@ func is_changing_scene() -> bool:
 	return _changing_scene
 
 
+func present_story_transition(change: Callable) -> void:
+	if _changing_scene:
+		return
+	_changing_scene = true
+	await _transition.cover(false, current_world == World.INNER)
+	change.call()
+	await _transition.reveal(false)
+	_changing_scene = false
+
+
 func _other_world(world: int) -> int:
 	return World.INNER if world == World.SURFACE else World.SURFACE
 
@@ -164,7 +190,7 @@ func _open_facility_in_world(facility_id: StringName, world: int, play_shift := 
 	var scene_path: String = scenes.get(world, "")
 	if scene_path.is_empty():
 		return
-	var motion := Motion.TRAVEL if is_on_map() else Motion.IMMEDIATE
+	var motion := Motion.TRAVEL if is_in_game() else Motion.IMMEDIATE
 	await _change_scene(scene_path, world, Motion.SHIFT if play_shift else motion)
 
 

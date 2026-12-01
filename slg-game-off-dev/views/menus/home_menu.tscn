@@ -3,7 +3,7 @@
 [ext_resource type="Theme" path="res://views/hud/shift_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://views/menus/home_menu.gd" id="2_script"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/background.png" id="3_bg"]
-[ext_resource type="Texture2D" path="res://assets/art/map/port_preview.png" id="4_surface"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/home/surface_preview.png" id="4_surface"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/inner_preview.png" id="5_inner"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/shift_title_cn.png" id="6_title"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/home/shift_title_en.png" id="12_title_en"]
@@ -151,7 +151,7 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="Inner" type="TextureRect" parent="Layout/WorldPreview"]
-offset_left = 190.0
+offset_left = 189.0
 offset_top = 28.0
 offset_right = 364.0
 offset_bottom = 227.0
@@ -181,7 +181,7 @@ vertical_alignment = 1
 [node name="SurfaceLabel" type="Label" parent="Layout/WorldPreview"]
 offset_left = 10.0
 offset_top = 229.0
-offset_right = 180.0
+offset_right = 186.0
 offset_bottom = 245.0
 theme_override_colors/font_color = Color(0.938, 0.776, 0.527, 1)
 theme_override_font_sizes/font_size = 12
@@ -190,9 +190,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="InnerLabel" type="Label" parent="Layout/WorldPreview"]
-offset_left = 188.0
+offset_left = 189.0
 offset_top = 229.0
-offset_right = 341.0
+offset_right = 364.0
 offset_bottom = 245.0
 theme_override_colors/font_color = Color(0.773, 0.743, 0.943, 1)
 theme_override_font_sizes/font_size = 12

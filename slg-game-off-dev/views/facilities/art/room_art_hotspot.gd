@@ -1,6 +1,13 @@
 extends SpriteHotspot
 
 
+func _ready() -> void:
+	super._ready()
+	var navigation := get_parent().get_parent().get_node_or_null("IndoorNavigation")
+	if navigation != null:
+		z_index = navigation.draw_depth(0.0) - 1
+
+
 func _rebuild_hotspot_mask() -> void:
 	if texture == null:
 		super._rebuild_hotspot_mask()

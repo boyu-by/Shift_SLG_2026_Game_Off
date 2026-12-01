@@ -59,8 +59,9 @@ mouse_filter = 2
 unique_name_in_owner = true
 mouse_filter = 2
 
-[node name="IngredientTrays" type="Control" parent="Canvas"]
+[node name="CalibrationFrame" type="Panel" parent="Canvas"]
 unique_name_in_owner = true
+visible = false
 mouse_filter = 2
 
 [node name="ConsultPaper" type="Panel" parent="Canvas"]
@@ -144,3 +145,10 @@ mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 11
 text = "暂离"
 tooltip_text = "暂离操作并保留当前选择"
+
+[node name="ChangeRecipe" type="Button" parent="Canvas"]
+unique_name_in_owner = true
+visible = false
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 11
+text = "更换术式"

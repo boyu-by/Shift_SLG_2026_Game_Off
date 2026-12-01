@@ -9,11 +9,11 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "去餐厅吃点东西吧。",
+          "zh_CN": "去空港旁边的餐馆吃点东西吧。",
           "variants": [
             {
               "when": {"world": "inner"},
-              "zh_CN": "去炼药工坊喝杯茶吧。"
+              "zh_CN": "去魔药房喝杯茶吧。"
             }
           ]
         }

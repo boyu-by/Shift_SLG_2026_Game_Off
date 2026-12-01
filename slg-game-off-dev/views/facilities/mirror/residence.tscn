@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://views/facilities/mirror/mirror_room.gd" id="1_room"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence.png" id="2_wall"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/library.png" id="3_opposite"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/librarian_sheet.png" id="4_reflection"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/chapter3_inner_husband_pixel.png" id="4_reflection"]
 [ext_resource type="Texture2D" path="res://assets/chapter3/resident_sprite.tres" id="5_actor"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="6_actor"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="7_hud"]
@@ -13,7 +13,7 @@
 [ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="9_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/mirror_glass_mask.png" id="10_glass_mask"]
 [ext_resource type="PackedScene" path="res://views/facilities/mirror/portrait_mirror.tscn" id="11_portrait_mirror"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/librarian_portrait.png" id="12_portrait"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/chapter3_inner_husband.png" id="12_portrait"]
 [ext_resource type="PackedScene" path="res://views/facilities/art/room_art_hotspot.tscn" id="13_mirror_hotspot"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/mirror_frame_mask.png" id="14_frame_mask"]
 

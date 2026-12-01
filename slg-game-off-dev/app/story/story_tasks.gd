@@ -34,17 +34,30 @@ static func _current_objective(state: Dictionary, world: int) -> Dictionary:
 	var assistant := "炼金人偶" if inner else "机械姬"
 	match phase:
 		"0:opening", "0:inspect":
-			return _entry(&"T0-001", "inspect", "在机修所检查传动机构，找出故障。", &"workshop")
-		"0:inspected", "0:manual":
-			return _entry(&"T0-001", "warehouse", "前往维修所仓库查找传动机构的维修手册。", &"warehouse")
-		"0:compass", "0:arrival":
-			return _entry(&"T0-001", "warehouse", "在仓库查看罗盘的异动。", &"warehouse")
+			return _entry(&"T0-001", "inspect", "检查机修所的传动机构。先观察设备，再检查故障部件。", &"workshop")
+		"0:inspected":
+			return _entry(&"T0-001", "leave_workshop", "查看机修所里的仓库入口，跟随提示去拿维修手册。", &"workshop")
+		"0:manual":
+			return _entry(&"T0-001", "manual", "在维修所仓库翻查传动机构的维修资料。", &"warehouse")
+		"0:compass":
+			return _entry(&"T0-001", "compass", "查看仓库里发出异动的罗盘。", &"warehouse")
+		"0:arrival":
+			return _entry(&"T0-001", "arrival", "再次查看罗盘，弄清刚才发生了什么。", &"warehouse")
 		"0:return":
-			return _entry(&"T0-001", "repair", "在仓库收好罗盘，再回机修所继续检修。", &"warehouse")
-		"0:repair", "0:repaired":
+			return _entry(&"T0-001", "return", "在仓库收好罗盘，再回机修所继续检修。", &"warehouse")
+		"0:repair":
 			return _entry(&"T0-001", "repair", "在机修所按手册修好传动齿轮并结束检修。", &"workshop")
+		"0:repaired":
+			return _entry(&"T0-001", "repaired", "检查修好的传动机构，结束这次检修。", &"workshop")
 		"1:escort":
 			var people := "侦探和术式学徒" if inner else "警察和差分机操作员"
+			if not inner:
+				var surface: Dictionary = state.get("early", {}).get("surface", {})
+				match surface.get("escort_step", ""):
+					"offer":
+						return _entry(&"ST1-001", "escort", "继续和警察交谈。可准备午餐，也可直接查看押送经过。", SceneRouter.RESTAURANT)
+					"served", "escort":
+						return _entry(&"ST1-001", "escort", "回到餐馆，继续查看研究记录和押送经过。", SceneRouter.RESTAURANT)
 			return _entry(&"ST1-001", "escort", "到%s与%s交谈，查看研究记录并看完押送经过。" % [restaurant, people], SceneRouter.RESTAURANT)
 		"2:briefing":
 			return _entry(&"ST2-001", "briefing", "前往%s，查看早间异常报告。" % station, SceneRouter.STATION)
@@ -52,8 +65,10 @@ static func _current_objective(state: Dictionary, world: int) -> Dictionary:
 			var world_key := "inner" if inner else "surface"
 			var local: Dictionary = state.get("early", {}).get(world_key, {})
 			if not local.get("briefed", false) and not local.get("work_intro", false):
-				return _entry(&"ST2-001", "work", "先前往%s查看这里的早间异常报告。" % station, SceneRouter.STATION)
-			var summary := "到炼金工坊完成法阵维护。" if inner else "到机修所检查蒸汽设备并完成检修。"
+				return _entry(&"ST2-001", "work", "先在%s查看本世界的早间异常报告，再去工作台。" % station, SceneRouter.STATION)
+			var summary := "到炼金工坊检查法阵。读完异常提示后，继续完成维护。" if inner else "到机修所检查蒸汽设备。读完异常提示后，继续完成检修。"
+			if local.get("work_interrupted", false):
+				summary = "回炼金工坊继续维护法阵。术式选择和符文进度会保留。" if inner else "回机修所继续检修蒸汽设备。零件和工具选择会保留。"
 			return _entry(&"ST2-001", "work", summary, &"workshop")
 		"2:followup":
 			return _entry(&"ST2-001", "followup", "到%s与%s谈谈刚才的异常。" % [restaurant, assistant], SceneRouter.RESTAURANT)
@@ -64,7 +79,7 @@ static func _current_objective(state: Dictionary, world: int) -> Dictionary:
 		"3:mirror":
 			return _entry(&"ST3-002", "mirror", "前往%s，听完镜子两端的对话。" % mirror, &"mirror")
 		"3:work":
-			var summary := "到炼金工坊调整固定镜框的术式。" if inner else "到机修所修好镜框支架和固定扣。"
+			var summary := "到炼金工坊启动镜框稳定术式。" if inner else "到机修所修好镜框支架和固定扣。两处故障都要检修。"
 			return _entry(&"M3-001", "work", summary, &"workshop")
 		"3:portable":
 			return _entry(&"M3-001-confirmation", "portable", "回%s，在镜前确认两侧的镜框都能随身携带。" % mirror, &"mirror")
@@ -75,13 +90,13 @@ static func _current_objective(state: Dictionary, world: int) -> Dictionary:
 		"4:street":
 			return _entry(&"ST4-001", "street", "在主地图听取钟楼异变的消息。", &"map")
 		"4:plaza":
-			return _entry(&"ST4-001", "tower", "前往钟楼广场，与前来帮忙的两人会合。", SceneRouter.TOWER)
+			return _entry(&"ST4-001", "plaza", "前往钟楼广场，与前来帮忙的两人会合。", SceneRouter.TOWER)
 		"4:interior":
-			return _entry(&"ST4-001", "tower", "进入钟楼，了解研究者发现的异变。", SceneRouter.TOWER)
+			return _entry(&"ST4-001", "interior", "登上钟楼，了解研究者发现的异变。", SceneRouter.TOWER)
 		"4:couple":
-			return _entry(&"ST4-001", "tower", "在钟楼广场查看便携镜，听完镜中的对话。", SceneRouter.TOWER)
+			return _entry(&"ST4-001", "couple", "在钟楼广场查看便携镜，听完镜中的对话。", SceneRouter.TOWER)
 		"4:core":
-			return _entry(&"ST4-001", "tower", "在钟楼内查看核心，了解融合方案。", SceneRouter.TOWER)
+			return _entry(&"ST4-001", "core", "在钟楼内查看核心，了解融合方案。", SceneRouter.TOWER)
 		"4:confirm":
 			return _entry(&"ST4-001", "compass", "在钟楼核心确认是否放入罗盘。", SceneRouter.TOWER)
 		"4:sacrifice":

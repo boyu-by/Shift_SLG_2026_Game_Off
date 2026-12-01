@@ -5,6 +5,7 @@ signal facility_selected(facility_id: StringName, display_name: String)
 @export var facility_id: StringName
 @export var ground_inset := 0.0
 @export var name_offset := Vector2.ZERO
+@export var guide_position := Vector2(0.5, 0.5)
 
 static var _appearances: Dictionary = {}
 
@@ -17,6 +18,10 @@ func _ready() -> void:
 
 func ground_y() -> float:
 	return position.y + size.y - ground_inset
+
+
+func guide_anchor() -> Vector2:
+	return size * guide_position
 
 
 func _rebuild_hotspot_mask() -> void:

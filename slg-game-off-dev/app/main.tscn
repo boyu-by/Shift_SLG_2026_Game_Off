@@ -12,9 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_workshop.png" id="15_inner_workshop"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_potion_room.png" id="16_inner_potion_room"]
 [ext_resource type="Script" path="res://views/map/map_pedestrians.gd" id="17_pedestrians"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/apprentice_sheet.png" id="18_left_walker"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/detective_sheet.png" id="19_tower_walker"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/resident_sheet.png" id="20_right_walker"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/npc_pixel.png" id="npc_sheet"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_portal.png" id="21_portal"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_library.png" id="22_library"]
 [ext_resource type="Shader" path="res://views/map/portal_landmark.gdshader" id="23_portal_landmark"]
@@ -105,7 +103,7 @@ script = ExtResource("17_pedestrians")
 [node name="LeftWalker" type="Sprite2D" parent="MapView/InnerDeck/Island/Pedestrians"]
 position = Vector2(370.8, 265.2)
 scale = Vector2(0.42, 0.42)
-texture = ExtResource("18_left_walker")
+texture = ExtResource("npc_sheet")
 offset = Vector2(0, -21)
 hframes = 3
 vframes = 4
@@ -116,7 +114,7 @@ metadata/foreground_of = NodePath("InnerDeck/Facilities/ChapterThreeEntrance")
 [node name="TowerWalker" type="Sprite2D" parent="MapView/InnerDeck/Island/Pedestrians"]
 position = Vector2(512.6, 263.2)
 scale = Vector2(0.42, 0.42)
-texture = ExtResource("19_tower_walker")
+texture = ExtResource("npc_sheet")
 offset = Vector2(0, -21)
 hframes = 3
 vframes = 4
@@ -125,13 +123,12 @@ frame = 4
 [node name="RightWalker" type="Sprite2D" parent="MapView/InnerDeck/Island/Pedestrians"]
 position = Vector2(565.8, 252.2)
 scale = Vector2(0.42, 0.42)
-texture = ExtResource("20_right_walker")
+texture = ExtResource("npc_sheet")
 offset = Vector2(0, -21)
 hframes = 3
 vframes = 4
 frame = 7
 metadata/walk_travel = Vector2(12, -4)
-metadata/back_rows = Vector2i(3, 2)
 
 [node name="Facilities" type="Control" parent="MapView/InnerDeck" unique_id=1902587189]
 layout_mode = 1
@@ -186,6 +183,7 @@ texture = ExtResource("14_inner_station")
 facility_id = &"hub"
 ground_inset = 2.0
 name_offset = Vector2(-38, 0)
+guide_position = Vector2(0.24, 0.6)
 display_name = "驿站"
 
 [node name="ChapterThreeEntrance" parent="MapView/InnerDeck/Facilities" instance=ExtResource("2_hotspot")]

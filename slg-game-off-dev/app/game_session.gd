@@ -12,6 +12,7 @@ const DayWork := preload("res://app/story/day_work.gd")
 const LaterChapters := preload("res://app/story/later_chapters.gd")
 const Prologue := preload("res://app/story/prologue.gd")
 const StoryTasks := preload("res://app/story/story_tasks.gd")
+const TrainingRules := preload("res://views/training/training_rules.gd")
 const SceneAtmosphere := preload("res://views/effects/scene_atmosphere.gd")
 const TRAINING_PANEL_PATH := "res://views/training/training_panel.tscn"
 const CONVERGENCE_VEIL_PATH := "res://views/story/convergence_veil.gd"
@@ -58,6 +59,8 @@ var _training_panel: Control
 var _training_room: Node
 var _task_keys: Dictionary = {}
 var _unread_tasks: Dictionary = {}
+var _task_notice_revision := 0
+var _task_completion_notice: Dictionary = {}
 
 
 func _ready() -> void:
@@ -151,6 +154,10 @@ func hunter_visit_active(world: int) -> bool:
 	return DayWork.hunter_interaction(_state, world).is_valid()
 
 
+func iron_sample_active() -> bool:
+	return DayWork.iron_sample_active(_state)
+
+
 func talk_to_hunter() -> void:
 	var world := SceneRouter.current_world
 	if not _can_interact() or not SceneRouter.is_in_facility(&"restaurant", world):
@@ -174,6 +181,12 @@ func is_game_complete() -> bool:
 func is_mirror_entrance_open() -> bool:
 	return (chapter_number() == 2 and story_stage() in ["glimpse", "rest"]) or (
 		chapter_number() >= 3 and convergence() < 100
+	)
+
+
+func is_mirror_interaction_available() -> bool:
+	return (chapter_number() == 2 and story_stage() == "glimpse") or (
+		chapter_number() == 3 and story_stage() in ["mirror", "portable", "visit"]
 	)
 
 
@@ -217,41 +230,116 @@ func task_entries() -> Array[Dictionary]:
 	return entries
 
 
+func main_objective() -> Dictionary:
+	if _resting or is_game_complete():
+		return {}
+	var objectives := StoryTasks.entries(_state, SceneRouter.current_world)
+	if not objectives.is_empty():
+		return objectives[0]
+	if day_end_task() != &"":
+		return {"id": &"rest", "summary": "今天的主线已完成。可以继续做选做任务，或休息到明天。"}
+	return {}
+
+
+func task_action_label(entry: Dictionary) -> String:
+	if entry["id"] == &"rest":
+		return "休息到明天"
+	var destination: StringName = entry["destination"]
+	var world: int = entry["destination_world"]
+	var place := SceneRouter.location_name(destination, world)
+	if world != SceneRouter.current_world and not is_shift_enabled():
+		return "查看前往条件"
+	if destination == &"map" and SceneRouter.is_on_map() and world == SceneRouter.current_world:
+		return "继续剧情"
+	if SceneRouter.is_at_location(destination, world):
+		if destination == SceneRouter.STATION:
+			return "查看" + place
+		return "继续剧情" if entry["required"] else "查看现场指引"
+	if world != SceneRouter.current_world:
+		return "翻转并前往" + place
+	return "返回主地图" if destination == &"map" else "前往" + place
+
+
 func task_notice() -> Dictionary:
-	if _resting or _unread_tasks.is_empty() or not SceneRouter.is_in_game():
+	if _resting or not SceneRouter.is_in_game():
+		return {}
+	if not _task_completion_notice.is_empty():
+		var completion := _task_completion_notice.duplicate()
+		completion["count"] = _unread_tasks.size()
+		return completion
+	if _unread_tasks.is_empty():
 		return {}
 	var key: String = _unread_tasks.keys()[0]
 	var first: Dictionary = _unread_tasks[key]
-	return {"key": key, "title": first["title"], "message": first["message"], "count": _unread_tasks.size()}
+	return {"key": first["key"], "title": first["title"], "message": first["message"], "count": _unread_tasks.size()}
 
 
 func acknowledge_task_notice() -> void:
-	if not _unread_tasks.is_empty():
+	if not _unread_tasks.is_empty() or not _task_completion_notice.is_empty():
 		_unread_tasks.clear()
+		_task_completion_notice.clear()
+		task_notice_changed.emit()
+
+
+func expire_task_completion(key: String) -> void:
+	if key == _task_completion_notice.get("key"):
+		_task_completion_notice.clear()
 		task_notice_changed.emit()
 
 
 func _refresh_task_notices(publish := true) -> void:
 	var present: Dictionary = {}
-	var unread: Dictionary = {}
+	var updates: Dictionary = {}
+	var existing: Dictionary = {}
+	var before := _task_completion_notice.duplicate()
 	for entry: Dictionary in task_entries():
 		var key: String = entry["notification_key"]
 		var id: StringName = entry["id"]
-		present[key] = id
+		var previous: Dictionary = _task_keys.get(id, {})
+		present[id] = {"key": key, "title": entry["title"], "status": entry["status"]}
+		if entry["required"]:
+			present[id]["summary"] = entry["summary"]
+			present[id]["world"] = SceneRouter.current_world
 		if not publish:
 			continue
-		var prefix: String = _unread_tasks.get(key, {}).get("prefix", "")
-		if prefix.is_empty() and not _task_keys.has(key):
-			prefix = "任务更新" if id in _task_keys.values() else "新任务"
+		var prefix := ""
+		if previous.is_empty():
+			prefix = "新任务"
+		elif key != previous["key"] or entry["status"] != previous["status"] or (
+			entry["required"] and SceneRouter.current_world == previous.get("world") and entry["summary"] != previous.get("summary")
+		):
+			prefix = "任务更新"
+		var notice_key := "%s|%s" % [key, entry["status"]]
+		var queue := updates
+		var revision: String = _unread_tasks.get(notice_key, {}).get("key", "")
+		if prefix.is_empty():
+			prefix = _unread_tasks.get(notice_key, {}).get("prefix", "")
+			queue = existing
+		else:
+			_task_notice_revision += 1
+			revision = "%s|%d" % [notice_key, _task_notice_revision]
 		if not prefix.is_empty():
-			unread[key] = {
+			queue[notice_key] = {
+				"key": revision,
 				"prefix": prefix,
 				"title": "%s · %s" % [prefix, entry["title"]],
 				"message": entry["summary"],
 			}
+	if not publish or not updates.is_empty():
+		_task_completion_notice = {}
+	if publish and updates.is_empty():
+		for id: StringName in _task_keys:
+			if not present.has(id) and (is_story_node_complete(id) or DayWork.is_task_completed(_state, id)):
+				_task_notice_revision += 1
+				_task_completion_notice = {
+					"key": "completed|%d" % _task_notice_revision,
+					"title": "任务完成",
+					"message": _task_keys[id]["title"],
+				}
 	_task_keys = present
-	if _unread_tasks != unread:
-		_unread_tasks = unread
+	updates.merge(existing)
+	if _unread_tasks != updates or before != _task_completion_notice:
+		_unread_tasks = updates
 		task_notice_changed.emit()
 
 
@@ -283,25 +371,32 @@ func _travel_to_task(entry: Dictionary) -> void:
 	var world: int = entry["destination_world"]
 	var summary: String = entry["summary"]
 	if world != SceneRouter.current_world and not is_shift_enabled():
-		show_feedback("暂时无法翻转到%s。%s" % [SceneRouter.world_name(world), summary])
+		_show_task_hint(entry, "暂时无法翻转到%s。%s" % [SceneRouter.world_name(world), summary])
 		return
 	if destination == &"mirror" and not is_mirror_entrance_open():
-		show_feedback(summary)
+		_show_task_hint(entry, summary)
 		return
-	if destination == &"fusion" or SceneRouter.is_at_location(destination, world):
-		show_feedback(summary)
+	if destination == &"fusion":
+		_show_task_hint(entry, summary)
 		return
 	if destination == &"map":
 		await SceneRouter.return_to_map(world)
-	elif destination == SceneRouter.STATION or SceneRouter.FACILITY_SCENES.get(destination, {}).has(world):
-		await SceneRouter.open_facility(destination, world)
-	else:
 		return
-	# Map arrival can start a story scene that supplies its own instructions.
-	if _can_interact() and (
-		SceneRouter.is_at_location(destination, world) or (destination == &"map" and SceneRouter.is_on_map())
-	):
-		show_feedback(summary)
+	var already_here := SceneRouter.is_at_location(destination, world)
+	if not already_here:
+		await SceneRouter.open_facility(destination, world)
+	if not _can_interact() or not SceneRouter.is_at_location(destination, world):
+		return
+	# The station is an interaction on the map and has no separate scene to walk into.
+	if destination == SceneRouter.STATION or (already_here and entry["required"]):
+		if open_early_facility(destination):
+			return
+	if already_here or not entry["required"]:
+		_show_task_hint(entry, summary)
+
+
+func _show_task_hint(entry: Dictionary, message: String) -> void:
+	get_tree().call_group(&"game_hud", &"show_feedback", message, false, false, entry)
 
 
 func open_mirror_interaction() -> void:
@@ -332,6 +427,8 @@ func facility_prompt(facility: StringName) -> String:
 
 func open_early_facility(facility: StringName) -> bool:
 	if not SceneRouter.is_at_location(facility, SceneRouter.current_world) or not _can_interact():
+		return false
+	if facility == &"mirror" and not is_mirror_interaction_available():
 		return false
 	match chapter_number():
 		0:
@@ -381,10 +478,7 @@ func rest() -> void:
 	_resting = false
 	state_changed.emit()
 	story_checkpoint()
-	if chapter_number() == 3 and story_stage() != stage and story_stage() in ["tea", "visit"]:
-		LaterChapters.open_morning(story)
-	else:
-		on_map_arrival()
+	on_map_arrival()
 
 
 func on_map_arrival() -> void:
@@ -394,8 +488,11 @@ func on_map_arrival() -> void:
 		EarlyChapters.open_escort_guidance(_state, SceneRouter.current_world)
 	elif chapter_number() == 2:
 		EarlyChapters.play_pending_glimpse(_state, SceneRouter.current_world)
-	elif chapter_number() == 3 and story_stage() == "bell":
-		LaterChapters.open_bell(_state["story"])
+	elif chapter_number() == 3:
+		if story_stage() == "bell":
+			LaterChapters.open_bell(_state["story"])
+		elif story_stage() in ["tea", "visit"]:
+			LaterChapters.open_morning(_state["story"])
 	elif chapter_number() == 4 and story_stage() == "street":
 		LaterChapters.open_street(_state["story"])
 
@@ -479,6 +576,11 @@ func show_feedback(message: String, opens_tasks := false) -> void:
 func open_story_exercise(mode: StringName, config: Dictionary, on_solved: Callable) -> bool:
 	if UIManager.has_modal() or is_instance_valid(_training_panel):
 		return false
+	if mode == &"ritual" and not is_story_node_complete(&"M3-001") and config.get("spell_key", "").is_empty():
+		config = config.duplicate()
+		var spells := TrainingRules.SPELLS.duplicate()
+		spells.erase("镜框稳定术式")
+		config["options"] = [{"id": "spell", "label": "术式", "choices": spells}]
 	var scene := load(TRAINING_PANEL_PATH) as PackedScene
 	if scene == null:
 		return false
@@ -628,12 +730,13 @@ func load_game(pause_menu: Control = null) -> Dictionary:
 	_state = _state_from_snapshot(snapshot)
 	_refresh_task_notices(false)
 	_ending_save_error = OK
-	_resume_snapshot.call_deferred(_snapshot_world(snapshot))
+	var restored := "" if on_home else ("已读取备份存档。" if result["used_backup"] else "已恢复存档进度。")
+	_resume_snapshot.call_deferred(_snapshot_world(snapshot), restored)
 	state_changed.emit()
 	return {"ok": true, "used_backup": result["used_backup"], "game_complete": is_game_complete()}
 
 
-func _resume_snapshot(world: int) -> void:
+func _resume_snapshot(world: int, restored := "") -> void:
 	if is_game_complete():
 		await SceneRouter.open_chapter_ending(world)
 		return
@@ -649,6 +752,8 @@ func _resume_snapshot(world: int) -> void:
 		await LaterChapters.play_sacrifice(_state["story"])
 	else:
 		await SceneRouter.return_to_map(world)
+		if _can_interact() and not restored.is_empty():
+			show_feedback(restored)
 
 
 func _snapshot_world(snapshot: Dictionary) -> int:
@@ -671,6 +776,9 @@ func _state_from_snapshot(snapshot: Dictionary) -> Dictionary:
 	var story: Dictionary = state["story"]
 	story["chapter"] = int(story["chapter"])
 	story["convergence"] = int(story["convergence"])
+	if state.get("early") is Dictionary:
+		state["early"].erase("glimpse_running")
+		state["early"].erase("glimpse_visible")
 	return state
 
 

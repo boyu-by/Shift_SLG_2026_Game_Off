@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://y4h0kx2221as" path="res://assets/art/ui/end-day-idle.png" id="art_EndDayIdle"]
 [ext_resource type="Texture2D" uid="uid://d0rjjk77650q7" path="res://assets/art/ui/settings-hover.png" id="art_GearHover"]
 [ext_resource type="Texture2D" uid="uid://de1yihx3kr3fm" path="res://assets/art/ui/settings-idle.png" id="art_GearIdle"]
-[ext_resource type="Texture2D" uid="uid://dabctrk48rind" path="res://assets/art/ui/gold-plate.png" id="art_GoldPlate"]
 [ext_resource type="Texture2D" uid="uid://dctxg5bcvl3u0" path="res://assets/art/ui/chip-hover.png" id="art_GroupHover"]
 [ext_resource type="Texture2D" uid="uid://bxqvqhcte7bp0" path="res://assets/art/ui/chip-idle.png" id="art_GroupIdle"]
 [ext_resource type="Texture2D" uid="uid://8r573l3b5fdp" path="res://assets/art/ui/history-hover.png" id="art_HistoryHover"]
@@ -204,13 +203,6 @@ content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
 texture = ExtResource("art_GearHover")
-
-[sub_resource type="StyleBoxTexture" id="GoldPlate"]
-content_margin_left = 39.0
-content_margin_top = 7.0
-content_margin_right = 6.0
-content_margin_bottom = 3.0
-texture = ExtResource("art_GoldPlate")
 
 [sub_resource type="StyleBoxLine" id="PaperRule"]
 color = Color(0.509, 0.349, 0.197, 0.64)
@@ -468,8 +460,6 @@ GearBadge/styles/hover = SubResource("GearHover")
 GearBadge/styles/hover_pressed = SubResource("GearHover")
 GearBadge/styles/normal = SubResource("GearIdle")
 GearBadge/styles/pressed = SubResource("GearHover")
-GoldPlate/base_type = &"PanelContainer"
-GoldPlate/styles/panel = SubResource("GoldPlate")
 HBoxContainer/constants/separation = 6
 HSeparator/styles/separator = SubResource("PaperRule")
 HUDLabel/base_type = &"Label"

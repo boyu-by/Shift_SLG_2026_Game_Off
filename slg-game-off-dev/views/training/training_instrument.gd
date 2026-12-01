@@ -9,6 +9,10 @@ const METAL_INK := Color("#816143")
 const BRASS_SPARK := Color("#f9d486")
 const REACTION_VIOLET := Color("#bbacee")
 const REACTION_GOLD := Color("#f6db92")
+const SPECTRUM_CELL := Vector2(14, 10)
+const SPECTRUM_AXIS_MIN := -1.0
+const SPECTRUM_AXIS_MAX := 1.4
+const SPECTRUM_TIP := Vector2(10, 27)
 const DISH_ART: Array[String] = ["stew", "grilled", "cold_salad", "noodle_soup"]
 const SEASONING_ART: Array[String] = ["sea_salt", "chili_oil", "aromatic_vinegar", "no_seasoning"]
 const CHARGE_STATES: Array[String] = ["empty", "low", "half", "high", "full"]
@@ -16,6 +20,7 @@ const CHARGE_STATES: Array[String] = ["empty", "low", "half", "high", "full"]
 var exercise: StringName
 var inspected := false
 var ritual_progress := 0
+var ritual_slots: Array[int] = []
 var ritual_phase := 0.0
 var ritual_running := false
 var ritual_failed := false
@@ -54,6 +59,7 @@ func reset_visuals() -> void:
 	_spectrum_target = Vector2.ZERO
 	_spectrum_origin = Vector2.ZERO
 	_spectrum_displayed = Vector2.ZERO
+	_spectrum_ready = false
 	queue_redraw()
 
 
@@ -102,12 +108,12 @@ func play_completion(duration: float) -> void:
 	_play_motion(duration)
 
 
-func _stamp(key: String, center: Vector2, box: Vector2, tint := Color.WHITE, keep_aspect := true) -> void:
+func _stamp(key: String, center: Vector2, box: Vector2, tint := Color.WHITE) -> void:
 	if not _textures.has(key):
 		_textures[key] = Art.texture(key)
 	var art := _textures[key]
 	var native_size := art.get_size()
-	var drawn := native_size * minf(box.x / native_size.x, box.y / native_size.y) if keep_aspect else box
+	var drawn := native_size * minf(box.x / native_size.x, box.y / native_size.y)
 	draw_texture_rect(art, Rect2(center - drawn * 0.5, drawn), false, tint)
 
 
@@ -246,27 +252,51 @@ func _draw_meal_steam(center: Vector2) -> void:
 
 
 func _draw_spectrum() -> void:
-	_stamp("alchemy/spectrum_track", size * 0.5, size, Color.WHITE, false)
-	var position_on_track := _track_point(_spectrum_displayed.x)
-	var tint := Color("#bfb2f5").lerp(Color("#dcf1ed"), clampf((_spectrum_displayed.y + 1.0) * 0.5, 0.0, 1.0))
+	_stamp("alchemy/color_grid", size * 0.5, size)
+	var value := _spectrum_displayed
+	var inside := _spectrum_ready and Rules.spectrum_offset(_spectrum_target) == Vector2i.ZERO and (
+		Rules.spectrum_offset(value) == Vector2i.ZERO
+	)
+	var accent := Color("#9fe6ba") if inside else REACTION_GOLD
+	var target := _spectrum_target_rect()
+	draw_rect(target, Color(accent, 0.34))
+	draw_rect(target, Color("#1d1630"), false, 3.0)
+	draw_rect(target, accent, false, 1.0)
+
+	var point := _spectrum_point(value)
+	var last_cell := size / SPECTRUM_CELL - Vector2.ONE
+	var cell := (point / SPECTRUM_CELL).floor().clamp(Vector2.ZERO, last_cell) * SPECTRUM_CELL
+	var tint := Color("#e6ffde") if inside else Color("#e4d9fa")
 	if not _spectrum_ready:
 		tint.a = 0.6
-	var origin := _track_point(_spectrum_origin.x)
-	if not _completion and _motion > 0.0 and absf(origin.x - position_on_track.x) > 2.0:
-		var trail := tint
-		trail.a = _motion * 0.62
-		draw_line(origin.lerp(position_on_track, 1.0 - _motion), position_on_track, trail, 2.0, true)
-	var marker_size := 21.0 + 5.0 * _pulse
-	_stamp("alchemy/spectrum_marker", position_on_track, Vector2.ONE * marker_size, tint)
 	if _pulse > 0.0:
 		var scan_color := REACTION_VIOLET if _reaction.a == 0.0 else _reaction
-		_draw_wave(position_on_track, _pulse, scan_color, 8.0, 17.0)
-		_draw_sparks(position_on_track, _pulse, scan_color, 18.0, 7)
+		draw_rect(Rect2(cell, SPECTRUM_CELL), Color(scan_color, _pulse * 0.58))
+	_stamp("alchemy/color_cell_focus", cell + SPECTRUM_CELL * 0.5, SPECTRUM_CELL, tint)
+
+	var origin := _spectrum_point(_spectrum_origin)
+	if not _completion and _motion > 0.0 and origin.distance_squared_to(point) > 4.0:
+		draw_line(origin.lerp(point, 1.0 - _motion), point, Color(tint, _motion * 0.62), 1.5, true)
+	# Keep the pinned tip on the measured value, flipping the marker away from the header.
+	var flip_y := -1.0 if point.y < size.y * 0.5 else 1.0
+	draw_set_transform(point.round(), 0.0, Vector2(1.0, flip_y))
+	_stamp("alchemy/spectrum_marker", Vector2(10.5, 14.0) - SPECTRUM_TIP, Vector2(21, 28), tint)
+	draw_set_transform(Vector2.ZERO)
+	var readout := "活性 %.2f  ·  调和度 %.2f" % [value.x, value.y]
+	_draw_centered_text(get_theme_default_font(), Vector2(size.x * 0.5, size.y + 8.0), readout, 9,
+		accent if inside else Art.INNER_LIGHT)
 
 
-func _track_point(value: float) -> Vector2:
-	var ratio := clampf((value + 1.0) * 0.5, 0.0, 1.0)
-	return Vector2(lerpf(14.0, size.x - 14.0, ratio), size.y * 0.5)
+func _spectrum_target_rect() -> Rect2:
+	var top_left := _spectrum_point(Vector2(Rules.SPECTRUM_MIN.x, Rules.SPECTRUM_MAX.y))
+	var bottom_right := _spectrum_point(Vector2(Rules.SPECTRUM_MAX.x, Rules.SPECTRUM_MIN.y))
+	return Rect2(top_left, bottom_right - top_left)
+
+
+func _spectrum_point(value: Vector2) -> Vector2:
+	var axis := Vector2.ONE * SPECTRUM_AXIS_MIN
+	var ratio := ((value - axis) / (SPECTRUM_AXIS_MAX - SPECTRUM_AXIS_MIN)).clamp(Vector2.ZERO, Vector2.ONE)
+	return Vector2(ratio.x, 1.0 - ratio.y) * size
 
 
 func _draw_ritual() -> void:
@@ -278,8 +308,8 @@ func _draw_ritual() -> void:
 	_stamp("rhythm/charge_" + CHARGE_STATES[clampi(ritual_progress, 0, CHARGE_STATES.size() - 1)],
 		center, Vector2.ONE * radius * 0.78)
 
-	if ritual_progress < Rules.RUNES:
-		var target := TAU * float(ritual_progress) / Rules.RUNES - PI / 2.0
+	if ritual_progress < ritual_slots.size():
+		var target := TAU * float(ritual_slots[ritual_progress]) / Rules.RITUAL_SLOTS - PI / 2.0
 		var window := TAU * Rules.RITUAL_WINDOW
 		var guide_color := Color("#e3c88f")
 		if ritual_armed:
@@ -288,22 +318,25 @@ func _draw_ritual() -> void:
 			guide_color = RUNE_MISS
 		draw_arc(center, radius, target - window, target + window, 22, guide_color, 4.0, true)
 
-	for index in range(Rules.RUNES):
-		var dormant := center + _phase_direction((float(index) + 0.5) / Rules.RUNES) * radius
-		_stamp("rhythm/node_idle", dormant, Vector2.ONE * radius * 0.25, Color(1, 1, 1, 0.48))
-		var direction := _phase_direction(float(index) / Rules.RUNES)
+	for slot in Rules.RITUAL_SLOTS:
+		var index := ritual_slots.find(slot)
+		var direction := _phase_direction(float(slot) / Rules.RITUAL_SLOTS)
 		var rune_position := center + direction * radius
+		if index < 0:
+			_stamp("rhythm/node_idle", rune_position, Vector2.ONE * radius * 0.24, Color(1, 1, 1, 0.42))
+			continue
 		var state := "node_idle"
 		if index < ritual_progress:
-			state = "node_perfect" if index == _rune_pulse_index and _pulse > 0.0 else "node_good"
+			state = "node_perfect" if slot == _rune_pulse_index and _pulse > 0.0 else "node_good"
 		elif index == ritual_progress:
 			state = "node_miss" if ritual_failed else "node_hover"
-		_stamp("rhythm/" + state, rune_position, Vector2.ONE * radius * 0.30)
+		_stamp("rhythm/" + state, rune_position, Vector2.ONE * radius * 0.30,
+			Color("#e1d4ff") if index > ritual_progress else Color.WHITE)
 		if index < ritual_progress:
 			draw_arc(rune_position, radius * 0.105, 0.0, TAU, 18, Color(RUNE_LIT, 0.65), 1.25, true)
 
 	if _pulse > 0.0:
-		var rune := center + _phase_direction(float(_rune_pulse_index) / Rules.RUNES) * radius
+		var rune := center + _phase_direction(float(_rune_pulse_index) / Rules.RITUAL_SLOTS) * radius
 		_draw_wave(rune, _pulse, _rune_pulse_color, 8.0, 23.0)
 		_draw_sparks(rune, _pulse, _rune_pulse_color, 16.0, 6)
 		if ritual_failed:

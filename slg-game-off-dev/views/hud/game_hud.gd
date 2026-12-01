@@ -7,7 +7,7 @@ signal shift_requested
 const Art := preload("res://views/ui/ui_art.gd")
 const TaskDrawer := preload("res://views/hud/task_drawer.gd")
 const FEEDBACK_SECONDS := 3.4
-const TASK_NOTICE_SECONDS := 6.5
+const TASK_NOTICE_SECONDS := 3.8
 
 static var _feedback_queue: Array[Dictionary] = []
 static var _shown_notice_key := ""
@@ -16,17 +16,18 @@ static var _notice_seconds_left := 0.0
 var _show_weather := false
 var _inner_art := false
 var _dialogue_open := false
-var _back_visible_before_dialogue := false
 var _feedback_fade: Tween
 var _notice_fade: Tween
 var _notice: Dictionary = {}
+var _objective: Dictionary = {}
+var _objective_action := ""
+var _showing_notice := false
 var _waiting_for_scene := true
 
 @onready var _day_label: Label = %Day
 @onready var _place_label: Label = %Place
 @onready var _world_icon: TextureRect = %World
 @onready var _weather_label: Label = %Weather
-@onready var _gold_label: Label = %Gold
 @onready var _quest_toggle: Button = %QuestToggle
 @onready var _quest_drawer: TaskDrawer = %QuestDrawer
 @onready var _task_unread: PanelContainer = %TaskUnread
@@ -42,12 +43,13 @@ func _ready() -> void:
 		return
 
 	add_to_group(&"game_hud")
+	_dialogue_open = DialogueSystem.is_open()
 	$PauseButton.pressed.connect(MenuSystem.open_pause)
 	$ShiftButton.pressed.connect(_request_shift)
 	$BackButton.pressed.connect(_request_back)
 	$EndDay.pressed.connect(MenuSystem.open_day_end)
 	_quest_toggle.pressed.connect(_toggle_tasks)
-	_task_notice.pressed.connect(_open_tasks)
+	_task_notice.pressed.connect(_use_notice)
 	_quest_drawer.visibility_changed.connect(_refresh_task_button)
 	_quest_drawer.close_requested.connect(_close_tasks)
 	_quest_drawer.task_requested.connect(_request_task)
@@ -70,13 +72,13 @@ func _process(delta: float) -> void:
 	if _waiting_for_scene and not SceneRouter.is_changing_scene():
 		_waiting_for_scene = false
 		_refresh_task_notice()
-		_update_message_processing()
-	var reveal := not _notice.is_empty() and _notice_seconds_left > 0.0 and not _quest_drawer.visible and _can_navigate()
+	var requested_hint: bool = not _feedback_queue.is_empty() and not _feedback_queue[0]["task_hint"].is_empty()
+	var reveal := not requested_hint and not _notice.is_empty() and _notice_seconds_left > 0.0 and not _quest_drawer.visible and _can_navigate()
 	if reveal:
 		_notice_seconds_left = maxf(0.0, _notice_seconds_left - delta)
 		if _notice_seconds_left == 0.0:
-			_update_message_processing()
-	_set_task_notice_visible(reveal and _notice_seconds_left > 0.0)
+			GameSession.expire_task_completion(_notice["key"])
+	_update_navigation_card(reveal and _notice_seconds_left > 0.0)
 	_update_feedback_visibility()
 
 
@@ -104,10 +106,13 @@ func set_location_colors(title: Color, detail: Color) -> void:
 	_weather_label.add_theme_color_override(&"font_color", detail)
 
 
-func show_feedback(message: String, _opens_tasks := false, announcement := false) -> void:
+func show_feedback(message: String, _opens_tasks := false, announcement := false, task_hint := {}) -> void:
 	if message.strip_edges().is_empty():
 		return
-	_feedback_queue.append({"message": message, "announcement": announcement})
+	var feedback := {"message": message, "announcement": announcement, "task_hint": task_hint}
+	if feedback in _feedback_queue:
+		return
+	_feedback_queue.append(feedback)
 	if _feedback_timer.is_stopped():
 		_display_first_feedback()
 
@@ -118,12 +123,12 @@ func reset_for_new_run() -> void:
 	_shown_notice_key = ""
 	_notice_seconds_left = 0.0
 	_notice.clear()
+	_showing_notice = false
 	_task_unread.hide()
 	_set_task_notice_visible(false)
 	_quest_drawer.reset_memory()
 	_refresh_task_notice()
 	_update_feedback_visibility()
-	_update_message_processing()
 
 
 func _request_shift() -> void:
@@ -153,16 +158,19 @@ func close_work_record() -> void:
 	_quest_drawer.close_drawer()
 
 
+func is_task_drawer_open() -> bool:
+	return _quest_drawer.visible
+
+
 func set_dialogue_open(open: bool) -> void:
 	if _dialogue_open == open:
 		return
 	_dialogue_open = open
 	if open:
-		_back_visible_before_dialogue = $BackButton.visible
-		$BackButton.hide()
-	else:
-		$BackButton.visible = _back_visible_before_dialogue
+		_quest_drawer.close_drawer()
 	_refresh_available_controls()
+	_update_navigation_card(false)
+	_update_feedback_visibility()
 
 
 func _toggle_tasks() -> void:
@@ -187,14 +195,23 @@ func _request_task(task_id: StringName) -> void:
 	GameSession.open_task(task_id)
 
 
+func _use_notice() -> void:
+	if _showing_notice or _objective.is_empty():
+		_open_tasks()
+	else:
+		_request_task(_objective["id"])
+
+
 func _refresh_progress() -> void:
 	_day_label.text = "第%d天" % GameSession.day_number()
-	_gold_label.text = str(GameSession.gold_count())
 	_refresh_available_controls()
 	var entries := GameSession.task_entries()
+	_objective = GameSession.main_objective()
+	_objective_action = GameSession.task_action_label(_objective) if not _objective.is_empty() else ""
+	_discard_stale_hints(entries)
 	_quest_drawer.set_entries(entries)
 	var rest_locked := GameSession.chapter_number() in [1, 2, 3] and GameSession.day_end_task() == &""
-	_quest_drawer.set_rest_locked(rest_locked)
+	_quest_drawer.set_rest_locked(rest_locked, GameSession.day_end_task() != &"")
 	_refresh_task_notice()
 	_refresh_weather()
 
@@ -202,7 +219,29 @@ func _refresh_progress() -> void:
 func _refresh_available_controls() -> void:
 	var show_shift := not _dialogue_open or DialogueSystem.is_open_id(&"v2_p_controls")
 	$ShiftButton.visible = show_shift and GameSession.is_shift_enabled()
+	$PauseButton.visible = not _dialogue_open
+	$BackButton.visible = not _dialogue_open and _has_back_button()
+	_quest_toggle.visible = not _dialogue_open
 	$EndDay.visible = not _dialogue_open and GameSession.day_end_task() != &""
+
+
+func _has_back_button() -> bool:
+	return false
+
+
+func _discard_stale_hints(entries: Array[Dictionary]) -> void:
+	if _feedback_queue.is_empty():
+		return
+	var first := _feedback_queue[0]
+	var keep: Array[Dictionary] = []
+	for feedback in _feedback_queue:
+		var hint: Dictionary = feedback.get("task_hint", {})
+		if hint.is_empty() or entries.any(func(entry: Dictionary) -> bool: return entry == hint):
+			keep.append(feedback)
+	_feedback_queue.assign(keep)
+	if _feedback_queue.is_empty() or _feedback_queue[0] != first:
+		_feedback_timer.stop()
+		_display_first_feedback()
 
 
 func _start_art_motion() -> void:
@@ -237,21 +276,34 @@ func _refresh_task_notice() -> void:
 	var count: int = _notice.get("count", 0)
 	_task_unread.visible = count > 0
 	_task_unread_count.text = str(count) if count < 100 else "99+"
-	if count > 0:
-		var title: String = _notice.get("title", "新任务")
-		var message: String = _notice.get("message", "")
-		var key := "%s|%d" % [_notice.get("key", "%s|%s" % [title, message]), count]
+	if not _notice.is_empty():
+		var key: String = _notice["key"]
 		if _shown_notice_key != key:
 			_shown_notice_key = key
 			_notice_seconds_left = TASK_NOTICE_SECONDS
 			_set_task_notice_visible(false)
-		%TaskNoticeTitle.text = title
-		%TaskNoticeMessage.text = message
-		_task_notice.tooltip_text = "%s\n%s\n打开任务簿" % [title, message]
-	else:
-		_set_task_notice_visible(false)
 	_refresh_task_button()
-	_update_message_processing()
+
+
+func _update_navigation_card(show_notice: bool) -> void:
+	_showing_notice = show_notice
+	var show_objective := not _objective.is_empty() and _feedback_queue.is_empty() and not _quest_drawer.visible and _can_navigate()
+	if show_notice:
+		_set_navigation_copy(_notice["title"], _notice["message"], "打开任务簿", 68.0)
+	elif show_objective:
+		_set_navigation_copy(_objective_action, _objective["summary"], "点击执行", 56.0)
+	_set_task_notice_visible(show_notice or show_objective)
+
+
+func _set_navigation_copy(title: String, message: String, hint: String, bottom: float) -> void:
+	if %TaskNoticeTitle.text == title and %TaskNoticeMessage.text == message and _task_notice.offset_bottom == bottom:
+		return
+	_task_notice.offset_bottom = bottom
+	%TaskNoticeTitle.text = title
+	%TaskNoticeMessage.text = message
+	_task_notice.tooltip_text = "%s\n%s\n%s" % [title, message, hint]
+	_task_notice.accessibility_name = title
+	_task_notice.accessibility_description = message + " " + hint
 
 
 func _set_task_notice_visible(reveal: bool) -> void:
@@ -281,8 +333,8 @@ func _skin_world(inner: bool) -> void:
 	var hand: TextureRect = $DayDial/DialHand
 	var pin: TextureRect = $DayDial/DialPin
 	clock.texture = Art.texture(art + "clock_face")
-	clock.offset_left = 16.0 if inner else 30.0
-	clock.offset_right = 107.0 if inner else 105.0
+	clock.offset_left = 26.0 if inner else 30.0
+	clock.offset_right = 117.0 if inner else 105.0
 	_day_label.offset_left = 7.0 if inner else 12.0
 	_day_label.offset_right = -15.0 if inner else -12.0
 	hand.texture = Art.texture(art + "clock_hand")
@@ -298,7 +350,6 @@ func _skin_world(inner: bool) -> void:
 	pin.size = Vector2(15, 15)
 	_day_label.add_theme_color_override(&"font_color", Art.INNER_LIGHT if inner else Color("#332014"))
 	Art.panel($Location, art + "location_panel", 0, Vector4(9, 7, 9, 7))
-	Art.panel($GoldPlate, art + "gold", 0, Vector4(38, 15, 6, 3))
 	for entry in [[$ShiftButton, "shift"], [$PauseButton, "settings"], [$EndDay, "end_day"]]:
 		Art.badge(entry[0], art + entry[1], inner)
 	Art.button_family($BackButton, info + "button_")
@@ -351,7 +402,6 @@ func _refresh_weather() -> void:
 
 
 func _display_first_feedback() -> void:
-	_update_message_processing()
 	if _feedback_queue.is_empty():
 		_update_feedback_visibility()
 		return
@@ -375,10 +425,6 @@ func _update_feedback_visibility() -> void:
 		_feedback.modulate.a = 0.45
 		_feedback_fade = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		_feedback_fade.tween_property(_feedback, "modulate:a", 1.0, 0.14)
-
-
-func _update_message_processing() -> void:
-	set_process(_waiting_for_scene or not _feedback_queue.is_empty() or (not _notice.is_empty() and _notice_seconds_left > 0.0))
 
 
 func _finish_feedback() -> void:

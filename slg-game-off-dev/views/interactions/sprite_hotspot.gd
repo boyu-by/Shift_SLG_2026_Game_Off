@@ -17,6 +17,7 @@ var _hit_mask := BitMap.new()
 var _hovered := false
 var _clickable := true
 var _pressed := false
+var _highlight_suppressed := false
 var _highlight_motion: Tween
 
 
@@ -52,6 +53,11 @@ func set_clickable(clickable: bool) -> void:
 	if not clickable:
 		_set_pressed(false)
 		release_focus()
+	_update_highlight()
+
+
+func set_highlight_suppressed(suppressed: bool) -> void:
+	_highlight_suppressed = suppressed
 	_update_highlight()
 
 
@@ -135,9 +141,8 @@ func _update_highlight() -> void:
 	var highlighted := _clickable and shown and (_hovered or has_focus())
 	if _highlight_motion != null:
 		_highlight_motion.kill()
-	if not shown:
-		outline.hide()
-		name_tag.hide()
+	if not shown or _highlight_suppressed:
+		_hide_highlight()
 		return
 	if highlighted and not outline.visible:
 		outline.modulate.a = 0.0

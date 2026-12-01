@@ -11,6 +11,7 @@ var _at_mirror := false
 var _patrol_placed := false
 
 @onready var _actor: FacilityActor = $Interface/Resident
+@onready var _mirror_hotspot: SpriteHotspot = $Interface/InspectMirror
 
 
 func _ready() -> void:
@@ -19,13 +20,18 @@ func _ready() -> void:
 	(_glass.material as ShaderMaterial).set_shader_parameter(&"actor_offset", 0.0)
 	_portrait.texture = opposite_portrait
 	_actor.activated.connect(GameSession.open_mirror_interaction)
-	$Interface/InspectMirror.activated.connect(GameSession.open_mirror_interaction)
+	_mirror_hotspot.activated.connect(GameSession.open_mirror_interaction)
 	GameSession.state_changed.connect(_refresh_room)
 	DialogueSystem.dialogue_visibility_changed.connect(_refresh_portrait_mirror)
 	_refresh_room()
 
 
 func _refresh_room() -> void:
+	var can_interact := GameSession.is_mirror_interaction_available()
+	_mirror_hotspot.visible = can_interact
+	_actor.set_clickable(can_interact)
+	_actor.mouse_filter = Control.MOUSE_FILTER_STOP if can_interact else Control.MOUSE_FILTER_IGNORE
+	_actor.focus_mode = Control.FOCUS_ALL if can_interact else Control.FOCUS_NONE
 	var display := GameSession.mirror_display_level()
 	var show_actor := display == 2
 	(_glass.material as ShaderMaterial).set_shader_parameter("show_actor", show_actor)

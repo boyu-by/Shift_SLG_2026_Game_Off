@@ -2,6 +2,7 @@ extends RefCounted
 
 const DialogueSession := preload("res://app/dialogue/dialogue_session.gd")
 const DATA_DIRECTORY := "res://data/dialogue"
+const CHARACTER_DIRECTORY := "res://assets/art/characters/"
 const WORLD_NAMES := {
 	SceneRouter.World.SURFACE: "surface",
 	SceneRouter.World.INNER: "inner",
@@ -41,11 +42,13 @@ static func create_session(definition: Dictionary, world: int, facts: Dictionary
 	var conditions := facts.duplicate()
 	conditions["world"] = WORLD_NAMES[world]
 	var english := TranslationServer.standardize_locale(locale).get_slice("_", 0) == "en"
-	var speaker_name := _resolve_text(definition.get("speaker_name"), conditions, english, id + ".speaker_name")
+	var speaker_text: Variant = definition.get("speaker_name")
+	var speaker_name := _resolve_text(speaker_text, conditions, english, id + ".speaker_name")
 	if speaker_name.is_empty():
 		return null
 
-	var portraits: Variant = _load_portraits(definition.get("portraits", {}), id)
+	var identity := _resolve_text(speaker_text, conditions, false, id + ".speaker_name")
+	var portraits: Variant = _load_portraits(definition.get("portraits", {}), identity, id, id)
 	if portraits == null:
 		return null
 	var speakers: Variant = _prepare_speakers(definition.get("speakers", {}), conditions, english, id)
@@ -78,8 +81,11 @@ static func _prepare_speakers(value: Variant, conditions: Dictionary, english: b
 			push_error("%s must be an object." % location)
 			return null
 		var display := _resolve_text(profile.get("name"), conditions, english, location + ".name")
-		var portraits: Variant = _load_portraits(profile.get("portraits", {}), location)
-		if display.is_empty() or portraits == null:
+		if display.is_empty():
+			return null
+		var identity := _resolve_text(profile.get("name"), conditions, false, location + ".name")
+		var portraits: Variant = _load_portraits(profile.get("portraits", {}), identity, id, location)
+		if portraits == null:
 			return null
 		speakers[key] = {"name": display, "portraits": portraits}
 	return speakers
@@ -179,23 +185,58 @@ static func _matches(required: Dictionary, conditions: Dictionary) -> bool:
 	return true
 
 
-static func _load_portraits(paths: Variant, id: String) -> Variant:
+static func _load_portraits(paths: Variant, identity: String, id: String, location: String) -> Variant:
 	if not paths is Dictionary:
-		push_error("%s.portraits must be an object keyed by world." % id)
+		push_error("%s.portraits must be an object keyed by world." % location)
 		return null
 
 	var portraits := {}
 	for world in WORLD_NAMES:
 		var world_name: String = WORLD_NAMES[world]
-		if not paths.has(world_name):
-			continue
-		var path: Variant = paths[world_name]
-		if not path is String or not path.begins_with("res://") or not ResourceLoader.exists(path, "Texture2D"):
-			push_error("%s.portraits.%s must point to a project texture." % [id, world_name])
+		var authored: Variant = paths.get(world_name, "")
+		if not authored is String or (paths.has(world_name) and not authored.begins_with("res://")):
+			push_error("%s.portraits.%s must point to a project texture." % [location, world_name])
 			return null
+		var character := _portrait_character(identity, id, world, authored.get_file())
+		if character.is_empty():
+			continue
+		var path := CHARACTER_DIRECTORY + character + ".png"
+		# Direct references to the updated assets take precedence over the role default.
+		if authored == path or (authored.begins_with(CHARACTER_DIRECTORY) and authored.get_file().begins_with("chapter")):
+			path = authored
 		var portrait := ResourceLoader.load(path, "Texture2D") as Texture2D
 		if portrait == null:
-			push_error("%s.portraits.%s could not load a texture: %s" % [id, world_name, path])
+			push_error("%s.portraits.%s could not load a texture: %s" % [location, world_name, path])
 			return null
 		portraits[world] = portrait
 	return portraits
+
+
+static func _portrait_character(identity: String, id: String, world: int, former_art: String) -> String:
+	match identity:
+		"旁白", "工作台", "药剂配方":
+			return ""
+		"警察":
+			return "chapter1_inner_police" if former_art == "detective_portrait.png" else "chapter1_surface_police"
+		"侦探":
+			return "chapter1_inner_police"
+		"差分机操作员":
+			return "chapter1_inner_operator" if former_art == "apprentice_portrait.png" else "chapter1_surface_operator"
+		"术式学徒":
+			return "chapter1_inner_operator"
+		"妇人", "妻子":
+			return "chapter3_surface_wife"
+		"图书管理员", "丈夫":
+			return "chapter3_inner_husband"
+		"机械姬", "机械姬（人造人）", "炼金人偶":
+			if id.begins_with("v2_4_"):
+				return "chapter4_assitant"
+			if former_art in ["mechanical_inner_portrait.png", "mechanical_inner_cloak_portrait.png"]:
+				return "chapter2_inner_assitant"
+			if former_art == "mechanical_surface_portrait.png":
+				return "chapter2_surface_assitant"
+			return "chapter2_inner_assitant" if world == SceneRouter.World.INNER else "chapter2_surface_assitant"
+		"邻居":
+			return "npc_female"
+		_:
+			return "npc_male"

@@ -6,8 +6,7 @@
 [ext_resource type="PackedScene" path="res://views/facilities/facility_hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://views/facilities/facility_actor.tscn" id="actor"]
 [ext_resource type="Texture2D" path="res://assets/chapter2/automaton_sprite.tres" id="maiden"]
-[ext_resource type="Texture2D" path="res://assets/chapter1/apprentice_sprite.tres" id="apprentice"]
-[ext_resource type="Texture2D" path="res://assets/chapter3/resident_sprite.tres" id="warden"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/npc_sprite.tres" id="npc"]
 [ext_resource type="PackedScene" path="res://views/facilities/art/room_art_hotspot.tscn" id="hotspot"]
 [ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="backdrop"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/potion/base.png" id="base"]
@@ -124,7 +123,7 @@ offset_left = 344.0
 offset_top = 252.0
 offset_right = 387.0
 offset_bottom = 295.0
-texture = ExtResource("warden")
+texture = ExtResource("npc")
 display_name = "守林人"
 patrol_offsets = PackedVector2Array(0, 0, 11, -5, 22, -7, 6, -2)
 patrol_speed = 16.0
@@ -139,7 +138,7 @@ offset_left = 344.0
 offset_top = 252.0
 offset_right = 387.0
 offset_bottom = 295.0
-texture = ExtResource("apprentice")
+texture = ExtResource("npc")
 display_name = "魔药房学员"
 decorative = true
 patrol_offsets = PackedVector2Array(0, 0, 13, -4, 26, -13, 33, -19, 19, -9)

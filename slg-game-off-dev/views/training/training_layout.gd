@@ -4,7 +4,10 @@ const Art := preload("res://views/ui/ui_art.gd")
 
 const DAY_INK := Color("#3b2b23")
 const NIGHT_INK := Color("#2f2b48")
-const ALCHEMY_TRACK := Rect2(117, 74, 402, 25)
+const ALCHEMY_ORIGIN := Vector2(74, 28)
+const ALCHEMY_GRID := Rect2(282, 74, 168, 50)
+const ALCHEMY_PREVIEW := Rect2(325, 56, 82, 15)
+const ALCHEMY_TRAYS := {"base": 70, "catalyst": 140, "sample": 210}
 const RECIPE_BOOK := Rect2(197, 17, 247, 326)
 const RITUAL_BOARD := Rect2(180, 24, 282, 309)
 static var _ritual_note: StyleBoxTexture
@@ -21,7 +24,7 @@ static func paint(panel: Control, exercise: StringName) -> void:
 		label.hide()
 	panel.get_node("%Inspect").hide()
 	panel.get_node("%ResultIcon").hide()
-	panel.get_node("%IngredientTrays").hide()
+	panel.get_node("%CalibrationFrame").hide()
 	panel.get_node("%ConsultDrawing").hide()
 	panel.get_node("%ConsultPaper").hide()
 	match exercise:
@@ -50,24 +53,25 @@ static func paint(panel: Control, exercise: StringName) -> void:
 		&"ritual":
 			ritual_screen(panel, false)
 		&"alchemy":
-			paint_panel(panel, "TrainingFrame", "alchemy/workshop_panel", Rect2(50, 19, 536, 325))
-			place(panel, "TrainingTitle", Rect2(112, 55, 380, 17))
-			paint_panel(panel, "CaseArt", "alchemy/consultation_panel", Rect2(383, 124, 171, 165))
-			place(panel, "Instrument", ALCHEMY_TRACK)
-			paint_panel(panel, "ConsultPaper", "alchemy/consultation_note", Rect2(394, 136, 150, 143))
-			place(panel, "CaseTitle", Rect2(404, 146, 134, 16))
-			place(panel, "ConsultDrawing", Rect2(402, 164, 132, 22))
-			place(panel, "CaseText", Rect2(407, 186, 126, 83))
+			paint_panel(panel, "TrainingFrame", "alchemy/workshop_panel", alchemy_rect(Rect2(0, 0, 492, 295)))
+			place(panel, "TrainingTitle", alchemy_rect(Rect2(105, 29, 282, 20)))
+			paint_panel(panel, "CalibrationFrame", "alchemy/calibration_frame", alchemy_rect(Rect2(274, 52, 184, 76)))
+			place(panel, "Instrument", alchemy_rect(ALCHEMY_GRID))
+			paint_panel(panel, "CaseArt", "alchemy/consultation_panel", alchemy_rect(Rect2(274, 135, 184, 125)))
+			paint_panel(panel, "ConsultPaper", "alchemy/consultation_note", alchemy_rect(Rect2(280, 141, 172, 113)))
+			place(panel, "CaseTitle", alchemy_rect(Rect2(303, 144, 84, 15)))
+			place(panel, "ConsultDrawing", alchemy_rect(Rect2(389, 146, 51, 14)))
+			place(panel, "CaseText", alchemy_rect(Rect2(302, 160, 142, 41)))
 			for name in ["CaseTitle", "CaseText"]:
 				panel.get_node("%" + name).add_theme_color_override(&"font_color", NIGHT_INK)
-			place(panel, "TrainingFeedback", Rect2(93, 294, 225, 35))
-			place(panel, "ResultIcon", Rect2(322, 288, 34, 40), false)
-			place(panel, "PrimaryAction", Rect2(433, 302, 119, 27))
-			place(panel, "ExitTraining", Rect2(521, 53, 45, 24))
-	# Local result messages may be longer than the base frame label.
+			place(panel, "TrainingFeedback", alchemy_rect(Rect2(292, 207, 150, 39)))
+			place(panel, "ResultIcon", alchemy_rect(Rect2(335, 263, 29, 29)), false)
+			place(panel, "PrimaryAction", alchemy_rect(Rect2(184, 262, 122, 42)))
+			place(panel, "ExitTraining", alchemy_rect(Rect2(414, 28, 45, 20)))
 	var feedback: Label = panel.get_node("%TrainingFeedback")
+	feedback.add_theme_font_size_override(&"font_size", 10 if exercise == &"alchemy" else 11)
 	feedback.add_theme_color_override(&"font_outline_color", Color("#2f2023"))
-	feedback.add_theme_constant_override(&"outline_size", 2 if exercise != &"repair" else 0)
+	feedback.add_theme_constant_override(&"outline_size", 0 if exercise in [&"repair", &"alchemy"] else 2)
 
 
 static func ritual_screen(panel: Control, active: bool) -> void:
@@ -85,17 +89,25 @@ static func ritual_screen(panel: Control, active: bool) -> void:
 	place(panel, "Instrument", Rect2(210, 77, 220, 219), active)
 	place(panel, "PrimaryAction", Rect2(476, 272, 124, 33))
 	place(panel, "ExitTraining", Rect2(476, 39, 62, 26))
+	place(panel, "ChangeRecipe", Rect2(476, 75, 88, 26), active)
 	place(panel, "Guide", Rect2(476, 122, 135, 78), active)
 	place(panel, "TrainingFeedback", Rect2(476, 210, 130, 60))
 
 
-static func alchemy_context(panel: Control, extended_note: bool, drink: bool) -> void:
-	if extended_note or drink:
+static func alchemy_context(panel: Control, text_only_note: bool, drink: bool, has_sample: bool) -> void:
+	if text_only_note or drink:
 		panel.get_node("%ConsultDrawing").hide()
-		place(panel, "CaseText", Rect2(405, 165, 129, 107))
+		place(panel, "CaseTitle", alchemy_rect(Rect2(303, 144, 137, 14)))
+		place(panel, "CaseText", alchemy_rect(Rect2(302, 158, 142, 45)))
 	if drink:
 		panel.get_node("%Instrument").hide()
-		place(panel, "Guide", Rect2(117, 78, 402, 24))
+		place(panel, "Guide", alchemy_rect(Rect2(286, 65, 160, 49)))
+	elif not has_sample:
+		place(panel, "Guide", alchemy_rect(Rect2(35, 204, 212, 35)))
+
+
+static func alchemy_rect(rect: Rect2) -> Rect2:
+	return Rect2(rect.position + ALCHEMY_ORIGIN, rect.size)
 
 
 static func paint_panel(panel: Control, name: String, art: String, rect: Rect2) -> void:
@@ -111,7 +123,7 @@ static func place(panel: Control, name: String, rect: Rect2, shown := true) -> C
 	return target
 
 
-static func choice_space(exercise: StringName, field: String, row_index: int, rows: int) -> Rect2:
+static func choice_space(exercise: StringName, field: String) -> Rect2:
 	match exercise:
 		&"meal":
 			return Rect2(189, 151, 335, 79) if field == "dish" else Rect2(168, 247, 246, 56)
@@ -120,6 +132,5 @@ static func choice_space(exercise: StringName, field: String, row_index: int, ro
 		&"ritual":
 			return Rect2(217, 56, 206, 269)
 		&"alchemy":
-			var stride := 59 if rows <= 3 else 43
-			return Rect2(91, 122 + row_index * stride, 279, stride - 8)
+			return alchemy_rect(Rect2(32, ALCHEMY_TRAYS[field], 224, 49))
 	return Rect2()

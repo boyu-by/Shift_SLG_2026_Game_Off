@@ -23,6 +23,9 @@ func _ring() -> void:
 	if _swing != null and _swing.is_running():
 		return
 
+	var idle_tooltip := tooltip_text
+	tooltip_text = ""
+	set_highlight_suppressed(true)
 	_swing = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_swing.tween_property(_bell, "rotation", 0.20, 0.14)
 	_swing.tween_callback(_strike)
@@ -30,6 +33,10 @@ func _ring() -> void:
 	_swing.tween_property(_bell, "rotation", 0.09, 0.20)
 	_swing.tween_property(_bell, "rotation", -0.04, 0.16)
 	_swing.tween_property(_bell, "rotation", 0.0, 0.12)
+	_swing.finished.connect(func() -> void:
+		tooltip_text = idle_tooltip
+		set_highlight_suppressed(false)
+	)
 
 
 func _strike() -> void:

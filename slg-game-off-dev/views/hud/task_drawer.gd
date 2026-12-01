@@ -20,10 +20,12 @@ var _inner_art := false
 @onready var _required: VBoxContainer = %RequiredEntries
 @onready var _optional: VBoxContainer = %OptionalEntries
 @onready var _rest_hint: Label = %RestHint
+@onready var _rest_action: Button = %RestAction
 
 
 func _ready() -> void:
 	%CloseTasks.pressed.connect(close_requested.emit)
+	_rest_action.pressed.connect(task_requested.emit.bind(&"rest"))
 	draw.connect(_draw_vines)
 	_rest_left = offset_left
 	_rest_right = offset_right
@@ -50,6 +52,9 @@ func set_inner_art(inner: bool) -> void:
 	%RequiredEmpty.add_theme_color_override(&"font_color", muted_colour)
 	%OptionalEmpty.add_theme_color_override(&"font_color", muted_colour)
 	_rest_hint.add_theme_color_override(&"font_color", priority_colour)
+	Art.button_family(_rest_action, "info/" + Art.world_folder(inner) + "/button_", 4, Vector4(6, 2, 6, 2))
+	Art.button_text(_rest_action, text_colour)
+	Art.button_focus(_rest_action, inner)
 	var art := "new_hud/" + Art.world_folder(inner) + "/"
 	Art.panel(self, art + "task_panel", 48, Vector4(16, 21, 16, 16))
 	Art.badge(close_button, art + "close", inner)
@@ -116,8 +121,9 @@ func reset_memory() -> void:
 	_saved_scroll = 0
 
 
-func set_rest_locked(locked: bool) -> void:
+func set_rest_locked(locked: bool, available: bool) -> void:
 	_rest_hint.visible = locked
+	_rest_action.visible = available
 
 
 func set_entries(entries: Array[Dictionary]) -> void:
@@ -172,11 +178,7 @@ func _render_entries() -> void:
 		button.visible = target != &""
 		action.visible = button.visible
 		if button.visible:
-			var world: int = entry.get("destination_world", SceneRouter.current_world)
-			var is_here := SceneRouter.is_at_location(target, world) or (
-				target == &"map" and SceneRouter.is_on_map() and SceneRouter.current_world == world
-			)
-			action.text = "查看指引" if is_here else "前往 ›"
+			action.text = GameSession.task_action_label(entry) + " ›"
 			action.add_theme_color_override(&"font_color", action_ink)
 			button.tooltip_text = summary.text
 			button.accessibility_name = "%s · %s" % [title.text, action.text]

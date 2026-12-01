@@ -15,7 +15,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/rooms/tower/bell_frame.png" id="art_frame"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/tower/railings_upper.png" id="art_railings_upper"]
 [ext_resource type="Material" path="res://views/facilities/art/room_backdrop.tres" id="backdrop"]
-[ext_resource type="Texture2D" path="res://assets/chapter1/police_sprite.tres" id="patrol_ambient_texture"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/npc_sprite.tres" id="patrol_ambient_texture"]
 
 [sub_resource type="AtlasTexture" id="BellSprite"]
 atlas = ExtResource("art_bell")

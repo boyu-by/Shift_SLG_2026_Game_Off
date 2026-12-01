@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dbaw1tyoj6tw6"]
 
 [ext_resource type="Script" uid="uid://50q0in1d51jn" path="res://views/dialogue/player_reply.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/protagonist_portrait.png" id="2_face"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/player.png" id="2_face"]
 
 [sub_resource type="StyleBoxFlat" id="Speech"]
 bg_color = Color(0.98, 0.94, 0.83, 1)
@@ -92,21 +92,14 @@ theme_override_styles/panel = SubResource("Speech")
 color = Color(0.98, 0.94, 0.83, 1)
 polygon = PackedVector2Array(2, 26, -8, 35, 2, 38)
 
-[node name="Scroll" type="ScrollContainer" parent="Bubble"]
+[node name="Text" type="Label" parent="Bubble" unique_id=759001341]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 10.0
-offset_top = 8.0
+offset_top = 9.0
 offset_right = -10.0
 offset_bottom = -8.0
-mouse_default_cursor_shape = 2
-horizontal_scroll_mode = 0
-
-[node name="Text" type="Label" parent="Bubble/Scroll" unique_id=759001341]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.18, 0.14, 0.13, 1)
 theme_override_font_sizes/font_size = 11

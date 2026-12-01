@@ -3,9 +3,11 @@ extends RefCounted
 const SPECTRUM_MIN := Vector2(0.08, 0.16)
 const SPECTRUM_MAX := Vector2(0.44, 0.56)
 const RUNES := 4
+const RITUAL_SLOTS := 8
+const LEGACY_RITUAL_MASK := 0b01010101
 const RITUAL_PERIOD := 5.2
 const RITUAL_LEAD := 0.125
-const RITUAL_WINDOW := 0.072
+const RITUAL_WINDOW := 0.061
 const SPELLS := ["止风术式", "催长术", "安眠术", "放晴术", "甘霖术", "镜框稳定术式"]
 
 const LESSONS := {
@@ -46,7 +48,7 @@ const LESSONS := {
 		"action": "炼成",
 		"options": [
 			{"id": "base", "label": "基底药材", "choices": ["雾铃花", "安神草", "雾露草"]},
-			{"id": "sample", "label": "表之质（可选）", "choices": ["不添加", "黑水样本", "星莓样本"]},
+			{"id": "sample", "label": "表之质", "choices": ["不添加", "黑水样本", "星莓样本"]},
 			{"id": "catalyst", "label": "调和辅料", "choices": ["苦胆汁", "月伞菇", "霜棱晶"]},
 		],
 	},
@@ -59,6 +61,48 @@ const MATERIAL_EFFECTS := {
 }
 
 
+static func random_ritual_mask() -> int:
+	var slots := range(RITUAL_SLOTS)
+	slots.shuffle()
+	var mask := 0
+	for index in RUNES:
+		mask |= 1 << slots[index]
+	return mask
+
+
+static func ritual_slots(mask: int) -> Array[int]:
+	var slots: Array[int] = []
+	for slot in RITUAL_SLOTS:
+		if mask & (1 << slot):
+			slots.append(slot)
+	return slots
+
+
+static func suggested_draft(exercise: StringName, draft: Dictionary, lesson: Dictionary) -> Dictionary:
+	if lesson.get("accept_any", false):
+		return {}
+	return _find_solution(exercise, lesson, lesson["options"], draft, 0)
+
+
+static func _find_solution(exercise: StringName, lesson: Dictionary, rows: Array, draft: Dictionary, index: int) -> Dictionary:
+	if index == rows.size():
+		return draft if evaluate(exercise, draft, lesson).is_empty() else {}
+	var row: Dictionary = rows[index]
+	var field: String = row["id"]
+	var choices := range(row["choices"].size())
+	var current: int = draft.get(field, -1)
+	if current in choices:
+		choices.erase(current)
+		choices.push_front(current)
+	for choice: int in choices:
+		var candidate := draft.duplicate()
+		candidate[field] = choice
+		var result := _find_solution(exercise, lesson, rows, candidate, index + 1)
+		if not result.is_empty():
+			return result
+	return {}
+
+
 static func spectrum(draft: Dictionary, lesson: Dictionary = {}) -> Vector2:
 	var effects: Dictionary = lesson.get("material_effects", MATERIAL_EFFECTS)
 	var point := Vector2.ZERO
@@ -66,6 +110,10 @@ static func spectrum(draft: Dictionary, lesson: Dictionary = {}) -> Vector2:
 		if draft.has(kind):
 			point += effects[kind][draft[kind]]
 	return point
+
+
+static func spectrum_offset(point: Vector2) -> Vector2i:
+	return Vector2i((point - point.clamp(SPECTRUM_MIN, SPECTRUM_MAX)).sign())
 
 
 static func evaluate(exercise: StringName, draft: Dictionary, lesson: Dictionary = {}) -> String:
@@ -99,9 +147,9 @@ static func evaluate(exercise: StringName, draft: Dictionary, lesson: Dictionary
 			if draft["seasoning"] not in [0, 3]:
 				return "船员：汤是热的，可这个味道太重了。清淡一些就好。"
 		&"alchemy":
-			var point := spectrum(draft, lesson)
-			if point.y < SPECTRUM_MIN.y or point.y > SPECTRUM_MAX.y:
-				return "药液仍然浑浊。调和度偏%s，可以调整样本或辅料。" % ("低" if point.y < SPECTRUM_MIN.y else "高")
-			if point.x < SPECTRUM_MIN.x or point.x > SPECTRUM_MAX.x:
-				return "叶片的锈斑没有完全消退。药剂活性偏%s，试着换一种配料。" % ("低" if point.x < SPECTRUM_MIN.x else "高")
+			var offset := spectrum_offset(spectrum(draft, lesson))
+			if offset.y != 0:
+				return "药液仍然浑浊。调和度偏%s，可以调整样本或辅料。" % ("低" if offset.y < 0 else "高")
+			if offset.x != 0:
+				return "叶片的锈斑没有完全消退。药剂活性偏%s，试着换一种配料。" % ("低" if offset.x < 0 else "高")
 	return ""

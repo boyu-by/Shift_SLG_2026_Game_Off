@@ -16,6 +16,10 @@ const ANIMAL := "R2-004"
 const MEAL := "R2-005"
 const IRON_REPEAT := "R3-001"
 const PERIODIC := [FLIGHT, CARGO, FARM, STORAGE, ANIMAL, MEAL, IRON_REPEAT]
+const FIRST_CHAPTER := {
+	CROP: 1, IRON: 2, FLIGHT: 2, CARGO: 3, FARM: 2,
+	STORAGE: 2, ANIMAL: 2, MEAL: 2, IRON_REPEAT: 3,
+}
 const TITLES := {
 	POLICE_LUNCH: "警察的午餐",
 	CROP: "菜地冻伤调和",
@@ -40,7 +44,7 @@ const TAKE_TASK := {
 }
 const DO_TASK := {
 	POLICE_LUNCH: "在卡格维尔的餐馆为警察选配主菜和佐料，然后上菜。",
-	CROP: "到阿美希特的炼金工坊调制菜地霜害药剂。",
+	CROP: "到阿美希特的魔药房，在炼药台调制菜地霜害药剂。",
 	IRON: "到阿美希特的魔药房，在炼药台调和铁叶和黑水。",
 	IRON_REPEAT: "到阿美希特的魔药房，在炼药台调和新样本。",
 	CARGO: "到卡格维尔的机修所检修货运升降台。",
@@ -70,7 +74,7 @@ static func task_entries(state: Dictionary, world: int) -> Array[Dictionary]:
 
 	var work: Dictionary = state.get("day_work", {})
 	for task: String in [CROP, IRON] + PERIODIC:
-		var phase := _crop_phase(state, work) if task == CROP else _phase(work, task)
+		var phase := _phase(state, task)
 		if phase not in ["OFFERED", "ACTIVE"]:
 			continue
 		var entry: Dictionary = work.get(task, {})
@@ -93,6 +97,8 @@ static func _task_entry(task: String, phase: String, entry: Dictionary, world: i
 	elif phase == "OFFERED":
 		destination = HUB
 		target_world = SURFACE
+	elif task == CROP:
+		destination = RESTAURANT
 	elif task == CARGO or (task == FLIGHT and not _flight_weather_due(entry)):
 		target_world = SURFACE
 	return {
@@ -144,9 +150,7 @@ static func handle_morning(state: Dictionary) -> void:
 	for task: String in PERIODIC:
 		if spawned == 2:
 			break
-		if task == CARGO and chapter < 3:
-			continue
-		if task == IRON_REPEAT and (chapter < 3 or _phase(work, IRON) != "COMPLETED"):
+		if not _task_unlocked(state, task):
 			continue
 		var entry: Dictionary = work.get(task, {})
 		if entry.get("phase") in ["ACTIVE", "OFFERED"] or day < int(entry.get("next_day", 0)):
@@ -172,12 +176,22 @@ static func unlock_iron_sample(state: Dictionary) -> void:
 		work[IRON] = {"phase": "OFFERED"}
 
 
+static func is_task_completed(state: Dictionary, task: StringName) -> bool:
+	if task == StringName(POLICE_LUNCH):
+		return state.get("early", {}).get("surface", {}).get("police_lunch_status") == "COMPLETED"
+	return _phase(state, String(task)) in ["COMPLETED", "COOLDOWN"]
+
+
+static func iron_sample_active(state: Dictionary) -> bool:
+	return _phase(state, IRON) == "ACTIVE" or _phase(state, IRON_REPEAT) == "ACTIVE"
+
+
 static func sailor_visit_active(state: Dictionary) -> bool:
-	return _phase(_book(state), MEAL) in ["OFFERED", "ACTIVE"]
+	return _phase(state, MEAL) in ["OFFERED", "ACTIVE"]
 
 
 static func talk_to_sailor(state: Dictionary) -> void:
-	match _phase(_book(state), MEAL):
+	match _phase(state, MEAL):
 		"OFFERED":
 			_offer_meal(state)
 		"ACTIVE":
@@ -187,11 +201,12 @@ static func talk_to_sailor(state: Dictionary) -> void:
 static func hunter_interaction(state: Dictionary, world: int) -> Callable:
 	var work: Dictionary = state.get("day_work", {})
 	for task in [IRON, IRON_REPEAT]:
-		var phase := _phase(work, task)
-		if phase == "OFFERED":
+		if _phase(state, task) == "OFFERED":
 			return _offer_iron.bind(state, task, world)
-		if world == SURFACE and phase in ["COMPLETED", "COOLDOWN"] and not work[task].get("reported", false):
-			return _iron_feedback.bind(state, task)
+	if world == SURFACE:
+		for task in [IRON, IRON_REPEAT]:
+			if _phase(state, task) in ["COMPLETED", "COOLDOWN"] and not work[task].get("reported", false):
+				return _iron_feedback.bind(state, task)
 	return Callable()
 
 
@@ -208,18 +223,18 @@ static func actions_at(state: Dictionary, facility: StringName, world: int) -> A
 		if world == SURFACE:
 			_restaurant_actions(state, entries, work)
 		else:
-			_alchemy_actions(state, entries, work)
+			_potion_actions(state, entries)
 	return entries
 
 
 static func _station_actions(state: Dictionary, entries: Array[Dictionary], work: Dictionary) -> void:
-	var crop_phase := _crop_phase(state, work)
+	var crop_phase := _phase(state, CROP)
 	if crop_phase == "OFFERED":
 		entries.append(_action("听听农户的来意", _offer_crop.bind(state)))
 	if crop_phase == "COMPLETED" and not work[CROP].get("reported", false):
 		entries.append(_action("问问农户的近况", _crop_feedback.bind(state)))
 	for task in [FLIGHT, CARGO, FARM, STORAGE, ANIMAL]:
-		var phase := _phase(work, task)
+		var phase := _phase(state, task)
 		if phase == "OFFERED":
 			entries.append(_action(TITLES[task], _show_report.bind(state, task)))
 		elif phase == "COOLDOWN" and not work[task].get("reported", false):
@@ -227,20 +242,18 @@ static func _station_actions(state: Dictionary, entries: Array[Dictionary], work
 
 
 static func _workshop_actions(state: Dictionary, entries: Array[Dictionary], world: int, work: Dictionary) -> void:
-	if world == INNER and _phase(work, CROP) == "ACTIVE":
-		entries.append(_action("调制菜地霜害药剂", _open_crop_mixture.bind(state)))
-	if _phase(work, FLIGHT) == "ACTIVE":
+	if _phase(state, FLIGHT) == "ACTIVE":
 		var flight: Dictionary = work[FLIGHT]
 		var variant: String = flight["variant"]
 		if world == SURFACE and variant in ["MECHANICAL", "COMBINED"] and not flight.get("repair_done", false):
 			entries.append(_action("检修飞艇稳定装置", _open_repair.bind(state, FLIGHT)))
 		if world == INNER and _flight_weather_due(flight):
 			entries.append(_action("处理航线风场", _open_spell.bind(state, FLIGHT)))
-	if world == SURFACE and _phase(work, CARGO) == "ACTIVE":
+	if world == SURFACE and _phase(state, CARGO) == "ACTIVE":
 		entries.append(_action("检修货运升降台", _open_repair.bind(state, CARGO)))
 	if world == INNER:
 		for task in [FARM, STORAGE, ANIMAL]:
-			if _phase(work, task) == "ACTIVE":
+			if _phase(state, task) == "ACTIVE":
 				entries.append(_action(TITLES[task], _open_spell.bind(state, task)))
 		entries.append(_action("使用法阵", _open_spell.bind(state, "")))
 	else:
@@ -249,26 +262,30 @@ static func _workshop_actions(state: Dictionary, entries: Array[Dictionary], wor
 
 static func _restaurant_actions(state: Dictionary, entries: Array[Dictionary], work: Dictionary) -> void:
 	for task in [IRON, IRON_REPEAT]:
-		var phase := _phase(work, task)
+		var phase := _phase(state, task)
 		if phase == "OFFERED":
 			entries.append(_action("和猎户聊聊", _offer_iron.bind(state, task, SURFACE)))
 		elif phase in ["COMPLETED", "COOLDOWN"] and not work[task].get("reported", false):
-			entries.append(_action("问问猎户的近况", _iron_feedback.bind(state, task)))
-	if _phase(work, MEAL) == "OFFERED":
+			var caption := "问问新样本的结果" if task == IRON_REPEAT else "问问猎户的近况"
+			entries.append(_action(caption, _iron_feedback.bind(state, task)))
+	var meal_phase := _phase(state, MEAL)
+	if meal_phase == "OFFERED":
 		entries.append(_action("听听船员的点餐", _offer_meal.bind(state)))
-	elif _phase(work, MEAL) == "ACTIVE":
+	elif meal_phase == "ACTIVE":
 		entries.append(_action("给船员上菜", _serve_lunch.bind(state, MEAL)))
 	entries.append(_action("准备餐食", _serve_lunch.bind(state, "")))
 
 
-static func _alchemy_actions(state: Dictionary, entries: Array[Dictionary], work: Dictionary) -> void:
+static func _potion_actions(state: Dictionary, entries: Array[Dictionary]) -> void:
+	if _phase(state, CROP) == "ACTIVE":
+		entries.append(_action("调制菜地霜害药剂", _open_crop_mixture.bind(state)))
 	for task in [IRON, IRON_REPEAT]:
-		var phase := _phase(work, task)
+		var phase := _phase(state, task)
 		if phase == "OFFERED":
 			entries.append(_action("和守林人聊聊", _offer_iron.bind(state, task, INNER)))
 		elif phase == "ACTIVE":
 			entries.append(_action("调和铁叶和黑水" if task == IRON else "调和新样本", _open_iron_mixture.bind(state, task)))
-	entries.append(_action("查阅药剂配方", _brew_book))
+	entries.append(_action("查阅药剂配方", _brew_book.bind(state)))
 
 
 static func _offer_crop(state: Dictionary) -> void:
@@ -289,7 +306,7 @@ static func _open_crop_mixture(state: Dictionary) -> void:
 	_run(state, CROP, &"alchemy", _crop_profile(), func(_draft: Dictionary) -> void:
 		_book(state)[CROP] = {"phase": "COMPLETED", "crop_frost_status": "RESOLVED", "alchemy_success": true}
 		GameSession.record_story_node(&"O1-002")
-		say("主角", "药剂调好了。之后回站房问问农户的菜怎么样了。", WORKSHOP, INNER),
+		say("主角", "药剂调好了。之后回站房问问农户的菜怎么样了。", RESTAURANT, INNER),
 	)
 
 
@@ -572,7 +589,7 @@ static func _serve_lunch(state: Dictionary, task: String) -> void:
 			_book(state)[task]["npc_id"] = "NPC_CREW_01"
 			_book(state)[task]["meal_served"] = true
 			_book(state)[task]["last_meal_record"] = draft
-			_finish_periodic(state, task, false)
+			_finish_periodic(state, task)
 			var feedback := "热乎，味道也清淡，正合胃口。多谢您。"
 			if draft.get("dish") == 2:
 				feedback = "这碗吃着有些凉。不过，多谢您帮我安排午饭。"
@@ -580,20 +597,24 @@ static func _serve_lunch(state: Dictionary, task: String) -> void:
 				feedback = "这肉很香，今天肚子还不太舒坦。我慢慢吃。"
 			elif draft.get("seasoning") in [1, 2]:
 				feedback = "好热乎。这次佐料味道挺重，我慢慢吃。"
-			var leave := func() -> void: GameSession.state_changed.emit()
-			say("船员", feedback, RESTAURANT, SURFACE, leave, {"on_cancel": leave})
+			say("船员", feedback, RESTAURANT, SURFACE)
 		else:
 			say("主角", "菜送出去了。", RESTAURANT, SURFACE),
 	)
 
 
-static func _brew_book() -> void:
-	var options := [
-		"风寒缓释药剂", "铁锈异物调和剂", "安神药剂", "酒", "茶",
-	]
+static func _brew_book(state: Dictionary) -> void:
+	var recipes := {
+		"crop": "风寒缓释药剂", "iron": "铁锈异物调和剂", "sleep": "安神药剂", "wine": "酒", "tea": "茶",
+	}
+	if not _task_unlocked(state, CROP):
+		recipes.erase("crop")
+	if _phase(state, IRON) != "COMPLETED":
+		recipes.erase("iron")
+	var options := recipes.keys()
 	var choices: Array[Dictionary] = []
-	for label in options:
-		choices.append({"zh_CN": label, "next": "close"})
+	for recipe: String in options:
+		choices.append({"zh_CN": recipes[recipe], "next": "close"})
 	choices.append({"zh_CN": "合上配方簿", "next": "close", "refusal": true})
 	var data := {
 		"id": "brew_recipes",
@@ -608,25 +629,31 @@ static func _brew_book() -> void:
 		"finish_on_choice": true,
 		"on_choice": func(index: int) -> void:
 			if index < options.size():
-				_brew_free(index, options[index]),
+				var recipe: String = options[index]
+				_brew_free(recipe, recipes[recipe]),
 	})
 
 
-static func _brew_free(index: int, label: String) -> void:
+static func _brew_free(recipe: String, label: String) -> void:
 	var config := {}
-	match index:
-		0:
+	match recipe:
+		"crop":
 			config = _crop_profile()
-		1:
+		"iron":
 			config = _iron_profile()
-		2:
+		"sleep":
 			config = {
 				"case": "药剂配方",
 				"brief": "选材时观察光谱的活性与稳定区间。",
-				"correct": {"base": 1, "sample": 0, "catalyst": 0},
+				"guide": "更换基底药材和调和辅料，观察光点向哪里移动。",
+				"correct": {"base": 1, "catalyst": 0},
+				"options": [
+					{"id": "base", "label": "基底药材", "choices": ["雾铃花", "安神草", "雾露草"]},
+					{"id": "catalyst", "label": "调和辅料", "choices": ["苦胆汁", "月伞菇", "霜棱晶"]},
+				],
 			}
-		3, 4:
-			var tea := index == 4
+		"wine", "tea":
+			var tea := recipe == "tea"
 			config = {
 				"case": "饮品",
 				"brief": "选一份茶叶，加水冲泡。" if tea else "选一份酿料，再决定加入哪种香料。",
@@ -659,15 +686,14 @@ static func _run(
 	GameSession.open_story_exercise(mode, config, solved)
 
 
-static func _finish_periodic(state: Dictionary, task: String, notify := true) -> void:
+static func _finish_periodic(state: Dictionary, task: String) -> void:
 	var entry: Dictionary = _book(state)[task]
 	var day := GameSession.day_number()
 	entry["phase"] = "COOLDOWN"
 	entry["completed_day"] = day
 	entry["next_day"] = day + (5 if task == IRON_REPEAT else 3)
 	entry.erase("draft")
-	if notify:
-		GameSession.state_changed.emit()
+	GameSession.state_changed.emit()
 
 
 static func _book(state: Dictionary) -> Dictionary:
@@ -676,15 +702,25 @@ static func _book(state: Dictionary) -> Dictionary:
 	return state["day_work"]
 
 
-static func _phase(book: Dictionary, key: String) -> String:
-	return book.get(key, {}).get("phase", "LOCKED")
+static func _phase(state: Dictionary, task: String) -> String:
+	if not _task_unlocked(state, task):
+		return "LOCKED"
+	var phase: String = state.get("day_work", {}).get(task, {}).get("phase", "LOCKED")
+	return "OFFERED" if phase == "LOCKED" and task == CROP else phase
 
 
-static func _crop_phase(state: Dictionary, work: Dictionary) -> String:
-	var phase := _phase(work, CROP)
-	if phase == "LOCKED" and state["story"]["completed"].has("ST1-001"):
-		return "OFFERED"
-	return phase
+static func _task_unlocked(state: Dictionary, task: String) -> bool:
+	var story: Dictionary = state["story"]
+	if story["chapter"] < FIRST_CHAPTER.get(task, 5):
+		return false
+	match task:
+		CROP:
+			return story["completed"].has("ST1-001")
+		IRON:
+			return story["completed"].has("ST2-001")
+		IRON_REPEAT:
+			return _phase(state, IRON) == "COMPLETED"
+	return true
 
 
 static func _store_effect(state: Dictionary, key: String, effect: String) -> void:

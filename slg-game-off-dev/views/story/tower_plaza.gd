@@ -3,12 +3,12 @@ extends Node2D
 const LIGHT_SHADER := preload("res://views/story/cinema_light.gdshader")
 const SURFACE := preload("res://assets/art/story/tower_plaza_surface.png")
 const INNER := preload("res://assets/art/story/tower_plaza_inner.png")
-const POLICE := preload("res://assets/art/characters/police_sheet.png")
-const OPERATOR := preload("res://assets/art/characters/operator_sheet.png")
-const DETECTIVE := preload("res://assets/art/characters/detective_sheet.png")
-const APPRENTICE := preload("res://assets/art/characters/apprentice_sheet.png")
-const WIFE := preload("res://assets/art/characters/resident_sheet.png")
-const HUSBAND := preload("res://assets/art/characters/librarian_sheet.png")
+const POLICE := preload("res://assets/art/characters/chapter1_surface_police_pixel.png")
+const OPERATOR := preload("res://assets/art/characters/chapter1_surface_operator_pixel.png")
+const DETECTIVE := preload("res://assets/art/characters/chapter1_inner_police_pixel.png")
+const APPRENTICE := preload("res://assets/art/characters/chapter1_inner_operator_pixel.png")
+const WIFE := preload("res://assets/art/characters/chapter3_surface_wife_pixel.png")
+const HUSBAND := preload("res://assets/art/characters/chapter3_inner_husband_pixel.png")
 const CLOCK := Vector2(318, 18)
 const LENS_POINTS := [
 	Vector2(-14, -13), Vector2(-9, -22), Vector2(10, -22), Vector2(16, -15),
