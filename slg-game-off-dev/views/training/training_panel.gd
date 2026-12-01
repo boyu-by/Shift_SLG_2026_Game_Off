@@ -362,9 +362,6 @@ func _clear_hint() -> void:
 
 func _skin_training() -> void:
 	Layout.paint(self, _exercise)
-	var inner := _exercise in [&"ritual", &"alchemy"]
-	for button in [_primary, _inspect, _change_recipe]:
-		Art.button_focus(button, inner)
 	_choices.show()
 	match _exercise:
 		&"repair":
@@ -378,7 +375,7 @@ func _skin_training() -> void:
 		&"alchemy":
 			var skins := ["alchemy/brew_normal", "alchemy/brew_normal", "alchemy/brew_pressed", "alchemy/brew_disabled"]
 			Art.button(_primary, skins, 0, Vector4.ZERO)
-			Art.apply_badge_feedback(_primary, skins[0], true)
+			Art.apply_badge_feedback(_primary, skins[0])
 			_primary.add_theme_stylebox_override(&"disabled", Art.frame(skins[3], 0, Vector4.ZERO))
 			Art.button_text(_primary, Art.INNER_LIGHT, Color("#c4b9da"))
 			_primary.add_theme_color_override(&"font_outline_color", Color("#2b234a"))
@@ -468,7 +465,6 @@ func _skin_fault_button(button: Button, icon_key: String, selected := false) -> 
 	var idle := art + ("selected" if selected else "idle")
 	Art.button(button, [idle, art + "selected", art + "selected", idle], 0, Vector4(9, 0, 4, 0))
 	Art.button_text(button, Layout.DAY_INK)
-	Art.button_focus(button, false)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.icon = Art.texture("repair/" + icon_key)
 	button.expand_icon = true
@@ -495,7 +491,6 @@ func _add_alchemy_preview() -> void:
 		var disabled := Art.frame(skin + "normal", 0, Vector4.ZERO).duplicate() as StyleBoxTexture
 		disabled.modulate_color = Color("#b5acc9")
 		_preview_button.add_theme_stylebox_override(&"disabled", disabled)
-	Art.button_focus(_preview_button, true)
 	_preview_button.pressed.connect(_preview_spectrum)
 	_primary.get_parent().add_child(_preview_button)
 	var bounds := Layout.alchemy_rect(Layout.ALCHEMY_PREVIEW)
@@ -639,9 +634,7 @@ func _skin_choice(button: Button, tile_size: Vector2, icon: String) -> void:
 	var hover := normal if subtle_hover else selected
 	Art.button(button, [normal, hover, selected], 0, Vector4.ZERO)
 	if subtle_hover:
-		Art.apply_badge_feedback(button, normal, true)
-	else:
-		Art.button_focus(button, false)
+		Art.apply_badge_feedback(button, normal)
 	_add_texture(button, icon, icon_box)
 	var font_size := 10
 	if _exercise == &"ritual":

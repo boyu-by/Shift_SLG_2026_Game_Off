@@ -20,5 +20,5 @@ mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("Empty")
 theme_override_styles/hover = SubResource("Highlight")
 theme_override_styles/pressed = SubResource("Highlight")
-theme_override_styles/focus = SubResource("Highlight")
+theme_override_styles/focus = SubResource("Empty")
 theme_override_styles/disabled = SubResource("Empty")

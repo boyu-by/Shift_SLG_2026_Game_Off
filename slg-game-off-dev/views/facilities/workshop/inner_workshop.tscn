@@ -117,7 +117,7 @@ offset_top = 251.0
 offset_right = 347.0
 offset_bottom = 299.0
 texture = ExtResource("6_maiden")
-display_name = "机械姬（人造人）"
+display_name = "炼金人偶"
 patrol_offsets = PackedVector2Array(0, 0, -17, 7, 11, 13, 28, 8, 13, 1)
 patrol_speed = 19.0
 patrol_start_delay = 0.35
@@ -140,6 +140,6 @@ patrol_speed = 22.0
 patrol_start_delay = 0.4
 
 [node name="FacilityHUD" parent="Interface" instance=ExtResource("3_hud")]
-facility_title = "术式工坊"
+facility_title = "炼金工坊"
 title_color = Color(0.88235, 0.81569, 1.0, 1)
 detail_color = Color(0.66275, 0.62745, 0.8, 1)

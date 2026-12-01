@@ -40,8 +40,10 @@ func has_modal(ignored_modal: Control = null) -> bool:
 func _input(event: InputEvent) -> void:
 	_track_shift_key(event)
 	if not has_modal():
-		if event.is_action(&"gameplay_operate") and not SceneRouter.is_changing_scene():
+		if event.is_action(&"gameplay_operate"):
 			get_viewport().set_input_as_handled()
+			if SceneRouter.is_changing_scene():
+				return
 			var hud := get_tree().get_first_node_in_group(&"game_hud")
 			if hud != null and hud.is_task_drawer_open():
 				return
@@ -54,29 +56,6 @@ func _input(event: InputEvent) -> void:
 	var handle_input := _input_handlers[top_modal]
 	if handle_input.is_valid() and handle_input.call(event):
 		get_viewport().set_input_as_handled()
-	elif handle_focus_traversal(event, top_modal):
-		get_viewport().set_input_as_handled()
-
-
-func handle_focus_traversal(event: InputEvent, scope: Control) -> bool:
-	var backwards := event.is_action_pressed(&"ui_focus_prev")
-	if not backwards and not event.is_action_pressed(&"ui_focus_next"):
-		return false
-	_shift_pending = false
-	var stops: Array[Control] = []
-	for control: Control in scope.find_children("*", "Control", true, false):
-		if control.focus_mode != Control.FOCUS_ALL or not control.is_visible_in_tree():
-			continue
-		if control is BaseButton and control.disabled:
-			continue
-		stops.append(control)
-	if not stops.is_empty():
-		var index := stops.find(get_viewport().gui_get_focus_owner())
-		if index == -1:
-			stops[-1 if backwards else 0].grab_focus()
-		else:
-			stops[posmod(index + (-1 if backwards else 1), stops.size())].grab_focus()
-	return true
 
 
 func _restore_modal_focus(previous: WeakRef, top_id: int) -> void:
@@ -106,7 +85,7 @@ func _track_shift_key(event: InputEvent) -> void:
 		_shift_pending = not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed)
 		return
 	if _shift_pending and not SceneRouter.is_changing_scene():
-		# Commit only when Shift is released alone, so Shift+Tab remains keyboard navigation.
+		# Commit only when Shift is released without another input.
 		var flip := InputEventAction.new()
 		flip.action = &"shift_world"
 		flip.pressed = true

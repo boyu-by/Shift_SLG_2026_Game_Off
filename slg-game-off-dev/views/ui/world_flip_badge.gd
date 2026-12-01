@@ -38,7 +38,7 @@ func _ready() -> void:
 func skin(inner: bool) -> void:
 	_inner = inner
 	accessibility_name = tr("翻转世界（Shift）")
-	Art.badge(self, "new_hud/" + Art.world_folder(inner) + "/shift", inner)
+	Art.badge(self, "new_hud/" + Art.world_folder(inner) + "/shift")
 	_refresh_caption()
 
 

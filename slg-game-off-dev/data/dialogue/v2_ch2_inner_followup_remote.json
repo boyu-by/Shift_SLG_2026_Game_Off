@@ -27,8 +27,8 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角在酒馆找了个安静的位置，请炼金人偶坐下。",
-          "en": "The protagonist finds a quiet spot in the tavern and asks the homunculus to sit."
+          "zh_CN": "主角在魔药房找了个安静的位置，请炼金人偶坐下。",
+          "en": "The protagonist finds a quiet spot in the potion shop and asks the homunculus to sit."
         },
         {
           "speaker": "player",
@@ -59,11 +59,6 @@
           "speaker_id": "automaton",
           "zh_CN": "明白。",
           "en": "Understood."
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "也许图书馆有相关的旧记录。先回地图，再去图书馆看看。",
-          "en": "The library might have old records about this. Let's go back to the map and head there."
         }
       ]
     }

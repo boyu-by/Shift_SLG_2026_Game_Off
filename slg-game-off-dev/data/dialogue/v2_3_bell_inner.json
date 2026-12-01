@@ -32,8 +32,8 @@
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角经过酒馆时，想起之前与炼金人偶喝茶的情景。她似乎已经开始理解，并不是所有事情都需要明确的目的。",
-          "en": "Passing the tavern, the protagonist remembers having tea with the homunculus. She has begun to see that not everything needs a clear purpose.",
+          "zh_CN": "主角经过魔药房时，想起之前与炼金人偶喝茶的情景。她似乎已经开始理解，并不是所有事情都需要明确的目的。",
+          "en": "Passing the potion shop, the protagonist remembers having tea with the homunculus. She has begun to see that not everything needs a clear purpose.",
           "when": {
             "had_tea_here": true
           }
@@ -60,8 +60,8 @@
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "……明天如果有空的话，可以再去酒馆坐一会儿吗？",
-          "en": "…If we have time tomorrow, could we sit in the tavern again?",
+          "zh_CN": "……明天如果有空的话，可以再去魔药房坐一会儿吗？",
+          "en": "…If we have time tomorrow, could we sit for a bit at the potion shop again?",
           "when": {
             "had_tea_here": true
           }

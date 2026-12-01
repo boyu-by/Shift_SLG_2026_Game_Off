@@ -19,10 +19,10 @@ const LOCATION_NAMES := {
 	&"map": ["主地图", "主地图"],
 	STATION: ["空港站房", "驿站"],
 	TOWER: ["钟楼", "钟楼"],
-	RESTAURANT: ["餐厅", "酒馆与炼药房"],
-	&"workshop": ["机修所", "术式工坊"],
+	RESTAURANT: ["餐馆", "魔药房"],
+	&"workshop": ["机修所", "炼金工坊"],
 	&"mirror": ["住宅", "图书馆"],
-	&"warehouse": ["维修所仓库", "维修所仓库"],
+	&"warehouse": ["机修所仓库", "机修所仓库"],
 	&"fusion": ["融合演出", "融合演出"],
 }
 const FACILITY_SCENES := {

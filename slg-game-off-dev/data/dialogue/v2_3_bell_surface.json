@@ -23,7 +23,7 @@
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角经过餐厅时，想起午后与机械姬喝茶的情景。她似乎已经开始理解，生活并不总是由任务和结果组成。",
+          "zh_CN": "主角经过餐馆时，想起午后与机械姬喝茶的情景。她似乎已经开始理解，生活并不总是由任务和结果组成。",
           "en": "Passing the restaurant, the protagonist remembers having tea with the mechanical assistant that afternoon. She has begun to see that a life is more than tasks and results.",
           "when": {
             "had_tea_here": true

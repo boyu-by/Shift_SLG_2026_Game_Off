@@ -74,8 +74,6 @@ func _skin_settings(inner: bool) -> void:
 	Art.button(_fullscreen, [_art_folder + "fullscreen_row"], 0, Vector4(17, 3, 15, 3))
 	Art.button_text(_fullscreen, text_colour)
 	_fullscreen.get_node("ArtworkCaption").texture = Art.texture(_art_folder + "label_fullscreen")
-	for control: Button in [_resolution, _language, _back, _fullscreen]:
-		Art.button_focus(control, inner)
 	_fullscreen.tooltip_text = "全屏显示"
 	_fullscreen.mouse_entered.connect(_refresh_toggle_art.bind("hover"))
 	_fullscreen.mouse_exited.connect(_refresh_toggle_art.bind("normal"))

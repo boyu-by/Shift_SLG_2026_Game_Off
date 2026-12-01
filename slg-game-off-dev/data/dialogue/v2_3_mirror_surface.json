@@ -39,12 +39,12 @@
         {
           "speaker_id": "wife",
           "zh_CN": "您有空吗？我想请您来看看家里的一面镜子。",
-          "en": "Have you got a moment? There's a mirror at my house I'd like you to look at."
+          "en": "Do you have a moment? There's a mirror at home I'd like you to look at."
         },
         {
           "speaker": "player",
           "zh_CN": "好，我这就过去看看。",
-          "en": "Of course. I'll come take a look."
+          "en": "All right, I'll come right over."
         },
         {
           "speaker_id": "narrator",

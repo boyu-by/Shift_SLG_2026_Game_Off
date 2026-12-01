@@ -18,17 +18,19 @@ var _hovered := false
 var _clickable := true
 var _pressed := false
 var _highlight_suppressed := false
+var _wait_for_pointer_motion := false
 var _highlight_motion: Tween
 
 
 func _ready() -> void:
+	focus_mode = FOCUS_NONE
 	name_tag.text = display_name
 	_rebuild_hotspot_mask()
 
 	mouse_entered.connect(_set_hovered.bind(true))
 	mouse_exited.connect(_set_hovered.bind(false))
-	focus_entered.connect(_update_highlight)
-	focus_exited.connect(_update_highlight)
+	UIManager.modal_stack_changed.connect(_clear_modal_hover)
+	_clear_modal_hover()
 	resized.connect(_update_outline_size)
 	visibility_changed.connect(_on_visibility_changed)
 
@@ -72,8 +74,11 @@ func _has_point(point: Vector2) -> bool:
 
 
 func _gui_input(event: InputEvent) -> void:
-	if not _clickable:
+	if not _clickable or UIManager.has_modal() or SceneRouter.is_changing_scene():
 		return
+	if event is InputEventMouseMotion and _wait_for_pointer_motion and not event.relative.is_zero_approx():
+		_wait_for_pointer_motion = false
+		_set_hovered(_has_point(event.position))
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed and _has_point(event.position):
 			_set_pressed(true)
@@ -83,10 +88,6 @@ func _gui_input(event: InputEvent) -> void:
 			accept_event()
 			if _has_point(event.position):
 				activated.emit()
-		return
-	if event.is_action_pressed(&"ui_accept"):
-		accept_event()
-		activated.emit()
 
 
 func _notification(what: int) -> void:
@@ -130,18 +131,28 @@ func _update_outline_size() -> void:
 
 
 func _set_hovered(hovered: bool) -> void:
-	_hovered = hovered
-	if not hovered:
+	_hovered = hovered and not _wait_for_pointer_motion and not UIManager.has_modal()
+	if not _hovered:
 		_set_pressed(false)
 	_update_highlight()
 
 
+func _clear_modal_hover() -> void:
+	if UIManager.has_modal():
+		# The hover signal can refire when the overlay closes with the pointer stationary.
+		_wait_for_pointer_motion = true
+		_set_hovered(false)
+
+
+func _should_highlight() -> bool:
+	return _clickable and is_visible_in_tree() and _hovered and not _highlight_suppressed and not UIManager.has_modal() and not SceneRouter.is_changing_scene()
+
+
 func _update_highlight() -> void:
-	var shown := is_visible_in_tree()
-	var highlighted := _clickable and shown and (_hovered or has_focus())
+	var highlighted := _should_highlight()
 	if _highlight_motion != null:
 		_highlight_motion.kill()
-	if not shown or _highlight_suppressed:
+	if not is_visible_in_tree() or _highlight_suppressed or _wait_for_pointer_motion or UIManager.has_modal():
 		_hide_highlight()
 		return
 	if highlighted and not outline.visible:

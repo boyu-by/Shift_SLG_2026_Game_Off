@@ -100,6 +100,11 @@
           "speaker_id": "automaton",
           "zh_CN": "明白。我会跟着您。",
           "en": "Understood. I'll come with you."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "先去钟楼看看吧。",
+          "en": "We'd better take a look at the clock tower."
         }
       ]
     }

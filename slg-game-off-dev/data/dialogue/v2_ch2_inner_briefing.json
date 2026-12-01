@@ -82,8 +82,8 @@
         },
         {
           "speaker": "player",
-          "zh_CN": "……还是算了吧。先去术式工坊看看那份委托。",
-          "en": "…Never mind. We'll check that request at the spellcraft workshop first."
+          "zh_CN": "……还是算了吧。先去炼金工坊看看那份委托。",
+          "en": "…Never mind. We'll check that request at the alchemy workshop first."
         },
         {
           "speaker_id": "automaton",

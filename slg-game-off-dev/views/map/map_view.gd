@@ -26,7 +26,7 @@ static var _cloud_scroll: Array[Vector2] = [Vector2.ZERO, Vector2(0.0, 0.08)]
 
 @onready var _sky_material := $Sky.material as ShaderMaterial
 @onready var _port: SurfacePort = $SurfacePort
-@onready var _inner_deck: Control = $InnerDeck
+@onready var _inner_deck: Node2D = $InnerDeck
 @onready var _inner_pedestrians: Node2D = $InnerDeck/Island/Pedestrians
 @onready var _inner_walkers := _inner_pedestrians.get_children()
 @onready var _surface_smoke: ChimneySmoke = $SurfacePort/ChimneySmoke
@@ -365,10 +365,11 @@ func _update_deck_positions() -> void:
 	var pixel_scale := get_viewport().get_stretch_transform().get_scale().y
 	var surface_y := SURFACE_BOB_HEIGHT * sin(_surface_phase) * _map_zoom
 	var inner_y := INNER_BOB_HEIGHT * sin(_inner_phase) * _map_zoom
-	# Animate whole screen pixels so the artwork's sampling stays stable as the island moves.
 	var bob_step := 1.0 / maxf(pixel_scale, 0.01)
 	_port.position = _map_offset + SURFACE_CENTER_OFFSET * _map_zoom + Vector2(0.0, snappedf(surface_y, bob_step))
-	_inner_deck.position = _map_offset + INNER_CENTER_OFFSET * _map_zoom + Vector2(0.0, snappedf(inner_y, bob_step))
+	# Move the art and entrances on a Node2D so the default Control pixel snapping
+	# does not round their shared animated transform.
+	_inner_deck.position = _map_offset + INNER_CENTER_OFFSET * _map_zoom + Vector2(0.0, inner_y)
 	_port.track_island_motion(_surface_phase)
 
 

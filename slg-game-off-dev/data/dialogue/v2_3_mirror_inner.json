@@ -39,12 +39,12 @@
         {
           "speaker_id": "husband",
           "zh_CN": "如果您有时间，能来一趟图书馆吗？我想让您看看那面镜子。",
-          "en": "If you have a moment, could you come to the library? I'd like to show you the mirror."
+          "en": "If you've got a moment, could you come by the library? I'd like you to see that mirror."
         },
         {
           "speaker": "player",
           "zh_CN": "好，我这就去图书馆。",
-          "en": "All right. I'll come to the library."
+          "en": "All right, I'll head to the library now."
         },
         {
           "speaker_id": "narrator",
@@ -233,8 +233,8 @@
         },
         {
           "speaker": "player",
-          "zh_CN": "我去术式工坊处理一下，让镜框可以随身携带。",
-          "en": "I'll make the frame portable at the spellcraft workshop."
+          "zh_CN": "我去炼金工坊处理一下，让镜框可以随身携带。",
+          "en": "I'll make the frame portable at the alchemy workshop."
         }
       ]
     }

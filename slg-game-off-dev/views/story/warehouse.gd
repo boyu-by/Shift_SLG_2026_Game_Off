@@ -21,7 +21,6 @@ func _ready() -> void:
 		5.0, Vector4(12, 3, 12, 3)
 	)
 	Art.button_text(_prompt, Art.INNER_LIGHT if inner else Art.INK)
-	Art.button_focus(_prompt, inner)
 	_prompt.pressed.connect(_interact)
 	GameSession.state_changed.connect(_refresh)
 	_refresh()

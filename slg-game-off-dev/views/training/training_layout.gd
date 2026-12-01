@@ -24,7 +24,6 @@ static func paint(panel: Control, exercise: StringName) -> void:
 	var exit_button: Button = panel.get_node("%ExitTraining")
 	Art.button_family(exit_button, "info/" + Art.world_folder(inner) + "/button_")
 	Art.button_text(exit_button, night if inner else DAY_INK)
-	Art.button_focus(exit_button, inner)
 	for name in ["TrainingTitle", "CaseTitle", "CaseText", "CaseContextTitle", "RecommendedSpell", "CaseContextText", "Guide", "TrainingStatus", "TrainingFeedback"]:
 		var label: Label = panel.get_node("%" + name)
 		label.add_theme_color_override(&"font_color", night if inner else DAY_INK)

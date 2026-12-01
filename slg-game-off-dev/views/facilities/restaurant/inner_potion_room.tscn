@@ -66,12 +66,20 @@ centered = false
 [node name="IndoorNavigation" type="Node2D" parent="."]
 script = ExtResource("indoor_nav")
 floor = PackedVector2Array(154, 249, 227, 206, 303, 189, 387, 220, 469, 260, 336, 325, 249, 328, 155, 281)
-footprints = Array[PackedVector2Array]([PackedVector2Array(237, 191, 262, 184, 293, 192, 301, 205, 288, 220, 257, 227, 238, 212), PackedVector2Array(270, 215, 285, 203, 331, 213, 414, 238, 435, 250, 411, 271, 395, 284, 361, 276, 332, 257, 291, 236), PackedVector2Array(193, 254, 205, 237, 227, 233, 252, 240, 260, 252, 251, 269, 220, 280, 197, 274), PackedVector2Array(280, 284, 291, 267, 322, 260, 344, 266, 359, 281, 346, 302, 320, 312, 290, 310), PackedVector2Array(158, 255, 175, 253, 183, 270, 169, 277, 157, 272)])
+footprints = Array[PackedVector2Array]([
+PackedVector2Array(237, 191, 262, 184, 293, 192, 301, 205, 288, 220, 257, 227, 238, 212),
+PackedVector2Array(270, 215, 285, 203, 331, 213, 414, 238, 435, 250, 411, 271, 395, 284, 361, 276, 332, 257, 291, 236),
+PackedVector2Array(400, 265, 408, 261, 419, 265, 421, 275, 415, 284, 405, 285, 399, 279),
+PackedVector2Array(193, 254, 205, 237, 227, 233, 252, 240, 260, 252, 251, 269, 220, 280, 197, 274),
+PackedVector2Array(280, 284, 291, 267, 322, 260, 344, 266, 359, 281, 346, 302, 320, 312, 290, 310),
+PackedVector2Array(158, 255, 175, 253, 183, 270, 169, 277, 157, 272)
+])
 occluders = Array[Dictionary]([
 { "sprite": NodePath("RoomArt/Cauldron"), "polygon": PackedVector2Array(234, 149, 300, 149, 300, 225, 234, 225), "depth": 218.0 },
 { "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(267, 179, 366, 179, 366, 286, 267, 286), "depth_range": Vector2(226, 278) },
-{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(366, 205, 406, 205, 406, 287, 366, 287), "depth_range": Vector2(278, 283) },
-{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(406, 211, 439, 211, 439, 287, 406, 287), "depth_range": Vector2(283, 257) },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(366, 205, 406, 205, 406, 252, 397, 252, 397, 287, 366, 287), "depth_range": Vector2(278, 283) },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(406, 211, 439, 211, 439, 287, 422, 287, 422, 252, 406, 252), "depth_range": Vector2(283, 257) },
+{ "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(397, 252, 422, 252, 422, 287, 397, 287), "depth": 285.0 },
 { "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(156, 222, 185, 222, 185, 276, 156, 276), "depth": 271.0 },
 { "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(211, 221, 274, 221, 274, 283, 211, 283), "depth": 278.0 },
 { "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(280, 245, 309, 245, 309, 313, 280, 313), "depth_range": Vector2(292, 307) },
@@ -122,7 +130,7 @@ offset_top = 207.6875
 offset_right = 213.5
 offset_bottom = 250.6875
 texture = ExtResource("maiden")
-display_name = "机械姬（人造人）"
+display_name = "炼金人偶"
 patrol_offsets = PackedVector2Array(0, 0, -5, 11, 0, 26, 12, 32)
 patrol_speed = 19.0
 patrol_start_delay = 0.35
@@ -152,11 +160,11 @@ offset_bottom = 295.0
 texture = ExtResource("npc")
 display_name = "魔药房学员"
 decorative = true
-patrol_offsets = PackedVector2Array(0, 0, 10, -4, 26, -4, 41, -11)
+patrol_offsets = PackedVector2Array(0, 0, 9, -4, 21, -4, 27, -3, 14, 2)
 patrol_speed = 19.0
 patrol_start_delay = 0.38
 
 [node name="FacilityHUD" parent="Interface" instance=ExtResource("hud")]
-facility_title = "酒馆与炼药房"
+facility_title = "魔药房"
 title_color = Color(0.9059, 0.7961, 0.9922, 1)
 detail_color = Color(0.7608, 0.6902, 0.8588, 1)

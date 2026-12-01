@@ -264,7 +264,6 @@ func _skin_world(world: int) -> void:
 	_history_log.get_parent().add_theme_stylebox_override(&"panel", transcript)
 	Art.button_family(_history_close, info + "button_")
 	Art.button_text(_history_close, text_colour)
-	Art.button_focus(_history_close, _inner_art)
 	var shift_panel: PanelContainer = $ShiftPrompt/PromptPanel
 	Art.panel(shift_panel, info + "float_confirm", 8, Vector4(16, 12, 16, 13))
 	Art.button_family(_confirm_shift, info + "button_")
@@ -274,7 +273,6 @@ func _skin_world(world: int) -> void:
 	$ShiftPrompt/PromptPanel/Content/Title.text = tr("翻转到%s？") % tr(SceneRouter.world_name(target_world))
 	for button: Button in [_confirm_shift, _cancel_shift]:
 		Art.button_text(button, shift_text)
-		Art.button_focus(button, _inner_art)
 	for label: Label in [$ShiftPrompt/PromptPanel/Content/Title, %ShiftMessage]:
 		label.add_theme_color_override(&"font_color", shift_text)
 	var art := "new_hud/" + folder + "/"
@@ -282,18 +280,16 @@ func _skin_world(world: int) -> void:
 	_fit_dialogue_panel()
 	Art.panel($SpeakerPlate, art + "dialogue_name", 0, Vector4(6, 8, 7, 3))
 	_shift_button.skin(_inner_art)
-	Art.badge(_history_button, art + "dialogue_history", _inner_art)
-	Art.badge(_close_button, art + "dialogue_close", _inner_art)
+	Art.badge(_history_button, art + "dialogue_history")
+	Art.badge(_close_button, art + "dialogue_close")
 	Art.button_family(_skip_button, info + "button_", 4, Vector4(4, 1, 4, 1))
 	Art.button_text(_skip_button, shift_text)
-	Art.button_focus(_skip_button, _inner_art)
 	$Shade.color = Color(0.09, 0.075, 0.16, 0.23) if _inner_art else Color(0.1, 0.066, 0.039, 0.19)
 	_line.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#20150f"))
 	_speaker.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#fff0cf"))
 	_player_reply.skin_world(_inner_art)
 	var next_art := art + "dialogue_next_"
 	Art.button(_next_button, [next_art + "normal", next_art + "hover", next_art + "pressed"], 0, Vector4.ZERO)
-	Art.button_focus(_next_button, _inner_art)
 	for action: Button in _actions.get_children():
 		_skin_action(action, action.get_meta(&"refusal", false))
 
@@ -651,7 +647,6 @@ func _skin_action(button: Button, refusal: bool) -> void:
 	var folder := Art.world_folder(_inner_art)
 	Art.button_family(button, "info/" + folder + "/button_", 4, Vector4(8, 3, 7, 3))
 	Art.button_text(button, Art.INNER_LIGHT if _inner_art else Color("#302219"))
-	Art.button_focus(button, _inner_art)
 	if refusal:
 		var refusal_colour := Color("#ffb7b7") if _inner_art else Color("#9f3029")
 		for slot in [&"font_color", &"font_focus_color", &"font_hover_color",

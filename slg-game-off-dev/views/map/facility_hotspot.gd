@@ -20,8 +20,8 @@ func _ready() -> void:
 
 
 func _update_highlight() -> void:
-	var highlighted := _clickable and is_visible_in_tree() and (_hovered or has_focus())
-	if highlighted and not _highlighted and not UIManager.has_modal() and not SceneRouter.is_changing_scene():
+	var highlighted := _should_highlight()
+	if highlighted and not _highlighted:
 		GameAudio.focus_facility(true)
 	_highlighted = highlighted
 	super._update_highlight()

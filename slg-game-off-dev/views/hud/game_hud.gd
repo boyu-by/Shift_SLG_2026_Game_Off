@@ -114,8 +114,6 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_close_tasks()
-	elif _quest_drawer.is_open() and UIManager.handle_focus_traversal(event, _quest_drawer):
-		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"shift_world"):
 		get_viewport().set_input_as_handled()
 		_request_shift()
@@ -298,7 +296,7 @@ func _refresh_task_button() -> void:
 	var folder := Art.world_folder(_inner_art)
 	var badge := "new_hud/" + folder + "/" + ("task_open" if open else "task_closed")
 	Art.button(_quest_toggle, [badge], 0, Vector4.ZERO)
-	Art.apply_badge_feedback(_quest_toggle, badge, _inner_art)
+	Art.apply_badge_feedback(_quest_toggle, badge)
 	_task_caption.visible = TranslationServer.get_locale().begins_with("en")
 	if _task_caption.visible:
 		# Cover the baked caption using the badge's original paper color and bounds.
@@ -449,12 +447,11 @@ func _skin_world(inner: bool) -> void:
 	pin.size = Vector2(15, 15)
 	_day_label.add_theme_color_override(&"font_color", Art.INNER_LIGHT if inner else Color("#332014"))
 	Art.panel(_location, art + "location_panel", 6, Vector4(9, 5, 9, 5))
-	Art.badge($PauseButton, art + "settings", inner)
+	Art.badge($PauseButton, art + "settings")
 	_shift_button.skin(inner)
 	_skin_localized_badge($EndDay, art + "end_day", info, "结束当天")
 	Art.button_family($BackButton, info + "button_")
 	Art.button_text($BackButton, Art.INNER_LIGHT if inner else Color("#302219"))
-	Art.button_focus($BackButton, inner)
 	_quest_drawer.set_inner_art(inner)
 	_skin_task_notice(info, inner)
 	_refresh_task_button()
@@ -468,10 +465,9 @@ func _skin_localized_badge(button: Button, art: String, info: String, label: Str
 		button.text = label
 		Art.button_family(button, info + "button_", 4, Vector4(5, 1, 5, 1))
 		Art.button_text(button, Art.INNER_LIGHT if _inner_art else Art.INK)
-		Art.button_focus(button, _inner_art)
 	else:
 		button.text = ""
-		Art.badge(button, art, _inner_art)
+		Art.badge(button, art)
 
 
 func _skin_task_notice(info: String, inner: bool) -> void:
@@ -481,7 +477,6 @@ func _skin_task_notice(info: String, inner: bool) -> void:
 	_task_notice.add_theme_stylebox_override(&"normal", paper)
 	for slot in [&"hover", &"pressed", &"hover_pressed"]:
 		_task_notice.add_theme_stylebox_override(slot, hover)
-	Art.button_focus(_task_notice, inner)
 	var ornaments := Art.texture(info + "top_notice_ornaments")
 	var ornament_size := ornaments.get_size() * Vector2(0.5, 1.0)
 	for index in _task_ornaments.size():

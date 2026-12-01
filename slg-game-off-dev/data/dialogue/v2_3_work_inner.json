@@ -43,8 +43,8 @@
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角在图书馆查看镜框原有的固定术式，发现或许可以到术式工坊调整它，让镜框便于携带。",
-          "en": "At the library, the protagonist studies the binding spell. A few adjustments at the spellcraft workshop might make the mirror easier to carry."
+          "zh_CN": "主角在图书馆查看镜框原有的固定术式，发现或许可以到炼金工坊调整它，让镜框便于携带。",
+          "en": "At the library, the protagonist studies the binding spell. A few adjustments at the alchemy workshop might make the mirror easier to carry."
         },
         {
           "speaker": "player",
@@ -78,8 +78,8 @@
         },
         {
           "speaker": "player",
-          "zh_CN": "没什么，我去术式工坊处理一下。",
-          "en": "Hardly. I'll see to it at the spellcraft workshop."
+          "zh_CN": "没什么，我去炼金工坊处理一下。",
+          "en": "Hardly. I'll see to it at the alchemy workshop."
         },
         {
           "speaker_id": "wife",

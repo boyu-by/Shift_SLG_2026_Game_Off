@@ -174,7 +174,6 @@ func _skin_pause_menu() -> void:
 	for entry in PAUSE_BUTTON_ART:
 		var button: Button = _pause_menu.get_node(entry[0])
 		Art.button_family(button, folder + "button_" + entry[1] + "_", 0, Vector4.ZERO)
-		button.add_theme_stylebox_override(&"focus", Art.frame(folder + "button_" + entry[1] + "_hover", 0, Vector4.ZERO))
 		Art.button_text(button, Art.INNER_LIGHT if inner else Art.TEXT_LIGHT)
 		Art.caption(button, folder + "label_" + entry[2], entry[3])
 	_refresh_pause_language()

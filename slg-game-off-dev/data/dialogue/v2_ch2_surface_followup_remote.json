@@ -27,7 +27,7 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角在餐厅找了个靠窗的位置，请机械姬过来坐下。",
+          "zh_CN": "主角在餐馆找了个靠窗的位置，请机械姬过来坐下。",
           "en": "The protagonist finds a seat by the restaurant window and asks the mechanical assistant to sit down."
         },
         {
@@ -59,11 +59,6 @@
           "speaker_id": "maiden",
           "zh_CN": "明白。",
           "en": "Understood."
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "也许阿美希特的图书馆有相关的旧记录。先回地图，翻转过去，再到图书馆看看。",
-          "en": "Amethyst's library might have old records about this. Let's return to the map, flip, and head there."
         }
       ]
     }

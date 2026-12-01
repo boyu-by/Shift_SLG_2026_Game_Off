@@ -34,7 +34,6 @@ func _refresh_room() -> void:
 	_mirror_hotspot.visible = can_interact
 	_actor.set_clickable(can_interact)
 	_actor.mouse_filter = Control.MOUSE_FILTER_STOP if can_interact else Control.MOUSE_FILTER_IGNORE
-	_actor.focus_mode = Control.FOCUS_ALL if can_interact else Control.FOCUS_NONE
 	var display := GameSession.mirror_display_level()
 	var show_actor := display == 2
 	(_glass.material as ShaderMaterial).set_shader_parameter("show_actor", show_actor)

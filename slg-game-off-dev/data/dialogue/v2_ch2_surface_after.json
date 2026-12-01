@@ -14,7 +14,7 @@
     },
     "restaurant_owner": {
       "name": {
-        "zh_CN": "餐厅老板",
+        "zh_CN": "老板娘",
         "en": "Proprietor"
       }
     },
@@ -33,7 +33,7 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "妇人离开家，来到附近的餐厅。她点了一杯酒，独自坐在靠窗的位置。",
+          "zh_CN": "妇人离开家，来到附近的餐馆。她点了一杯酒，独自坐在靠窗的位置。",
           "en": "The homemaker leaves home and heads to the nearby restaurant. She orders a drink and settles into a seat by the window, alone."
         },
         {

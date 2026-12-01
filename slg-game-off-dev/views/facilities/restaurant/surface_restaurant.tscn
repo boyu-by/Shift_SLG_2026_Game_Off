@@ -71,8 +71,8 @@ PackedVector2Array(241, 188, 260, 175, 309, 161, 325, 160, 383, 185, 439, 214, 4
 ])
 occluders = Array[Dictionary]([
 { "sprite": NodePath("RoomArt/Shelves"), "polygon": PackedVector2Array(185, 171, 238, 171, 238, 243, 185, 243), "depth": 238.0 },
-{ "sprite": NodePath("RoomArt/Shelves"), "polygon": PackedVector2Array(413, 185, 444, 185, 444, 257, 413, 257), "depth": 238.0 },
-{ "sprite": NodePath("RoomArt/Shelves"), "polygon": PackedVector2Array(444, 185, 497, 185, 497, 275, 444, 275), "depth": 265.0 },
+{ "sprite": NodePath("RoomArt/Shelves"), "polygon": PackedVector2Array(403, 169, 484, 169, 484, 271, 403, 271), "depth_range": Vector2(219, 256) },
+{ "sprite": NodePath("RoomArt/Shelves"), "polygon": PackedVector2Array(484, 169, 497, 169, 497, 275, 484, 275), "depth": 255.0 },
 { "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(258, 160, 376, 160, 376, 278, 258, 278), "depth_range": Vector2(218, 275) },
 { "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(376, 193, 415, 193, 415, 281, 376, 281), "depth_range": Vector2(275, 271) },
 { "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(415, 193, 433, 193, 433, 278, 415, 278), "depth_range": Vector2(271, 249) },
@@ -156,6 +156,6 @@ patrol_speed = 19.0
 patrol_start_delay = 0.35
 
 [node name="FacilityHUD" parent="Interface" instance=ExtResource("3_hud")]
-facility_title = "餐厅"
+facility_title = "餐馆"
 title_color = Color(0.972549, 0.894118, 0.729412, 1)
 detail_color = Color(0.803922, 0.690196, 0.592157, 1)

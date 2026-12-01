@@ -38,8 +38,8 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "昨天修好的镜框，也不知道用起来怎么样。去住宅看看吧。",
-          "en": "I wonder how the frame I repaired yesterday is holding up. I'd better stop by the house."
+          "zh_CN": "镜子昨天就能随身携带了，也不知道用起来怎么样。去看看吧。",
+          "en": "They've had a day to try carrying the mirror around. I wonder how it's holding up. I'll go and see."
         },
         {
           "speaker_id": "narrator",

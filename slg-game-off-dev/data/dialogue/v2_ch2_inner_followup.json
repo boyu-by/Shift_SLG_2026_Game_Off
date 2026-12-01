@@ -27,8 +27,8 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "离开术式工坊后，两人来到驿站附近的酒馆。主角找了一个相对安静的位置坐下，炼金人偶仍在回顾刚才发生的事情。窗外，运输车队正缓缓驶过街道。",
-          "en": "They leave the spellcraft workshop and head to the tavern near the waystation. The protagonist finds a quiet spot to sit while the assistant goes over what happened. Outside, a line of freight wagons rolls slowly past."
+          "zh_CN": "离开炼金工坊后，两人来到驿站附近的魔药房。主角找了一个相对安静的位置坐下，炼金人偶仍在回顾刚才发生的事情。窗外，运输车队正缓缓驶过街道。",
+          "en": "They leave the alchemy workshop and head to the potion shop near the waystation. The protagonist finds a quiet spot to sit while the assistant goes over what happened. Outside, a line of freight wagons rolls slowly past."
         },
         {
           "speaker": "player",
@@ -114,11 +114,6 @@
           "speaker_id": "narrator",
           "zh_CN": "主角暂时收起工作记录。炼金人偶低头观察着自己的手掌，缓缓张开手指，又重新握紧。她似乎第一次对自己为什么会做出一个动作产生疑问。",
           "en": "The protagonist puts the records away for now. The assistant looks down at her palm, slowly spreads her fingers, and closes them again. For the first time, she seems to wonder why she moved at all."
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "也许图书馆有相关的旧记录。先回地图，再去图书馆看看。",
-          "en": "The library might have old records about this. Let's go back to the map and head there."
         }
       ]
     }

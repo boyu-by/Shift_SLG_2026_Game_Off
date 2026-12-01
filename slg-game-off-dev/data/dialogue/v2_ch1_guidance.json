@@ -10,14 +10,14 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "去餐厅吃点东西吧。",
+          "zh_CN": "去餐馆吃点东西吧。",
           "variants": [
             {
               "when": {
                 "world": "inner"
               },
-              "zh_CN": "今天暂时没什么要紧的事，去酒馆坐一会儿吧。",
-              "en": "Nothing pressing left today. I think I'll sit in the tavern for a bit."
+              "zh_CN": "今天暂时没什么要紧的事，去魔药房看看吧。",
+              "en": "Nothing pressing left today. I think I'll stop by the potion shop."
             }
           ],
           "en": "I'll get something to eat at the restaurant."

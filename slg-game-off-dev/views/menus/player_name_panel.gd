@@ -16,13 +16,11 @@ const Motion := preload("res://views/ui/panel_motion.gd")
 
 func _ready() -> void:
 	Art.panel(_panel, "new_hud/surface/popup_panel", 13, Vector4(24, 15, 21, 16))
-	Art.badge(_close, "new_hud/surface/close", false)
+	Art.badge(_close, "new_hud/surface/close")
 	Art.button(_confirm, ["popup/surface/light-normal", "popup/surface/light-pressed"], 4, Vector4(9, 3, 9, 3))
 	Art.button(_cancel, ["popup/surface/dark-normal", "popup/surface/dark-pressed"], 4, Vector4(9, 3, 9, 3))
 	Art.button_text(_confirm, Art.INK, Color("#625b4a"))
 	Art.button_text(_cancel, Art.TEXT_LIGHT)
-	Art.button_focus(_confirm, false)
-	Art.button_focus(_cancel, false)
 	_name_input.max_length = GameSession.MAX_PLAYER_NAME_LENGTH
 	_name_input.text_changed.connect(_update_name)
 	_name_input.text_submitted.connect(_submit)

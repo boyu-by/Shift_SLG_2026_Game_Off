@@ -36,18 +36,7 @@ border_width_bottom = 1
 border_color = Color(0.4, 0.313, 0.237, 1)
 anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
-draw_center = false
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0.848, 0.61, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-anti_aliasing = false
+[sub_resource type="StyleBoxEmpty" id="ButtonFocus"]
 
 [sub_resource type="StyleBoxFlat" id="ButtonHover"]
 bg_color = Color(0.359, 0.254, 0.162, 1)

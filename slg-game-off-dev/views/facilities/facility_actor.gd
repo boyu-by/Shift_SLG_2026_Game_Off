@@ -54,13 +54,10 @@ func _ready() -> void:
 	)
 	if decorative:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		focus_mode = Control.FOCUS_NONE
 		set_clickable(false)
 	_atlas = texture as AtlasTexture
 	if _atlas != null and _atlas.has_meta(&"facing_rows"):
 		_prepare_frames()
-		if not decorative:
-			mouse_entered.connect(_face_pointer)
 	var ancestor := get_parent()
 	while ancestor != null and _navigation == null:
 		_navigation = ancestor.get_node_or_null("IndoorNavigation") as IndoorNavigation
@@ -243,8 +240,15 @@ func _prepare_frames() -> void:
 	_pose_cache[_shown_cell] = {"texture": texture, "outline": outline.texture, "mask": _hit_mask}
 
 
+func _set_hovered(hovered: bool) -> void:
+	var was_hovered := _hovered
+	super._set_hovered(hovered)
+	if _hovered and not was_hovered and _atlas != null and _atlas.has_meta(&"facing_rows"):
+		_face_pointer()
+
+
 func _face_pointer() -> void:
-	if _pose_locked or _cinematic:
+	if not _clickable or _pose_locked or _cinematic:
 		return
 	var local_point := get_local_mouse_position()
 	var side := _front_directions.x if local_point.x < size.x * 0.5 else _front_directions.y

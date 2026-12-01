@@ -38,8 +38,8 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "也不知道昨天的镜框用起来怎么样。去图书馆看看吧。",
-          "en": "I wonder how the portable frame is holding up. I'd better stop by the library."
+          "zh_CN": "镜子昨天就能随身携带了，他们应该已经用了一段时间。去图书馆看看吧。",
+          "en": "They've had a day to try carrying the mirror around. I'll stop by the library and see how it's going."
         },
         {
           "speaker_id": "narrator",

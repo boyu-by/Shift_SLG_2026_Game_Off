@@ -143,7 +143,7 @@ func convergence() -> int:
 
 
 func is_shift_enabled() -> bool:
-	return chapter_number() > 0 and convergence() < 100
+	return chapter_number() > 0 and convergence() < 100 and not _is_glimpse_pending()
 
 
 func is_chapter_complete() -> bool:
@@ -192,15 +192,19 @@ func is_game_complete() -> bool:
 
 
 func is_mirror_entrance_open() -> bool:
-	return (chapter_number() == 2 and story_stage() in ["glimpse", "rest"]) or (
+	return (chapter_number() == 2 and story_stage() in [EarlyChapters.MIRROR_OPEN_STAGE, "rest"]) or (
 		chapter_number() >= 3 and convergence() < 100
 	)
 
 
 func is_mirror_interaction_available() -> bool:
-	return (chapter_number() == 2 and story_stage() == "glimpse" and SceneRouter.current_world == SceneRouter.World.INNER) or (
+	return (_is_glimpse_pending() and not _state.get("early", {}).get("glimpse_running", false)) or (
 		chapter_number() == 3 and story_stage() in ["mirror", "portable", "visit"]
 	)
+
+
+func _is_glimpse_pending() -> bool:
+	return chapter_number() == 2 and story_stage() == EarlyChapters.MIRROR_OPEN_STAGE
 
 
 func chapter_three_event() -> StringName:
@@ -267,8 +271,6 @@ func task_action_label(entry: Dictionary) -> String:
 	if SceneRouter.is_at_location(destination, world):
 		if destination == SceneRouter.STATION:
 			return tr("查看%s") % place
-		if entry["id"] == &"EV2-001":
-			return tr("查看镜子")
 		return tr("继续剧情") if entry["required"] else tr("查看现场指引")
 	if world != SceneRouter.current_world:
 		return tr("翻转并前往%s") % place
@@ -429,8 +431,8 @@ func open_mirror_interaction() -> void:
 
 
 func on_facility_arrival(facility: StringName) -> void:
-	if facility == &"mirror" and SceneRouter.current_world == SceneRouter.World.INNER and chapter_number() == 2 and story_stage() == "glimpse":
-		open_early_facility(facility)
+	if _is_glimpse_pending() and facility in [&"mirror", SceneRouter.RESTAURANT] and _can_interact():
+		EarlyChapters.resume_glimpse(_state, SceneRouter.current_world)
 
 
 func facility_prompt(facility: StringName) -> String:
@@ -509,6 +511,8 @@ func on_map_arrival() -> void:
 		return
 	if chapter_number() == 1 and story_stage() == "escort":
 		EarlyChapters.open_escort_guidance(_state, SceneRouter.current_world)
+	elif _is_glimpse_pending():
+		EarlyChapters.resume_glimpse(_state, SceneRouter.current_world)
 	elif chapter_number() == 3:
 		if story_stage() == "bell":
 			LaterChapters.open_bell(_state["story"])

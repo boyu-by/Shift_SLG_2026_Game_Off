@@ -58,10 +58,9 @@ func set_inner_art(inner: bool) -> void:
 	_rest_hint.add_theme_color_override(&"font_color", priority_colour)
 	Art.button_family(_rest_action, "info/" + Art.world_folder(inner) + "/button_", 4, Vector4(6, 2, 6, 2))
 	Art.button_text(_rest_action, text_colour)
-	Art.button_focus(_rest_action, inner)
 	var art := "new_hud/" + Art.world_folder(inner) + "/"
 	Art.panel(self, art + "task_panel", 48, Vector4(16, 21, 16, 16))
-	Art.badge(close_button, art + "close", inner)
+	Art.badge(close_button, art + "close")
 	_skin_scrollbar(inner)
 	if switched:
 		_render_entries()

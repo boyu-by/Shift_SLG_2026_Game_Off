@@ -1,8 +1,8 @@
 extends RefCounted
 
 const SETTINGS_PATH := "user://settings.cfg"
-const DEFAULT_LOCALE := "zh_CN"
-const LANGUAGES := [DEFAULT_LOCALE, "en"]
+const DEFAULT_LOCALE := "en"
+const LANGUAGES := ["zh_CN", DEFAULT_LOCALE]
 const MINIMUM_WINDOW_SIZE := Vector2i(640, 360)
 const WINDOW_SIZES := [
 	Vector2i(640, 360),

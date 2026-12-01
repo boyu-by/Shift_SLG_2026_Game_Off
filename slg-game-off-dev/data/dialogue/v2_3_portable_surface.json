@@ -77,14 +77,14 @@
           "en": "The homemaker takes a few steps with the mirror. The library remains clear in the glass. The mirror that used to stay fixed in the room is now safe to carry."
         },
         {
-          "speaker": "player",
-          "zh_CN": "看来暂时没有什么问题。",
-          "en": "Looks like it's holding for now."
+          "speaker_id": "wife",
+          "zh_CN": "真的能带着它走动了。",
+          "en": "I really can carry it around now."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "以后就方便多了。",
-          "en": "That'll make things a lot easier."
+          "zh_CN": "我这边也是。看来以后不用特意跑到镜子前面了。",
+          "en": "I can too. Looks like I won't have to keep running over to the mirror."
         },
         {
           "speaker_id": "wife",
@@ -98,8 +98,8 @@
         },
         {
           "speaker": "player",
-          "zh_CN": "你们先试用一段时间，有什么变化再告诉我。",
-          "en": "Give it a try for a while. Let me know if anything changes."
+          "zh_CN": "你们先用一段时间吧，有什么问题再来找我。",
+          "en": "Try it for a while. Come find me if anything comes up."
         },
         {
           "speaker_id": "narrator",

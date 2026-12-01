@@ -125,19 +125,19 @@ msgid "餐馆"
 msgstr "Restaurant"
 
 msgid "魔药房"
-msgstr "Alchemy Workshop"
+msgstr "Potion Shop"
 
 msgid "炼药房"
-msgstr "Alchemy Workshop"
+msgstr "Potion Shop"
 
 msgid "机修所"
 msgstr "Repair Shop"
 
 msgid "炼金工坊"
-msgstr "Spellcraft Workshop"
+msgstr "Alchemy Workshop"
 
 msgid "融合演出"
-msgstr "Convergence"
+msgstr "the Merger"
 
 msgid "阿美希特"
 msgstr "Amethyst"
@@ -173,13 +173,13 @@ msgid "施放止风术"
 msgstr "Cast the Wind-Calming Spell"
 
 msgid "到炼金工坊施放止风术，平息附近的风。"
-msgstr "Cast the Wind-Calming Spell at the Spellcraft Workshop to calm the wind nearby."
+msgstr "Cast the Wind-Calming Spell at the Alchemy Workshop to calm the wind nearby."
 
 msgid "调和锈蚀样本"
 msgstr "Treat the Rusted Sample"
 
 msgid "到魔药房调配药剂，使锈化的叶片恢复正常。"
-msgstr "Brew a potion at the Alchemy Workshop to restore the rusted leaf."
+msgstr "Brew a potion at the Potion Shop to restore the rusted leaf."
 
 msgid "回站房复命"
 msgstr "Report to the Terminal"
@@ -194,7 +194,7 @@ msgid "调和样本的炼药台"
 msgstr "Bench for treating the sample"
 
 msgid "魔药房学员"
-msgstr "Alchemy Apprentice"
+msgstr "Potion Shop Apprentice"
 
 msgid "柜台 · 上菜"
 msgstr "Counter · Serve"
@@ -218,7 +218,7 @@ msgid "术式学徒"
 msgstr "Spellcraft Apprentice"
 
 msgid "环形法阵"
-msgstr "Spell Circle"
+msgstr "Circular Spell Array"
 
 msgid "工坊学员"
 msgstr "Workshop Apprentice"
@@ -858,10 +858,10 @@ msgstr "Latest Progress"
 
 
 msgid "术式工坊"
-msgstr "Spellcraft Workshop"
+msgstr "Alchemy Workshop"
 
 msgid "酒馆与炼药房"
-msgstr "Tavern & Alchemy"
+msgstr "Potion Shop"
 
 msgid "、"
 msgstr ", "
