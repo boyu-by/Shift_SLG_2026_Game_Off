@@ -4,7 +4,7 @@
 
 | 游戏内文件 | 原曲 | 作曲者 | 素材来源 |
 |---|---|---|---|
-| `home.ogg` | Dreamy Piano Fantasy | Rafael Krux | FreePD |
+| `home.ogg` | 2017 12 02 in D Minor | Kevin MacLeod | Daily Musics 公共领域发行版本 |
 | `surface_map.ogg` | Windy Old Weather | Kevin MacLeod | 公共领域发行版本 |
 | `inner_map.ogg` | Magic in the Garden | Rafael Krux | FreePD |
 | `restaurant.ogg` | Fairy Dance | Rafael Krux | FreePD |

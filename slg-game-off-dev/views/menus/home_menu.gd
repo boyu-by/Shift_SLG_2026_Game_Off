@@ -14,6 +14,7 @@ var _name_panel: PlayerNamePanel
 
 
 func _ready() -> void:
+	GameAudio.update_music(scene_file_path, false)
 	_light_preview($Layout/WorldPreview/Surface, false)
 	_light_preview($Layout/WorldPreview/Inner, true)
 	for button: Button in [_new_game, _continue_game, %Settings]:

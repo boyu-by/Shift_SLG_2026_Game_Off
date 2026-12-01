@@ -718,7 +718,15 @@ func _complete() -> void:
 		for tile in row.get_children():
 			if tile is Button:
 				_lock_choice(tile)
-	GameAudio.play(&"restaurant" if _exercise == &"meal" else (&"glass" if _exercise == &"alchemy" else &"confirm"))
+	match _exercise:
+		&"meal":
+			GameAudio.play(&"restaurant")
+		&"alchemy":
+			GameAudio.play(&"glass")
+		&"repair":
+			GameAudio.play(&"repair_complete")
+		&"ritual":
+			GameAudio.play(&"ritual_complete")
 	_set_feedback("操作成功。", false, true)
 	var duration: float = COMPLETION_BEATS[_exercise]
 	_instrument.play_completion(duration)

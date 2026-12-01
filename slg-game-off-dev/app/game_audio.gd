@@ -6,8 +6,8 @@ const CUES := {
 	&"narration": ["res://assets/audio/sfx/text.ogg", -27.0], # 旁白逐字出现
 	&"reply": ["res://assets/audio/sfx/reply.ogg", -20.0], # 主角回复气泡出现
 	&"click": ["res://assets/audio/sfx/click.ogg", -19.0], # 通用点击、继续对话、部分训练操作
-	&"confirm": ["res://assets/audio/sfx/confirm.ogg", -16.0], # 菜单或对话选项确认、部分训练完成
-	&"back_to_map": ["res://assets/audio/sfx/confirm.ogg", -19.0], # 设施内的「返回地图」按钮
+	&"confirm": ["res://assets/audio/sfx/confirm.ogg", -16.0], # 菜单或对话选项确认
+	&"back_to_map": ["res://assets/audio/sfx/back_to_map.ogg", -19.0], # 设施内的「返回地图」收尾声
 	&"error": ["res://assets/audio/sfx/error.ogg", -16.0], # 训练警告或操作失误
 	&"page": ["res://assets/audio/sfx/page.ogg", -17.0], # 对话记录、任务面板、进入图书馆
 	&"flip": ["res://assets/audio/sfx/flip.ogg", -17.0], # 表里世界切换、进入里世界工坊、工坊异常、启动仪式
@@ -19,6 +19,8 @@ const CUES := {
 	&"wood": ["res://assets/audio/sfx/wood.ogg", -18.0], # 进入表世界住宅的木门声
 	&"warehouse": ["res://assets/audio/sfx/warehouse.ogg", -18.0], # 进入仓库的开门声
 	&"metal": ["res://assets/audio/sfx/metal.ogg", -19.0], # 修理操作和保险丝剧情的金属声
+	&"repair_complete": ["res://assets/audio/sfx/repair_complete.ogg", -17.0], # 维修训练完成的机械扣合声
+	&"ritual_complete": ["res://assets/audio/sfx/ritual_complete.ogg", -20.0], # 术式训练完成的短铃声
 	&"surface_facility_focus": ["res://assets/audio/sfx/metal.ogg", -20.0], # 表世界主地图建筑选中
 	&"inner_facility_focus": ["res://assets/audio/sfx/glass.ogg", -10.0], # 里世界主地图建筑选中
 }
@@ -37,6 +39,11 @@ const MUSIC := {
 	&"ending": -17.0, # 结局
 }
 const MUSIC_FADE_SECONDS := 0.55
+const MUSIC_INTRO_OFFSETS := {
+	&"inner_crafting": 0.90,
+	&"clock_tower": 0.50,
+}
+const FACILITY_FOCUS_INTERVAL_MSEC := 100
 
 var _music_player: AudioStreamPlayer
 var _fading_music_player: AudioStreamPlayer
@@ -44,6 +51,7 @@ var _music_fade: Tween
 var _room_tone: AudioStreamPlayer
 var _players: Dictionary[StringName, AudioStreamPlayer] = {}
 var _last_text_msec := -100
+var _last_facility_focus_msec := -FACILITY_FOCUS_INTERVAL_MSEC
 
 
 func _ready() -> void:
@@ -58,6 +66,10 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if _music_fade != null:
+		_music_fade.kill()
+	_stop_music(_music_player)
+	_stop_music(_fading_music_player)
 	for player in _players.values():
 		player.stop()
 		player.stream = null
@@ -90,6 +102,10 @@ func typewriter(narration: bool) -> void:
 
 
 func focus_facility(inner: bool) -> void:
+	var now := Time.get_ticks_msec()
+	if now - _last_facility_focus_msec < FACILITY_FOCUS_INTERVAL_MSEC:
+		return
+	_last_facility_focus_msec = now
 	if inner:
 		play(&"inner_facility_focus", 1.18)
 	else:
@@ -117,18 +133,26 @@ func update_music(scene_path: String, inner: bool) -> void:
 	if path == current:
 		return
 
+	var incoming := _fading_music_player
+	var resume_fading := not path.is_empty() and incoming.playing and incoming.stream.resource_path == path
+	var start_at: float = MUSIC_INTRO_OFFSETS.get(track, 0.0)
 	var stream: AudioStreamOggVorbis
-	if not path.is_empty():
+	if resume_fading:
+		stream = incoming.stream as AudioStreamOggVorbis
+	elif not path.is_empty():
 		stream = load(path) as AudioStreamOggVorbis
 		if stream == null:
 			return
 		stream.loop = track != &"ending"
+		stream.loop_offset = start_at
 
 	if _music_fade != null:
 		_music_fade.kill()
-	_stop_music(_fading_music_player)
+		_music_fade = null
+	if not resume_fading:
+		_stop_music(incoming)
 	var outgoing := _music_player
-	_music_player = _fading_music_player
+	_music_player = incoming
 	_fading_music_player = outgoing
 
 	if not outgoing.playing and stream == null:
@@ -136,15 +160,23 @@ func update_music(scene_path: String, inner: bool) -> void:
 		return
 	_music_fade = create_tween().set_parallel(true)
 	if outgoing.playing:
-		_music_fade.tween_property(outgoing, "volume_linear", 0.0, MUSIC_FADE_SECONDS)
+		_music_fade.tween_property(outgoing, "volume_linear", 0.0, MUSIC_FADE_SECONDS) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	else:
 		_stop_music(outgoing)
 	if stream != null:
-		_music_player.stream = stream
-		_music_player.volume_linear = 0.0
-		_music_player.play()
-		_music_fade.tween_property(_music_player, "volume_linear", db_to_linear(MUSIC[track]), MUSIC_FADE_SECONDS)
-	_music_fade.finished.connect(_stop_music.bind(outgoing))
+		if not resume_fading:
+			incoming.stream = stream
+			incoming.volume_linear = 0.0
+			incoming.play(start_at)
+		_music_fade.tween_property(incoming, "volume_linear", db_to_linear(MUSIC[track]), MUSIC_FADE_SECONDS) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_music_fade.finished.connect(_finish_music_fade.bind(outgoing))
+
+
+func _finish_music_fade(outgoing: AudioStreamPlayer) -> void:
+	_stop_music(outgoing)
+	_music_fade = null
 
 
 func _stop_music(player: AudioStreamPlayer) -> void:
@@ -177,11 +209,13 @@ func _music_track(scene_path: String, inner: bool) -> StringName:
 
 func update_room_tone(scene_path: String) -> void:
 	var stream: AudioStreamWAV
+	var volume_db := -28.0 # 工坊锅炉
 	match scene_path.get_file():
 		"surface_workshop.tscn":
 			stream = load("res://assets/audio/sfx/boiler.wav") as AudioStreamWAV
 		"surface_tower.tscn", "inner_tower.tscn":
 			stream = load("res://assets/audio/sfx/clock.wav") as AudioStreamWAV
+			volume_db = 0.0 # 滴答素材本身的响度较低
 	if _room_tone.stream == stream:
 		return
 	_room_tone.stop()
@@ -189,5 +223,5 @@ func update_room_tone(scene_path: String) -> void:
 	if stream != null:
 		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		stream.loop_end = roundi(stream.get_length() * stream.mix_rate)
-		_room_tone.volume_db = -28.0 # 循环环境音的共用音量，适用于表世界工坊锅炉和表里世界钟楼滴答声
+		_room_tone.volume_db = volume_db
 		_room_tone.play()

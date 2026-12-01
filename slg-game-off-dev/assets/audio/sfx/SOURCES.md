@@ -8,6 +8,7 @@
 | `reply.ogg` | `interface-sounds/click_001.ogg` |
 | `click.ogg` | `ui-audio/mouseclick1.ogg` |
 | `confirm.ogg` | `interface-sounds/confirmation_001.ogg` |
+| `back_to_map.ogg` | `rpg-audio/bookClose.ogg` |
 | `error.ogg` | `interface-sounds/error_001.ogg` |
 | `page.ogg` | `rpg-audio/bookOpen.ogg` |
 | `flip.ogg` | `sci-fi-sounds/forceField_000.ogg` |
@@ -19,6 +20,8 @@
 | `wood.ogg` | `rubberduck-foley/sfx100v2_door_01.ogg` |
 | `warehouse.ogg` | `rubberduck-foley/sfx100v2_door_03.ogg` |
 | `metal.ogg` | `impact-sounds/impactMetal_light_000.ogg` |
+| `repair_complete.ogg` | `rubberduck-foley/sfx100v2_switch_02.ogg` |
+| `ritual_complete.ogg` | `impact-sounds/impactBell_heavy_000.ogg`（缩短尾音） |
 | `boiler.wav` | `generator_loop.wav` |
 | `clock.wav` | `tickloop-amp.wav` |
 
