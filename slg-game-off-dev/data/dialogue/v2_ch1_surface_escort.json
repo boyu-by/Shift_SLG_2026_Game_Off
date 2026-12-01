@@ -207,6 +207,70 @@
           "zh_CN": "……谢谢提醒。"
         },
         {
+          "speaker_id": "narrator",
+          "zh_CN": "主角看向年轻人手中的研究记录。与其说他已经相信了对方，不如说他对那些反复出现的规律产生了兴趣。年轻人连忙翻开记录本，指向其中几组计算数据，试图让主角理解自己的发现。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "等一下。你刚才说，你发现了一些反复出现的规律？"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "对！你想看吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "可以给我看看吗？"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "年轻人连忙翻开自己的记录本，指向其中几组计算数据。"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "你看，这几组结果虽然来自不同的计算条件，但是它们之间存在相似的排列关系。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "这些数据……"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "我怀疑它们对应着另一个世界的某种规律。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "所以你想通过这些数据，找到两个世界之间的联系？"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "没错！"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "只要找到足够多的对应关系，就有机会证明另一个世界确实存在！"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "我大概明白你的意思了。"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "真的？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "你还没有真正证明另一个世界存在，但你已经发现了一些无法用现有理论解释的规律。你想继续研究，并且认为两个世界如果能够互相利用技术，就能改善现在的生活。"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "对！就是这样！"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "你终于听明白了！"
+        },
+        {
           "speaker_id": "escort",
           "zh_CN": "好了，交流时间结束。"
         },

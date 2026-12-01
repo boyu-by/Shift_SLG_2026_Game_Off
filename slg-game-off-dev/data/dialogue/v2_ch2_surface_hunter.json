@@ -10,12 +10,6 @@
         "zh_CN": "猎户",
         "en": "Hunter"
       }
-    },
-    "narrator": {
-      "name": {
-        "zh_CN": "旁白",
-        "en": "Narrator"
-      }
     }
   },
   "blocks": {
@@ -28,10 +22,6 @@
         {
           "speaker": "player",
           "zh_CN": "样本先交给我。我来想办法。"
-        },
-        {
-          "speaker_id": "narrator",
-          "zh_CN": "猎户将密封样本交给主角。此处由 NPC 直接提供材料，不安排玩家采集。"
         }
       ],
       "choices": [

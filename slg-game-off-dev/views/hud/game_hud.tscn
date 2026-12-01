@@ -48,18 +48,19 @@ mouse_filter = 2
 texture = ExtResource("6_pin")
 expand_mode = 1
 
-[node name="Day" type="Label" parent="."]
-layout_mode = 0
-offset_left = 30.0
-offset_top = 74.0
-offset_right = 101.0
-offset_bottom = 89.0
+[node name="Day" type="Label" parent="DayDial"]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 51.0
+offset_right = -12.0
+offset_bottom = 65.0
 unique_name_in_owner = true
 mouse_filter = 2
-theme_type_variation = &"DateLabel"
+theme_type_variation = &"HUDLabel"
 theme_override_colors/font_color = Color(0.2, 0.126, 0.08, 1)
-theme_override_font_sizes/font_size = 9
-text = "第 1 天"
+theme_override_font_sizes/font_size = 10
+text = "第1天"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -152,16 +153,36 @@ offset_bottom = 64.0
 unique_name_in_owner = true
 mouse_default_cursor_shape = 2
 theme_type_variation = &"TaskBadge"
-tooltip_text = "查看工作记录"
+tooltip_text = "查看任务簿"
+
+[node name="TaskUnread" type="PanelContainer" parent="QuestToggle"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -13.0
+offset_top = -4.0
+offset_right = 3.0
+offset_bottom = 11.0
+mouse_filter = 2
+
+[node name="TaskUnreadCount" type="Label" parent="QuestToggle/TaskUnread"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="QuestDrawer" parent="." instance=ExtResource("4_tasks")]
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -161.0
+offset_left = -244.0
 offset_top = 65.0
 offset_right = -10.0
-offset_bottom = 285.0
+offset_bottom = 273.0
 unique_name_in_owner = true
 visible = false
 
@@ -210,15 +231,15 @@ tooltip_text = "结束当天"
 layout_mode = 1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -125.0
-offset_top = 8.0
-offset_right = 155.0
-offset_bottom = 54.0
+offset_left = -75.0
+offset_top = 10.0
+offset_right = 186.0
+offset_bottom = 58.0
 unique_name_in_owner = true
 visible = false
 focus_mode = 0
 theme_type_variation = &"NoticeBadge"
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 icon = ExtResource("8_notice")
 expand_icon = true
 theme_override_constants/icon_max_width = 8
@@ -227,3 +248,47 @@ autowrap_mode = 3
 [node name="FeedbackTimer" type="Timer" parent="."]
 unique_name_in_owner = true
 one_shot = true
+
+[node name="TaskNotice" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -75.0
+offset_top = 10.0
+offset_right = 186.0
+offset_bottom = 68.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"NoticeBadge"
+
+[node name="Copy" type="VBoxContainer" parent="TaskNotice"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 3.0
+offset_right = -20.0
+offset_bottom = -9.0
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TaskNoticeTitle" type="Label" parent="TaskNotice/Copy"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="TaskNoticeMessage" type="Label" parent="TaskNotice/Copy"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+theme_override_constants/line_spacing = 0
+horizontal_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3

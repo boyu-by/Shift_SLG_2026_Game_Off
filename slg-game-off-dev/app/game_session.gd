@@ -1,6 +1,7 @@
 extends Node
 
 signal state_changed
+signal task_notice_changed
 
 const QuestSystem := preload("res://app/quests/quest_system.gd")
 const SaveIO := preload("res://app/save_io.gd")
@@ -10,17 +11,21 @@ const EarlyChapters := preload("res://app/story/early_chapters.gd")
 const DayWork := preload("res://app/story/day_work.gd")
 const LaterChapters := preload("res://app/story/later_chapters.gd")
 const Prologue := preload("res://app/story/prologue.gd")
+const StoryTasks := preload("res://app/story/story_tasks.gd")
 const SceneAtmosphere := preload("res://views/effects/scene_atmosphere.gd")
 const TRAINING_PANEL_PATH := "res://views/training/training_panel.tscn"
 const CONVERGENCE_VEIL_PATH := "res://views/story/convergence_veil.gd"
 const SAFE_FLIGHT := &"safe_flight"
 const SAVE_VERSION := 1
+const DEFAULT_PLAYER_NAME := "主角"
+const MAX_PLAYER_NAME_LENGTH := 12
 const WORLD_IDS := {
 	SceneRouter.World.SURFACE: "surface",
 	SceneRouter.World.INNER: "inner",
 }
 const INITIAL_STATE := {
 	"day_id": "day_01",
+	"player_name": DEFAULT_PLAYER_NAME,
 	"facilities": {"surface": {"workshop": {"regulator_repaired": false}}},
 	"environment": {"surface": {"airport": {"weather": "windy"}}},
 	"quests": {"safe_flight": {"phase": "offered"}},
@@ -36,14 +41,13 @@ const INITIAL_STATE := {
 		"local": {"surface": {}, "inner": {}},
 	},
 }
-const COMPLETED_TITLES := {
-	"T0-001": "一项普通的维修工作",
-	"ST1-001": "了解研究者",
-	"ST2-001": "陌生的感知",
-	"ST3-001": "一杯茶",
-	"ST3-002": "镜子另一端的声音",
-	"ST3-003": "一次偶然的探访",
-	"ST4-001": "拯救世界",
+const DAY_END_REQUIREMENTS := {
+	1: {"rest": ["T0-001", "ST1-001"]},
+	2: {"rest": ["M2-001", "ST2-001", "EV2-001"]},
+	3: {
+		"rest_portable": ["ST3-001", "ST3-002", "M3-001"],
+		"rest": ["ST3-001", "ST3-002", "M3-001", "ST3-003", "EV3-001"],
+	},
 }
 
 var _quest_system := QuestSystem.new()
@@ -52,13 +56,19 @@ var _resting := false
 var _ending_save_error: Error = OK
 var _training_panel: Control
 var _training_room: Node
+var _task_keys: Dictionary = {}
+var _unread_tasks: Dictionary = {}
 
 
 func _ready() -> void:
 	_quest_system.load_quest(SAFE_FLIGHT)
 	get_tree().scene_changed.connect(_refresh_scene_presentation)
-	SceneRouter.world_changed.connect(func(_world: int) -> void: _refresh_scene_presentation())
+	SceneRouter.world_changed.connect(func(_world: int) -> void:
+		_refresh_scene_presentation()
+		_refresh_task_notices()
+	)
 	state_changed.connect(_refresh_scene_presentation)
+	state_changed.connect(_refresh_task_notices)
 
 
 func regulator_repaired() -> bool:
@@ -79,6 +89,29 @@ func day_number() -> int:
 
 func gold_count() -> int:
 	return _state["gold"]
+
+
+func player_name() -> String:
+	return _state["player_name"]
+
+
+func normalized_player_name(raw_name: String) -> String:
+	var clean_name := raw_name.strip_edges().replace("　", " ").strip_edges()
+	if clean_name.is_empty() or clean_name.length() > MAX_PLAYER_NAME_LENGTH:
+		return ""
+	var has_visible_character := false
+	for index in clean_name.length():
+		var character := clean_name.unicode_at(index)
+		if character < 32 or (character >= 127 and character < 160):
+			return ""
+		# Keep editable Unicode names, including composed characters, on a single visible line.
+		if character in [0x00AD, 0x061C, 0x180E, 0x200B, 0x200E, 0x200F, 0x2028, 0x2029, 0xFEFF]:
+			return ""
+		if (character >= 0x202A and character <= 0x202E) or (character >= 0x2060 and character <= 0x206F):
+			return ""
+		if character not in [0x20, 0x00A0, 0x1680, 0x200C, 0x200D, 0x202F, 0x205F] and (character < 0x2000 or character > 0x200A):
+			has_visible_character = true
+	return clean_name if has_visible_character else ""
 
 
 func chapter_number() -> int:
@@ -114,6 +147,26 @@ func talk_to_sailor() -> void:
 		DayWork.talk_to_sailor(_state)
 
 
+func hunter_visit_active(world: int) -> bool:
+	return DayWork.hunter_interaction(_state, world).is_valid()
+
+
+func talk_to_hunter() -> void:
+	var world := SceneRouter.current_world
+	if not _can_interact() or not SceneRouter.is_in_facility(&"restaurant", world):
+		return
+	var interaction := DayWork.hunter_interaction(_state, world)
+	if interaction.is_valid():
+		interaction.call()
+
+
+func open_potion_workbench() -> void:
+	var facility := SceneRouter.RESTAURANT
+	var world := SceneRouter.World.INNER
+	if chapter_number() > 0 and _can_interact() and SceneRouter.is_in_facility(facility, world):
+		EarlyChapters.choose_location(facility, world, DayWork.actions_at(_state, facility, world))
+
+
 func is_game_complete() -> bool:
 	return _state["story"]["completed"].has("ST4-001")
 
@@ -144,19 +197,62 @@ func mirror_display_level() -> int:
 
 
 func day_end_task() -> StringName:
-	return &"rest" if chapter_number() in [1, 2, 3] else &""
+	if _resting:
+		return &""
+	var day_requirements: Dictionary = DAY_END_REQUIREMENTS.get(chapter_number(), {})
+	var required: Array = day_requirements.get(story_stage(), [])
+	if required.is_empty():
+		return &""
+	for id: String in required:
+		if not is_story_node_complete(StringName(id)):
+			return &""
+	return &"rest"
 
 
 func task_entries() -> Array[Dictionary]:
-	var entries: Array[Dictionary] = []
-	var completed: Dictionary = _state["story"]["completed"]
-	for id: String in COMPLETED_TITLES:
-		if completed.has(id):
-			entries.append({
-				"id": StringName(id), "title": COMPLETED_TITLES[id], "issuer": "工作记录",
-				"summary": "已完成", "group": "settled", "required": true, "available": false,
-			})
+	var world := SceneRouter.current_world
+	var entries := StoryTasks.entries(_state, world)
+	if not is_game_complete() and convergence() < 100:
+		entries.append_array(DayWork.task_entries(_state, world))
 	return entries
+
+
+func task_notice() -> Dictionary:
+	if _resting or _unread_tasks.is_empty() or not SceneRouter.is_in_game():
+		return {}
+	var key: String = _unread_tasks.keys()[0]
+	var first: Dictionary = _unread_tasks[key]
+	return {"key": key, "title": first["title"], "message": first["message"], "count": _unread_tasks.size()}
+
+
+func acknowledge_task_notice() -> void:
+	if not _unread_tasks.is_empty():
+		_unread_tasks.clear()
+		task_notice_changed.emit()
+
+
+func _refresh_task_notices(publish := true) -> void:
+	var present: Dictionary = {}
+	var unread: Dictionary = {}
+	for entry: Dictionary in task_entries():
+		var key: String = entry["notification_key"]
+		var id: StringName = entry["id"]
+		present[key] = id
+		if not publish:
+			continue
+		var prefix: String = _unread_tasks.get(key, {}).get("prefix", "")
+		if prefix.is_empty() and not _task_keys.has(key):
+			prefix = "任务更新" if id in _task_keys.values() else "新任务"
+		if not prefix.is_empty():
+			unread[key] = {
+				"prefix": prefix,
+				"title": "%s · %s" % [prefix, entry["title"]],
+				"message": entry["summary"],
+			}
+	_task_keys = present
+	if _unread_tasks != unread:
+		_unread_tasks = unread
+		task_notice_changed.emit()
 
 
 func record_story_node(id: StringName) -> void:
@@ -173,10 +269,51 @@ func record_story_node(id: StringName) -> void:
 func open_task(task_id: StringName) -> void:
 	if task_id == &"rest":
 		MenuSystem.open_day_end()
+		return
+	if not SceneRouter.is_in_game() or not _can_interact():
+		return
+	for entry: Dictionary in task_entries():
+		if entry["id"] == task_id:
+			await _travel_to_task(entry)
+			return
+
+
+func _travel_to_task(entry: Dictionary) -> void:
+	var destination: StringName = entry["destination"]
+	var world: int = entry["destination_world"]
+	var summary: String = entry["summary"]
+	if world != SceneRouter.current_world and not is_shift_enabled():
+		show_feedback("暂时无法翻转到%s。%s" % [SceneRouter.world_name(world), summary])
+		return
+	if destination == &"mirror" and not is_mirror_entrance_open():
+		show_feedback(summary)
+		return
+	if destination == &"fusion" or SceneRouter.is_at_location(destination, world):
+		show_feedback(summary)
+		return
+	if destination == &"map":
+		await SceneRouter.return_to_map(world)
+	elif destination == SceneRouter.STATION or SceneRouter.FACILITY_SCENES.get(destination, {}).has(world):
+		await SceneRouter.open_facility(destination, world)
+	else:
+		return
+	# Map arrival can start a story scene that supplies its own instructions.
+	if _can_interact() and (
+		SceneRouter.is_at_location(destination, world) or (destination == &"map" and SceneRouter.is_on_map())
+	):
+		show_feedback(summary)
 
 
 func open_mirror_interaction() -> void:
 	open_early_facility(&"mirror")
+
+
+func play_pending_mirror_glimpse() -> bool:
+	if chapter_number() != 2 or not _can_interact():
+		return false
+	if not SceneRouter.is_in_facility(SceneRouter.RESTAURANT, SceneRouter.current_world):
+		return false
+	return EarlyChapters.play_pending_glimpse(_state, SceneRouter.current_world)
 
 
 func facility_prompt(facility: StringName) -> String:
@@ -188,7 +325,7 @@ func facility_prompt(facility: StringName) -> String:
 			var label := LaterChapters.prompt(_state["story"], facility, world)
 			if not label.is_empty():
 				return label
-	if chapter_number() in [1, 2, 3]:
+	if chapter_number() in [1, 2, 3, 4]:
 		return EarlyChapters.facility_prompt(_state, facility)
 	return ""
 
@@ -202,7 +339,7 @@ func open_early_facility(facility: StringName) -> bool:
 		3, 4:
 			if LaterChapters.open_interaction(_state["story"], facility):
 				return true
-	if chapter_number() in [1, 2, 3]:
+	if chapter_number() in [1, 2, 3, 4]:
 		return EarlyChapters.open_facility(_state, facility)
 	return false
 
@@ -242,10 +379,9 @@ func rest() -> void:
 	state_changed.emit()
 	await MenuSystem.show_day_titles(["第 %d 天" % day_number()])
 	_resting = false
+	state_changed.emit()
 	story_checkpoint()
-	if chapter_number() == 4:
-		LaterChapters.open_street(story)
-	elif chapter_number() == 3 and story_stage() != stage and story_stage() in ["tea", "visit"]:
+	if chapter_number() == 3 and story_stage() != stage and story_stage() in ["tea", "visit"]:
 		LaterChapters.open_morning(story)
 	else:
 		on_map_arrival()
@@ -254,7 +390,11 @@ func rest() -> void:
 func on_map_arrival() -> void:
 	if not _can_interact():
 		return
-	if chapter_number() == 3 and story_stage() == "bell":
+	if chapter_number() == 1 and story_stage() == "escort":
+		EarlyChapters.open_escort_guidance(_state, SceneRouter.current_world)
+	elif chapter_number() == 2:
+		EarlyChapters.play_pending_glimpse(_state, SceneRouter.current_world)
+	elif chapter_number() == 3 and story_stage() == "bell":
 		LaterChapters.open_bell(_state["story"])
 	elif chapter_number() == 4 and story_stage() == "street":
 		LaterChapters.open_street(_state["story"])
@@ -444,11 +584,17 @@ func is_current_progress_saved() -> bool:
 	return _snapshot_world(snapshot) == SceneRouter.current_world and _state_from_snapshot(snapshot) == _state
 
 
-func start_new_game() -> void:
+func start_new_game(name_input := DEFAULT_PLAYER_NAME) -> void:
 	if not SceneRouter.is_on_home() or SceneRouter.is_changing_scene() or UIManager.has_modal():
+		return
+	var resolved_name := normalized_player_name(name_input)
+	if resolved_name.is_empty():
 		return
 	SceneRouter.map_view = SceneRouter.DEFAULT_MAP_VIEW
 	_state = INITIAL_STATE.duplicate(true)
+	_state["player_name"] = resolved_name
+	_task_keys.clear()
+	acknowledge_task_notice()
 	_ending_save_error = OK
 	await SceneRouter.open_facility(&"workshop", SceneRouter.World.SURFACE)
 	get_tree().call_group(&"game_hud", &"reset_for_new_run")
@@ -480,6 +626,7 @@ func load_game(pause_menu: Control = null) -> Dictionary:
 
 	var snapshot: Dictionary = result["snapshot"]
 	_state = _state_from_snapshot(snapshot)
+	_refresh_task_notices(false)
 	_ending_save_error = OK
 	_resume_snapshot.call_deferred(_snapshot_world(snapshot))
 	state_changed.emit()
@@ -495,8 +642,11 @@ func _resume_snapshot(world: int) -> void:
 		await SceneRouter.open_facility(place, world)
 		Prologue.open_interaction(_state["story"], place)
 	elif chapter_number() == 4 and convergence() == 100:
-		await SceneRouter.open_story_view()
+		await SceneRouter.open_story_view(world)
 		LaterChapters.resume_fusion(_state["story"])
+	elif chapter_number() == 4 and story_stage() == "sacrifice":
+		await SceneRouter.open_facility(SceneRouter.TOWER, world)
+		await LaterChapters.play_sacrifice(_state["story"])
 	else:
 		await SceneRouter.return_to_map(world)
 
@@ -509,6 +659,9 @@ func _state_from_snapshot(snapshot: Dictionary) -> Dictionary:
 	var state := snapshot.duplicate(true)
 	state.erase("schema_version")
 	state.erase("current_world")
+	var saved_name: Variant = state.get("player_name", DEFAULT_PLAYER_NAME)
+	var resolved_name := normalized_player_name(saved_name) if saved_name is String else ""
+	state["player_name"] = DEFAULT_PLAYER_NAME if resolved_name.is_empty() else resolved_name
 	state["inventory"]["flight_token"] = int(state["inventory"]["flight_token"])
 	state["gold"] = int(state.get("gold", 0))
 	if not state.has("chapter1"):
@@ -540,6 +693,7 @@ func _migrate_legacy_story(state: Dictionary) -> void:
 		story["convergence"] = 60
 		for id: String in ["ST2-001", "M2-001", "EV2-001"]:
 			story["completed"][id] = true
+		state["day_id"] = "day_%02d" % maxi(3, String(state["day_id"]).trim_prefix("day_").to_int())
 	if state.get("chapter3", {}).get("event") == String(ChapterThree.COMPLETE):
 		story["chapter"] = 4
 		story["stage"] = "street"

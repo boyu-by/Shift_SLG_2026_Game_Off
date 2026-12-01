@@ -1,0 +1,23 @@
+{
+  "id": "v2_ch1_guidance",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "start",
+  "blocks": {
+    "start": {
+      "lines": [
+        {
+          "speaker": "player",
+          "zh_CN": "去餐厅吃点东西吧。",
+          "variants": [
+            {
+              "when": {"world": "inner"},
+              "zh_CN": "去炼药工坊喝杯茶吧。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

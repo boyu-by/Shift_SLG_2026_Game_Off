@@ -90,6 +90,10 @@
         {
           "speaker_id": "automaton",
           "zh_CN": "明白。我会跟着您。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "先去钟楼看看吧。"
         }
       ]
     }

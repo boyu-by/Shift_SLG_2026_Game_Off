@@ -2,11 +2,15 @@ extends Control
 
 const Art := preload("res://views/ui/ui_art.gd")
 const ConfirmationPanel := preload("res://views/ui/confirmation_panel.gd")
+const PlayerNamePanel := preload("res://views/menus/player_name_panel.gd")
+const PLAYER_NAME_PANEL := preload("res://views/menus/player_name_panel.tscn")
 const PREVIEW_LIGHT := preload("res://views/menus/world_preview.gdshader")
 
 @onready var _new_game: Button = %NewGame
 @onready var _continue_game: Button = %ContinueGame
 @onready var _replace_save: ConfirmationPanel = %ReplaceSave
+
+var _name_panel: PlayerNamePanel
 
 
 func _ready() -> void:
@@ -33,18 +37,42 @@ func _light_preview(preview: TextureRect, inner: bool) -> void:
 
 
 func _request_new_game() -> void:
-	if SceneRouter.is_changing_scene():
+	if SceneRouter.is_changing_scene() or UIManager.has_modal():
 		return
 	GameAudio.play(&"click")
 	if GameSession.has_save():
 		_replace_save.present(false, "开始新游戏", "新游戏的手动存档和章节存档会覆盖原有进度。", "开始新游戏", "取消")
 	else:
-		GameSession.start_new_game()
+		_ask_player_name()
 
 
 func _confirm_replace_save() -> void:
 	_replace_save.hide()
-	GameSession.start_new_game()
+	_ask_player_name()
+
+
+func _ask_player_name() -> void:
+	_name_panel = PLAYER_NAME_PANEL.instantiate() as PlayerNamePanel
+	_name_panel.confirmed.connect(_start_named_game)
+	_name_panel.cancelled.connect(_cancel_player_name)
+	UIManager.mount_modal(_name_panel, _name_panel.handle_input)
+	_name_panel.present()
+
+
+func _start_named_game(player_name: String) -> void:
+	_close_name_panel()
+	GameSession.start_new_game(player_name)
+
+
+func _cancel_player_name() -> void:
+	_close_name_panel()
+	_new_game.grab_focus()
+
+
+func _close_name_panel() -> void:
+	UIManager.unmount_modal(_name_panel)
+	_name_panel.queue_free()
+	_name_panel = null
 
 
 func _cancel_replace_save() -> void:

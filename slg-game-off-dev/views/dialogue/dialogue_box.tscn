@@ -60,10 +60,10 @@ stretch_mode = 0
 layout_mode = 1
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 96.0
-offset_top = -135.0
-offset_right = 471.0
-offset_bottom = -17.0
+offset_left = 108.0
+offset_top = -115.0
+offset_right = 462.0
+offset_bottom = -14.0
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DialogueBackdrop"
 
@@ -71,10 +71,10 @@ theme_type_variation = &"DialogueBackdrop"
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 109.0
-offset_top = 27.0
-offset_right = -17.0
-offset_bottom = -24.0
+offset_left = 104.0
+offset_top = 21.0
+offset_right = -16.0
+offset_bottom = -20.0
 unique_name_in_owner = true
 mouse_default_cursor_shape = 2
 horizontal_scroll_mode = 0
@@ -86,8 +86,8 @@ size_flags_horizontal = 3
 mouse_filter = 2
 theme_type_variation = &"InkLabel"
 theme_override_colors/font_color = Color(0.227, 0.157, 0.105, 1)
-theme_override_font_sizes/font_size = 14
-theme_override_constants/line_spacing = 3
+theme_override_font_sizes/font_size = 12
+theme_override_constants/line_spacing = 2
 autowrap_mode = 3
 visible_characters_behavior = 1
 
@@ -97,10 +97,10 @@ visible_characters_behavior = 1
 layout_mode = 1
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 382.0
-offset_top = -150.0
-offset_right = 464.0
-offset_bottom = -123.0
+offset_left = 373.0
+offset_top = -127.0
+offset_right = 459.0
+offset_bottom = -103.0
 mouse_filter = 2
 
 [node name="Speaker" type="Label" parent="SpeakerPlate"]
@@ -117,10 +117,10 @@ vertical_alignment = 1
 layout_mode = 1
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 194.0
-offset_top = -143.0
-offset_right = 237.0
-offset_bottom = -123.0
+offset_left = 201.0
+offset_top = -125.0
+offset_right = 244.0
+offset_bottom = -105.0
 theme_override_constants/separation = 4
 alignment = 0
 mouse_filter = 2
@@ -150,23 +150,19 @@ theme_override_font_sizes/font_size = 11
 text = "跳过"
 tooltip_text = "跳到下一组选项，或结束当前对话"
 
-[node name="ActionScroll" type="ScrollContainer" parent="."]
+[node name="Actions" type="GridContainer" parent="."]
 layout_mode = 1
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 435.0
-offset_top = -54.0
-offset_right = 449.0
-offset_bottom = -44.0
+offset_left = 432.0
+offset_top = -48.0
+offset_right = 448.0
+offset_bottom = -37.0
 unique_name_in_owner = true
-follow_focus = true
-horizontal_scroll_mode = 0
-
-[node name="Actions" type="VBoxContainer" parent="ActionScroll"]
-layout_mode = 2
-unique_name_in_owner = true
-size_flags_horizontal = 3
-theme_override_constants/separation = 5
+mouse_filter = 2
+grow_vertical = 0
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 3
 
 [node name="HistoryPanel" type="ColorRect" parent="."]
 layout_mode = 1
@@ -216,7 +212,7 @@ unique_name_in_owner = true
 size_flags_vertical = 3
 focus_mode = 2
 theme_override_colors/default_color = Color(0.227, 0.157, 0.105, 1)
-theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/normal_font_size = 12
 theme_override_constants/line_separation = 4
 autowrap_mode = 3
 selection_enabled = true

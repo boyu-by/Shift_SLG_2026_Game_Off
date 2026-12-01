@@ -28,9 +28,11 @@ const REPAIR_CHOICE_ART := {
 	"支架转轴": "training/repair-pin",
 	"固定卡扣": "training/repair-pin",
 	"固定螺栓": "training/repair-pin",
+	"传动链条": "",
 	"扳手": "repair/tool_wrench",
 	"螺丝刀": "repair/tool_screwdriver",
 	"锤子": "repair/tool_hammer",
+	"钳子": "",
 }
 const GUIDE := {
 	&"repair": "根据新的症状调整零件与工具，然后再次检修。",
@@ -100,6 +102,8 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 		_preview_button.queue_free()
 		_preview_button = null
 	_primary.icon = null
+	_case_text.add_theme_font_size_override(&"font_size", 12)
+	_guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_primary.disabled = _lesson.is_empty()
 	_primary.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS if exercise == &"ritual" else BaseButton.ACTION_MODE_BUTTON_RELEASE
 	_exit_button.disabled = false
@@ -116,21 +120,28 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 	_instrument.exercise = exercise
 	_instrument.repair_device = _repair_device()
 	_instrument.inspected = false
+	_feedback.text = ""
 	_skin_training()
 	_title.text = _lesson["title"]
 	_case_title.text = _lesson["case"]
 	_case_text.tooltip_text = _lesson["brief"]
 	if exercise == &"ritual":
 		_title.text = "法术配方"
+		_case_title.text = _lesson["title"]
 	elif exercise == &"repair":
-		_title.text = "维修工单 · " + String(_lesson["case"])
+		_title.text = "维修工单 · " + String(_lesson["title"])
 		_case_title.text = "当前故障"
 	elif exercise == &"meal":
-		_case_title.text = "今日点单"
+		_case_title.text = _lesson["case"]
 	elif exercise == &"alchemy":
-		_case_title.text = "问诊记录"
+		var extended_note: bool = _lesson["brief"].length() > 48
+		var drink := _is_drink()
+		Layout.alchemy_context(self, extended_note, drink)
+		if extended_note:
+			_case_text.add_theme_font_size_override(&"font_size", 11)
+		_guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_primary.text = _lesson["action"]
-	_guide.text = GUIDE[exercise]
+	_guide.text = _lesson.get("guide", GUIDE[exercise])
 	_inspect.visible = exercise == &"repair"
 	_inspect.text = "观察设备"
 	_case_text.text = _lesson["brief"]
@@ -142,7 +153,7 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 	if exercise == &"ritual":
 		var progress := _valid_index(draft.get("ritual_hits"), Rules.RUNES)
 		_draft["ritual_hits"] = maxi(0, progress)
-	if exercise == &"alchemy":
+	if exercise == &"alchemy" and not _is_drink():
 		_add_alchemy_preview()
 	for row: Dictionary in _lesson["options"]:
 		var field: String = row["id"]
@@ -165,6 +176,10 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func _is_drink() -> bool:
+	return _exercise == &"alchemy" and _lesson.get("drink", false)
 
 
 func handle_input(event: InputEvent) -> bool:
@@ -384,7 +399,10 @@ func _skin_choice(button: Button, tile_size: Vector2, icon: String) -> void:
 		&"repair":
 			normal = "training/repair-part-tray"
 			selected = "training/repair-tool-tray"
-			caption_box.size.y = 13
+			if icon.is_empty():
+				caption_box = Rect2(Vector2.ZERO, tile_size)
+			else:
+				caption_box.size.y = 13
 		&"meal":
 			var prefix := "training/meal-slot-" if tile_size.x > 55 else "training/seasoning-slot-"
 			normal = prefix + "idle"
@@ -606,6 +624,8 @@ func _in_ritual_window() -> bool:
 func _refresh_instrument(animated := true) -> void:
 	match _exercise:
 		&"alchemy":
+			if _is_drink():
+				return
 			var ready := _missing_requirement().is_empty()
 			_preview_button.disabled = not ready
 			_preview_button.icon = Art.texture("alchemy/preview_ready" if ready else "alchemy/preview_disabled")
@@ -704,7 +724,7 @@ func _complete() -> void:
 	_instrument.play_completion(duration)
 	if _exercise in [&"meal", &"repair"]:
 		_show_stamp("training/" + String(_exercise) + "-done")
-	if _exercise == &"alchemy":
+	if _exercise == &"alchemy" and not _is_drink():
 		_primary.icon = Art.texture("alchemy/brew_disabled")
 		_instrument.show_alchemy_reaction(true)
 		_show_stamp("alchemy/result_iridescent_gold")

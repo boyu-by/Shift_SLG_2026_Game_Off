@@ -5,6 +5,7 @@ const INNER := SceneRouter.World.INNER
 const HUB := &"hub"
 const WORKSHOP := &"workshop"
 const RESTAURANT := SceneRouter.RESTAURANT
+const POLICE_LUNCH := "O1-001"
 const CROP := "O1-002"
 const IRON := "O2-001"
 const FLIGHT := "R1-001"
@@ -16,6 +17,9 @@ const MEAL := "R2-005"
 const IRON_REPEAT := "R3-001"
 const PERIODIC := [FLIGHT, CARGO, FARM, STORAGE, ANIMAL, MEAL, IRON_REPEAT]
 const TITLES := {
+	POLICE_LUNCH: "警察的午餐",
+	CROP: "菜地冻伤调和",
+	IRON: "铁叶与黑水",
 	FLIGHT: "飞艇航行稳定性维护",
 	CARGO: "货运升降台检修",
 	FARM: "农田灌溉",
@@ -24,8 +28,107 @@ const TITLES := {
 	MEAL: "船员的餐食",
 	IRON_REPEAT: "新的铁叶异变",
 }
+const TAKE_TASK := {
+	POLICE_LUNCH: "在卡格维尔的餐馆与警察交谈，接下他的点餐。",
+	CROP: "到卡格维尔的空港站房，听农户说明菜地的情况。",
+	FLIGHT: "到卡格维尔的空港站房查看飞艇工作报告。",
+	CARGO: "到卡格维尔的空港站房查看货运部门的报告。",
+	FARM: "到卡格维尔的空港站房听农户说明农田的情况。",
+	STORAGE: "到卡格维尔的空港站房查看仓储部门的报告。",
+	ANIMAL: "到卡格维尔的空港站房听兽栏管理员说明情况。",
+	MEAL: "到卡格维尔的餐馆听船员点餐。",
+}
+const DO_TASK := {
+	POLICE_LUNCH: "在卡格维尔的餐馆为警察选配主菜和佐料，然后上菜。",
+	CROP: "到阿美希特的炼金工坊调制菜地霜害药剂。",
+	IRON: "到阿美希特的魔药房，在炼药台调和铁叶和黑水。",
+	IRON_REPEAT: "到阿美希特的魔药房，在炼药台调和新样本。",
+	CARGO: "到卡格维尔的机修所检修货运升降台。",
+	FARM: "到阿美希特的炼金工坊处理农田灌溉委托。",
+	STORAGE: "到阿美希特的炼金工坊处理仓储区域的湿气。",
+	ANIMAL: "到阿美希特的炼金工坊处理驮兽安抚委托。",
+	MEAL: "在卡格维尔的餐馆为船员选配主菜和佐料，然后上菜。",
+}
 const HUNTER_CLUE_SURFACE := "最近林地里有棵老树，叶子变得像铁片一样，树根还渗出黑水。我把一小瓶样本带来了。最近我自己也总觉得胸口发沉，像有块铁压着。"
 const HUNTER_CLUE_INNER := "林子里那棵老树，叶子硬得像铁片，树根还往外渗黑水。我装了一小瓶，您看看。还有件怪事，这几天我总觉得胸口发沉，像压了块铁。"
+const IRON_SAMPLE := "BLACK_WATER_SAMPLE_01"
+const IRON_REPEAT_SAMPLE := "BLACK_WATER_SAMPLE_REPEAT"
+
+
+static func task_entries(state: Dictionary, world: int) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var story: Dictionary = state["story"]
+	if story["chapter"] == 0 or story["completed"].has("ST4-001"):
+		return result
+
+	var lunch: Dictionary = state.get("early", {}).get("surface", {})
+	if story["chapter"] == 1 and story["stage"] == "escort" and lunch.get("escort_step") == "offer":
+		var legacy_phase := "ACTIVE" if lunch.has("lunch_draft") else "OFFERED"
+		var phase: String = lunch.get("police_lunch_status", legacy_phase)
+		if phase in ["OFFERED", "ACTIVE"]:
+			result.append(_task_entry(POLICE_LUNCH, phase, {}, world, POLICE_LUNCH))
+
+	var work: Dictionary = state.get("day_work", {})
+	for task: String in [CROP, IRON] + PERIODIC:
+		var phase := _crop_phase(state, work) if task == CROP else _phase(work, task)
+		if phase not in ["OFFERED", "ACTIVE"]:
+			continue
+		var entry: Dictionary = work.get(task, {})
+		var notification_key := "%s:%d" % [task, int(entry.get("offered_day", 0))]
+		if task == FLIGHT and entry.get("variant") == "COMBINED" and entry.get("repair_done", false):
+			notification_key += ":weather"
+		result.append(_task_entry(task, phase, entry, world, notification_key))
+	return result
+
+
+static func _task_entry(task: String, phase: String, entry: Dictionary, world: int, notification_key: String) -> Dictionary:
+	var destination := WORKSHOP
+	var target_world := INNER
+	if task in [POLICE_LUNCH, MEAL]:
+		destination = RESTAURANT
+		target_world = SURFACE
+	elif task in [IRON, IRON_REPEAT]:
+		destination = RESTAURANT
+		target_world = world if phase == "OFFERED" else INNER
+	elif phase == "OFFERED":
+		destination = HUB
+		target_world = SURFACE
+	elif task == CARGO or (task == FLIGHT and not _flight_weather_due(entry)):
+		target_world = SURFACE
+	return {
+		"id": StringName(task),
+		"title": TITLES[task],
+		"summary": _task_summary(task, phase, entry, world),
+		"destination": destination,
+		"destination_world": target_world,
+		"required": false,
+		"status": "待接取" if phase == "OFFERED" else "进行中",
+		"notification_key": notification_key,
+	}
+
+
+static func _task_summary(task: String, phase: String, entry: Dictionary, world: int) -> String:
+	if phase == "OFFERED":
+		if task in [IRON, IRON_REPEAT]:
+			if world == INNER:
+				return "到魔药房和守林人交谈，接下他带来的样本。"
+			return "到餐馆和猎户交谈，接下他带来的样本。"
+		return TAKE_TASK[task]
+	if task == FLIGHT:
+		match entry.get("variant"):
+			"WEATHER":
+				return "到阿美希特的炼金工坊处理航线风场。"
+			"COMBINED":
+				if entry.get("repair_done", false):
+					return "稳定装置已修好。到阿美希特的炼金工坊处理航线风场。"
+				return "先到卡格维尔的机修所检修稳定装置，再到阿美希特的炼金工坊处理航线风场。"
+		return "到卡格维尔的机修所检修飞艇稳定装置。"
+	return DO_TASK[task]
+
+
+static func _flight_weather_due(entry: Dictionary) -> bool:
+	var variant: String = entry.get("variant", "")
+	return variant == "WEATHER" or (variant == "COMBINED" and entry.get("repair_done", false))
 
 
 static func handle_morning(state: Dictionary) -> void:
@@ -57,6 +160,8 @@ static func handle_morning(state: Dictionary) -> void:
 		var next := {"phase": "OFFERED", "offered_day": day}
 		if task == FLIGHT:
 			next["variant"] = ["MECHANICAL", "WEATHER", "COMBINED"][randi_range(0, 2)]
+		if task == MEAL and entry.has("last_meal_record"):
+			next["last_meal_record"] = entry["last_meal_record"]
 		work[task] = next
 		spawned += 1
 
@@ -79,6 +184,17 @@ static func talk_to_sailor(state: Dictionary) -> void:
 			_serve_lunch(state, MEAL)
 
 
+static func hunter_interaction(state: Dictionary, world: int) -> Callable:
+	var work: Dictionary = state.get("day_work", {})
+	for task in [IRON, IRON_REPEAT]:
+		var phase := _phase(work, task)
+		if phase == "OFFERED":
+			return _offer_iron.bind(state, task, world)
+		if world == SURFACE and phase in ["COMPLETED", "COOLDOWN"] and not work[task].get("reported", false):
+			return _iron_feedback.bind(state, task)
+	return Callable()
+
+
 static func actions_at(state: Dictionary, facility: StringName, world: int) -> Array[Dictionary]:
 	var entries: Array[Dictionary] = []
 	if int(state["story"]["chapter"]) == 0:
@@ -97,9 +213,8 @@ static func actions_at(state: Dictionary, facility: StringName, world: int) -> A
 
 
 static func _station_actions(state: Dictionary, entries: Array[Dictionary], work: Dictionary) -> void:
-	var complete: Dictionary = state["story"]["completed"]
-	var crop_phase := _phase(work, CROP)
-	if complete.has("ST1-001") and crop_phase == "LOCKED":
+	var crop_phase := _crop_phase(state, work)
+	if crop_phase == "OFFERED":
 		entries.append(_action("听听农户的来意", _offer_crop.bind(state)))
 	if crop_phase == "COMPLETED" and not work[CROP].get("reported", false):
 		entries.append(_action("问问农户的近况", _crop_feedback.bind(state)))
@@ -119,7 +234,7 @@ static func _workshop_actions(state: Dictionary, entries: Array[Dictionary], wor
 		var variant: String = flight["variant"]
 		if world == SURFACE and variant in ["MECHANICAL", "COMBINED"] and not flight.get("repair_done", false):
 			entries.append(_action("检修飞艇稳定装置", _open_repair.bind(state, FLIGHT)))
-		if world == INNER and (variant == "WEATHER" or (variant == "COMBINED" and flight.get("repair_done", false))):
+		if world == INNER and _flight_weather_due(flight):
 			entries.append(_action("处理航线风场", _open_spell.bind(state, FLIGHT)))
 	if world == SURFACE and _phase(work, CARGO) == "ACTIVE":
 		entries.append(_action("检修货运升降台", _open_repair.bind(state, CARGO)))
@@ -172,7 +287,7 @@ static func _crop_feedback(state: Dictionary) -> void:
 
 static func _open_crop_mixture(state: Dictionary) -> void:
 	_run(state, CROP, &"alchemy", _crop_profile(), func(_draft: Dictionary) -> void:
-		_book(state)[CROP] = {"phase": "COMPLETED", "crop_frost_status": "RESOLVED"}
+		_book(state)[CROP] = {"phase": "COMPLETED", "crop_frost_status": "RESOLVED", "alchemy_success": true}
 		GameSession.record_story_node(&"O1-002")
 		say("主角", "药剂调好了。之后回站房问问农户的菜怎么样了。", WORKSHOP, INNER),
 	)
@@ -183,11 +298,18 @@ static func _crop_profile() -> Dictionary:
 		"title": "菜地冻伤调和",
 		"case": "霜伤叶片",
 		"brief": "这几天菜地反复结霜。取一份受冻叶样确认药剂的活性与稳定性。",
+		"guide": "更换基底药材和调和辅料，观察光谱的变化。",
 		"correct": {"base": 0, "catalyst": 0},
 		"wrong": "叶上的薄霜仍在扩散。换一组材料看看。",
 		"options": [
-			{"id": "base", "label": "基底药材", "choices": ["火绒花", "雾铃花", "月露草"]},
-			{"id": "catalyst", "label": "调和辅料", "choices": ["暖根粉", "苦胆汁", "银叶露"]},
+			{
+				"id": "base", "label": "基底药材", "choices": ["火绒花", "雾铃花", "月露草"],
+				"icons": ["", "alchemy/materials/mist_bell_unlocked", ""],
+			},
+			{
+				"id": "catalyst", "label": "调和辅料", "choices": ["暖根粉", "苦胆汁", "银叶露"],
+				"icons": ["", "alchemy/materials/bitter_gall_unlocked", ""],
+			},
 		],
 		"material_effects": {
 			"base": [Vector2(0.18, 0.29), Vector2(-0.24, 0.02), Vector2(-0.16, 0.58)],
@@ -197,18 +319,24 @@ static func _crop_profile() -> Dictionary:
 
 
 static func _offer_iron(state: Dictionary, task: String, world: int) -> void:
+	var work := _book(state)
 	var clue := HUNTER_CLUE_SURFACE if world == SURFACE else HUNTER_CLUE_INNER
 	if task == IRON_REPEAT:
-		clue = "上次那棵树的情况已经好转了。不过，另一处也出现了相似的变化。我把新的样本带来了。"
+		if world == INNER and work[IRON].get("source_world", SURFACE) != INNER:
+			clue = "前些天出事的那棵老树已经好转了。另一处却出现了相似的变化，我带了新的样本来。"
+		else:
+			clue = "上次那棵树的情况已经好转了。不过，另一处也出现了相似的变化。我把新的样本带来了。"
 	var accepted := func() -> void:
-		var entry: Dictionary = _book(state)[task]
+		var entry: Dictionary = work[task]
 		entry["phase"] = "ACTIVE"
 		entry["abnormal_clue"] = clue
 		entry["npc_id"] = "NPC_HUNTER_WARDEN_01"
 		entry["source_world"] = world
-		entry["sample"] = "BLACK_WATER_SAMPLE_01" if task == IRON else "BLACK_WATER_SAMPLE_REPEAT"
+		entry["sample"] = IRON_SAMPLE if task == IRON else IRON_REPEAT_SAMPLE
 		entry["sample_status"] = "PROVIDED"
 		GameSession.state_changed.emit()
+		var giver := "猎户" if world == SURFACE else "守林人"
+		say("旁白", "%s将密封的黑水样本交给主角。" % giver, RESTAURANT, world)
 	if task == IRON:
 		var id := &"v2_ch2_surface_hunter" if world == SURFACE else &"v2_ch2_inner_hunter"
 		_choose_authored(id, RESTAURANT, world, accepted)
@@ -221,10 +349,13 @@ static func _offer_iron(state: Dictionary, task: String, world: int) -> void:
 
 static func _open_iron_mixture(state: Dictionary, task: String) -> void:
 	var profile := _iron_profile()
-	profile["brief"] = _book(state)[task].get("abnormal_clue", profile["brief"])
+	var entry: Dictionary = _book(state)[task]
+	profile["brief"] = entry.get("abnormal_clue", profile["brief"])
+	if entry.get("sample") == IRON_REPEAT_SAMPLE:
+		profile["options"][1]["choices"][1] = "新黑水样本"
 	_run(state, task, &"alchemy", profile, func(_draft: Dictionary) -> void:
-		var entry: Dictionary = _book(state)[task]
 		entry["iron_tree_event"] = "RESOLVED"
+		entry["alchemy_success"] = true
 		if task == IRON:
 			entry["phase"] = "COMPLETED"
 			entry.erase("draft")
@@ -242,6 +373,11 @@ static func _iron_profile() -> Dictionary:
 		"brief": "样本叶片上结了一层铁锈。用采自树根的黑水观察药液反应。",
 		"correct": {"base": 0, "sample": 1, "catalyst": 0},
 		"wrong": "铁锈没有完全消退，药液的稳定程度还有变化。可以换一组材料。",
+		"options": [
+			{"id": "base", "label": "基底药材", "choices": ["雾铃花", "安神草", "雾露草"]},
+			{"id": "sample", "label": "表之质", "choices": ["不添加", "黑水样本", "星莓样本"]},
+			{"id": "catalyst", "label": "调和辅料", "choices": ["苦胆汁", "月伞菇", "霜棱晶"]},
+		],
 		"material_effects": {
 			"base": [Vector2(0.14, 0.45), Vector2(0.62, 0.30), Vector2(-0.42, -0.12)],
 			"sample": [Vector2.ZERO, Vector2(0.36, -0.28), Vector2(0.15, -0.63)],
@@ -255,7 +391,8 @@ static func _iron_feedback(state: Dictionary, task: String) -> void:
 	if task == IRON_REPEAT:
 		message = "另一处的叶片也慢慢软和下来了。这次麻烦您了。"
 	say("猎户", message, RESTAURANT, SURFACE, func() -> void:
-		_book(state)[task]["reported"] = true,
+		_book(state)[task]["reported"] = true
+		GameSession.state_changed.emit(),
 	)
 
 
@@ -263,6 +400,7 @@ static func _show_report(state: Dictionary, task: String) -> void:
 	var voice := "货运部门工作人员"
 	var message := "货运升降台的传动链条疑似卡滞，设备组件已经送到机修所，希望能尽快安排检修。"
 	var reply := "我知道了，我会去机修所检查。"
+	var assistant_summary := ""
 	match task:
 		FLIGHT:
 			voice = "飞艇工作人员"
@@ -271,11 +409,14 @@ static func _show_report(state: Dictionary, task: String) -> void:
 					message = "运输飞艇的稳定装置出现松动，相关部件已经送到机修所，想请您协助检查。"
 					reply = "我会去机修所看看，先把稳定装置的问题处理好。"
 				"WEATHER":
+					voice = "航行人员"
 					message = "一条运输航线附近的风势偏强，我们整理了异常记录，希望能请您帮忙处理。"
 					reply = "我会查看相关记录，再去术式工坊处理航线风场。"
+					assistant_summary = "一条运输航线附近的风势偏强，航行人员提交了异常记录。"
 				_:
 					message = "稳定装置和航线风况都有问题，相关资料已经整理完毕，想请您一并处理。"
 					reply = "我会按顺序检查设备，再处理风场。"
+					assistant_summary = "稳定装置和航线风况都有问题，相关资料已经整理完毕。"
 		FARM:
 			voice = "农户"
 			message = "田里的作物已经有些撑不住了，能不能请你帮忙想想办法？"
@@ -288,9 +429,16 @@ static func _show_report(state: Dictionary, task: String) -> void:
 			voice = "兽栏管理员"
 			message = "驮兽连着几晚受惊，今天还是没法安静地歇息。能请您帮我们照看一下吗？"
 			reply = "我会去术式工坊想个法子。"
-	offer(voice, [{"zh_CN": message}, {"speaker": "player", "zh_CN": reply}], HUB, SURFACE, "接受委托", func() -> void:
+	var lines := [{"zh_CN": message}]
+	if not assistant_summary.is_empty():
+		lines.append({"speaker_id": "assistant", "zh_CN": assistant_summary})
+	lines.append({"speaker": "player", "zh_CN": reply})
+	offer(voice, lines, HUB, SURFACE, "接受委托", func() -> void:
 		_book(state)[task]["phase"] = "ACTIVE"
 		GameSession.state_changed.emit(),
+		{"assistant": {"name": {"zh_CN": "机械姬"}, "portraits": {
+			"surface": "res://assets/art/characters/mechanical_surface_portrait.png",
+		}}},
 	)
 
 
@@ -303,6 +451,14 @@ static func _report_resolved(state: Dictionary, task: String) -> void:
 		ANIMAL: "驮兽已经能安静地休息了。有它们在，明早的车队就能按时出发。",
 	}
 	var who := "农户" if task == FARM else ("兽栏管理员" if task == ANIMAL else "机械姬")
+	if task == FLIGHT:
+		match _book(state)[task]["variant"]:
+			"MECHANICAL":
+				lines[FLIGHT] = "前辈，飞艇工作人员来信确认，稳定装置已经恢复正常。"
+			"WEATHER":
+				lines[FLIGHT] = "前辈，航行人员来信确认，航线风势已经缓和。"
+			"COMBINED":
+				lines[FLIGHT] = "前辈，工作人员来信确认，稳定装置和航线风况都已恢复正常。"
 	say(who, lines[task], HUB, SURFACE, func() -> void: _book(state)[task]["reported"] = true)
 
 
@@ -341,6 +497,7 @@ static func _repair_done(_draft: Dictionary, state: Dictionary, task: String) ->
 		entry["FP_STABILIZER_FIX_01"] = true
 		_store_effect(state, "DEV_AIRSHIP_STABILIZER_01", "NORMAL")
 		if entry["variant"] == "COMBINED":
+			GameSession.state_changed.emit()
 			say("主角", "稳定装置修好了。航线风场的记录还要再处理。", WORKSHOP, SURFACE)
 			return
 	_finish_periodic(state, task)
@@ -393,23 +550,29 @@ static func _offer_meal(state: Dictionary) -> void:
 		{"speaker": "player", "zh_CN": "没问题，我给你准备一份热乎、清淡的。"},
 	], RESTAURANT, SURFACE, "准备餐食", func() -> void:
 		_book(state)[MEAL]["phase"] = "ACTIVE"
+		GameSession.state_changed.emit()
 		_serve_lunch(state, MEAL),
 	)
 
 
 static func _serve_lunch(state: Dictionary, task: String) -> void:
-	var config := {"accept_any": true}
+	var config := {
+		"case": "餐馆备餐",
+		"brief": "选一份主菜和一种佐料，然后上菜。",
+		"accept_any": true,
+	}
 	if task == MEAL:
 		config.merge({
 			"title": TITLES[MEAL], "case": "船员的点餐",
 			"brief": "刚跑完一趟长途航线，胃里不太舒服。能给我来份热乎、清淡一点的东西吗？",
-		})
+			"guide": "选一份主菜和一种佐料，然后上菜。",
+		}, true)
 	_run(state, task, &"meal", config, func(draft: Dictionary) -> void:
 		if task == MEAL:
 			_book(state)[task]["npc_id"] = "NPC_CREW_01"
 			_book(state)[task]["meal_served"] = true
 			_book(state)[task]["last_meal_record"] = draft
-			_finish_periodic(state, task)
+			_finish_periodic(state, task, false)
 			var feedback := "热乎，味道也清淡，正合胃口。多谢您。"
 			if draft.get("dish") == 2:
 				feedback = "这碗吃着有些凉。不过，多谢您帮我安排午饭。"
@@ -417,7 +580,8 @@ static func _serve_lunch(state: Dictionary, task: String) -> void:
 				feedback = "这肉很香，今天肚子还不太舒坦。我慢慢吃。"
 			elif draft.get("seasoning") in [1, 2]:
 				feedback = "好热乎。这次佐料味道挺重，我慢慢吃。"
-			say("船员", feedback, RESTAURANT, SURFACE)
+			var leave := func() -> void: GameSession.state_changed.emit()
+			say("船员", feedback, RESTAURANT, SURFACE, leave, {"on_cancel": leave})
 		else:
 			say("主角", "菜送出去了。", RESTAURANT, SURFACE),
 	)
@@ -466,10 +630,17 @@ static func _brew_free(index: int, label: String) -> void:
 			config = {
 				"case": "饮品",
 				"brief": "选一份茶叶，加水冲泡。" if tea else "选一份酿料，再决定加入哪种香料。",
+				"guide": "选好茶叶与辅料，然后冲泡。" if tea else "选好酿料与辅料，然后调制。",
+				"action": "冲泡" if tea else "调制",
 				"accept_any": true,
+				"drink": true,
 				"options": [
-					{"id": "base", "label": "基底", "choices": ["红茶", "雾铃花茶", "月露草茶"] if tea else ["麦芽", "蜜酿", "星莓"]},
-					{"id": "catalyst", "label": "辅料", "choices": ["清泉水", "蜂蜜", "不加香料"]},
+					{
+						"id": "base", "label": "基底",
+						"choices": ["红茶", "雾铃花茶", "月露草茶"] if tea else ["麦芽", "蜜酿", "星莓"],
+						"icons": [],
+					},
+					{"id": "catalyst", "label": "辅料", "choices": ["清泉水", "蜂蜜", "不加香料"], "icons": []},
 				],
 			}
 	config["title"] = label
@@ -488,14 +659,15 @@ static func _run(
 	GameSession.open_story_exercise(mode, config, solved)
 
 
-static func _finish_periodic(state: Dictionary, task: String) -> void:
+static func _finish_periodic(state: Dictionary, task: String, notify := true) -> void:
 	var entry: Dictionary = _book(state)[task]
 	var day := GameSession.day_number()
 	entry["phase"] = "COOLDOWN"
 	entry["completed_day"] = day
 	entry["next_day"] = day + (5 if task == IRON_REPEAT else 3)
 	entry.erase("draft")
-	GameSession.state_changed.emit()
+	if notify:
+		GameSession.state_changed.emit()
 
 
 static func _book(state: Dictionary) -> Dictionary:
@@ -506,6 +678,13 @@ static func _book(state: Dictionary) -> Dictionary:
 
 static func _phase(book: Dictionary, key: String) -> String:
 	return book.get(key, {}).get("phase", "LOCKED")
+
+
+static func _crop_phase(state: Dictionary, work: Dictionary) -> String:
+	var phase := _phase(work, CROP)
+	if phase == "LOCKED" and state["story"]["completed"].has("ST1-001"):
+		return "OFFERED"
+	return phase
 
 
 static func _store_effect(state: Dictionary, key: String, effect: String) -> void:
@@ -529,7 +708,8 @@ static func _choose_authored(id: StringName, facility: StringName, world: int, a
 
 
 static func say(
-	speaker: String, line: String, facility: StringName, world: int, finished := Callable(),
+	speaker: String, line: String, facility: StringName, world: int,
+	finished := Callable(), options := {},
 ) -> void:
 	DialogueSystem.start_definition({
 		"id": "world_conversation",
@@ -538,15 +718,17 @@ static func say(
 		"blocks": {
 			"line": {"lines": [{"zh_CN": line, "speaker": "player" if speaker == "主角" else "npc"}]},
 		},
-	}, facility, world, finished)
+	}, facility, world, finished, options)
 
 
 static func offer(
 	speaker: String, lines: Array, facility: StringName, world: int, label: String, accepted: Callable,
+	speakers := {},
 ) -> void:
 	var data := {
 		"id": "local_offer",
 		"speaker_name": {"zh_CN": speaker},
+		"speakers": speakers,
 		"entry": "offer",
 		"blocks": {
 			"offer": {"lines": lines, "choices": [

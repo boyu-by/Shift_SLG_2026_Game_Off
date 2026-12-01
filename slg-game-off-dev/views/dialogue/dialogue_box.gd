@@ -14,6 +14,7 @@ const CHARACTER_INTERVAL := 1.0 / 44.0
 const PHRASE_BREAKS := "，、；：,;:"
 const SENTENCE_BREAKS := "。！？…!?\n"
 const MAX_NUMBERED_CHOICES := 9
+const MAX_PANEL_GROWTH := 48.0
 
 var _focus_before_overlay: Control
 var _typing: Tween
@@ -27,6 +28,7 @@ var _reveal_times := PackedFloat32Array()
 var _has_choices := false
 var _has_next := false
 var _is_narration := false
+var _player_line := false
 var _shift_available := true
 var _inner_art := false
 var _recorded_line_variants: Array[String] = []
@@ -34,15 +36,22 @@ var _recorded_line_variants: Array[String] = []
 @onready var _speaker: Label = %Speaker
 @onready var _portrait_slot: Control = $PortraitClip
 @onready var _portrait: TextureRect = %Portrait
+@onready var _panel: Panel = $Panel
+@onready var _speaker_plate: PanelContainer = $SpeakerPlate
+@onready var _toolbar: HBoxContainer = $Toolbar
 @onready var _line: Label = %Line
 @onready var _line_scroll: ScrollContainer = %LineScroll
 @onready var _player_reply: PlayerReply = $PlayerReply
-@onready var _action_scroll: ScrollContainer = %ActionScroll
-@onready var _actions: VBoxContainer = %Actions
-@onready var _continue_left := _action_scroll.offset_left
-@onready var _continue_right := _action_scroll.offset_right
-@onready var _continue_top := _action_scroll.offset_top
-@onready var _continue_bottom := _action_scroll.offset_bottom
+@onready var _actions: GridContainer = %Actions
+@onready var _continue_left := _actions.offset_left
+@onready var _continue_right := _actions.offset_right
+@onready var _continue_top := _actions.offset_top
+@onready var _continue_bottom := _actions.offset_bottom
+@onready var _panel_top := _panel.offset_top
+@onready var _plate_top := _speaker_plate.offset_top
+@onready var _plate_bottom := _speaker_plate.offset_bottom
+@onready var _toolbar_top := _toolbar.offset_top
+@onready var _toolbar_bottom := _toolbar.offset_bottom
 @onready var _history_button: Button = %OpenHistory
 @onready var _close_button: Button = %CloseDialogue
 @onready var _skip_button: Button = %SkipDialogue
@@ -98,7 +107,7 @@ func set_speaker(display_name: String) -> void:
 	var frame := plate.get_theme_stylebox(&"panel")
 	var width := plate.size.x - frame.get_minimum_size().x
 	var font := _speaker.get_theme_font(&"font")
-	var scale := 13
+	var scale := 12
 	while scale > 9 and font.get_string_size(display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, scale).x > width:
 		scale -= 1
 	_speaker.add_theme_font_size_override(&"font_size", scale)
@@ -109,6 +118,7 @@ func restore_previous_line(display_name: String, portrait: Texture2D, text: Stri
 	set_portrait(portrait)
 	_line.text = text
 	_line.visible_characters = -1
+	_fit_line_panel()
 
 
 func set_portrait(portrait: Texture2D) -> void:
@@ -263,7 +273,8 @@ func show_line(
 		_action_motion = null
 	_actions_revealed = false
 	_has_choices = not choices.is_empty()
-	_action_scroll.modulate = Color.WHITE if _has_choices else Color(1.0, 1.0, 1.0, 0.54)
+	_player_line = player_line
+	_actions.modulate = Color.WHITE if _has_choices else Color(1.0, 1.0, 1.0, 0.54)
 	_has_next = has_next
 	if not refresh_current:
 		_recorded_line_variants.clear()
@@ -272,7 +283,19 @@ func show_line(
 		_actions.remove_child(action)
 		action.queue_free()
 
-	_layout_actions(_has_choices)
+	if not player_line:
+		_line.text = text
+		_line.visible_characters = 0
+		_line_scroll.scroll_vertical = 0
+		_fit_line_panel()
+	else:
+		_set_panel_growth(0.0)
+		_player_reply.present(text, not _has_choices)
+	var has_background := not _line.text.is_empty()
+	_panel.visible = has_background
+	_toolbar.offset_top = _panel.offset_top + _toolbar_top - _panel_top if has_background else -139.0
+	_toolbar.offset_bottom = _toolbar.offset_top + _toolbar_bottom - _toolbar_top
+	_layout_actions(choices.size(), has_background)
 	if choices.is_empty():
 		_add_action("显示全文", request_advance)
 	else:
@@ -282,21 +305,17 @@ func show_line(
 				caption = "%d. %s" % [index + 1, caption]
 			_add_action(caption, _select_choice.bind(index, choices[index]), index in refusal_indices)
 		_link_choice_focus()
-	_action_scroll.visible = player_line or not _has_choices
+	_actions.visible = player_line or not _has_choices
 	_set_controls_disabled(_overlay_open())
 	if player_line:
-		_player_reply.present(text, not _has_choices)
 		if text not in _recorded_line_variants:
-			_append_history("我", text)
+			_append_history(GameSession.player_name(), text)
 			_recorded_line_variants.append(text)
 		_show_actions()
 		_focus_first_action()
 		return
 
 	_player_reply.dismiss()
-	_line.text = text
-	_line.visible_characters = 0
-	_line_scroll.scroll_vertical = 0
 	_focus_first_action()
 	_start_typewriter(text)
 
@@ -310,6 +329,16 @@ func request_advance() -> bool:
 		return true
 	if _has_choices:
 		return false
+	if _player_line:
+		if _player_reply.reveal_next_page():
+			return true
+	else:
+		var bar := _line_scroll.get_v_scroll_bar()
+		var bottom := ceili(bar.max_value - bar.page)
+		if bar.visible and _line_scroll.scroll_vertical < bottom:
+			var page := floori(_line_scroll.size.y - _line.get_line_height())
+			_line_scroll.scroll_vertical = mini(bottom, _line_scroll.scroll_vertical + maxi(1, page))
+			return true
 	GameAudio.play(&"click")
 	advance_requested.emit()
 	return true
@@ -400,16 +429,16 @@ func _show_actions() -> void:
 	if not _has_choices:
 		var advance_button: Button = _actions.get_child(0)
 		advance_button.tooltip_text = "继续" if _has_next else "结束对话"
-	_action_scroll.show()
+	_actions.show()
 	if not _actions_revealed:
 		_actions_revealed = true
 		_action_motion = create_tween().set_trans(Tween.TRANS_SINE)
 		if _has_choices:
-			_action_scroll.modulate.a = 0.55
-			_action_motion.tween_property(_action_scroll, "modulate:a", 1.0, 0.12)
+			_actions.modulate.a = 0.55
+			_action_motion.tween_property(_actions, "modulate:a", 1.0, 0.12)
 		else:
-			_action_motion.tween_property(_action_scroll, "modulate", Color(1.18, 1.18, 1.18, 1.0), 0.13)
-			_action_motion.tween_property(_action_scroll, "modulate", Color.WHITE, 0.23)
+			_action_motion.tween_property(_actions, "modulate", Color(1.18, 1.18, 1.18, 1.0), 0.13)
+			_action_motion.tween_property(_actions, "modulate", Color.WHITE, 0.23)
 		_action_motion.finished.connect(func() -> void: _action_motion = null)
 	var focus := get_viewport().gui_get_focus_owner()
 	if not _overlay_open() and (focus == null or not is_ancestor_of(focus)):
@@ -418,7 +447,7 @@ func _show_actions() -> void:
 
 func _select_choice(index: int, caption: String) -> void:
 	GameAudio.play(&"confirm")
-	_append_history("我", caption)
+	_append_history(GameSession.player_name(), caption)
 	choice_selected.emit(index)
 
 
@@ -514,12 +543,33 @@ func _append_history(speaker_name: String, text: String) -> void:
 	_history_log.add_text(text)
 
 
-func _layout_actions(has_choices: bool) -> void:
-	_action_scroll.offset_left = 282.0 if has_choices else _continue_left
-	_action_scroll.offset_right = 466.0 if has_choices else _continue_right
-	_action_scroll.offset_top = -252.0 if has_choices else _continue_top
-	_action_scroll.offset_bottom = -148.0 if has_choices else _continue_bottom
-	_action_scroll.scroll_vertical = 0
+func _fit_line_panel() -> void:
+	# Reserve the scroll bar's gutter so a compact line cannot oscillate between two wraps.
+	var width := _panel.size.x + _line_scroll.offset_right - _line_scroll.offset_left - 10.0
+	var content_height := PlayerReply.wrapped_height(_line, width)
+	var compact_height := _panel.offset_bottom - _panel_top + _line_scroll.offset_bottom - _line_scroll.offset_top
+	_set_panel_growth(clampf(ceilf(content_height - compact_height), 0.0, MAX_PANEL_GROWTH))
+
+
+func _set_panel_growth(growth: float) -> void:
+	_panel.offset_top = _panel_top - growth
+	_speaker_plate.offset_top = _plate_top - growth
+	_speaker_plate.offset_bottom = _plate_bottom - growth
+
+
+func _layout_actions(choice_count: int, has_background: bool) -> void:
+	_actions.columns = 1 if choice_count <= 4 else (2 if choice_count <= 12 else 3)
+	if choice_count == 0:
+		_actions.offset_left = _continue_left if has_background else _player_reply.continue_x()
+		_actions.offset_right = _actions.offset_left + _continue_right - _continue_left
+		_actions.offset_top = _continue_top if has_background else -164.0
+		_actions.offset_bottom = _continue_bottom if has_background else -153.0
+		return
+	_actions.offset_left = 281.0
+	_actions.offset_right = 459.0 if _actions.columns == 1 else 617.0
+	var choice_floor := minf(-132.0, _panel.offset_top - 17.0) if has_background else -146.0
+	_actions.offset_top = choice_floor
+	_actions.offset_bottom = choice_floor
 
 
 func _add_action(caption: String, callback: Callable, refusal := false) -> void:
@@ -527,11 +577,13 @@ func _add_action(caption: String, callback: Callable, refusal := false) -> void:
 	button.text = caption if _has_choices else ""
 	button.tooltip_text = "" if _has_choices else caption
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	button.custom_minimum_size.y = 27.0 if _has_choices else 10.0
+	button.custom_minimum_size.y = 23.0 if _has_choices else 11.0
 	button.theme_type_variation = &"DialogueAction"
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	if _has_choices:
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.add_theme_font_size_override(&"font_size", 11)
 	button.set_meta(&"refusal", refusal)
 	_skin_action(button, refusal)
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -546,7 +598,7 @@ func _skin_action(button: Button, refusal: bool) -> void:
 		Art.button(button, [art + "normal", art + "hover", art + "pressed"], 0, Vector4.ZERO)
 		Art.button_focus(button, _inner_art)
 		return
-	Art.button_family(button, "info/" + folder + "/button_", 4, Vector4(10, 4, 10, 4))
+	Art.button_family(button, "info/" + folder + "/button_", 4, Vector4(8, 3, 7, 3))
 	Art.button_text(button, Art.INNER_LIGHT if _inner_art else Color("#302219"))
 	Art.button_focus(button, _inner_art)
 	if refusal:
@@ -560,10 +612,17 @@ func _link_choice_focus() -> void:
 	var options := _actions.get_children()
 	for index in options.size():
 		var button: Button = options[index]
-		button.focus_neighbor_top = button.get_path_to(options[posmod(index - 1, options.size())])
-		button.focus_neighbor_bottom = button.get_path_to(options[(index + 1) % options.size()])
+		var column := index % _actions.columns
+		var first_in_column := column
+		var last_in_column := column + floori(float(options.size() - 1 - column) / _actions.columns) * _actions.columns
+		var above := index - _actions.columns if index > first_in_column else last_in_column
+		var below := index + _actions.columns if index < last_in_column else first_in_column
+		button.focus_neighbor_top = button.get_path_to(options[above])
+		button.focus_neighbor_bottom = button.get_path_to(options[below])
+		button.focus_neighbor_left = button.get_path_to(options[posmod(index - 1, options.size())])
+		button.focus_neighbor_right = button.get_path_to(options[(index + 1) % options.size()])
 
 
 func _focus_first_action() -> void:
-	if _action_scroll.visible and not _overlay_open():
+	if _actions.visible and not _overlay_open():
 		_actions.get_child(0).grab_focus()

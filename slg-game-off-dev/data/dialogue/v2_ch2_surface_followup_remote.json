@@ -1,0 +1,58 @@
+{
+  "id": "v2_ch2_surface_followup_remote",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "maiden": {
+      "name": {
+        "zh_CN": "机械姬",
+        "en": "Mechanical Maiden"
+      },
+      "portraits": {
+        "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角在餐馆找了个靠窗的位置，请机械姬过来坐下。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "刚才在另一边，一股魔力擦过炼金人偶的手臂。她还没来得及判断危险，手就已经缩回去了。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "她的手臂受损了吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "没有，维持身体运转的术式也很正常。她说那种感觉有点像疼，可她也不能确定。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "和常规警报不同，却能引发下意识的动作。您认为这次变化可能与双界交融有关？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "有这个可能。但目前没有证据，先把情况记录下来，之后再观察。"
+        },
+        {
+          "speaker_id": "maiden",
+          "zh_CN": "明白。"
+        }
+      ]
+    }
+  }
+}

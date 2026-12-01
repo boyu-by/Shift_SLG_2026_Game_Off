@@ -16,6 +16,7 @@ var _patrol_placed := false
 func _ready() -> void:
 	super._ready()
 	(_glass.material as ShaderMaterial).set_shader_parameter(&"mirror_size", _glass.size)
+	(_glass.material as ShaderMaterial).set_shader_parameter(&"actor_offset", 0.0)
 	_portrait.texture = opposite_portrait
 	_actor.activated.connect(GameSession.open_mirror_interaction)
 	$Interface/InspectMirror.activated.connect(GameSession.open_mirror_interaction)
@@ -49,27 +50,47 @@ func mirror_counterpart_portrait() -> Texture2D:
 	return opposite_portrait
 
 
+func start_glimpse_approach() -> void:
+	var feet := Vector2(435, 252) if world == SceneRouter.World.INNER else Vector2(391, 242)
+	_actor.walk_cinematic_to(_actor.position_for_feet(feet))
+
+
+func play_glimpse_reaction() -> void:
+	var start := _actor.position
+	_actor.walk_cinematic_to(start + Vector2(7, 0))
+	var motion := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	if world == SceneRouter.World.INNER:
+		motion.tween_interval(0.50)
+		motion.tween_callback(_actor.walk_cinematic_to.bind(start))
+	else:
+		motion.tween_property(_glass.material, "shader_parameter/actor_offset", -0.12, 0.32)
+
+
 func _place_actor() -> void:
 	# Leave the furniture clear during the daily routine and keep the glass in view.
-	var beside_mirror := GameSession.chapter_three_event() != ChapterThree.FIRST
+	var beside_mirror := GameSession.chapter_number() != 2 and GameSession.chapter_three_event() != ChapterThree.FIRST
 	if _patrol_placed and _at_mirror == beside_mirror:
 		return
-	_patrol_placed = true
 	_at_mirror = beside_mirror
+	var origin: Vector2
+	var offsets: PackedVector2Array
 	if world == SceneRouter.World.INNER:
 		if _at_mirror:
-			_actor.set_patrol(Vector2(398, 228), PackedVector2Array([
-				Vector2.ZERO, Vector2(16, 2), Vector2(8, 14), Vector2(-8, 11),
-			]))
+			origin = _actor.position_for_feet(Vector2(435, 253))
+			offsets = PackedVector2Array([Vector2.ZERO, Vector2(6, 5), Vector2(-4, 10), Vector2(-5, 2)])
 		else:
-			_actor.set_patrol(Vector2(191, 241), PackedVector2Array([
+			origin = Vector2(191, 241)
+			offsets = PackedVector2Array([
 				Vector2.ZERO, Vector2(35, -2), Vector2(59, 5), Vector2(30, 17),
-			]))
+			])
 	elif _at_mirror:
-		_actor.set_patrol(Vector2(426, 225), PackedVector2Array([
-			Vector2.ZERO, Vector2(9, -6), Vector2(3, -11), Vector2(-7, 1),
-		]))
+		origin = _actor.position_for_feet(Vector2(452, 266))
+		offsets = PackedVector2Array([Vector2.ZERO, Vector2(9, 0), Vector2(1, 12), Vector2(-2, 6)])
 	else:
-		_actor.set_patrol(Vector2(235, 198), PackedVector2Array([
-			Vector2.ZERO, Vector2(12, 2), Vector2(17, 10), Vector2(0, 10),
-		]))
+		origin = _actor.position_for_feet(Vector2(252, 248))
+		offsets = PackedVector2Array([Vector2.ZERO, Vector2(12, 2), Vector2(17, 10), Vector2(0, 10)])
+	if _patrol_placed:
+		_actor.move_patrol_to(origin, offsets)
+	else:
+		_actor.set_patrol(origin, offsets)
+	_patrol_placed = true

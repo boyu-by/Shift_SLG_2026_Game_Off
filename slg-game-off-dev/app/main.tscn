@@ -6,10 +6,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_sky.png" id="5_inner_sky"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_island.png" id="6_inner_island"]
 [ext_resource type="PackedScene" path="res://views/hud/game_hud.tscn" id="7_hud"]
-[ext_resource type="VideoStream" uid="uid://cevswp7edm8er" path="res://assets/art/map/sky.ogv" id="8_sky"]
 [ext_resource type="PackedScene" path="res://views/map/surface_port.tscn" id="9_port"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_tower.png" id="10_inner_tower"]
-[ext_resource type="Shader" uid="uid://cs8hscqr3hgmb" path="res://views/map/surface_sky.gdshader" id="13_sky_grade"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_station.png" id="14_inner_station"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_workshop.png" id="15_inner_workshop"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_potion_room.png" id="16_inner_potion_room"]
@@ -19,9 +17,17 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/resident_sheet.png" id="20_right_walker"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_portal.png" id="21_portal"]
 [ext_resource type="Texture2D" path="res://assets/art/map/inner_library.png" id="22_library"]
+[ext_resource type="Shader" path="res://views/map/portal_landmark.gdshader" id="23_portal_landmark"]
+[ext_resource type="Shader" path="res://views/map/map_sky.gdshader" id="24_map_sky"]
 
-[sub_resource type="ShaderMaterial" id="SurfaceSkyGrade"]
-shader = ExtResource("13_sky_grade")
+[sub_resource type="ShaderMaterial" id="MapSky"]
+resource_local_to_scene = true
+shader = ExtResource("24_map_sky")
+shader_parameter/cloud_atlas = ExtResource("4_surface_map")
+shader_parameter/moon_atlas = ExtResource("5_inner_sky")
+
+[sub_resource type="ShaderMaterial" id="PortalLandmark"]
+shader = ExtResource("23_portal_landmark")
 
 [node name="Main" type="Control" unique_id=569068000]
 layout_mode = 3
@@ -42,8 +48,9 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_map")
 
-[node name="SurfaceBackground" type="TextureRect" parent="MapView" unique_id=942189373]
-material = SubResource("SurfaceSkyGrade")
+[node name="Sky" type="TextureRect" parent="MapView" unique_id=942189373]
+texture_filter = 1
+material = SubResource("MapSky")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -54,38 +61,11 @@ mouse_filter = 2
 texture = ExtResource("4_surface_map")
 expand_mode = 1
 
-[node name="SurfaceSky" type="VideoStreamPlayer" parent="MapView" unique_id=324342050]
-texture_filter = 2
-material = SubResource("SurfaceSkyGrade")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-stream = ExtResource("8_sky")
-expand = true
-loop = true
-
 [node name="SurfacePort" parent="MapView" unique_id=782459433 instance=ExtResource("9_port")]
-
-[node name="InnerSky" type="TextureRect" parent="MapView"]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.18, 1.18)
-mouse_filter = 2
-texture = ExtResource("5_inner_sky")
-expand_mode = 1
 
 [node name="InnerDeck" type="Control" parent="MapView"]
 visible = false
-texture_filter = 1
+texture_filter = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -106,10 +86,11 @@ texture = ExtResource("6_inner_island")
 expand_mode = 1
 
 [node name="Portal" type="TextureRect" parent="MapView/InnerDeck/Island"]
+material = SubResource("PortalLandmark")
 layout_mode = 0
-offset_left = 448.5
-offset_top = 104.0
-offset_right = 501.0
+offset_left = 436.6875
+offset_top = 76.55
+offset_right = 512.8125
 offset_bottom = 182.5
 mouse_filter = 2
 texture = ExtResource("21_portal")
@@ -122,14 +103,15 @@ scale = Vector2(0.8333333, 0.8333333)
 script = ExtResource("17_pedestrians")
 
 [node name="LeftWalker" type="Sprite2D" parent="MapView/InnerDeck/Island/Pedestrians"]
-position = Vector2(379.3, 255.8)
+position = Vector2(370.8, 265.2)
 scale = Vector2(0.42, 0.42)
 texture = ExtResource("18_left_walker")
 offset = Vector2(0, -21)
 hframes = 3
 vframes = 4
 frame = 1
-metadata/walk_travel = Vector2(13, -5)
+metadata/walk_travel = Vector2(27.6, -9)
+metadata/foreground_of = NodePath("InnerDeck/Facilities/ChapterThreeEntrance")
 
 [node name="TowerWalker" type="Sprite2D" parent="MapView/InnerDeck/Island/Pedestrians"]
 position = Vector2(512.6, 263.2)

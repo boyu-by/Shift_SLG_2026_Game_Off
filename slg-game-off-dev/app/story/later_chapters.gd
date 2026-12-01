@@ -3,7 +3,6 @@ extends RefCounted
 const ConfirmationPanel := preload("res://views/ui/confirmation_panel.gd")
 const CONFIRMATION_PATH := "res://views/ui/confirmation_panel.tscn"
 const CLOCK_CUTAWAY := preload("res://views/facilities/mirror/clock_cutaway.gd")
-const BellSound := preload("res://views/story/bell_sound.gd")
 const CompassApproach := preload("res://views/story/compass_approach.gd")
 const SURFACE := SceneRouter.World.SURFACE
 const INNER := SceneRouter.World.INNER
@@ -13,6 +12,9 @@ const WORKSHOP := &"workshop"
 const STREET := &"street"
 const FUSION := &"fusion"
 const MIRROR_SHARED_START := 4
+const MIRROR_SHARED_END := 38
+const VISIT_SHARED_START := 1
+const VISIT_SHARED_END := 13
 
 const MIRROR_FAULTS := [
 	{
@@ -87,7 +89,10 @@ static func open_interaction(story: Dictionary, facility: StringName) -> bool:
 		match stage:
 			"tea":
 				if facility == SceneRouter.RESTAURANT:
-					return _show(story, "v2_3_tea", facility, _advance.bind(story, "mirror", &"ST3-001"))
+					return _show(story, "v2_3_tea", facility, func() -> void:
+						story["tea_world"] = _world_key(world)
+						_advance(story, "mirror", &"ST3-001")
+					)
 			"mirror":
 				if facility == MIRROR:
 					return _show(story, "v2_3_mirror", facility, _advance.bind(story, "work", &"ST3-002"))
@@ -128,9 +133,11 @@ static func chapter_four_location(stage: String) -> StringName:
 
 static func open_morning(story: Dictionary) -> void:
 	var world := SceneRouter.current_world
-	var id := "v2_3_morning_tea" if story["stage"] == "tea" else "v2_3_morning_visit"
+	var visiting: bool = story["stage"] == "visit"
+	var id := "v2_3_morning_visit" if visiting else "v2_3_morning_tea"
 	var key := StringName(id + "_" + _world_key(world))
-	DialogueSystem.start(key, STREET, world, {}, Callable(), false)
+	if DialogueSystem.start(key, STREET, world, {}, Callable(), false) and visiting:
+		story["visit_prompted"] = true
 
 
 static func open_bell(story: Dictionary) -> void:
@@ -219,19 +226,33 @@ static func _confirm_compass(story: Dictionary) -> void:
 	overlay.confirmed.connect(func() -> void:
 		close.call()
 		_advance(story, "sacrifice", &"")
-		var scene := GameSession.get_tree().current_scene
-		if scene.has_method(&"play_compass_approach"):
-			await scene.call(&"play_compass_approach")
-		open_interaction(story, TOWER)
+		play_sacrifice(story)
 	)
 	UIManager.mount_modal(overlay, func(event: InputEvent) -> bool:
 		if event.is_action_pressed(&"ui_cancel"):
 			close.call()
 			return true
+		if event.is_action_pressed(&"shift_world"):
+			close.call()
+			_shift_compass_confirmation(story)
+			return true
 		return event.is_action(&"shift_world")
 	)
 	overlay.present(SceneRouter.current_world == INNER, "献祭罗盘？",
 		"融合后，这枚罗盘将永久失去翻转能力。", "放入罗盘", "稍后再说")
+
+
+static func _shift_compass_confirmation(story: Dictionary) -> void:
+	await SceneRouter.shift_facility(TOWER, SceneRouter.current_world)
+	if SceneRouter.is_at_location(TOWER, SceneRouter.current_world):
+		_confirm_compass(story)
+
+
+static func play_sacrifice(story: Dictionary) -> void:
+	var scene := GameSession.get_tree().current_scene
+	if scene.has_method(&"play_compass_approach"):
+		await scene.call(&"play_compass_approach")
+	open_interaction(story, TOWER)
 
 
 static func _fuse(story: Dictionary) -> void:
@@ -251,10 +272,10 @@ static func resume_fusion(story: Dictionary) -> void:
 	if stage not in ["fusion_07", "fusion_08", "fusion_09"]:
 		return
 	var scene := GameSession.get_tree().current_scene
-	if scene.has_method(&"set_fusion_scene"):
-		scene.call(&"set_fusion_scene", int(stage.right(2)))
-	if stage in ["fusion_07", "fusion_09"]:
-		BellSound.ring(scene)
+	if scene != null and scene.has_method(&"present_fusion_scene"):
+		await scene.call(&"present_fusion_scene", int(stage.right(2)))
+		if stage in ["fusion_07", "fusion_09"]:
+			scene.call(&"ring_bell")
 	var next: String = {"fusion_07": "fusion_08", "fusion_08": "fusion_09", "fusion_09": "complete"}[stage]
 	_show(story, "v2_4_" + stage.right(2), FUSION, func() -> void:
 		if next == "complete":
@@ -280,6 +301,7 @@ static func _show(story: Dictionary, name: String, facility: StringName, done: C
 	var key := _world_key(world)
 	var local: Dictionary = story["local"][key]
 	var cursor_key := name + suffix
+	var first_line := VISIT_SHARED_START if name == "v2_3_visit" and story.get("visit_prompted", false) else 0
 	var on_shift := Callable()
 	if allow_shift:
 		on_shift = func() -> void:
@@ -297,16 +319,22 @@ static func _show(story: Dictionary, name: String, facility: StringName, done: C
 					open_street(story)
 			else:
 				var line := int(local.get(cursor_key, 0))
-				if name == "v2_4_04" or (name == "v2_3_mirror" and line >= MIRROR_SHARED_START):
-					story["local"][_world_key(target)][cursor_key] = line
+				var target_local: Dictionary = story["local"][_world_key(target)]
+				if name == "v2_4_04":
+					target_local[cursor_key] = line
+				elif name == "v2_3_mirror" and line >= MIRROR_SHARED_START:
+					target_local[cursor_key] = maxi(int(target_local.get(cursor_key, 0)), mini(line, MIRROR_SHARED_END))
+				elif name == "v2_3_visit" and line >= VISIT_SHARED_START:
+					target_local[cursor_key] = maxi(int(target_local.get(cursor_key, 0)), mini(line, VISIT_SHARED_END))
 				open_interaction(story, facility)
-	return DialogueSystem.start(StringName(name + "_" + key + suffix), facility, world, {}, func() -> void:
+	var facts := {"had_tea_here": story.get("tea_world", key) == key}
+	return DialogueSystem.start(StringName(name + "_" + key + suffix), facility, world, facts, func() -> void:
 		local.erase(cursor_key)
 		done.call()
 	, false, {
 		"allow_shift": allow_shift,
 		"allow_cancel": facility not in [FUSION, STREET],
-		"line": local.get(cursor_key, 0),
+		"line": maxi(int(local.get(cursor_key, 0)), first_line),
 		"on_line": func(_world: int, index: int) -> void:
 			local[cursor_key] = index
 			_present_story_line(name, facility, index, world),

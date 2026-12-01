@@ -1,0 +1,58 @@
+{
+  "id": "v2_ch2_inner_followup_remote",
+  "speaker_name": {
+    "zh_CN": "旁白"
+  },
+  "entry": "scene",
+  "speakers": {
+    "narrator": {
+      "name": {
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "automaton": {
+      "name": {
+        "zh_CN": "炼金人偶",
+        "en": "Alchemical Automaton"
+      },
+      "portraits": {
+        "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
+      }
+    }
+  },
+  "blocks": {
+    "scene": {
+      "lines": [
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角在魔药房找了个相对安静的位置，请炼金人偶坐下。"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "刚才在另一边，蒸汽擦过机械姬的手臂。她说那一下很像疼，但和她平时的温度警报不同。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "她的手臂受损了吗？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "我们检查过，没发现损伤。她也说不清那种感觉从哪儿来。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，您认为她的变化可能与双界交融有关？"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "有这个可能，可还没有证据。先记下来，看看还会不会再发生。"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "明白。"
+        }
+      ]
+    }
+  }
+}

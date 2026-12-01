@@ -7,6 +7,7 @@ uniform sampler2D glass_mask : filter_nearest, repeat_disable;
 uniform vec4 window_in_opposite_room;
 uniform vec2 mirror_size = vec2(1.0);
 uniform bool show_actor = false;
+uniform float actor_offset = 0.0;
 
 void fragment() {
 	vec2 xy = UV * 2.0 - 1.0;
@@ -17,7 +18,7 @@ void fragment() {
 	vec3 room = texture(opposite_room, window_in_opposite_room.xy + reflection * window_in_opposite_room.zw).rgb;
 	// Keep the sprite square in the narrow pane and anchor it near the bottom.
 	vec2 actor_size = vec2(1.0, mirror_size.x / mirror_size.y);
-	vec2 actor_uv = (reflection - vec2(0.0, 0.90 - actor_size.y)) / actor_size;
+	vec2 actor_uv = (reflection - vec2(actor_offset, 0.90 - actor_size.y)) / actor_size;
 	vec4 actor = texture(opposite_actor, (vec2(1.0, 0.0) + clamp(actor_uv, 0.0, 0.999)) / vec2(3.0, 4.0));
 	float inside_actor = step(0.0, actor_uv.x) * step(0.0, actor_uv.y) * step(actor_uv.x, 1.0) * step(actor_uv.y, 1.0);
 	vec3 scene = show_actor ? mix(room, actor.rgb, actor.a * inside_actor) : room;

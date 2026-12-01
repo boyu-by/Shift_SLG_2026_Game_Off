@@ -1,13 +1,22 @@
 extends Node2D
 
 const WALK_SHEET := preload("res://assets/art/story/protagonist_walk.png")
+const IndoorNavigation := preload("res://views/facilities/indoor_navigation.gd")
 const CYCLE := [0, 1, 2, 1]
 const CORE_POSITION := Vector2(320, 192)
-const PATH := [Vector2(351, 268), Vector2(350, 253), Vector2(337, 238), Vector2(328, 225), Vector2(322, 211)]
+const FLOOR_START := Vector2(338, 307)
+const STAIR_ENTRY := Vector2(354, 296)
+const STAIRS := [
+	Vector2(364, 288), Vector2(371, 278), Vector2(376, 267),
+	Vector2(374, 257), Vector2(368, 246), Vector2(365, 234),
+	Vector2(356, 223), Vector2(346, 215), Vector2(322, 211),
+]
 const GOLD := Color("#ffc483")
 const VIOLET := Color("#baa6ff")
 
 var _actor: Sprite2D
+var _walk_path := Curve2D.new()
+var _navigation: IndoorNavigation
 var _turn := 0.0
 var _phase_time := 0.0
 var _inner := false
@@ -19,12 +28,12 @@ static func play(canvas: Node, inner: bool) -> void:
 		return
 	var shot := new()
 	shot.name = "CompassBearer"
-	shot.z_index = 4
 	shot._inner = inner
+	shot._navigation = canvas.get_parent().get_node_or_null("IndoorNavigation") as IndoorNavigation
 	canvas.add_child(shot)
 	shot._setup_walk()
 	var motion := shot.create_tween()
-	motion.tween_method(shot._set_walk, 0.0, 1.0, 1.16)
+	motion.tween_method(shot._set_walk, 0.0, 1.0, 1.65)
 	motion.tween_property(shot._actor, "frame", 4, 0.05)
 	motion.tween_method(shot._set_turn, 0.0, 1.0, 0.22)
 	motion.tween_property(shot, "modulate:a", 0.0, 0.20)
@@ -51,6 +60,15 @@ static func show_sacrifice_line(canvas: Node, index: int, inner: bool) -> void:
 
 func _setup_walk() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_walk_path.add_point(FLOOR_START)
+	if _navigation != null:
+		for point in _navigation.find_route(FLOOR_START, STAIR_ENTRY):
+			_walk_path.add_point(point)
+	else:
+		_walk_path.add_point(STAIR_ENTRY)
+	# The stair climbs to another floor, outside the ambient walkers' ground grid.
+	for point: Vector2 in STAIRS:
+		_walk_path.add_point(point)
 	_actor = Sprite2D.new()
 	_actor.texture = WALK_SHEET
 	_actor.hframes = 3
@@ -71,11 +89,14 @@ func _process(delta: float) -> void:
 
 
 func _set_walk(progress: float) -> void:
-	var path_position := progress * (PATH.size() - 1)
-	var from := mini(int(path_position), PATH.size() - 2)
-	var start: Vector2 = PATH[from]
-	var finish: Vector2 = PATH[from + 1]
-	_actor.position = start.lerp(finish, path_position - from).round()
+	var distance := progress * _walk_path.get_baked_length()
+	var feet := _walk_path.sample_baked(distance)
+	var next := _walk_path.sample_baked(distance + 2.0)
+	if absf(next.x - feet.x) > 0.25:
+		_actor.flip_h = next.x < feet.x
+	_actor.position = feet.round()
+	if _navigation != null:
+		z_index = _navigation.draw_depth(feet.y)
 	_actor.frame = 3 + CYCLE[int(progress * 15.0) % CYCLE.size()]
 	queue_redraw()
 

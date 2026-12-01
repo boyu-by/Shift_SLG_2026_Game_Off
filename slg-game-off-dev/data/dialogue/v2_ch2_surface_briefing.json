@@ -67,6 +67,10 @@
         {
           "speaker_id": "maiden",
           "zh_CN": "明白，前辈。"
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "机械姬收起文件，跟在主角身后。"
         }
       ]
     }

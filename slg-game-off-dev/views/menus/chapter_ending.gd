@@ -10,11 +10,16 @@ func _ready() -> void:
 	_retry.pressed.connect(_retry_save)
 	_update_save_status(GameSession.chapter_save_error())
 	create_tween().tween_property($Fade, "color:a", 0.0, 0.75)
-	%ReturnHome.grab_focus()
+	if _retry.visible:
+		_retry.grab_focus()
+	else:
+		%ReturnHome.grab_focus()
 
 
 func _retry_save() -> void:
 	_update_save_status(GameSession.retry_chapter_save())
+	if not _retry.visible:
+		%ReturnHome.grab_focus()
 
 
 func _update_save_status(error: Error) -> void:

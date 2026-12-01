@@ -1,6 +1,8 @@
 class_name FacilityActor
 extends SpriteHotspot
 
+const IndoorNavigation := preload("res://views/facilities/indoor_navigation.gd")
+
 @export var patrol_offsets := PackedVector2Array()
 @export_range(8.0, 70.0, 1.0) var patrol_speed := 23.0
 @export_range(0.0, 3.0, 0.05) var patrol_start_delay := 0.35
@@ -24,6 +26,11 @@ var _walk_position := Vector2.ZERO
 var _waypoint := 0
 var _wait := 0.0
 var _stride := 0.0
+var _navigation: IndoorNavigation
+var _route := PackedVector2Array()
+var _route_index := 0
+var _cinematic := false
+var _cinematic_speed := 92.0
 
 
 func _ready() -> void:
@@ -37,65 +44,88 @@ func _ready() -> void:
 		_prepare_frames()
 		if not decorative:
 			mouse_entered.connect(_face_pointer)
+	var ancestor := get_parent()
+	while ancestor != null and _navigation == null:
+		_navigation = ancestor.get_node_or_null("IndoorNavigation") as IndoorNavigation
+		ancestor = ancestor.get_parent()
 	visibility_changed.connect(_refresh_processing)
 	set_patrol(position, patrol_offsets)
 
 
 func set_patrol(origin: Vector2, offsets: PackedVector2Array) -> void:
+	_cinematic = false
+	_route.clear()
 	patrol_offsets = offsets
 	_origin = origin
-	_walk_position = origin
-	position = origin.round()
 	_waypoint = 1 if not offsets.is_empty() and offsets[0] == Vector2.ZERO else 0
 	_wait = patrol_start_delay
 	_stride = 0.0
+	var feet := _feet_at(origin)
+	if _navigation != null:
+		feet = _navigation.nearest_floor(feet)
+	_place_feet(feet)
 	_refresh_processing()
 
 
+func move_patrol_to(origin: Vector2, offsets: PackedVector2Array) -> void:
+	patrol_offsets = offsets
+	_origin = origin
+	_waypoint = 1 if not offsets.is_empty() and offsets[0] == Vector2.ZERO else 0
+	_begin_cinematic(origin)
+
+
 func walk_cinematic_to(destination: Vector2) -> void:
-	var start := position
-	var distance := start.distance_to(destination)
-	if distance < 1.0:
-		return
-	set_process(false)
-	var duration := clampf(distance / 92.0, 0.4, 1.7)
-	var movement := destination - start
-	_faces_left = movement.x < 0.0
-	var facing := _back_directions if movement.y < -absf(movement.x) * 0.35 else _front_directions
-	_direction = facing.x if _faces_left else facing.y
-	var walk := create_tween()
-	walk.tween_method(func(progress: float) -> void:
-		position = start.lerp(destination, progress).round()
-		if not _walk_cycle.is_empty():
-			_show_frame(_walk_cycle[int(progress * duration / STEP_SECONDS) % _walk_cycle.size()]),
-		0.0, 1.0, duration,
-	)
-	await walk.finished
-	set_patrol(destination, PackedVector2Array())
-	_show_frame(_standing_frame)
+	patrol_offsets.clear()
+	_begin_cinematic(destination)
+
+
+func is_walking_cinematically() -> bool:
+	return _cinematic
+
+
+func position_for_feet(feet: Vector2) -> Vector2:
+	return feet - _feet_at(Vector2.ZERO)
+
+
+func _begin_cinematic(destination: Vector2) -> void:
+	_route = _route_to(destination)
+	_route_index = 0
+	_stride = 0.0
+	_cinematic = not _route.is_empty()
+	_cinematic_speed = clampf(_walk_position.distance_to(_feet_at(destination)) / 0.4, 38.0, 92.0)
+	_refresh_processing()
 
 
 func _refresh_processing() -> void:
 	var visible_here := is_visible_in_tree()
-	set_process(visible_here and patrol_offsets.size() > 1)
+	if not visible_here:
+		_cinematic = false
+		_route.clear()
+	set_process(visible_here and (_cinematic or patrol_offsets.size() > 1))
 	if not visible_here:
 		_show_frame(_standing_frame)
 
 
 func _process(delta: float) -> void:
-	if _hovered or _pressed:
-		return
-	if UIManager.has_modal() or SceneRouter.is_changing_scene():
-		_show_frame(_standing_frame)
-		return
-	if _wait > 0.0:
-		_wait -= delta
-		return
-
-	var target := _origin + patrol_offsets[_waypoint]
+	if not _cinematic:
+		if _hovered or _pressed:
+			return
+		if UIManager.has_modal() or SceneRouter.is_changing_scene():
+			_show_frame(_standing_frame)
+			return
+		if _wait > 0.0:
+			_wait -= delta
+			return
+		if _route.is_empty():
+			_route = _route_to(_origin + patrol_offsets[_waypoint])
+			_route_index = 0
+			if _route.is_empty():
+				_finish_route()
+				return
+	var target := _route[_route_index]
 	var travel := target - _walk_position
-	_walk_position = _walk_position.move_toward(target, patrol_speed * delta)
-	position = _walk_position.round()
+	var speed := _cinematic_speed if _cinematic else patrol_speed
+	_place_feet(_walk_position.move_toward(target, speed * delta))
 	if absf(travel.x) > 0.01:
 		_faces_left = travel.x < 0.0
 	var away := travel.y < -absf(travel.x) * 0.35
@@ -103,13 +133,49 @@ func _process(delta: float) -> void:
 	_direction = directions.x if _faces_left else directions.y
 
 	if _walk_position.is_equal_approx(target):
-		_waypoint = (_waypoint + 1) % patrol_offsets.size()
-		_wait = STOP_SECONDS
-		_stride = 0.0
-		_show_frame(_standing_frame)
-	elif not _walk_cycle.is_empty():
+		_route_index += 1
+		if _route_index == _route.size():
+			_finish_route()
+			return
+	if not _walk_cycle.is_empty():
 		_stride += delta
 		_show_frame(_walk_cycle[int(_stride / STEP_SECONDS) % _walk_cycle.size()])
+
+
+func _finish_route() -> void:
+	_route.clear()
+	if _cinematic:
+		_cinematic = false
+		_refresh_processing()
+	else:
+		_waypoint = (_waypoint + 1) % patrol_offsets.size()
+	_wait = STOP_SECONDS
+	_stride = 0.0
+	_show_frame(_standing_frame)
+
+
+func _route_to(destination: Vector2) -> PackedVector2Array:
+	var feet := _feet_at(destination)
+	if _navigation != null:
+		return _navigation.find_route(_walk_position, feet)
+	return PackedVector2Array([feet]) if _walk_position.distance_to(feet) >= 1.0 else PackedVector2Array()
+
+
+func _feet_at(origin: Vector2) -> Vector2:
+	return origin + size * Vector2(0.5, 0.94)
+
+
+func _place_feet(feet: Vector2) -> void:
+	_walk_position = feet
+	position = position_for_feet(feet).round()
+	if _navigation != null:
+		z_index = _navigation.draw_depth(feet.y)
+
+
+func _has_point(point: Vector2) -> bool:
+	if not super._has_point(point):
+		return false
+	return _navigation == null or not _navigation.is_occluded(get_global_transform() * point, _walk_position.y)
 
 
 func _rebuild_hotspot_mask() -> void:

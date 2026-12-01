@@ -90,3 +90,13 @@ frame = 4
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
+
+[node name="ShotTransition" type="CanvasLayer" parent="."]
+layer = 18
+
+[node name="Shade" type="ColorRect" parent="ShotTransition"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.06, 0.05, 0.10, 0.0)

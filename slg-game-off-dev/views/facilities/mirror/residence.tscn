@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://views/facilities/indoor_navigation.gd" id="indoor_nav"]
+
 [ext_resource type="Script" path="res://views/facilities/mirror/mirror_room.gd" id="1_room"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/residence.png" id="2_wall"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/mirror/library.png" id="3_opposite"]
@@ -42,10 +44,17 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_wall")
 centered = false
 
+[node name="IndoorNavigation" type="Node2D" parent="."]
+script = ExtResource("indoor_nav")
+floor = PackedVector2Array(146, 249, 215, 212, 295, 175, 376, 210, 480, 262, 471, 279, 346, 336, 236, 336, 147, 278)
+footprints = Array[PackedVector2Array]([PackedVector2Array(224, 209, 248, 174, 282, 173, 326, 193, 369, 210, 379, 230, 364, 253, 323, 257, 284, 232, 254, 218), PackedVector2Array(170, 253, 187, 234, 207, 230, 224, 239, 242, 257, 226, 273, 191, 279, 170, 270), PackedVector2Array(245, 293, 263, 268, 286, 264, 318, 270, 340, 292, 322, 310, 278, 322, 253, 310), PackedVector2Array(375, 279, 394, 252, 416, 251, 445, 262, 443, 288, 411, 305, 385, 299)])
+occluders = Array[Dictionary]([{ "sprite": NodePath("RoomArt"), "polygon": PackedVector2Array(225, 207, 230, 180, 257, 170, 287, 171, 328, 188, 366, 205, 379, 218, 378, 237, 361, 253, 323, 257, 283, 233, 258, 240, 245, 232, 245, 220), "depth": 251.0 }, { "sprite": NodePath("RoomArt"), "polygon": PackedVector2Array(166, 254, 166, 236, 174, 226, 190, 224, 203, 226, 207, 219, 220, 227, 233, 231, 243, 248, 241, 264, 226, 274, 194, 280, 170, 274), "depth": 274.0 }, { "sprite": NodePath("RoomArt"), "polygon": PackedVector2Array(247, 298, 250, 275, 264, 263, 277, 260, 291, 258, 315, 262, 332, 271, 342, 288, 337, 305, 308, 315, 277, 322, 254, 311), "depth": 313.0 }, { "sprite": NodePath("RoomArt"), "polygon": PackedVector2Array(373, 283, 379, 266, 384, 244, 391, 237, 409, 237, 424, 248, 438, 253, 447, 267, 447, 289, 412, 306, 385, 301), "depth": 301.0 }])
+
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="MirrorGlass" type="ColorRect" parent="Interface"]
 visible = false
+z_index = -273
 material = SubResource("MirrorMaterial")
 offset_left = 424.0
 offset_top = 147.5
