@@ -35,6 +35,7 @@ func _light_preview(preview: TextureRect, inner: bool) -> void:
 func _request_new_game() -> void:
 	if SceneRouter.is_changing_scene():
 		return
+	GameAudio.play(&"click")
 	if GameSession.has_save():
 		_replace_save.present(false, "开始新游戏", "新游戏的手动存档和章节存档会覆盖原有进度。", "开始新游戏", "取消")
 	else:
@@ -58,6 +59,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _continue_from_save() -> void:
+	GameAudio.play(&"click")
 	var result := GameSession.load_game()
 	if not result["ok"]:
 		_continue_game.disabled = not GameSession.has_save()

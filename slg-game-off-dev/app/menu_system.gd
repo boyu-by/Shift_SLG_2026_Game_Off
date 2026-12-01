@@ -89,6 +89,7 @@ func _day_end_input(event: InputEvent) -> bool:
 
 
 func show_day_titles(titles: Array[String]) -> void:
+	GameAudio.play(&"confirm")
 	_day_title = (load(DAY_TITLE_PATH) as PackedScene).instantiate() as Control
 	UIManager.mount_modal(_day_title, func(_event: InputEvent) -> bool: return true)
 	await _day_title.call(&"play", titles, SceneRouter.current_world == SceneRouter.World.INNER)

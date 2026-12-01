@@ -44,6 +44,13 @@ var _changing_scene := false
 
 func _ready() -> void:
 	add_child(_transition)
+	get_tree().scene_changed.connect(_update_music)
+
+
+func _update_music() -> void:
+	var scene := get_tree().current_scene
+	if scene != null:
+		GameAudio.update_music(scene.scene_file_path, current_world == World.INNER)
 
 
 func open_facility(facility_id: StringName, world := -1) -> void:
@@ -157,7 +164,8 @@ func _open_facility_in_world(facility_id: StringName, world: int, play_shift := 
 	if scene_path.is_empty():
 		return
 	var motion := Motion.TRAVEL if is_on_map() else Motion.IMMEDIATE
-	await _change_scene(scene_path, world, Motion.SHIFT if play_shift else motion)
+	if await _change_scene(scene_path, world, Motion.SHIFT if play_shift else motion):
+		GameAudio.enter_facility(facility_id, world == World.INNER)
 
 
 func _change_scene(scene_path: String, world: int, motion := Motion.IMMEDIATE) -> bool:
@@ -173,12 +181,14 @@ func _change_scene(scene_path: String, world: int, motion := Motion.IMMEDIATE) -
 	var previous_world := current_world
 	if scene_path.is_empty():
 		current_world = world
+		_update_music()
 	else:
 		var tree := get_tree()
 		var result := tree.change_scene_to_file(scene_path)
 		if result == OK:
 			current_world = world
 			await tree.scene_changed
+			GameAudio.update_room_tone(scene_path)
 		else:
 			push_error("Could not open scene '%s': %s" % [scene_path, error_string(result)])
 			if animate:

@@ -8,11 +8,21 @@ signal facility_selected(facility_id: StringName, display_name: String)
 
 static var _appearances: Dictionary = {}
 
+var _highlighted := false
+
 
 func _ready() -> void:
 	super._ready()
 	name_tag.position += name_offset
 	activated.connect(_select_facility)
+
+
+func _update_highlight() -> void:
+	var highlighted := _clickable and is_visible_in_tree() and (_hovered or has_focus())
+	if highlighted and not _highlighted:
+		GameAudio.focus_facility(true)
+	_highlighted = highlighted
+	super._update_highlight()
 
 
 func ground_y() -> float:

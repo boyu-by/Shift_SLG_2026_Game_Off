@@ -269,6 +269,7 @@ static func _show_workbench_anomaly(line: int, world: int) -> void:
 		return
 	var room := SceneRouter.get_tree().current_scene
 	if room.has_method(&"play_workbench_anomaly"):
+		GameAudio.play(&"flip" if world == SceneRouter.World.INNER else &"air")
 		room.call(&"play_workbench_anomaly")
 
 

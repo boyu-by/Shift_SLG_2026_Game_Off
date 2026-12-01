@@ -235,6 +235,7 @@ static func _confirm_compass(story: Dictionary) -> void:
 
 
 static func _fuse(story: Dictionary) -> void:
+	GameAudio.play(&"metal")
 	story["convergence"] = 100
 	story["world_fusion_complete"] = true
 	story["compass"] = "ordinary"

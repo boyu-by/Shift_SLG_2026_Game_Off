@@ -89,4 +89,5 @@ func _shift_world() -> void:
 
 func _return_to_map() -> void:
 	if not UIManager.has_modal() and GameSession.chapter_number() > 0:
+		GameAudio.play(&"back_to_map", 0.9)
 		SceneRouter.return_to_map(world)

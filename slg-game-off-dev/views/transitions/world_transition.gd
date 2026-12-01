@@ -26,6 +26,7 @@ func cover(shift: bool, inner: bool) -> void:
 	_fade.visible = not shift
 	_overlay.show()
 	if shift:
+		GameAudio.play(&"flip", 0.9 if inner else 1.12)
 		_set_palette(not inner)
 		_set_shift_cover(0.0)
 		var tween := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
