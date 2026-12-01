@@ -1,7 +1,8 @@
 {
   "id": "v2_3_revisit_inner",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "blocks": {
@@ -9,7 +10,8 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "镜框上的术式调好了。去图书馆看看吧。"
+          "zh_CN": "镜框上的术式调好了。去图书馆看看吧。",
+          "en": "The spell on the mirror frame is ready. I'd better visit the library."
         }
       ]
     }

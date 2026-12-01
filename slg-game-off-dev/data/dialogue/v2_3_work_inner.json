@@ -1,18 +1,21 @@
 {
   "id": "v2_3_work_inner",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "husband": {
       "name": {
-        "zh_CN": "丈夫"
+        "zh_CN": "图书馆管理员",
+        "en": "Librarian"
       },
       "portraits": {
         "surface": "res://assets/art/characters/librarian_portrait.png",
@@ -21,7 +24,8 @@
     },
     "wife": {
       "name": {
-        "zh_CN": "妻子"
+        "zh_CN": "妇人",
+        "en": "Homemaker"
       },
       "portraits": {
         "surface": "res://assets/art/characters/resident_portrait.png",
@@ -34,39 +38,58 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "镜面能够传递声音后，丈夫开始在工作间隙与妻子交谈。但镜子始终固定在原来的位置，每次交流都需要特意放下手中的事情。"
+          "zh_CN": "镜面能够传递声音后，图书馆管理员开始在工作间隙与妇人交谈。但镜子始终固定在原来的位置，每次交流都需要特意放下手中的事情。",
+          "en": "Once sound can pass through the mirror, the librarian starts talking to the homemaker in between tasks. The mirror is still fixed in place, and talking to her means putting down whatever he's working on."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角查看镜框原有的固定术式，发现或许可以通过调整让它便于携带。"
+          "zh_CN": "主角在图书馆查看镜框原有的固定术式，发现或许可以到术式工坊调整它，让镜框便于携带。",
+          "en": "At the library, the protagonist studies the binding spell. A few adjustments at the spellcraft workshop might make the mirror easier to carry."
         },
         {
           "speaker": "player",
-          "zh_CN": "镜框靠术式固定在这里。直接拿下来，恐怕放不稳。"
+          "zh_CN": "如果只是直接解除固定术式，镜框可能会变得不太稳定。",
+          "en": "If I just lift the binding spell, the frame could become unstable."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "我想带着它去书架那边，这样收卷轴的时候也能跟她说说话。"
+          "zh_CN": "我只是想在整理卷轴的时候也能跟她说说话，不想每次都特意跑过来。",
+          "en": "I just want to talk to her while I sort the scrolls. I'd rather not have to run over here every time."
         },
         {
           "speaker": "player",
-          "zh_CN": "我去术式工坊调一下镜框上的术式，调好再试。"
+          "zh_CN": "那就调整一下镜框上的术式，让它能够在移动时维持原有的结构。",
+          "en": "Then I'll adjust the binding spell so it holds together on the move."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "这样我在家里也能带着镜子走动吗？"
+          "zh_CN": "这样我在家里也能带着镜子走动吗？",
+          "en": "And I could carry mine around the house?"
         },
         {
           "speaker": "player",
-          "zh_CN": "应该可以。不过具体能不能保持连接，还得试试看。"
+          "zh_CN": "应该可以。不过具体能不能保持连接，还得试试看。",
+          "en": "You should be able to. We'll have to see if the connection holds, though."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "那就麻烦您了。"
+          "zh_CN": "会不会很麻烦？",
+          "en": "Is it much trouble?"
         },
         {
           "speaker": "player",
-          "zh_CN": "小事。等我调好了，咱们再试。"
+          "zh_CN": "没什么，我去术式工坊处理一下。",
+          "en": "Hardly. I'll see to it at the spellcraft workshop."
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "那就麻烦你了。",
+          "en": "Thanks for doing this."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "小事。",
+          "en": "It's no trouble."
         }
       ]
     }

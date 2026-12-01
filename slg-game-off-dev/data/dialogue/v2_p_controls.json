@@ -1,13 +1,15 @@
 {
   "id": "v2_p_controls",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     }
   },
@@ -16,7 +18,8 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "现在可以通过点击「翻转」按钮或按 Shift 键来切换世界。"
+          "zh_CN": "现在可以通过点击「翻转」按钮或按 Shift 键来切换世界。",
+          "en": "Click Flip or press Shift to switch worlds."
         }
       ]
     }

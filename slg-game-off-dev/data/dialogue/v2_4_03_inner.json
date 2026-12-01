@@ -1,18 +1,21 @@
 {
   "id": "v2_4_03_inner",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "automaton": {
       "name": {
-        "zh_CN": "炼金人偶"
+        "zh_CN": "炼金人偶",
+        "en": "Homunculus"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_inner_cloak_portrait.png",
@@ -21,7 +24,8 @@
     },
     "apprentice": {
       "name": {
-        "zh_CN": "术式学徒"
+        "zh_CN": "术式学徒",
+        "en": "Spellcraft Apprentice"
       },
       "portraits": {
         "surface": "res://assets/art/characters/apprentice_portrait.png",
@@ -30,7 +34,8 @@
     },
     "detective": {
       "name": {
-        "zh_CN": "侦探"
+        "zh_CN": "侦探",
+        "en": "Detective"
       },
       "portraits": {
         "surface": "res://assets/art/characters/detective_portrait.png",
@@ -43,111 +48,138 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "钟楼内部的景象比外面更加混乱。巨大的齿轮组与熟悉的魔法构造交错在一起，原本用于驱动钟表的机械结构似乎与另一套完全不同的装置发生了融合。"
+          "zh_CN": "钟楼内部的景象比外面更加混乱。巨大的齿轮组与熟悉的魔法构造交错在一起，原本用于驱动钟表的机械结构似乎与另一套完全不同的装置发生了融合。",
+          "en": "Inside the clock tower, things are even more chaotic. Great banks of gears mesh with familiar magical structures, and the clockwork seems to have fused with a device of an entirely different kind."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "两套结构各自运转，却又彼此牵制，发出令人不安的声响。墙上的钟面显示着不同的时间，指针时而停滞，时而飞速转动。"
+          "zh_CN": "两套结构各自运转，却又彼此牵制，发出令人不安的声响。墙上的钟面显示着不同的时间，指针时而停滞，时而飞速转动。",
+          "en": "The two mechanisms run at odds with each other, making an unsettling noise. Each clock face on the wall shows a different time, its hands stalling one moment and racing the next."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角一行人沿着楼梯向上，终于来到了钟楼的核心区域。"
+          "zh_CN": "主角一行人沿着楼梯向上，终于来到了钟楼的核心区域。",
+          "en": "The group climbs the stairs and finally reaches the heart of the tower."
         },
         {
           "speaker": "player",
-          "zh_CN": "这里……简直像是把两个世界的东西硬塞到了一起。"
+          "zh_CN": "这里……简直像是把两个世界的东西硬塞到了一起。",
+          "en": "This place… it's like someone jammed two worlds together by force."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "根据目前的结构判断，两套装置正在争夺同一个空间。"
+          "zh_CN": "根据目前的结构判断，两套装置正在争夺同一个空间。",
+          "en": "Judging by their configuration, both mechanisms are competing for the same space."
         },
         {
           "speaker_id": "apprentice",
-          "zh_CN": "这就是我担心的事情。"
+          "zh_CN": "这就是我担心的事情。",
+          "en": "That's what I was afraid of."
         },
         {
           "speaker_id": "detective",
-          "zh_CN": "你不是说这里有办法吗？"
+          "zh_CN": "你不是说这里有办法吗？",
+          "en": "Didn't you say there was an answer in here?"
         },
         {
           "speaker_id": "apprentice",
-          "zh_CN": "我还需要确认一件事。"
+          "zh_CN": "我还需要确认一件事。",
+          "en": "I need to check one more thing."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "术式学徒走到钟楼中央，仔细观察着两套交错的装置。随后，他看向主角手中的罗盘。"
+          "zh_CN": "术式学徒走到钟楼中央，仔细观察着两套交错的装置。随后，他看向主角手中的罗盘。",
+          "en": "The apprentice goes to the center of the tower and examines the two intertwined mechanisms. Then he looks at the compass in the protagonist's hand."
         },
         {
           "speaker_id": "apprentice",
-          "zh_CN": "你的罗盘……能让我看看吗？"
+          "zh_CN": "你的罗盘……能让我看看吗？",
+          "en": "Your compass… may I see it?"
         },
         {
           "speaker": "player",
-          "zh_CN": "这个？"
+          "zh_CN": "这个？",
+          "en": "This?"
         },
         {
           "speaker_id": "apprentice",
-          "zh_CN": "是的。这枚罗盘似乎同时受到了两套结构的影响。它有什么作用？"
+          "zh_CN": "是的。这枚罗盘似乎同时受到了两套结构的影响。它有什么作用？",
+          "en": "Yes. Both mechanisms seem to be affecting it. What does it do?"
         },
         {
           "speaker": "player",
-          "zh_CN": "它能让我在两个世界之间移动。"
+          "zh_CN": "它能让我在两个世界之间移动。",
+          "en": "It lets me move between the two worlds."
         },
         {
           "speaker_id": "apprentice",
-          "zh_CN": "那就对了。"
+          "zh_CN": "那就对了。",
+          "en": "That explains it."
         },
         {
           "speaker_id": "detective",
-          "zh_CN": "什么对了？你能不能一次把话说清楚？"
+          "zh_CN": "什么对了？你能不能一次把话说清楚？",
+          "en": "Explains what? Will you just tell us the whole thing?"
         },
         {
           "speaker_id": "apprentice",
-          "zh_CN": "这枚罗盘能够让持有者在两个世界之间移动。换句话说，它能够辨认并连接两个世界。"
+          "zh_CN": "这枚罗盘能够让持有者在两个世界之间移动。换句话说，它能够辨认并连接两个世界。",
+          "en": "The compass lets whoever holds it travel between worlds. In other words, it can tell them apart and link them."
         },
         {
           "speaker": "player",
-          "zh_CN": "所以呢？"
+          "zh_CN": "所以呢？",
+          "en": "And?"
         },
         {
           "speaker_id": "apprentice",
-          "zh_CN": "如果我们能够让它在这里发挥作用，或许就能让两套空间结构不再彼此排斥。"
+          "zh_CN": "如果我们能够让它在这里发挥作用，或许就能让两套空间结构不再彼此排斥。",
+          "en": "If we can get it to work here, we might stop the two spaces from pushing each other out."
         },
         {
           "speaker": "player",
-          "zh_CN": "你是说……让两个世界融合？"
+          "zh_CN": "你是说……让两个世界融合？",
+          "en": "You mean… merge the two worlds?"
         },
         {
           "speaker_id": "apprentice",
-          "zh_CN": "是的。"
+          "zh_CN": "是的。",
+          "en": "Yes."
         },
         {
           "speaker_id": "detective",
-          "zh_CN": "等等，你之前不是一直在研究双界交融吗？现在又打算真的把它们融合起来？"
+          "zh_CN": "等等，你之前不是在研究两个世界有没有联系吗？现在又打算真的把它们融合起来？",
+          "en": "Wait. Weren't you trying to prove the two worlds were connected? And now you want to merge them for real?"
         },
         {
           "speaker_id": "apprentice",
-          "zh_CN": "我最初认为，两个世界之间的联系能够带来更多可能。不同的技术、知识和资源，本来就有互相补充的价值。"
+          "zh_CN": "我最初认为，两个世界之间的联系能够带来更多可能。不同的技术、知识和资源，本来就有互相补充的价值。",
+          "en": "I used to think a link between the worlds would open up possibilities. Each has technology, knowledge and resources that could help the other."
         },
         {
           "speaker_id": "apprentice",
-          "zh_CN": "但我没有想到，交融会发展到今天这个程度。"
+          "zh_CN": "但我没有想到，交融会发展到今天这个程度。",
+          "en": "But I never thought convergence would go this far."
         },
         {
           "speaker": "player",
-          "zh_CN": "那现在呢？"
+          "zh_CN": "那现在呢？",
+          "en": "What do you think now?"
         },
         {
           "speaker_id": "apprentice",
-          "zh_CN": "现在我认为，继续维持两个世界原本的边界，已经不再是可行的办法了。"
+          "zh_CN": "现在我认为，继续维持两个世界原本的边界，已经不再是可行的办法了。",
+          "en": "I think it's too late to keep the worlds apart the way they were."
         },
         {
           "speaker_id": "detective",
-          "zh_CN": "你的意思是，我们要接受它们融合？"
+          "zh_CN": "你的意思是，我们要接受它们融合？",
+          "en": "So you're saying we have to let them merge?"
         },
         {
           "speaker_id": "apprentice",
-          "zh_CN": "至少，这是目前我能想到的方向。"
+          "zh_CN": "至少，这是目前我能想到的方向。",
+          "en": "It's the only way forward I can see right now."
         }
       ]
     }

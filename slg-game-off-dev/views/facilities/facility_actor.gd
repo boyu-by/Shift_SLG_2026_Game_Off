@@ -11,8 +11,8 @@ const IndoorNavigation := preload("res://views/facilities/indoor_navigation.gd")
 const STOP_SECONDS := 0.52
 const STEP_SECONDS := 0.13
 const FOOT_ANCHOR := Vector2(0.5, 45.0 / 48.0)
-const ACTOR_SIZE := 34.0
-const AMBIENT_ACTOR_SIZE := 30.0
+const ACTOR_SIZE := 40.0
+const MIN_WALK_DISTANCE := 3.0
 
 var _atlas: AtlasTexture
 var _pose_cache: Dictionary[Vector2i, Dictionary] = {}
@@ -34,14 +34,24 @@ var _route := PackedVector2Array()
 var _route_index := 0
 var _cinematic := false
 var _cinematic_speed := 92.0
+var _look_at := Vector2.ZERO
+var _pose_locked := false
 
 
 func _ready() -> void:
 	var starting_feet := _feet_at(position)
-	var sprite_size := AMBIENT_ACTOR_SIZE if decorative else ACTOR_SIZE
-	size = Vector2(sprite_size, sprite_size)
+	size = Vector2.ONE * ACTOR_SIZE
 	position = position_for_feet(starting_feet)
 	super._ready()
+	var shadow := Node2D.new()
+	shadow.name = "ContactShadow"
+	shadow.position = size * FOOT_ANCHOR - Vector2(0.0, 0.5)
+	shadow.scale.y = 0.34
+	shadow.show_behind_parent = true
+	add_child(shadow)
+	shadow.draw.connect(func() -> void:
+		shadow.draw_circle(Vector2.ZERO, 6.0, Color(0.08, 0.055, 0.09, 0.38))
+	)
 	if decorative:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		focus_mode = Control.FOCUS_NONE
@@ -61,6 +71,7 @@ func _ready() -> void:
 
 func set_patrol(origin: Vector2, offsets: PackedVector2Array) -> void:
 	_cinematic = false
+	_pose_locked = false
 	_route.clear()
 	patrol_offsets = offsets
 	_origin = origin
@@ -75,6 +86,7 @@ func set_patrol(origin: Vector2, offsets: PackedVector2Array) -> void:
 
 
 func move_patrol_to(origin: Vector2, offsets: PackedVector2Array) -> void:
+	_pose_locked = false
 	patrol_offsets = offsets
 	_origin = origin
 	_waypoint = 1 if not offsets.is_empty() and offsets[0] == Vector2.ZERO else 0
@@ -84,6 +96,21 @@ func move_patrol_to(origin: Vector2, offsets: PackedVector2Array) -> void:
 func walk_cinematic_to(destination: Vector2) -> void:
 	patrol_offsets.clear()
 	_begin_cinematic(destination)
+
+
+func approach_and_face(feet: Vector2, target: Vector2) -> void:
+	_pose_locked = true
+	_look_at = target
+	walk_cinematic_to(position_for_feet(feet))
+	if not _cinematic:
+		face_target()
+
+
+func stand_at_facing(feet: Vector2, target: Vector2) -> void:
+	set_patrol(position_for_feet(feet), PackedVector2Array())
+	_pose_locked = true
+	_look_at = target
+	face_target()
 
 
 func is_walking_cinematically() -> bool:
@@ -99,7 +126,12 @@ func _begin_cinematic(destination: Vector2) -> void:
 	_route_index = 0
 	_stride = 0.0
 	_cinematic = not _route.is_empty()
-	_cinematic_speed = clampf(_walk_position.distance_to(_feet_at(destination)) / 0.4, 38.0, 92.0)
+	var total_distance := 0.0
+	var previous := _walk_position
+	for point in _route:
+		total_distance += previous.distance_to(point)
+		previous = point
+	_cinematic_speed = clampf(total_distance / 1.75, 44.0, 100.0)
 	_refresh_processing()
 
 
@@ -116,6 +148,7 @@ func _refresh_processing() -> void:
 func _process(delta: float) -> void:
 	if not _cinematic:
 		if _hovered or _pressed:
+			_show_frame(_standing_frame)
 			return
 		if UIManager.has_modal() or SceneRouter.is_changing_scene():
 			_show_frame(_standing_frame)
@@ -129,21 +162,23 @@ func _process(delta: float) -> void:
 			if _route.is_empty():
 				_finish_route()
 				return
-	var target := _route[_route_index]
-	var travel := target - _walk_position
 	var speed := _cinematic_speed if _cinematic else patrol_speed
-	_place_feet(_walk_position.move_toward(target, speed * delta))
-	if absf(travel.x) > 0.01:
-		_faces_left = travel.x < 0.0
-	var away := travel.y < -absf(travel.x) * 0.35
-	var directions := _back_directions if away else _front_directions
-	_direction = directions.x if _faces_left else directions.y
-
-	if _walk_position.is_equal_approx(target):
+	var distance := speed * delta
+	var previous := _walk_position
+	# Carry remaining movement through path corners instead of pausing at each waypoint.
+	while distance > 0.0 and _route_index < _route.size():
+		var target := _route[_route_index]
+		var segment := _walk_position.distance_to(target)
+		if segment > distance:
+			_place_feet(_walk_position.move_toward(target, distance))
+			break
+		_place_feet(target)
+		distance -= segment
 		_route_index += 1
-		if _route_index == _route.size():
-			_finish_route()
-			return
+	if _route_index == _route.size():
+		_finish_route()
+		return
+	_face_vector(_walk_position - previous)
 	if not _walk_cycle.is_empty():
 		_stride += delta
 		_show_frame(_walk_cycle[int(_stride / STEP_SECONDS) % _walk_cycle.size()])
@@ -153,6 +188,8 @@ func _finish_route() -> void:
 	_route.clear()
 	if _cinematic:
 		_cinematic = false
+		if _pose_locked:
+			face_target()
 		_refresh_processing()
 	else:
 		_waypoint = (_waypoint + 1) % patrol_offsets.size()
@@ -164,8 +201,11 @@ func _finish_route() -> void:
 func _route_to(destination: Vector2) -> PackedVector2Array:
 	var feet := _feet_at(destination)
 	if _navigation != null:
-		return _navigation.find_route(_walk_position, feet)
-	return PackedVector2Array([feet]) if _walk_position.distance_to(feet) >= 1.0 else PackedVector2Array()
+		var route := _navigation.find_route(_walk_position, feet)
+		if not route.is_empty() and route[-1].distance_to(_walk_position) >= MIN_WALK_DISTANCE:
+			return route
+		return PackedVector2Array()
+	return PackedVector2Array([feet]) if _walk_position.distance_to(feet) >= MIN_WALK_DISTANCE else PackedVector2Array()
 
 
 func _feet_at(origin: Vector2) -> Vector2:
@@ -204,6 +244,8 @@ func _prepare_frames() -> void:
 
 
 func _face_pointer() -> void:
+	if _pose_locked or _cinematic:
+		return
 	var local_point := get_local_mouse_position()
 	var side := _front_directions.x if local_point.x < size.x * 0.5 else _front_directions.y
 	var cell := _cell(_standing_frame, side)
@@ -212,7 +254,24 @@ func _face_pointer() -> void:
 	# Stay under the pointer when the other facing has a narrower silhouette.
 	var pixel := Vector2i(local_point / size * Vector2(mask.get_size()))
 	if Rect2i(Vector2i.ZERO, mask.get_size()).has_point(pixel) and mask.get_bitv(pixel):
+		_direction = side
+		_faces_left = side == _front_directions.x
 		_apply_pose(cell, pose)
+
+
+func face_target() -> void:
+	_face_vector(_look_at - _walk_position)
+	_show_frame(_standing_frame)
+
+
+func _face_vector(direction: Vector2) -> void:
+	if direction.is_zero_approx():
+		return
+	if absf(direction.x) >= absf(direction.y) * 0.16:
+		_faces_left = direction.x < 0.0
+	var threshold := 0.14 if _direction in [_back_directions.x, _back_directions.y] else 0.27
+	var directions := _back_directions if direction.y < -absf(direction.x) * threshold else _front_directions
+	_direction = directions.x if _faces_left else directions.y
 
 
 func _cell(frame: int, direction: int) -> Vector2i:

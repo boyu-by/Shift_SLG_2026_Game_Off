@@ -1,18 +1,21 @@
 {
   "id": "v2_4_04_surface",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "wife": {
       "name": {
-        "zh_CN": "妻子"
+        "zh_CN": "妇人",
+        "en": "Homemaker"
       },
       "portraits": {
         "surface": "res://assets/art/characters/resident_portrait.png",
@@ -21,7 +24,8 @@
     },
     "husband": {
       "name": {
-        "zh_CN": "丈夫"
+        "zh_CN": "图书馆管理员",
+        "en": "Librarian"
       },
       "portraits": {
         "surface": "res://assets/art/characters/librarian_portrait.png",
@@ -34,63 +38,78 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "钟楼附近的空间已经开始重叠，但夫妻二人仍处在各自世界的对应位置。妻子手里拿着便携镜，镜面另一端的丈夫也正望着她。"
+          "zh_CN": "钟楼附近的空间已经开始重叠，但夫妻二人仍处在各自世界的对应位置。妇人手里拿着便携镜，镜面另一端的图书馆管理员也正望着她。",
+          "en": "The space around the clock tower has begun to overlap, but the pair still stand in matching spots in their own worlds. The homemaker holds up the portable mirror. The librarian is already looking at her from the other side."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "过去，他们只能隔着镜子分享各自的生活；如今，镜面映出的街道也开始出现异常，两个世界的景象不断交错。"
+          "zh_CN": "过去，他们只能隔着镜子分享各自的生活；如今，镜面映出的街道也开始出现异常，两个世界的景象不断交错。",
+          "en": "The mirror used to let them share their lives from a distance. Now even the streets in the glass keep shifting as glimpses of the two worlds cross and recross."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "你那边怎么样？"
+          "zh_CN": "你那边怎么样？",
+          "en": "How are things on your side?"
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "不太好。图书馆已经乱成一团了，连卷轴都没办法好好整理。"
+          "zh_CN": "不太好。图书馆已经乱成一团了，连卷轴都没办法好好整理。",
+          "en": "Not great. The whole library is a mess. I can't even sort the scrolls properly."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "你都这个时候了，还想着你的卷轴？"
+          "zh_CN": "你都这个时候了，还想着你的卷轴？",
+          "en": "With all this going on, you're still thinking about your scrolls?"
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "毕竟是我的工作嘛。"
+          "zh_CN": "毕竟是我的工作嘛。",
+          "en": "It's my job, after all."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "……真是拿你没办法。"
+          "zh_CN": "……真是拿你没办法。",
+          "en": "…What am I going to do with you?"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "两人短暂地沉默下来。"
+          "zh_CN": "两人短暂地沉默下来。",
+          "en": "Neither speaks for a moment."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "我们是不是快要见面了？"
+          "zh_CN": "我们是不是快要见面了？",
+          "en": "Do you think we'll see each other soon?"
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "你不是一直都在镜子里吗？"
+          "zh_CN": "你不是一直都在镜子里吗？",
+          "en": "I can see you right here in the mirror."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "我是说，真正见面。"
+          "zh_CN": "我是说，真正见面。",
+          "en": "I mean in person."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "妻子看向远处的钟楼。"
+          "zh_CN": "妻子看向远处的钟楼。",
+          "en": "The homemaker looks at the distant clock tower."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "……应该快了吧。"
+          "zh_CN": "……应该快了吧。",
+          "en": "…I think it won't be long."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "那就再等等。"
+          "zh_CN": "那就再等等。",
+          "en": "Then let's wait a little longer."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "嗯。"
+          "zh_CN": "嗯。",
+          "en": "Mm."
         }
       ]
     }

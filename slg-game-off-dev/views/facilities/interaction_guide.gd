@@ -44,6 +44,10 @@ func _process(delta: float) -> void:
 		queue_free()
 		return
 	_elapsed += delta
+	var hotspot := _target as SpriteHotspot
+	if hotspot != null and hotspot.name_tag.visible:
+		hide()
+		return
 	var bounds := _target.get_global_rect()
 	position = (Vector2(bounds.get_center().x, bounds.position.y - 8.0) + Vector2(0.0, sin(_elapsed * 5.0) * 2.0)).round()
 	modulate.a = minf(1.0, (SHOW_SECONDS - _elapsed) * 2.0)

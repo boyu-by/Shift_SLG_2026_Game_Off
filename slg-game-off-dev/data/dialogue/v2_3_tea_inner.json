@@ -1,18 +1,21 @@
 {
   "id": "v2_3_tea_inner",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "automaton": {
       "name": {
-        "zh_CN": "炼金人偶"
+        "zh_CN": "炼金人偶",
+        "en": "Homunculus"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_inner_cloak_portrait.png",
@@ -25,87 +28,178 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "午后的炼药工坊比平时清静许多，几名旅客坐在角落低声交谈。主角找了一个靠窗的位置，点了两杯茶。炼金人偶坐在他的对面，视线在茶杯与主角之间来回移动。"
+          "zh_CN": "午后的酒馆比平时清静许多，几名旅客坐在角落低声交谈。主角找了一个靠窗的位置，点了两杯茶。炼金人偶坐在他的对面，视线在茶杯与主角之间来回移动。她的动作已经不再完全遵循固定节奏，偶尔也会主动观察与工作无关的事物。",
+          "en": "The tavern is much quieter than usual this afternoon. A handful of travelers chat softly in a corner. The protagonist finds a table by the window and orders two cups of tea. The homunculus sits across from him, her eyes moving from the tea to his face and back again. Her movements no longer follow such a rigid rhythm. Now and then, something unrelated to work catches her attention all on its own."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "先试试看吧。",
+          "en": "Go on. Give it a try."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "这是茶吗？",
+          "en": "Is this tea?"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "嗯。",
+          "en": "Mm-hm."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "今日的工作安排中并没有饮茶这一项。",
+          "en": "Drinking tea isn't on today's schedule."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "喝茶还需要安排吗？",
+          "en": "Do we need an appointment with the teapot?"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "如果不是为了完成工作，那么饮茶的目的是什么？",
+          "en": "If it isn't part of our work, what is it for?"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "没什么特别的目的，就是想坐下来休息一会儿。",
+          "en": "Nothing in particular. Just thought we could sit down and take a breather."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "……我明白了。",
+          "en": "…I see."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "她的动作已经不再完全遵循固定节奏，偶尔也会主动观察与工作无关的事物。"
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "先试试看吧。"
+          "zh_CN": "炼金人偶学着主角的动作端起茶杯，低头闻了闻茶香。",
+          "en": "She follows his lead, lifting the cup and leaning in to smell the tea."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "前辈，大家平时喝的就是这种茶吗？"
+          "zh_CN": "有一种很特别的气味。",
+          "en": "It has a very distinctive scent."
         },
         {
           "speaker": "player",
-          "zh_CN": "嗯。赶路的人喝了提提神，也有人就是想找个地方坐坐。"
+          "zh_CN": "那是茶香。",
+          "en": "That'd be the tea."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "就算不渴，也会特意来喝茶？"
+          "zh_CN": "我知道这种气味的名称。但是实际闻到的时候，似乎与记录中的描述并不完全相同。",
+          "en": "I know what it's called. But smelling it for myself is… not quite the same as the description in my records."
         },
         {
           "speaker": "player",
-          "zh_CN": "是啊。来，你先闻闻。"
+          "zh_CN": "有些东西还是得自己体验一下才知道。",
+          "en": "Some things you have to try for yourself."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "原来如此。",
+          "en": "I see."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "小心烫，先吹一吹。",
+          "en": "Careful, it's hot. Give it a little blow first."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "炼金人偶学着主角的动作端起茶杯，低头闻了闻茶香。"
+          "zh_CN": "炼金人偶轻轻吹了吹茶水，尝了一小口。",
+          "en": "She blows gently on the tea and takes a small sip."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "这种气味……我一时说不上来。"
+          "zh_CN": "……苦的。",
+          "en": "…Bitter."
         },
         {
           "speaker": "player",
-          "zh_CN": "那就是茶香。小心烫，先吹一吹。"
+          "zh_CN": "不喜欢吗？",
+          "en": "Not your cup of tea?"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "我还无法判断。",
+          "en": "I haven't decided yet."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那就再喝一点试试看。",
+          "en": "Try another sip, then."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "明白。",
+          "en": "Understood."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "炼金人偶轻轻吹了吹茶水，尝了一小口。"
+          "zh_CN": "她又喝了一小口，低头望着杯中的茶水。",
+          "en": "She takes another small sip, then looks down into her cup."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "……苦的。"
+          "zh_CN": "前辈。",
+          "en": "Sir?"
         },
         {
           "speaker": "player",
-          "zh_CN": "第一次喝，可能会觉得苦。"
+          "zh_CN": "嗯？",
+          "en": "Hm?"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "可您好像已经喝惯了。"
+          "zh_CN": "如果我不喜欢这种味道，可以不继续喝吗？",
+          "en": "If I don't like the taste, am I allowed to stop?"
         },
         {
           "speaker": "player",
-          "zh_CN": "喝惯了。你要是不喜欢也没关系，陪我在这儿坐坐就挺好。"
+          "zh_CN": "当然可以。我又没命令你把它喝完。",
+          "en": "Of course. You're not under orders to finish it."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "原来还可以只是坐在一起喝茶。前辈，我想再坐一会儿。"
+          "zh_CN": "……原来如此。",
+          "en": "…Oh. I see."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "不过你要是喜欢，也可以继续喝。",
+          "en": "But if you do like it, help yourself."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "那么，我想再尝试一下。",
+          "en": "Then… I'd like to try a little more."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "哈哈，好。",
+          "en": "Ha! Go for it."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "她又喝了一小口，低头望着杯中的茶水。"
-        },
-        {
-          "speaker_id": "narrator",
-          "zh_CN": "窗外的人们仍在忙碌，两人却没有急着离开。炼金人偶偶尔端起茶杯，偶尔望向窗外，没有询问接下来的工作安排。"
+          "zh_CN": "窗外的人们仍在忙碌，两人却没有急着离开。炼金人偶偶尔端起茶杯，偶尔望向窗外，没有询问接下来的工作安排。",
+          "en": "Outside, everyone is busy going about their day. Neither of them is in any hurry to leave. She takes a sip now and then, or looks out the window. For once, she doesn't ask what's next on the schedule."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "前辈，如果以后还有机会，我想试试其他饮品。"
+          "zh_CN": "前辈，如果以后还有机会，我想试试其他饮品。",
+          "en": "Sir, if we get the chance, I'd like to try some other drinks."
         },
         {
           "speaker": "player",
-          "zh_CN": "当然可以。下次换一种吧。"
+          "zh_CN": "当然可以。下次换一种吧。",
+          "en": "Of course. We'll pick something different next time."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "好的。"
+          "zh_CN": "好的。",
+          "en": "All right."
         }
       ]
     }

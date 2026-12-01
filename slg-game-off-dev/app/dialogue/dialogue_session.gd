@@ -52,16 +52,21 @@ func _speaker_for(speaker_id: String) -> String:
 
 func resume_at(previous: RefCounted) -> void:
 	_block_id = previous.get("_block_id")
-	_line_index = previous.get("_line_index")
+	seek_line(previous.call(&"current_line_index"))
 
 
 func current_line_index() -> int:
-	return _line_index
+	return _current_line()["source_index"]
 
 
 func seek_line(index: int) -> void:
 	var lines: Array[Dictionary] = _blocks[_block_id]["lines"]
-	_line_index = clampi(index, 0, lines.size() - 1)
+	# The saved cursor is the authored position, even when a condition hides earlier lines.
+	_line_index = lines.size() - 1
+	for position in lines.size():
+		if int(lines[position]["source_index"]) >= index:
+			_line_index = position
+			break
 
 
 func current_text() -> String:

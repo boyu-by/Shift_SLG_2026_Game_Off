@@ -1,13 +1,24 @@
 {
   "id": "v2_3_bell_inner",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
+      }
+    },
+    "automaton": {
+      "name": {
+        "zh_CN": "炼金人偶",
+        "en": "Homunculus"
+      },
+      "portraits": {
+        "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
       }
     }
   },
@@ -16,27 +27,113 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "傍晚的驿站依旧维持着往日的秩序。商贩陆续收拾摊位，运输车队结束了一天的行程，街道两侧的魔法灯逐渐亮起。主角经过工坊时，想起之前与炼金人偶喝茶的情景。",
-          "variants": [
-            {
-              "zh_CN": "傍晚的驿站依旧维持着往日的秩序。商贩陆续收拾摊位，运输车队结束了一天的行程，街道两侧的魔法灯逐渐亮起。主角沿街经过工坊。",
-              "when": {
-                "had_tea_here": false
-              }
-            }
-          ]
+          "zh_CN": "傍晚的驿站依旧维持着往日的秩序。商贩陆续收拾摊位，运输车队结束了一天的行程，街道两侧的魔法灯逐渐亮起。",
+          "en": "Evening at the waystation is as orderly as ever. Traders pack up their stalls, freight wagons finish their runs, and spell-lamps light up along the street."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "她似乎已经开始理解，并不是所有事情都需要明确的目的。"
+          "zh_CN": "主角经过酒馆时，想起之前与炼金人偶喝茶的情景。她似乎已经开始理解，并不是所有事情都需要明确的目的。",
+          "en": "Passing the tavern, the protagonist remembers having tea with the homunculus. She has begun to see that not everything needs a clear purpose.",
+          "when": {
+            "had_tea_here": true
+          }
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈。",
+          "en": "Sir."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "怎么了？",
+          "en": "What is it?"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "今天的工作已经全部记录完毕。",
+          "en": "I've logged all of today's work."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "辛苦了。",
+          "en": "Thanks for your help."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "……明天如果有空的话，可以再去酒馆坐一会儿吗？",
+          "en": "…If we have time tomorrow, could we sit in the tavern again?",
+          "when": {
+            "had_tea_here": true
+          }
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "想喝茶了？",
+          "en": "In the mood for tea?",
+          "when": {
+            "had_tea_here": true
+          }
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "是的。我想尝试一下其他的味道。",
+          "en": "Yes. I'd like to try a different flavor.",
+          "when": {
+            "had_tea_here": true
+          }
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "好啊。",
+          "en": "Of course.",
+          "when": {
+            "had_tea_here": true
+          }
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "远处的钟楼敲响晚钟，悠长的钟声传遍整个驿站。然而其中两声钟鸣之间出现了一次不同寻常的停顿。"
+          "zh_CN": "远处的钟楼敲响晚钟，悠长的钟声传遍整个驿站。然而其中两声钟鸣之间出现了一次不同寻常的停顿。",
+          "en": "The distant clock tower sounds the evening bell, its long notes carrying across the waystation. An unusual pause falls between two strikes."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "嗯？",
+          "en": "Hm?"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，怎么了？",
+          "en": "What is it, Sir?"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "刚才的钟声是不是慢了一点？",
+          "en": "Was that last strike a little late?"
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "与平日的鸣响间隔存在偏差。",
+          "en": "The interval differs from the usual timing."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "大概是哪里出了点问题吧。",
+          "en": "Something must be slightly off."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "需要将其列入明日的工作记录吗？",
+          "en": "Shall I add it to tomorrow's work log?"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "明天再看看吧。",
+          "en": "Let's see about it tomorrow."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "两人沿着街道继续前行。钟声很快恢复正常，没有引起其他人的注意。另一边，夫妻仍然隔着镜子分享各自平凡的一天。异常继续加深，但此刻人们的生活尚未被彻底打乱。"
+          "zh_CN": "两人沿着街道继续前行。钟声很快恢复正常，没有引起其他人的注意。另一边，夫妻仍然隔着镜子分享各自平凡的一天。异常继续加深，但此刻人们的生活尚未被彻底打乱。",
+          "en": "The pair walk on down the street. The bell quickly returns to its usual rhythm, and no one else seems to notice. Elsewhere, the pair at the mirror are still sharing the details of their day. They have learned to live around the glass; neither of them can reach through it. In both worlds the wrongness spreads a little further each day. So far, the streets still look the same."
         }
       ]
     }

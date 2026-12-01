@@ -1,14 +1,15 @@
 {
   "id": "v2_ch2_inner_hunter",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
     "warden": {
       "name": {
         "zh_CN": "守林人",
-        "en": "Forest Warden"
+        "en": "Forester"
       }
     }
   },
@@ -17,22 +18,26 @@
       "lines": [
         {
           "speaker_id": "warden",
-          "zh_CN": "林子里那棵老树，叶子硬得像铁片，树根还往外渗黑水。我装了一小瓶，您看看。还有件怪事，这几天我总觉得胸口发沉，像压了块铁。"
+          "zh_CN": "最近林子里出现了些奇怪的东西。树叶像铁片一样坚硬，根部还流出了黑色的液体。我带了些样本，想请您帮忙看看。",
+          "en": "Something strange is happening in the woods. The leaves are hard as iron, and black liquid is seeping out of the roots. I brought some samples. Could you have a look?"
         },
         {
           "speaker": "player",
-          "zh_CN": "样本先交给我。我来想办法。"
+          "zh_CN": "放在这里吧，我来处理。",
+          "en": "Leave them here. I'll take care of it."
         }
       ],
       "choices": [
         {
           "zh_CN": "收下黑水样本",
-          "next": "answer"
+          "next": "answer",
+          "en": "Take the black water sample"
         },
         {
           "zh_CN": "稍后再说",
           "next": "answer",
-          "refusal": true
+          "refusal": true,
+          "en": "Maybe later"
         }
       ]
     },
@@ -40,7 +45,8 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "好。"
+          "zh_CN": "好。",
+          "en": "All right."
         }
       ]
     }

@@ -1,7 +1,8 @@
 {
   "id": "v2_ch2_inner_interrupt",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -14,7 +15,7 @@
     "automaton": {
       "name": {
         "zh_CN": "炼金人偶",
-        "en": "Alchemical Automaton"
+        "en": "Homunculus"
       },
       "portraits": {
         "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
@@ -26,59 +27,103 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "就在主角准备调整法阵时，一小股逸散的魔力从术式边缘涌出，擦过炼金人偶的手臂。她下意识地向后退了一步，迅速将手收回。"
+          "zh_CN": "就在主角准备调整法阵时，一小股逸散的魔力从术式边缘涌出，擦过炼金人偶的手臂。她下意识地向后退了一步，迅速将手收回。",
+          "en": "As the protagonist gets ready to adjust the array, a little magic escapes at the edge of the spell and grazes the assistant's arm. She steps back without thinking and quickly pulls her hand away."
         },
         {
           "speaker": "player",
-          "zh_CN": "怎么了？伤着手臂了？"
+          "zh_CN": "怎么了？受伤了吗？",
+          "en": "What's wrong? Are you hurt?"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "前辈，刚才我的手臂有点不对劲。"
+          "zh_CN": "前辈，我刚才出现了一项异常反应。",
+          "en": "Sir, I have just registered an anomalous response."
         },
         {
           "speaker": "player",
-          "zh_CN": "哪里不对？"
+          "zh_CN": "哪里不对？",
+          "en": "What do you mean?"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "魔力刚碰到手臂，我的手就缩回来了。"
+          "zh_CN": "刚才接触魔力时，我的身体自行采取了回避动作。",
+          "en": "When the magic touched me, my body moved away of its own accord."
         },
         {
           "speaker": "player",
-          "zh_CN": "是身上的术式察觉到危险了？"
+          "zh_CN": "这不是很正常吗？",
+          "en": "Isn't that normal?"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "平时我得先判断那股魔力会不会伤到我。这次还没来得及判断，手已经收回来了。"
+          "zh_CN": "根据原有的行动规则，我应该先判断魔力是否会对身体造成损伤，再决定是否回避。",
+          "en": "My original rules require me to assess whether the magic could harm my body before deciding whether to move."
         },
         {
           "speaker": "player",
-          "zh_CN": "那一下是什么感觉？"
+          "zh_CN": "所以你刚才没有进行判断？",
+          "en": "And you didn't make that assessment just now?"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "说不清楚。只是一瞬间，我就想把手缩回来。"
+          "zh_CN": "是的。在我意识到需要判断之前，身体已经完成了动作。",
+          "en": "Correct. My body had already moved by the time I realized I needed to assess the risk."
         },
         {
           "speaker": "player",
-          "zh_CN": "像是疼了一下，下意识就躲开了？"
+          "zh_CN": "就像是下意识地躲开了？",
+          "en": "You pulled away on instinct?"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "和记录里对疼痛的描述有点像，但我还不能确定。"
+          "zh_CN": "下意识……吗？",
+          "en": "On… instinct?"
         },
         {
           "speaker": "player",
-          "zh_CN": "先停一下法阵。我看看你的手臂。"
+          "zh_CN": "人遇到危险的时候，有时也会这样。",
+          "en": "People do that sometimes when they're in danger."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "明白，前辈。"
+          "zh_CN": "但我无法从原有的行动规则中找到对应的解释。",
+          "en": "But nothing in my original rules explains it."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "先别继续了。让我看看你的手。",
+          "en": "Let's stop for now. Show me your hand."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "明白，前辈。",
+          "en": "Understood, Sir."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角暂时停止法阵运转，检查炼金人偶的手臂。她的身体并未出现明显损伤，维持身体运转的术式也没有异常。然而，她仍然无法解释刚才主动回避的原因。"
+          "zh_CN": "主角暂时停止法阵运转，检查炼金人偶的手臂。她的身体并未出现明显损伤，维持身体运转的术式也没有异常。然而，她仍然无法解释刚才主动回避的原因。",
+          "en": "The protagonist pauses the array and checks her arm. There's no obvious injury, and the spells that sustain her are working as usual. She still can't explain what made her pull away on her own."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "目前看起来没什么问题。",
+          "en": "Everything looks fine for now."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "是的，身体状态正常。",
+          "en": "Yes. My body is functioning normally."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "那就先把这里的工作做完吧。如果还有什么异常，记得告诉我。",
+          "en": "Then let's finish up here. Tell me if anything else feels off."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "明白。",
+          "en": "Understood."
         }
       ]
     }

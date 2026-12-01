@@ -67,7 +67,7 @@ func _refresh() -> void:
 	_status.text = STATUS_LABELS.get(phase, "")
 	_route.text = route
 	_route.visible = not route.is_empty()
-	_tokens.text = "通行凭证 × %d" % GameSession.flight_token_count()
+	_tokens.text = tr("通行凭证 × %d") % GameSession.flight_token_count()
 	_action.visible = phase == "offered" or phase == "ready"
 	_action.text = "接取委托" if phase == "offered" else "提交委托"
 

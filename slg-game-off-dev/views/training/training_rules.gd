@@ -8,7 +8,7 @@ const LEGACY_RITUAL_MASK := 0b01010101
 const RITUAL_PERIOD := 5.2
 const RITUAL_LEAD := 0.125
 const RITUAL_WINDOW := 0.061
-const GUIDING_SPELL := "引导术式"
+const GUIDING_SPELL := "止风术"
 const REINFORCEMENT_SPELL := "加固术式"
 # Saved ritual drafts record the index in this list.
 const SPELLS := [GUIDING_SPELL, "催长术", "安眠术", "放晴术", "甘霖术", REINFORCEMENT_SPELL]
@@ -167,7 +167,9 @@ static func evaluate(exercise: StringName, draft: Dictionary, lesson: Dictionary
 		&"alchemy":
 			var offset := spectrum_offset(spectrum(draft, lesson))
 			if offset.y != 0:
-				return "药液仍然浑浊。调和度偏%s，可以调整样本或辅料。" % ("低" if offset.y < 0 else "高")
+				var balance := "低" if offset.y < 0 else "高"
+				return TranslationServer.translate("药液仍然浑浊。调和度偏%s，可以调整样本或辅料。") % TranslationServer.translate(balance)
 			if offset.x != 0:
-				return "叶片的锈斑没有完全消退。药剂活性偏%s，试着换一种配料。" % ("低" if offset.x < 0 else "高")
+				var activity := "低" if offset.x < 0 else "高"
+				return TranslationServer.translate("叶片的锈斑没有完全消退。药剂活性偏%s，试着换一种配料。") % TranslationServer.translate(activity)
 	return ""

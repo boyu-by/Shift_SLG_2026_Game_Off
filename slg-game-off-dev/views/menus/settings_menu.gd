@@ -13,6 +13,7 @@ var _art_folder := ""
 @onready var _volume_value: Label = %VolumeValue
 @onready var _fullscreen: CheckButton = %Fullscreen
 @onready var _resolution: OptionButton = %WindowResolution
+@onready var _language: OptionButton = %Language
 @onready var _display_hint: Label = %DisplayHint
 @onready var _back: Button = %Back
 
@@ -25,10 +26,14 @@ func setup(settings: GameSettings, inner := false) -> void:
 	_update_volume_label(_settings.master_volume)
 	_fullscreen.disabled = not _settings.can_change_display()
 	_display_hint.visible = Engine.is_embedded_in_editor()
+	_language.add_item("简体中文")
+	_language.add_item("English")
+	_language.select(GameSettings.LANGUAGES.find(_settings.language))
 	_refresh_display()
 	_volume.value_changed.connect(_apply_volume)
 	_fullscreen.toggled.connect(_apply_fullscreen)
 	_resolution.item_selected.connect(_apply_resolution)
+	_language.item_selected.connect(_apply_language)
 	get_window().size_changed.connect(_refresh_display)
 	_back.pressed.connect(closed.emit)
 	Motion.reveal($Center/Panel)
@@ -40,10 +45,8 @@ func _skin_settings(inner: bool) -> void:
 	var text_colour := Art.INNER_LIGHT if inner else Art.INK
 	$Background.color = Color(0.073, 0.056, 0.14, 0.87) if inner else Color(0.112, 0.084, 0.071, 0.84)
 	Art.panel($Center/Panel, _art_folder + "settings_panel", 0, Vector4.ZERO)
-	var title_image: TextureRect = contents.get_node("Title")
-	var volume_image: TextureRect = contents.get_node("VolumeLabel")
-	title_image.texture = Art.texture(_art_folder + "label_settings")
-	volume_image.texture = Art.texture(_art_folder + "label_volume")
+	for label_name in ["Title", "VolumeLabel", "LanguageLabel", "ResolutionLabel"]:
+		contents.get_node(label_name).add_theme_color_override(&"font_color", text_colour)
 	contents.get_node("Rule").color = Color("#5c506c") if inner else Color("#a57d52")
 	_volume_value.add_theme_color_override(&"font_color", text_colour)
 	var volume_pad := Vector4(0, 4, 0, 4)
@@ -59,29 +62,44 @@ func _skin_settings(inner: bool) -> void:
 	_volume.drag_ended.connect(func(_changed: bool) -> void:
 		_volume.add_theme_icon_override(&"grabber_highlight", Art.texture(_art_folder + "volume_knob_hover"))
 	)
-	Art.button_family(_resolution, "info/" + Art.world_folder(inner) + "/button_")
-	Art.button_text(_resolution, text_colour)
+	for control: OptionButton in [_resolution, _language]:
+		Art.button_family(control, "info/" + Art.world_folder(inner) + "/button_")
+		Art.button_text(control, text_colour)
+		_skin_option_popup(control.get_popup(), inner)
 	Art.button_family(_back, _art_folder + "return_")
-	Art.caption(_back, _art_folder + "label_return", Vector2(32, 15))
+	Art.button_text(_back, text_colour)
 	Art.button(_fullscreen, [_art_folder + "fullscreen_row"], 0, Vector4(17, 3, 15, 3))
-	for control: Button in [_resolution, _back, _fullscreen]:
+	Art.button_text(_fullscreen, text_colour)
+	for control: Button in [_resolution, _language, _back, _fullscreen]:
 		Art.button_focus(control, inner)
-	var caption := TextureRect.new()
-	caption.texture = Art.texture(_art_folder + "label_fullscreen")
-	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_fullscreen.add_child(caption)
-	caption.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
-	caption.offset_left = 17
-	caption.offset_right = 80
-	caption.offset_top = -7
-	caption.offset_bottom = 8
-	caption.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_fullscreen.tooltip_text = "全屏显示"
-	_fullscreen.text = ""
 	_fullscreen.mouse_entered.connect(_refresh_toggle_art.bind("hover"))
 	_fullscreen.mouse_exited.connect(_refresh_toggle_art.bind("normal"))
 	_fullscreen.button_down.connect(_refresh_toggle_art.bind("pressed"))
 	_fullscreen.button_up.connect(_refresh_toggle_art.bind("hover"))
+
+
+func _skin_option_popup(popup: PopupMenu, inner: bool) -> void:
+	var backdrop := StyleBoxFlat.new()
+	backdrop.bg_color = Color("#272139") if inner else Color("#382921")
+	backdrop.border_color = Color("#b4a1e1") if inner else Color("#ca9d68")
+	backdrop.set_border_width_all(1)
+	backdrop.set_content_margin_all(5.0)
+	backdrop.anti_aliasing = false
+	var hovered := StyleBoxFlat.new()
+	hovered.bg_color = Color("#5b4c78") if inner else Color("#725139")
+	hovered.set_content_margin_all(4.0)
+	hovered.anti_aliasing = false
+	var popup_theme := Theme.new()
+	popup_theme.default_font = _language.get_theme_default_font()
+	popup_theme.default_font_size = 12
+	popup_theme.set_stylebox(&"panel", &"PopupMenu", backdrop)
+	popup_theme.set_stylebox(&"hover", &"PopupMenu", hovered)
+	var text_colour := Art.INNER_LIGHT if inner else Art.TEXT_LIGHT
+	popup_theme.set_color(&"font_color", &"PopupMenu", text_colour)
+	popup_theme.set_color(&"font_hover_color", &"PopupMenu", text_colour)
+	popup_theme.set_constant(&"v_separation", &"PopupMenu", 5)
+	popup.theme = popup_theme
 
 
 func _refresh_toggle_art(state := "normal") -> void:
@@ -92,13 +110,20 @@ func _refresh_toggle_art(state := "normal") -> void:
 		_fullscreen.add_theme_icon_override(slot, Art.texture(_art_folder + "toggle_" + state_key + "_" + state))
 
 
-func close_resolution_list() -> bool:
-	var popup := _resolution.get_popup()
-	if not popup.visible:
-		return false
-	popup.hide()
-	_resolution.grab_focus()
-	return true
+func close_open_list() -> bool:
+	for control: OptionButton in [_language, _resolution]:
+		var popup := control.get_popup()
+		if popup.visible:
+			popup.hide()
+			control.grab_focus()
+			return true
+	return false
+
+
+func _apply_language(index: int) -> void:
+	_settings.set_language(GameSettings.LANGUAGES[index])
+	_settings.save()
+	_refresh_display()
 
 
 func _apply_volume(value: float) -> void:
@@ -141,7 +166,7 @@ func _refresh_display() -> void:
 	_resolution.select(selected)
 
 	var pixels := get_window().size
-	_resolution.tooltip_text = "窗口分辨率（当前 %d × %d）" % [pixels.x, pixels.y]
+	_resolution.tooltip_text = tr("窗口分辨率（当前 %d × %d）") % [pixels.x, pixels.y]
 
 
 func _add_resolution(size: Vector2i) -> void:

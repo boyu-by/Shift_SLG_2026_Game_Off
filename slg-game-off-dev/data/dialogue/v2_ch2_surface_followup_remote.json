@@ -1,7 +1,8 @@
 {
   "id": "v2_ch2_surface_followup_remote",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -14,7 +15,7 @@
     "maiden": {
       "name": {
         "zh_CN": "机械姬",
-        "en": "Mechanical Maiden"
+        "en": "Mechanical Assistant"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
@@ -26,35 +27,43 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角在餐馆找了个靠窗的位置，请机械姬过来坐下。"
+          "zh_CN": "主角在餐厅找了个靠窗的位置，请机械姬过来坐下。",
+          "en": "The protagonist finds a seat by the restaurant window and asks the mechanical assistant to sit down."
         },
         {
           "speaker": "player",
-          "zh_CN": "刚才在另一边，一股魔力擦过炼金人偶的手臂。她还没来得及判断危险，手就已经缩回去了。"
+          "zh_CN": "刚才在另一边，一股魔力擦过炼金人偶的手臂。她还没来得及判断危险，手就已经缩回去了。",
+          "en": "On the other side, a little magic grazed the homunculus's arm. She pulled back before she had time to decide if it was dangerous."
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "她的手臂受损了吗？"
+          "zh_CN": "她的手臂受损了吗？",
+          "en": "Was her arm damaged?"
         },
         {
           "speaker": "player",
-          "zh_CN": "没有，维持身体运转的术式也很正常。她说那种感觉有点像疼，可她也不能确定。"
+          "zh_CN": "没有，维持身体运转的术式也很正常。她说那种感觉有点像疼，可她也不能确定。",
+          "en": "No. The spells that keep her going were working fine, too. She said it felt a little like pain, but she couldn't be sure."
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "和常规警报不同，却能引发下意识的动作。您认为这次变化可能与双界交融有关？"
+          "zh_CN": "和常规警报不同，却能引发下意识的动作。您认为这次变化可能与双界交融有关？",
+          "en": "A reflex, and nothing like an ordinary warning. Do you think it might be related to the convergence?"
         },
         {
           "speaker": "player",
-          "zh_CN": "有这个可能。但目前没有证据，先把情况记录下来，之后再观察。"
+          "zh_CN": "有这个可能。但目前没有证据，先把情况记录下来，之后再观察。",
+          "en": "It might. We don't have any proof yet, so let's write it down and keep an eye on it."
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "明白。"
+          "zh_CN": "明白。",
+          "en": "Understood."
         },
         {
           "speaker": "player",
-          "zh_CN": "也许里世界的图书馆有相关的旧记录。先回地图，翻转过去，再到图书馆看看。"
+          "zh_CN": "也许阿美希特的图书馆有相关的旧记录。先回地图，翻转过去，再到图书馆看看。",
+          "en": "Amethyst's library might have old records about this. Let's return to the map, flip, and head there."
         }
       ]
     }

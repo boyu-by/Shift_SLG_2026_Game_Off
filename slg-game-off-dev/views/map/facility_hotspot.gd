@@ -6,6 +6,7 @@ signal facility_selected(facility_id: StringName, display_name: String)
 @export var ground_inset := 0.0
 @export var name_offset := Vector2.ZERO
 @export var guide_position := Vector2(0.5, 0.5)
+@export var chimney_cutout := Rect2i()
 
 static var _appearances: Dictionary = {}
 
@@ -38,9 +39,17 @@ func _rebuild_hotspot_mask() -> void:
 	if texture == null or texture.resource_path.is_empty():
 		super._rebuild_hotspot_mask()
 		return
-	var key := "%s|%s" % [texture.resource_path, size]
+	var key := "%s|%s|%s" % [texture.resource_path, size, chimney_cutout]
 	if not _appearances.has(key):
-		super._rebuild_hotspot_mask()
+		if chimney_cutout.has_area():
+			var image := texture.get_image()
+			image.fill_rect(chimney_cutout, Color.TRANSPARENT)
+			_hit_mask = BitMap.new()
+			_hit_mask.create_from_image_alpha(image)
+			outline.texture = _make_outline(_hit_mask)
+			_update_outline_size()
+		else:
+			super._rebuild_hotspot_mask()
 		if outline.texture:
 			_appearances[key] = [_hit_mask, outline.texture]
 		return

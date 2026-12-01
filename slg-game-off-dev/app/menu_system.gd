@@ -23,7 +23,6 @@ var _settings := GameSettings.new()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	get_tree().root.title = "交界异站（SHIFTING at CrossWorlds）"
 	_settings.restore(get_tree().root)
 
 
@@ -106,7 +105,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif _settings_menu != null:
 		get_viewport().set_input_as_handled()
-		if not _settings_menu.close_resolution_list():
+		if not _settings_menu.close_open_list():
 			_close_settings()
 	elif _pause_menu != null:
 		var confirm_home: ConfirmationPanel = _pause_menu.get_node("%ConfirmHome")
@@ -158,19 +157,19 @@ func _skin_pause_menu() -> void:
 	var panel: PanelContainer = _pause_menu.get_node("Center/Panel")
 	Art.panel(panel, folder + "pause_panel", 0, Vector4.ZERO)
 	_pause_menu.get_node("Center/Panel/Contents/Rule").color = Color("#736689") if inner else Color("#9b724e")
-	var title_image: TextureRect = _pause_menu.get_node("Center/Panel/Contents/Title")
-	title_image.texture = Art.texture(folder + "pause_title")
+	var title: Label = _pause_menu.get_node("Center/Panel/Contents/Title")
+	title.add_theme_color_override(&"font_color", Art.INNER_LIGHT if inner else Art.TEXT_LIGHT)
 	for entry in [
-		["%ResumeGame", "wide", "resume", Vector2(65, 16)],
-		["%Settings", "wide", "settings", Vector2(33, 16)],
-		["%SaveButton", "half", "save", Vector2(33, 17)],
-		["%LoadButton", "half", "load", Vector2(32, 16)],
-		["%ReturnHome", "wide", "home", Vector2(65, 16)],
+		["%ResumeGame", "wide"],
+		["%Settings", "wide"],
+		["%SaveButton", "half"],
+		["%LoadButton", "half"],
+		["%ReturnHome", "wide"],
 	]:
 		var button: Button = _pause_menu.get_node(entry[0])
 		Art.button_family(button, folder + "button_" + entry[1] + "_", 0, Vector4.ZERO)
 		button.add_theme_stylebox_override(&"focus", Art.frame(folder + "button_" + entry[1] + "_hover", 0, Vector4.ZERO))
-		Art.caption(button, folder + "label_" + entry[2], entry[3])
+		Art.button_text(button, Art.INNER_LIGHT if inner else Art.TEXT_LIGHT)
 
 
 func _save_game() -> void:
@@ -256,6 +255,6 @@ func _close_settings() -> void:
 	_focus_before_settings = null
 
 
-func _restore_focus(control: Control) -> void:
+func _restore_focus(control: Variant) -> void:
 	if is_instance_valid(control) and control.is_visible_in_tree():
 		control.grab_focus()

@@ -1,13 +1,15 @@
 {
   "id": "v2_p_opening",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     }
   },
@@ -16,51 +18,63 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "故事要从维多利亚元年说起。"
+          "zh_CN": "故事要从维多利亚元年说起。",
+          "en": "Our story begins in the first year of Victoria's reign."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "蒸汽机被发明后迅速闯进了人们的生活之中，这个国家的骨骼，心脏，血管一夜之间被替换为了黄铜，轮机与斑驳的管道。"
+          "zh_CN": "蒸汽机被发明后迅速闯进了人们的生活之中，这个国家的骨骼，心脏，血管一夜之间被替换为了黄铜，轮机与斑驳的管道。",
+          "en": "The steam engine had barely been invented before it stormed into everyday life, and overnight the nation's bones, heart, and veins were swapped for brass, turbines, and mottled pipes."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "帝国的心脏在轰鸣声中吞下如山一般的煤炭，泵出蒸汽推动着大大小小的齿轮，维持着城市的运转。"
+          "zh_CN": "帝国的心脏在轰鸣声中吞下如山一般的煤炭，泵出蒸汽推动着大大小小的齿轮，维持着城市的运转。",
+          "en": "The Empire's heart roared, swallowing mountains of coal and pumping out steam to turn the gears—great and small—and keep the cities running."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "飞空艇——由蒸汽驱动的巨兽代替了车马，成为了通用的交通和运输工具。"
+          "zh_CN": "飞空艇——由蒸汽驱动的巨兽代替了车马，成为了通用的交通和运输工具。",
+          "en": "Airships—steam-driven beasts—replaced horse and carriage, carrying passengers and freight wherever they needed to go."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "人类建起无数飞空港，作为飞空艇站点和维修设施。"
+          "zh_CN": "人类建起无数飞空港，作为飞空艇站点和维修设施。",
+          "en": "People built countless skyports to serve as airship stops and repair yards."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "每个港口自给自足，像飞在天上的城市。"
+          "zh_CN": "每个港口自给自足，像飞在天上的城市。",
+          "en": "Each port was self-sufficient, a city afloat in the sky."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "每天的旅客来来往往，坊间的故事和奇珍的物件流传在港口的酒馆和黑市。"
+          "zh_CN": "每天的旅客来来往往，坊间的故事和奇珍的物件流传在港口的酒馆和黑市。",
+          "en": "Travelers came and went each day, and tales and curiosities changed hands in the taverns and black markets of the ports."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "“奇迹之城”，他们是这么说的。"
+          "zh_CN": "“奇迹之城”，他们是这么说的。",
+          "en": "“Cities of miracles,” they called them."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "飞空艇大大提升了物流的效率，就连边境的不毛之地也建起空港，每个城市都有可能成为商业枢纽，度假圣地或是工业重镇，我们的故事也发生在这样的一个边陲小城。"
+          "zh_CN": "飞空艇大大提升了物流的效率，就连边境的不毛之地也建起空港，每个城市都有可能成为商业枢纽，度假圣地或是工业重镇，我们的故事也发生在这样的一个边陲小城。",
+          "en": "Airships made freight move so much faster that skyports sprang up even in the barren borderlands. Any town could become a trading hub, a holiday resort, or an industrial powerhouse. Ours is one such little town, on the edge of the map."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "午后的飞空港依旧繁忙，飞空艇起降时的汽笛声从远处传来。"
+          "zh_CN": "午后的飞空港依旧繁忙，飞空艇起降时的汽笛声从远处传来。",
+          "en": "The skyport is still busy this afternoon, the whistles of airships drifting in from somewhere in the distance."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "维修所内，工人们正忙着检查各类蒸汽设备，黄铜管道不断向外喷吐着白色蒸汽，无处不在的齿轮发出无休止的咔嗒咔嗒声。"
+          "zh_CN": "机修所内，工人们正忙着检查各类蒸汽设备，黄铜管道不断向外喷吐着白色蒸汽，无处不在的齿轮发出无休止的咔嗒咔嗒声。",
+          "en": "Inside the repair shop, workers move from one steam unit to the next while brass pipes spit white steam and gears click away without pause."
         },
         {
           "speaker": "player",
-          "zh_CN": "唔……好像是这个东西坏了？"
+          "zh_CN": "唔……好像是这个东西坏了？",
+          "en": "Hmm… is this the part that's broken?"
         }
       ]
     }

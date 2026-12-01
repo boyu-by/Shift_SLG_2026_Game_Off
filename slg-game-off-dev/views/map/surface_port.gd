@@ -28,6 +28,10 @@ func entrance_for(facility_id: StringName) -> Control:
 	return null
 
 
+func entrances() -> Array[Node]:
+	return $Entrances.get_children()
+
+
 func track_island_motion(island_phase: float) -> void:
 	var phase := island_phase - AIRSHIP_FLOAT_LAG
 	var lift := -cos(phase)

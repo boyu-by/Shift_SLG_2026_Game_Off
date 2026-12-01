@@ -43,7 +43,7 @@ func _ready() -> void:
 	set_process(DisplayServer.get_name() != "headless")
 
 
-func update_view(site: StringName, inner: bool, evening: bool, windy: bool, tower_outside: bool) -> void:
+func update_view(site: StringName, inner: bool, evening: bool, weather: String, tower_outside: bool) -> void:
 	var palette: Array = PROFILES[site][int(inner)]
 	var sky := site == &"map" or tower_outside
 	var primary: Color = palette[2]
@@ -59,7 +59,14 @@ func update_view(site: StringName, inner: bool, evening: bool, windy: bool, towe
 	_skin.set_shader_parameter(&"outdoor", sky)
 	_skin.set_shader_parameter(&"spread", Vector2(0.55, 0.44) if sky else Vector2(0.29, 0.35))
 	_skin.set_shader_parameter(&"beam_strength", 0.27 if not inner else 0.16)
-	_skin.set_shader_parameter(&"drift", Vector2(0.047, -0.016) if sky and windy else Vector2(0.008, -0.022))
+	var drift := Vector2(0.008, -0.022)
+	if sky:
+		match weather:
+			"windy":
+				drift = Vector2(-0.047, -0.016)
+			"mist":
+				drift = Vector2(-0.016, -0.005)
+	_skin.set_shader_parameter(&"drift", drift)
 
 
 func _process(delta: float) -> void:

@@ -4,6 +4,7 @@ const GRID_SIZE := 4
 const FOOT_CLEARANCE := 4.0
 const DEPTH_OFFSET := 512
 const NEIGHBORS := [Vector2i.RIGHT, Vector2i.DOWN, Vector2i(1, 1), Vector2i(-1, 1)]
+static var _occlusion_art: Dictionary[String, Dictionary] = {}
 
 @export var floor: PackedVector2Array
 @export var footprints: Array[PackedVector2Array]
@@ -14,6 +15,7 @@ var _paths := AStar2D.new()
 var _cells: Dictionary[Vector2i, int] = {}
 var _components: Dictionary[int, int] = {}
 var _component_points: Array[PackedInt64Array] = []
+var _point_ids: PackedInt64Array
 var _furniture: Array[Dictionary] = []
 var _occlusion_layer: Node2D
 
@@ -43,6 +45,7 @@ func _ready() -> void:
 	for id: int in _cells.values():
 		if not _components.has(id):
 			_index_component(id)
+	_point_ids = _paths.get_point_ids()
 
 
 func _index_component(start: int) -> void:
@@ -63,28 +66,74 @@ func install_occluders(parent: CanvasLayer) -> void:
 	_occlusion_layer = Node2D.new()
 	_occlusion_layer.name = "FurnitureDepth"
 	parent.add_child(_occlusion_layer)
-	var images := {}
+	var room := get_parent()
 	for definition in occluders:
-		var sprite := get_parent().get_node(definition["sprite"]) as Sprite2D
+		var sprite := room.get_node(definition["sprite"]) as Sprite2D
 		var polygon: PackedVector2Array = definition["polygon"]
 		var depth: float = definition["depth"]
-		var inverse := sprite.get_global_transform().affine_inverse()
-		inverse.origin -= sprite.get_rect().position
+		var art := _visible_sprite_art(sprite, room.scene_file_path)
+		var inverse: Transform2D = art["inverse"]
 		var uv := PackedVector2Array()
 		for point in polygon:
 			uv.append(inverse * point)
 		var prop := Polygon2D.new()
 		prop.polygon = polygon
 		prop.uv = uv
-		prop.texture = sprite.texture
+		prop.texture = art["texture"]
 		prop.texture_filter = TEXTURE_FILTER_NEAREST
 		prop.z_index = draw_depth(depth)
 		_occlusion_layer.add_child(prop)
-		if not images.has(sprite):
-			images[sprite] = sprite.texture.get_image()
 		_furniture.append({
-			"depth": depth, "polygon": polygon, "transform": inverse, "image": images[sprite],
+			"depth": depth, "polygon": polygon, "transform": inverse, "image": art["image"],
 		})
+
+
+func _sprite_transform(sprite: Sprite2D) -> Transform2D:
+	return sprite.get_global_transform().translated_local(sprite.get_rect().position)
+
+
+func _visible_sprite_art(sprite: Sprite2D, room_path: String) -> Dictionary:
+	var key := "%s/%s" % [room_path, sprite.name]
+	if _occlusion_art.has(key):
+		return _occlusion_art[key]
+
+	var transform := _sprite_transform(sprite)
+	var image := sprite.texture.get_image()
+	var result := {"texture": sprite.texture, "image": image, "inverse": transform.affine_inverse()}
+	var changed := false
+	for sibling in sprite.get_parent().get_children().slice(sprite.get_index() + 1):
+		var cover := sibling as Sprite2D
+		if cover == null or not cover.visible or cover.texture == null:
+			continue
+		var cover_image := cover.texture.get_image()
+		var cover_to_image := transform.affine_inverse() * _sprite_transform(cover)
+		var overlapping := Rect2i(cover_to_image * Rect2(cover_image.get_used_rect()))
+		var clip := overlapping.grow(1).intersection(image.get_used_rect())
+		if not clip.has_area():
+			continue
+		if image.is_compressed():
+			image.decompress()
+		if cover_image.is_compressed():
+			cover_image.decompress()
+		var image_to_cover := cover_to_image.affine_inverse()
+		var cover_bounds := Rect2i(Vector2i.ZERO, cover_image.get_size())
+		# Keep the art already drawn above this piece from being covered by its depth copy.
+		for y in range(clip.position.y, clip.end.y):
+			for x in range(clip.position.x, clip.end.x):
+				var pixel := image.get_pixel(x, y)
+				if pixel.a == 0.0:
+					continue
+				var sample := Vector2i((image_to_cover * Vector2(x + 0.5, y + 0.5)).floor())
+				if cover_bounds.has_point(sample):
+					var coverage := cover_image.get_pixelv(sample).a
+					if coverage > 0.0:
+						pixel.a *= 1.0 - coverage
+						image.set_pixel(x, y, pixel)
+						changed = true
+	if changed:
+		result["texture"] = ImageTexture.create_from_image(image)
+	_occlusion_art[key] = result
+	return result
 
 
 func set_occluders_visible(value: bool) -> void:
@@ -120,9 +169,9 @@ func can_stand(point: Vector2) -> bool:
 
 
 func nearest_floor(point: Vector2) -> Vector2:
-	if _cells.is_empty() or (can_stand(point) and _nearest_point(point, _paths.get_point_ids(), true) >= 0):
+	if _cells.is_empty() or (can_stand(point) and _entry_point(point) >= 0):
 		return point
-	return _paths.get_point_position(_nearest_point(point, _paths.get_point_ids()))
+	return _paths.get_point_position(_nearest_point(point, _point_ids))
 
 
 func find_route(start: Vector2, destination: Vector2) -> PackedVector2Array:
@@ -130,7 +179,7 @@ func find_route(start: Vector2, destination: Vector2) -> PackedVector2Array:
 		return PackedVector2Array()
 	if can_cross(start, destination):
 		return PackedVector2Array([destination])
-	var origin := _nearest_point(start, _paths.get_point_ids(), true)
+	var origin := _entry_point(start)
 	if origin < 0:
 		return PackedVector2Array()
 	var reachable := _component_points[_components[origin]]
@@ -156,6 +205,18 @@ func find_route(start: Vector2, destination: Vector2) -> PackedVector2Array:
 		anchor = target
 		next = far + 1
 	return route
+
+
+func _entry_point(point: Vector2) -> int:
+	var cell := Vector2i((point / GRID_SIZE).round())
+	var candidates := PackedInt64Array()
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			var id: int = _cells.get(cell + Vector2i(x, y), -1)
+			if id >= 0:
+				candidates.append(id)
+	var entry := _nearest_point(point, candidates, true)
+	return entry if entry >= 0 else _nearest_point(point, _point_ids, true)
 
 
 func can_cross(start: Vector2, finish: Vector2) -> bool:

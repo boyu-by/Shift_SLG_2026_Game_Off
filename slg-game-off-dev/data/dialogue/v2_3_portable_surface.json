@@ -1,18 +1,21 @@
 {
   "id": "v2_3_portable_surface",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "wife": {
       "name": {
-        "zh_CN": "妻子"
+        "zh_CN": "妇人",
+        "en": "Homemaker"
       },
       "portraits": {
         "surface": "res://assets/art/characters/resident_portrait.png",
@@ -21,7 +24,8 @@
     },
     "husband": {
       "name": {
-        "zh_CN": "丈夫"
+        "zh_CN": "图书馆管理员",
+        "en": "Librarian"
       },
       "portraits": {
         "surface": "res://assets/art/characters/librarian_portrait.png",
@@ -33,16 +37,74 @@
     "start": {
       "lines": [
         {
-          "speaker_id": "wife",
-          "zh_CN": "真的能带着它走动了。"
+          "speaker_id": "narrator",
+          "zh_CN": "修好镜框后，主角重新检查它的状态。镜中，图书馆管理员试着将镜子取下，在房间里走了几步。镜面短暂闪烁，随后恢复稳定。",
+          "en": "After repairing the frame, the protagonist checks it again. In the reflection, the librarian lifts the mirror and walks a few steps. The glass flickers, then steadies."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "我这边也是。看来以后不用特意跑到镜子前面了。"
+          "zh_CN": "能听见吗？",
+          "en": "Can you hear me?"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "听得见。",
+          "en": "I can."
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "那就好。",
+          "en": "Good."
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "等一下……我这边的镜子好像也能拿起来了。",
+          "en": "Wait… I think I can pick up my mirror too."
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "真的？",
+          "en": "Really?"
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "嗯，你看。",
+          "en": "Mm-hm. Look."
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "妇人拿起镜子走了几步，镜面映出的图书馆仍然清晰。原本固定在房间里的镜子如今能够被安全携带。",
+          "en": "The homemaker takes a few steps with the mirror. The library remains clear in the glass. The mirror that used to stay fixed in the room is now safe to carry."
         },
         {
           "speaker": "player",
-          "zh_CN": "你们先用一段时间吧，有什么问题再来找我。"
+          "zh_CN": "看来暂时没有什么问题。",
+          "en": "Looks like it's holding for now."
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "以后就方便多了。",
+          "en": "That'll make things a lot easier."
+        },
+        {
+          "speaker_id": "wife",
+          "zh_CN": "那你工作的时候可别嫌我话多。",
+          "en": "Just don't complain that I talk too much while you're working."
+        },
+        {
+          "speaker_id": "husband",
+          "zh_CN": "怎么会呢。",
+          "en": "As if I would."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "你们先试用一段时间，有什么变化再告诉我。",
+          "en": "Give it a try for a while. Let me know if anything changes."
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角收拾好手边的工具，没有继续打扰他们。至于镜框为什么会同时发生变化，他仍然无法给出完整解释。",
+          "en": "The protagonist packs up his tools and leaves the pair to talk. He still can't fully explain why both frames changed at the same time."
         }
       ]
     }

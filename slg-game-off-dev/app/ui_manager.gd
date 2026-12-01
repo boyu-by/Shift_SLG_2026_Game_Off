@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+signal modal_stack_changed
+
 var _input_handlers: Dictionary[Control, Callable] = {}
 
 @onready var _modal_layer: Control = $ModalLayer
@@ -8,11 +10,13 @@ var _input_handlers: Dictionary[Control, Callable] = {}
 func mount_modal(view: Control, handle_input: Callable) -> void:
 	_input_handlers[view] = handle_input
 	_modal_layer.add_child(view)
+	modal_stack_changed.emit()
 
 
 func unmount_modal(view: Control) -> void:
 	_input_handlers.erase(view)
 	_modal_layer.remove_child(view)
+	modal_stack_changed.emit()
 
 
 func has_modal(ignored_modal: Control = null) -> bool:

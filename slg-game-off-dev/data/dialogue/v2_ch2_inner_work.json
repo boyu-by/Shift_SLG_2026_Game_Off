@@ -1,7 +1,8 @@
 {
   "id": "v2_ch2_inner_work",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -14,7 +15,7 @@
     "automaton": {
       "name": {
         "zh_CN": "炼金人偶",
-        "en": "Alchemical Automaton"
+        "en": "Homunculus"
       },
       "portraits": {
         "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
@@ -26,23 +27,28 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "术式工坊内，各种魔法器具整齐地摆放在木制工作台上，墙壁与地面刻有复杂的术式纹路。一处维持设施正常运转的法阵出现异常，魔力流动时而中断，时而突然增强。"
+          "zh_CN": "术式工坊内，各种魔法器具整齐地摆放在木制工作台上，墙壁与地面刻有复杂的术式纹路。一处维持设施正常运转的法阵出现异常，魔力流动时而中断，时而突然增强。",
+          "en": "Inside the spellcraft workshop, magical instruments lie in neat rows on wooden workbenches, and intricate spell patterns cover the walls and floor. An array that keeps the facilities running is acting up. Its magic cuts out, then surges without warning."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角与炼金人偶按照委托记录检查法阵。"
+          "zh_CN": "主角与炼金人偶按照委托记录检查法阵。",
+          "en": "The protagonist and the homunculus check the array against the request."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "前辈，法阵右侧的魔力流动不太稳定。"
+          "zh_CN": "前辈，右侧术式的魔力流动存在异常。",
+          "en": "Sir, the magic flow in the array on the right is irregular."
         },
         {
           "speaker": "player",
-          "zh_CN": "先帮我确认外围的纹路，我来处理中央的法阵。"
+          "zh_CN": "先帮我确认外围的纹路，我来处理中央的法阵。",
+          "en": "Check the patterns around the edge for me. I'll take care of the central array."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "明白。"
+          "zh_CN": "明白。",
+          "en": "Understood."
         }
       ]
     }

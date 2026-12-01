@@ -1,7 +1,8 @@
 {
   "id": "v2_ch2_surface_after",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -13,14 +14,14 @@
     },
     "restaurant_owner": {
       "name": {
-        "zh_CN": "餐馆老板",
-        "en": "Restaurant Owner"
+        "zh_CN": "餐厅老板",
+        "en": "Proprietor"
       }
     },
     "wife": {
       "name": {
-        "zh_CN": "妻子",
-        "en": "Wife"
+        "zh_CN": "妇人",
+        "en": "Homemaker"
       },
       "portraits": {
         "surface": "res://assets/art/characters/resident_portrait.png"
@@ -32,35 +33,43 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "妻子离开家，来到附近的餐馆。她点了一杯酒，独自坐在靠窗的位置。"
+          "zh_CN": "妇人离开家，来到附近的餐厅。她点了一杯酒，独自坐在靠窗的位置。",
+          "en": "The homemaker leaves home and heads to the nearby restaurant. She orders a drink and settles into a seat by the window, alone."
         },
         {
           "speaker_id": "restaurant_owner",
-          "zh_CN": "今天一个人？"
+          "zh_CN": "今天一个人？",
+          "en": "Just you today?"
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "嗯，想喝一点。"
+          "zh_CN": "嗯，想喝一点。",
+          "en": "Mm. I felt like a drink."
         },
         {
           "speaker_id": "restaurant_owner",
-          "zh_CN": "心情不好？"
+          "zh_CN": "心情不好？",
+          "en": "Something on your mind?"
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "也说不上来。就是突然想起了一些以前的事。"
+          "zh_CN": "也说不上来。就是突然想起了一些以前的事。",
+          "en": "I'm not sure, really. Just… a few things from way back."
         },
         {
           "speaker_id": "restaurant_owner",
-          "zh_CN": "那就慢慢喝，别喝得太急。"
+          "zh_CN": "那就慢慢喝，别喝得太急。",
+          "en": "Well, take it slow. That drink's not going anywhere."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "我知道。"
+          "zh_CN": "我知道。",
+          "en": "I know."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "她低头看着杯中的酒。镜子里那张熟悉的脸仍然留在她脑海中。她明白那个人已经不在了，却还是忍不住想再看一眼。"
+          "zh_CN": "她低头看着杯中的酒。镜子里那张熟悉的脸仍然留在她脑海中。她明白那个人已经不在了，却还是忍不住想再看一眼。",
+          "en": "She gazes down into her glass. That familiar face in the mirror won't leave her thoughts. She knows he's gone. Still, she can't help wishing she could see him just once more."
         }
       ]
     }

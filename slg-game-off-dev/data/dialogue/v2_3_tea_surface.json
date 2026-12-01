@@ -1,18 +1,21 @@
 {
   "id": "v2_3_tea_surface",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "assistant": {
       "name": {
-        "zh_CN": "机械姬"
+        "zh_CN": "机械姬",
+        "en": "Mechanical Assistant"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_living_portrait.png",
@@ -25,95 +28,118 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "午后，餐厅里比平时清静一些。主角和机械姬坐在靠窗的位置。与之前相比，机械姬的动作不再完全像一台精密的机械。她面前放着一杯刚端上来的茶。"
+          "zh_CN": "午后，餐厅里比平时清静一些。主角和机械姬坐在靠窗的位置。与之前相比，机械姬的动作不再完全像一台精密的机械。她面前放着一杯刚端上来的茶。",
+          "en": "The restaurant is a little quieter than usual this afternoon. The protagonist and the mechanical assistant take a seat by the window. Her movements are no longer quite as precise and mechanical as they used to be. A freshly served cup of tea sits in front of her."
         },
         {
           "speaker": "player",
-          "zh_CN": "先试试看吧。"
+          "zh_CN": "先试试看吧。",
+          "en": "Go on. Give it a try."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "这是人类经常饮用的茶吗？"
+          "zh_CN": "这是人类经常饮用的茶吗？",
+          "en": "Is this the tea humans drink so often?"
         },
         {
           "speaker": "player",
-          "zh_CN": "算是。有人喝茶是为了提神，也有人只是想找个地方坐一会儿。"
+          "zh_CN": "算是。有人喝茶是为了提神，也有人只是想找个地方坐一会儿。",
+          "en": "Pretty much. Some people drink it for a little pick-me-up. Others just want an excuse to sit down for a bit."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "所以，饮用茶水并不完全是为了补充水分？"
+          "zh_CN": "所以，饮用茶水并不完全是为了补充水分？",
+          "en": "So its purpose is not limited to hydration?"
         },
         {
           "speaker": "player",
-          "zh_CN": "当然不是。你可以先闻闻看。"
+          "zh_CN": "当然不是。你可以先闻闻看。",
+          "en": "Not at all. Give it a sniff first."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "机械姬端起茶杯，停了一会儿。她先观察杯口升起的热气，又低头闻了闻茶香。"
+          "zh_CN": "机械姬端起茶杯，停了一会儿。她先观察杯口升起的热气，又低头闻了闻茶香。",
+          "en": "She lifts the cup, then pauses. For a moment, she watches the steam curl above the rim. Then she leans in to smell the tea."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "有一种……难以归类的气味。"
+          "zh_CN": "有一种……难以归类的气味。",
+          "en": "It has a… scent I can't quite classify."
         },
         {
           "speaker": "player",
-          "zh_CN": "那是茶香。小心烫，先吹一吹。"
+          "zh_CN": "那是茶香。小心烫，先吹一吹。",
+          "en": "That'd be the tea. Careful, it's hot. Give it a little blow first."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "机械姬照着主角的动作，轻轻吹了吹杯中的茶，然后尝了一小口。"
+          "zh_CN": "机械姬照着主角的动作，轻轻吹了吹杯中的茶，然后尝了一小口。",
+          "en": "She copies him, gently blowing on the tea before taking a small sip."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "有些苦。"
+          "zh_CN": "有些苦。",
+          "en": "It's a little bitter."
         },
         {
           "speaker": "player",
-          "zh_CN": "第一次喝可能会觉得这样。"
+          "zh_CN": "第一次喝可能会觉得这样。",
+          "en": "Mm-hm. It can take some getting used to."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "但您似乎很习惯。"
+          "zh_CN": "但您似乎很习惯。",
+          "en": "You seem to have managed."
         },
         {
           "speaker": "player",
-          "zh_CN": "习惯了就好。也不一定非要喜欢，偶尔坐下来喝一杯，也挺舒服的。"
+          "zh_CN": "习惯了就好。也不一定非要喜欢，偶尔坐下来喝一杯，也挺舒服的。",
+          "en": "Had a bit of practice. You don't have to love it, though. Sometimes it's just nice to sit down with a cup."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "我明白了。人类有时会为了体验过程，而不是为了完成某项任务去做一件事。"
+          "zh_CN": "我明白了。人类有时会为了体验过程，而不是为了完成某项任务去做一件事。",
+          "en": "I see. Sometimes humans do things simply for the experience, rather than to complete a task."
         },
         {
           "speaker": "player",
-          "zh_CN": "差不多是这个意思。"
+          "zh_CN": "差不多是这个意思。",
+          "en": "That's pretty much it."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "机械姬又喝了一小口。这一次，她没有立即分析茶水的成分，而是安静地坐了一会儿。"
+          "zh_CN": "机械姬又喝了一小口。这一次，她没有立即分析茶水的成分，而是安静地坐了一会儿。",
+          "en": "She takes another small sip. This time, she doesn't immediately analyze what's in the cup. She just sits quietly for a while."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "前辈。"
+          "zh_CN": "前辈。",
+          "en": "Sir?"
         },
         {
           "speaker": "player",
-          "zh_CN": "嗯？"
+          "zh_CN": "嗯？",
+          "en": "Hm?"
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "如果以后还有机会，我想再尝试其他饮品。"
+          "zh_CN": "如果以后还有机会，我想再尝试其他饮品。",
+          "en": "If we have the chance, I'd like to try some other drinks."
         },
         {
           "speaker": "player",
-          "zh_CN": "当然可以。下次换一种。"
+          "zh_CN": "当然可以。下次换一种。",
+          "en": "Of course. We'll pick something different next time."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "好的。"
+          "zh_CN": "好的。",
+          "en": "All right."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "窗外的飞空艇缓缓驶过。餐厅里的人们谈论着各自的生活。机械姬看着手中的茶杯，不知道在想什么。"
+          "zh_CN": "窗外的飞空艇缓缓驶过。餐厅里的人们谈论着各自的生活。机械姬看着手中的茶杯，似乎正在学习一件过去从未被列入工作计划的事情：像普通人一样度过一段时间。",
+          "en": "An airship drifts past the window. Around them, people chat about their lives. The assistant looks down at the cup in her hands. She seems to be learning something that has never appeared on any work schedule: how to spend a little time just being a person."
         }
       ]
     }

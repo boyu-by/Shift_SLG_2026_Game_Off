@@ -1,7 +1,8 @@
 {
   "id": "v2_ch1_crop_offer",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -17,22 +18,26 @@
       "lines": [
         {
           "speaker_id": "farmer",
-          "zh_CN": "这几天菜地里总是莫名其妙地结霜，明明还没到这个季节。"
+          "zh_CN": "这几天菜地里总是莫名其妙地结霜，明明还没到这个季节。",
+          "en": "The vegetable patch keeps frosting over for no reason. It's nowhere near that time of year."
         },
         {
           "speaker": "player",
-          "zh_CN": "我去魔药房看看，说不定能调出让菜地好转的药剂。"
+          "zh_CN": "说不定炼药房的药剂可以帮帮他。",
+          "en": "Maybe the alchemy workshop has a remedy that could help him."
         }
       ],
       "choices": [
         {
           "zh_CN": "接下委托",
-          "next": "answer"
+          "next": "answer",
+          "en": "Accept the request"
         },
         {
           "zh_CN": "稍后再说",
           "next": "answer",
-          "refusal": true
+          "refusal": true,
+          "en": "Maybe later"
         }
       ]
     },
@@ -40,7 +45,8 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "好。"
+          "zh_CN": "好。",
+          "en": "All right."
         }
       ]
     }

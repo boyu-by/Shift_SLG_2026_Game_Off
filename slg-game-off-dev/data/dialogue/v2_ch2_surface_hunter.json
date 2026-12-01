@@ -1,7 +1,8 @@
 {
   "id": "v2_ch2_surface_hunter",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -17,22 +18,26 @@
       "lines": [
         {
           "speaker_id": "hunter",
-          "zh_CN": "最近林地里有棵老树，叶子变得像铁片一样，树根还渗出黑水。我把一小瓶样本带来了。最近我自己也总觉得胸口发沉，像有块铁压着。"
+          "zh_CN": "最近林地里有棵老树，叶子变得像铁片一样，树根还渗出黑水。我把一小瓶样本带来了。最近我自己也总觉得胸口发沉，像有块铁压着。",
+          "en": "There's an old tree in the woods. Its leaves have gone hard as iron, and there's black water seeping from the roots. I brought a little bottle of it. My chest has been feeling heavy lately, too, like there's a lump of iron pressing on it."
         },
         {
           "speaker": "player",
-          "zh_CN": "样本先交给我。我来想办法。"
+          "zh_CN": "样本先交给我。我来想办法。",
+          "en": "Leave the sample with me. I'll see what I can do."
         }
       ],
       "choices": [
         {
           "zh_CN": "收下黑水样本",
-          "next": "answer"
+          "next": "answer",
+          "en": "Take the black water sample"
         },
         {
           "zh_CN": "稍后再说",
           "next": "answer",
-          "refusal": true
+          "refusal": true,
+          "en": "Maybe later"
         }
       ]
     },
@@ -40,7 +45,8 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "好。"
+          "zh_CN": "好。",
+          "en": "All right."
         }
       ]
     }

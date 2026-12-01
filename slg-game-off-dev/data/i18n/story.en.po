@@ -1,0 +1,1121 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"MIME-Version: 1.0\n"
+
+msgid "一条运输航线附近的风势偏强，我们整理了异常记录，希望能请您帮忙处理。"
+msgstr "The wind is running strong near one of the freight routes. We've logged the unusual readings and could use your help."
+
+msgid "一条运输航线附近的风势偏强，航行人员提交了异常记录。"
+msgstr "The wind is running strong near one of the freight routes. The flight crew has submitted a report."
+
+msgid "一杯茶"
+msgstr "A Cup of Tea"
+
+msgid "一次偶然的探访"
+msgstr "A Chance Visit"
+
+msgid "一项普通的维修工作"
+msgstr "An Ordinary Repair Job"
+
+msgid "上次那棵树的情况已经好转了。不过，另一处也出现了相似的变化。我把新的样本带来了。"
+msgstr "The first tree's recovering, but now another place is showing the same signs. Here's a fresh sample."
+
+msgid "下一页"
+msgstr "Next Page"
+
+msgid "不一样的回忆"
+msgstr "Different Memories"
+
+msgid "不加香料"
+msgstr "No Flavoring"
+
+msgid "不添加"
+msgstr "Leave Empty"
+
+msgid "与助手交谈"
+msgstr "Talk to the Assistant"
+
+msgid "与机械姬喝茶"
+msgstr "Have Tea with the Mechanical Assistant"
+
+msgid "与炼金人偶喝茶"
+msgstr "Have Tea with the Homunculus"
+
+msgid "与等候飞空艇的客人交谈"
+msgstr "Talk to the Waiting Guests"
+
+msgid "与等候飞艇的客人交谈"
+msgstr "Talk to the Waiting Guests"
+
+msgid "两个世界里的说法可能不同。"
+msgstr "What people say may change between worlds."
+
+msgid "主角"
+msgstr "Protagonist"
+
+msgid "了解研究员"
+msgstr "Learn About the Researcher"
+
+msgid "今天想调制哪一种？"
+msgstr "What would you like to make?"
+
+msgid "今天要处理哪一份工作？"
+msgstr "Which job would you like to work on?"
+
+msgid "仓储区域持续受潮，部分货物已经受到影响。能否请您帮忙调整那里的环境？"
+msgstr "The storage area won't dry out, and some of the cargo is already affected. Can you do something about the damp?"
+
+msgid "仓储区域湿气久久不散，货物需要干燥的环境。"
+msgstr "The storage area is still damp. The cargo needs to stay dry."
+
+msgid "仓储部门工作人员"
+msgstr "Warehouse Crew"
+
+msgid "传动仍然正常，但阀口的嘶响没有消失。"
+msgstr "The transmission still works, but the valve still hisses."
+
+msgid "传动机构"
+msgstr "Transmission"
+
+msgid "传动机构发生卡滞，检查磨损的部件。"
+msgstr "The transmission is jamming. Inspect it for wear."
+
+msgid "传动装置有磨损，固定件上能看到新鲜的擦痕。"
+msgstr "The drive is worn, and the fasteners have fresh scuff marks."
+
+msgid "传动链条"
+msgstr "Drive Chain"
+
+msgid "传动齿轮"
+msgstr "Transmission Gear"
+
+msgid "传动齿轮检修"
+msgstr "Transmission Gear Repair"
+
+msgid "住宅"
+msgstr "House"
+
+msgid "作物已开始萎蔫，农户请求调节田地附近的天气。"
+msgstr "The crops have started wilting. The farmer wants help with the weather around the fields."
+
+msgid "使用法阵"
+msgstr "Use the Spell Array"
+
+msgid "便携镜框"
+msgstr "Portable Mirror Frame"
+
+msgid "便携镜框 · 固定扣"
+msgstr "Portable Mirror Frame: Latch"
+
+msgid "便携镜框 · 支架转轴"
+msgstr "Portable Mirror Frame: Hinge"
+
+msgid "便携镜里的声音"
+msgstr "Voices in the Portable Mirror"
+
+msgid "值班人员"
+msgstr "Attendant"
+
+msgid "先到卡格维尔的机修所检修稳定装置，再到阿美希特的术式工坊处理航线风场。"
+msgstr "Fix the stabilizer at Cogwheel's Repair Shop, then calm the winds at Amethyst's Spellcraft Workshop."
+
+msgid "先在空港站房查看本世界的早间异常报告，再去工作台。"
+msgstr "Read Cogwheel's morning report at the Skyport Terminal before visiting the workbench."
+
+msgid "先在驿站查看本世界的早间异常报告，再去工作台。"
+msgstr "Read Amethyst's morning report at the Waystation before visiting the workbench."
+
+msgid "兽栏的驮兽迟迟无法安静歇息，需要稳定周围的魔力。"
+msgstr "The pack animals won't settle down. Stabilize the magic around the stables."
+
+msgid "兽栏管理员"
+msgstr "Stablekeeper"
+
+msgid "再次查看罗盘，弄清刚才发生了什么。"
+msgstr "Examine the compass again to see what happened."
+
+msgid "农户"
+msgstr "Farmer"
+
+msgid "农田灌溉"
+msgstr "Field Irrigation"
+
+msgid "冲泡"
+msgstr "Brew"
+
+msgid "准备餐食"
+msgstr "Prepare a Meal"
+
+msgid "刚跑完一趟长途航线，胃里不太舒服。能给我来份热乎、清淡一点的东西吗？"
+msgstr "I just got in from a long route, and my stomach's a bit off. Could I have something warm and mild?"
+
+msgid "到住宅探访，看看昨天修好的镜框用得怎么样。"
+msgstr "Visit the house and see how yesterday's repair is holding up."
+
+msgid "到卡格维尔住宅查看镜面。"
+msgstr "Inspect the mirror at the house in Cogwheel."
+
+msgid "到卡格维尔的机修所检修货运升降台。"
+msgstr "Fix the freight lift at Cogwheel's Repair Shop."
+
+msgid "到卡格维尔的机修所检修飞空艇稳定装置。"
+msgstr "Fix the airship stabilizer at Cogwheel's Repair Shop."
+
+msgid "到卡格维尔的空港站房听兽栏管理员说明情况。"
+msgstr "Talk to the stablekeeper at Cogwheel's Skyport Terminal."
+
+msgid "到卡格维尔的空港站房听农户说明农田的情况。"
+msgstr "Ask the farmer about the fields at Cogwheel's Skyport Terminal."
+
+msgid "到卡格维尔的空港站房查看仓储部门的报告。"
+msgstr "Read the storage report at Cogwheel's Skyport Terminal."
+
+msgid "到卡格维尔的空港站房查看货运部门的报告。"
+msgstr "Read the freight report at Cogwheel's Skyport Terminal."
+
+msgid "到卡格维尔的空港站房查看飞空艇工作报告。"
+msgstr "Read the airship report at Cogwheel's Skyport Terminal."
+
+msgid "到卡格维尔的空港站房，听农户说明菜地的情况。"
+msgstr "Ask the farmer about the vegetable patch at Cogwheel's Skyport Terminal."
+
+msgid "到卡格维尔的餐厅听船员点餐。"
+msgstr "Take the airship crew's order at Cogwheel's restaurant."
+
+msgid "到图书馆探访，看看昨天修好的镜框用得怎么样。"
+msgstr "Visit the Library and see how yesterday's repair is holding up."
+
+msgid "到术式工坊检查法阵。读完异常提示后，继续完成维护。"
+msgstr "Inspect the array at the Spellcraft Workshop. After the interruption, finish the maintenance."
+
+msgid "到术式工坊用加固术式稳住镜框。"
+msgstr "Use a Reinforcement Spell at the Spellcraft Workshop to stabilize the mirror frame."
+
+msgid "到机修所修好镜框支架和固定扣。两处故障都要检修。"
+msgstr "Fix both the stand and the latch at the Repair Shop."
+
+msgid "到机修所检查蒸汽设备。读完异常提示后，继续完成检修。"
+msgstr "Inspect the steam equipment at the Repair Shop. After the interruption, finish the repair."
+
+msgid "到炼药房和守林人交谈，接下他带来的样本。"
+msgstr "Talk to the forester at the Alchemy Workshop and take his sample."
+
+msgid "到酒馆与侦探和术式学徒交谈，查看研究记录并看完押送经过。"
+msgstr "Talk to the detective and apprentice at the tavern. Read the research notes and see where the escort leads."
+
+msgid "到酒馆与炼金人偶谈谈刚才的异常。"
+msgstr "Talk to the homunculus at the tavern about the strange incident."
+
+msgid "到酒馆和炼金人偶喝茶，聊聊近来的变化。"
+msgstr "Have tea with the homunculus at the tavern and talk about what's changed."
+
+msgid "到阿美希特图书馆查看镜面。"
+msgstr "Inspect the mirror at Amethyst's Library."
+
+msgid "到阿美希特的术式工坊处理仓储区域的湿气。"
+msgstr "Deal with the damp cargo at Amethyst's Spellcraft Workshop."
+
+msgid "到阿美希特的术式工坊处理农田灌溉委托。"
+msgstr "Handle the irrigation job at Amethyst's Spellcraft Workshop."
+
+msgid "到阿美希特的术式工坊处理航线风场。"
+msgstr "Calm the winds at Amethyst's Spellcraft Workshop."
+
+msgid "到阿美希特的术式工坊处理驮兽安抚委托。"
+msgstr "Handle the pack animal request at Amethyst's Spellcraft Workshop."
+
+msgid "到阿美希特的炼药房，在炼药台调制菜地霜害药剂。"
+msgstr "Make a frost remedy at the alchemy counter in Amethyst's Alchemy Workshop."
+
+msgid "到阿美希特的炼药房，在炼药台调和新样本。"
+msgstr "Work with the new sample at Amethyst's Alchemy Workshop."
+
+msgid "到阿美希特的炼药房，在炼药台调和铁叶和黑水。"
+msgstr "Blend the iron leaves and black water at Amethyst's Alchemy Workshop."
+
+msgid "到餐厅与机械姬谈谈刚才的异常。"
+msgstr "Talk to the mechanical assistant at the restaurant about the strange incident."
+
+msgid "到餐厅与警察和差分机操作员交谈，查看研究记录并看完押送经过。"
+msgstr "Talk to the officer and operator at the restaurant. Read the research notes and see where the escort leads."
+
+msgid "到餐厅和机械姬喝茶，聊聊近来的变化。"
+msgstr "Have tea with the mechanical assistant at the restaurant and talk about what's changed."
+
+msgid "到餐厅和猎户交谈，接下他带来的样本。"
+msgstr "Talk to the hunter at the restaurant and take his sample."
+
+msgid "前些天出事的那棵老树已经好转了。另一处却出现了相似的变化，我带了新的样本来。"
+msgstr "The old tree is doing better. Then it started happening somewhere else. I've brought a fresh sample."
+
+msgid "前往住宅，听完镜子两端的对话。"
+msgstr "Visit the house and hear the conversation across the mirror."
+
+msgid "前往图书馆，听完镜子两端的对话。"
+msgstr "Visit the Library and hear the conversation across the mirror."
+
+msgid "前往图书馆，查看镜中的异动。"
+msgstr "Investigate the mirror at the Library."
+
+msgid "前往空港站房，查看早间异常报告。"
+msgstr "Read the morning report at the Skyport Terminal."
+
+msgid "前往钟楼广场，与前来帮忙的两人会合。"
+msgstr "Meet the two volunteers at Clock Tower Square."
+
+msgid "前往驿站，查看早间异常报告。"
+msgstr "Read the morning report at the Waystation."
+
+msgid "前辈，仓储区域已经恢复干燥，余下的货物可以正常入库。"
+msgstr "Sir, the storage area is dry again. The rest of the cargo can go in."
+
+msgid "前辈，工作人员来信确认，稳定装置和航线风况都已恢复正常。"
+msgstr "Sir, the crew wrote to confirm that the stabilizer is fixed and the winds have eased."
+
+msgid "前辈，工作人员来信确认，稳定装置或航线风况已经恢复正常。"
+msgstr "Sir, the crew wrote to confirm that conditions have returned to normal."
+
+msgid "前辈，有什么需要我做的吗？"
+msgstr "Sir, is there anything you'd like me to do?"
+
+msgid "前辈，航行人员来信确认，航线风势已经缓和。"
+msgstr "Sir, the flight crew wrote to confirm that the winds have eased."
+
+msgid "前辈，货运升降台已经恢复运行。"
+msgstr "Sir, the freight lift is back in service."
+
+msgid "前辈，飞空艇工作人员来信确认，稳定装置已经恢复正常。"
+msgstr "Sir, the airship crew wrote to confirm that the stabilizer's working again."
+
+msgid "升降台运行至中段时卡滞，传动处伴随连续摩擦声。"
+msgstr "The lift sticks halfway up, and the drive keeps grinding."
+
+msgid "卡格维尔住宅"
+msgstr "Cogwheel House"
+
+msgid "去卡格维尔住宅，看看妇人的日常。"
+msgstr "Visit the homemaker's house in Cogwheel."
+
+msgid "去阿美希特图书馆，把借来的书还给管理员。"
+msgstr "Return the borrowed book to the librarian in Amethyst."
+
+msgid "受潮货物处理"
+msgstr "Damp Cargo"
+
+msgid "另一处的叶片也慢慢软和下来了。这次麻烦您了。"
+msgstr "The leaves at the other site are softening, too. Thanks for the help."
+
+msgid "右侧蒸汽阀压力读数不稳定，接口处偶尔发出短促嘶响。"
+msgstr "Pressure in the right steam valve fluctuates. The joint occasionally hisses."
+
+msgid "叶上的薄霜仍在扩散。换一组材料看看。"
+msgstr "The frost is still spreading. Try a different mix."
+
+msgid "叶片的铁锈消退了。这次的药剂可以用了。"
+msgstr "The rust has faded from the leaves. This batch is ready to use."
+
+msgid "合上配方簿"
+msgstr "Close the Recipe Book"
+
+msgid "听听农户的来意"
+msgstr "Hear the Farmer Out"
+
+msgid "听听船员的点餐"
+msgstr "Take the Crew's Order"
+
+msgid "启动法阵"
+msgstr "Activate the Array"
+
+msgid "和守林人聊聊"
+msgstr "Talk to the Forester"
+
+msgid "和机械姬交谈"
+msgstr "Talk to the Mechanical Assistant"
+
+msgid "和炼金人偶交谈"
+msgstr "Talk to the Homunculus"
+
+msgid "和猎户聊聊"
+msgstr "Talk to the Hunter"
+
+msgid "嘶，挺辣。正好还有啤酒。谢了。"
+msgstr "That's got a kick. Good thing there's beer. Thanks."
+
+msgid "回住宅，在镜前确认两侧的镜框都能随身携带。"
+msgstr "Return to the house and check that both mirrors can be carried."
+
+msgid "回到餐厅，继续查看研究记录和押送经过。"
+msgstr "Return to the restaurant to read the notes and finish the escort scene."
+
+msgid "回卡格维尔空港站房门前，与机械姬交谈。"
+msgstr "Meet the mechanical assistant outside Cogwheel's Skyport Terminal."
+
+msgid "回图书馆，在镜前确认两侧的镜框都能随身携带。"
+msgstr "Return to the Library and check that both mirrors can be carried."
+
+msgid "回术式工坊继续维护法阵。术式选择和符文进度会保留。"
+msgstr "Return to the Spellcraft Workshop to finish the job. Your spell selection and rune progress are saved."
+
+msgid "回机修所继续检修蒸汽设备。零件和工具选择会保留。"
+msgstr "Return to the Repair Shop to finish the job. Your part and tool selection are saved."
+
+msgid "回看当前对话"
+msgstr "View Conversation History"
+
+msgid "固定卡扣"
+msgstr "Latch"
+
+msgid "固定扣松动"
+msgstr "Loose Latch"
+
+msgid "固定扣松动，镜框轻微晃动后无法锁定。"
+msgstr "The latch is loose. A slight shake keeps the frame from locking."
+
+msgid "固定螺栓"
+msgstr "Mounting Bolt"
+
+msgid "图书管理员"
+msgstr "Librarian"
+
+msgid "图书馆"
+msgstr "Library"
+
+msgid "图书馆的客人"
+msgstr "A Visitor at the Library"
+
+msgid "图书馆管理员"
+msgstr "Librarian"
+
+msgid "在主地图听取钟楼异变的消息。"
+msgstr "Find out what's happening at the Clock Tower from the map."
+
+msgid "在仓库收好罗盘，再回机修所继续检修。"
+msgstr "Put the compass away, then return to the Repair Shop."
+
+msgid "在卡格维尔的餐厅与警察交谈，接下他的点餐。"
+msgstr "Talk to the officer at Cogwheel's restaurant and take his order."
+
+msgid "在卡格维尔的餐厅为船员选配主菜和佐料，然后上菜。"
+msgstr "Choose a main dish and seasoning, then serve the crew at Cogwheel's restaurant."
+
+msgid "在卡格维尔的餐厅为警察选配主菜和佐料，然后上菜。"
+msgstr "Choose a main dish and seasoning, then serve the officer at Cogwheel's restaurant."
+
+msgid "在对话中翻转？"
+msgstr "Flip During the Conversation?"
+
+msgid "在机修所仓库翻查传动机构的维修资料。"
+msgstr "Look for the transmission manual in the Repair Shop storeroom."
+
+msgid "在机修所按手册修好传动齿轮并结束检修。"
+msgstr "Use the manual to repair the transmission gear at the Repair Shop."
+
+msgid "在钟楼内查看核心，了解融合方案。"
+msgstr "Inspect the Clock Tower core and hear the merger plan."
+
+msgid "在钟楼广场查看便携镜，听完镜中的对话。"
+msgstr "Check the portable mirror in Clock Tower Square and listen to the voices."
+
+msgid "在钟楼核心完成罗盘献祭。"
+msgstr "Sacrifice the compass in the Clock Tower core."
+
+msgid "在钟楼核心确认是否放入罗盘。"
+msgstr "Decide whether to place the compass in the Clock Tower core."
+
+msgid "基底"
+msgstr "Base"
+
+msgid "基底药材"
+msgstr "Base Ingredient"
+
+msgid "处理航线风场"
+msgstr "Calm the Winds"
+
+msgid "好。"
+msgstr "All right."
+
+msgid "好热乎。这次佐料味道挺重，我慢慢吃。"
+msgstr "Good and warm. The seasoning's strong, though. I'll take my time."
+
+msgid "妇人"
+msgstr "Homemaker"
+
+msgid "守林人"
+msgstr "Forester"
+
+msgid "安神草"
+msgstr "Calmgrass"
+
+msgid "安神药剂"
+msgstr "Dreaming Potion"
+
+msgid "安神药剂的活性和调和度都需达标。"
+msgstr "Bring both the potion's potency and harmony into range."
+
+msgid "密封垫圈"
+msgstr "Sealing Gasket"
+
+msgid "对话记录"
+msgstr "Conversation History"
+
+msgid "将罗盘放入核心"
+msgstr "Place the Compass in the Core"
+
+msgid "工作台"
+msgstr "Workbench"
+
+msgid "工具"
+msgstr "Tool"
+
+msgid "工坊值班员"
+msgstr "Workshop Attendant"
+
+msgid "异常术式维护"
+msgstr "Unstable Array Maintenance"
+
+msgid "待接取"
+msgstr "Available"
+
+msgid "您想先做什么？"
+msgstr "What would you like to do first?"
+
+msgid "我会去术式工坊想个法子。"
+msgstr "I'll see what I can do at the spellcraft workshop."
+
+msgid "我会去机修所看看，先把稳定装置的问题处理好。"
+msgstr "I'll head to the repair shop and sort out the stabilizer first."
+
+msgid "我会处理，尽量让存放区域恢复干燥。"
+msgstr "I'll see if I can dry out the storage area."
+
+msgid "我会按顺序检查设备，再处理风场。"
+msgstr "I'll check the equipment first, then deal with the wind."
+
+msgid "我会查看相关记录，再去术式工坊处理航线风场。"
+msgstr "I'll look at the records, then head to the spellcraft workshop and deal with the wind on that route."
+
+msgid "我知道了。"
+msgstr "I understand."
+
+msgid "我知道了，我会去机修所检查。"
+msgstr "All right. I'll take a look at the repair shop."
+
+msgid "托您的福，雨下下来以后，田里的苗总算缓过来了。"
+msgstr "The seedlings finally perked up when the rain came. Thanks to you."
+
+msgid "扣件合拢后仍有间隙，槽口用一字螺钉固定。"
+msgstr "The latch leaves a gap when closed. A slotted screw holds it in place."
+
+msgid "扳手"
+msgstr "Wrench"
+
+msgid "把样本交给我吧。我来处理。"
+msgstr "Leave the sample with me. I'll take care of it."
+
+msgid "拯救世界"
+msgstr "Save the World"
+
+msgid "按手册核对传动机构的规格。"
+msgstr "Check the transmission specifications in the manual."
+
+msgid "接受委托"
+msgstr "Accept Request"
+
+msgid "支架转轴"
+msgstr "Stand Hinge"
+
+msgid "支架转轴卡滞，折叠结构无法顺畅展开。"
+msgstr "The stand's hinge is stuck, so the stand will not unfold smoothly."
+
+msgid "收下黑水样本"
+msgstr "Take the Black Water Sample"
+
+msgid "收好罗盘"
+msgstr "Put Away the Compass"
+
+msgid "放入罗盘"
+msgstr "Place the Compass"
+
+msgid "故障传动机构"
+msgstr "Stalled Transmission"
+
+msgid "新的铁叶异变"
+msgstr "More Iron Leaves"
+
+msgid "新黑水样本"
+msgstr "New Black Water Sample"
+
+msgid "施展加固术式，让镜框移动时仍能维持两侧的镜像连接。"
+msgstr "Cast a Reinforcement Spell so the mirrors stay connected while the frame moves."
+
+msgid "旁白"
+msgstr "Narrator"
+
+msgid "明天见"
+msgstr "See You Tomorrow"
+
+msgid "星莓"
+msgstr "Starberry"
+
+msgid "星莓样本"
+msgstr "Starberry Sample"
+
+msgid "显示全文"
+msgstr "Reveal Text"
+
+msgid "晚钟"
+msgstr "The Evening Bell"
+
+msgid "暂无已读对话"
+msgstr "No dialogue yet"
+
+msgid "暖根粉"
+msgstr "Warmroot Powder"
+
+msgid "更换材料，让光点落入合格区。"
+msgstr "Swap ingredients until the marker falls within the target zone."
+
+msgid "替换零件"
+msgstr "Replacement Part"
+
+msgid "最近林地里有棵老树，叶子变得像铁片一样，树根还渗出黑水。我把一小瓶样本带来了。最近我自己也总觉得胸口发沉，像有块铁压着。"
+msgstr "There's an old tree in the woods. Its leaves have gone hard as iron, and there's black water seeping from the roots. I brought a little bottle of it. My chest has been feeling heavy lately, too, like there's a lump of iron pressing on it."
+
+msgid "月伞菇"
+msgstr "Mooncap"
+
+msgid "月露草"
+msgstr "Moondew"
+
+msgid "月露草茶"
+msgstr "Moondew Tea"
+
+msgid "术式工单"
+msgstr "Spellcraft Work Order"
+
+msgid "术式稳定生效了。"
+msgstr "The spell is holding."
+
+msgid "机修所仓库"
+msgstr "Repair Shop Storeroom"
+
+msgid "机械姬"
+msgstr "Mechanical Assistant"
+
+msgid "林子里那棵老树，叶子硬得像铁片，树根还往外渗黑水。我装了一小瓶，您看看。还有件怪事，这几天我总觉得胸口发沉，像压了块铁。"
+msgstr "An old tree in the woods has leaves as hard as iron. Black water is seeping from its roots. Have a look at this sample. Strange thing is, I've had a weight on my chest lately, too, like a lump of iron."
+
+msgid "查看%s的回执"
+msgstr "Read the Reply: %s"
+
+msgid "查看仓库里发出异动的罗盘。"
+msgstr "Examine the compass in the storeroom."
+
+msgid "查看早间记录"
+msgstr "Read the Morning Report"
+
+msgid "查看机修所里的仓库入口，跟随提示去拿维修手册。"
+msgstr "Find the storeroom entrance in the Repair Shop and pick up the repair manual."
+
+msgid "查看罗盘"
+msgstr "Examine the Compass"
+
+msgid "查看钟楼核心"
+msgstr "Inspect the Clock Tower Core"
+
+msgid "查阅药剂配方"
+msgstr "Browse Potion Recipes"
+
+msgid "样本叶片上结了一层铁锈。用采自树根的黑水观察药液反应。"
+msgstr "The sample is coated with rust. Mix in black water from the roots and watch how the solution reacts."
+
+msgid "检修"
+msgstr "Repair"
+
+msgid "检修台"
+msgstr "Repair Bench"
+
+msgid "检修工作台"
+msgstr "Use the Repair Bench"
+
+msgid "检修货运升降台"
+msgstr "Repair the Freight Lift"
+
+msgid "检修飞空艇稳定装置"
+msgstr "Repair the Airship Stabilizer"
+
+msgid "检查修好的传动机构，结束这次检修。"
+msgstr "Check the working transmission to finish the repair."
+
+msgid "检查机修所的传动机构。先观察设备，再检查故障部件。"
+msgstr "Inspect the transmission at the Repair Shop, then identify the broken part."
+
+msgid "检查法阵"
+msgstr "Inspect the Spell Array"
+
+msgid "检查设备"
+msgstr "Inspect Equipment"
+
+msgid "检查齿轮"
+msgstr "Inspect the Gear"
+
+msgid "每次换一种材料，观察光点的移动。"
+msgstr "Swap one ingredient at a time and watch the marker move."
+
+msgid "没问题，我给你准备一份热乎、清淡的。"
+msgstr "Of course. I'll fix you something warm and mild."
+
+msgid "法阵台"
+msgstr "Spell Array"
+
+msgid "法阵右侧的魔力流动时断时续，外缘符文间歇失去亮度。"
+msgstr "On the right, the flow of magic keeps cutting out and the outer runes keep dimming."
+
+msgid "法阵接上了，但效果和委托要求不同。可以换一种术式再试。"
+msgstr "The array is working, but this effect won't solve the problem. Try another spell."
+
+msgid "法阵维护委托"
+msgstr "Spell Array Request"
+
+msgid "清泉水"
+msgstr "Spring Water"
+
+msgid "火绒花"
+msgstr "Emberbloom"
+
+msgid "炼药台"
+msgstr "Alchemy Counter"
+
+msgid "炼药师"
+msgstr "Alchemist"
+
+msgid "炼金人偶"
+msgstr "Homunculus"
+
+msgid "热乎，味道也清淡，正合胃口。多谢您。"
+msgstr "Warm and mild. Just what I needed. Thanks."
+
+msgid "猎户"
+msgstr "Hunter"
+
+msgid "献祭罗盘？"
+msgstr "Sacrifice the Compass?"
+
+msgid "田里的作物已经有些撑不住了，能不能请你帮忙想想办法？"
+msgstr "The crops aren't going to hold out much longer. Could you help us think of something?"
+
+msgid "留在当前世界"
+msgstr "Stay Here"
+
+msgid "登上钟楼"
+msgstr "Climb the Clock Tower"
+
+msgid "登上钟楼，了解研究员发现的异变。"
+msgstr "Climb the Clock Tower and find out what the researcher discovered."
+
+msgid "确认两侧镜框"
+msgstr "Test Both Mirrors"
+
+msgid "确认退出"
+msgstr "Leave Conversation"
+
+msgid "稍后再说"
+msgstr "Maybe Later"
+
+msgid "稳定装置修好了。航线风场的记录还要再处理。"
+msgstr "The stabilizer is fixed. I still have to look into the winds on the freight route."
+
+msgid "稳定装置和航线风况都有问题，相关资料已经整理完毕。"
+msgstr "There are problems with both the stabilizer and the winds along the route. The relevant records are ready."
+
+msgid "稳定装置和航线风况都有问题，相关资料已经整理完毕，想请您一并处理。"
+msgstr "We've got trouble with both the stabilizer and the winds along the route. We've put the paperwork together. Could you take care of both?"
+
+msgid "稳定装置已修好。到阿美希特的术式工坊处理航线风场。"
+msgstr "The stabilizer is fixed. Calm the winds at Amethyst's Spellcraft Workshop."
+
+msgid "稳定装置运行时出现连续震动，固定结构有松动。"
+msgstr "The stabilizer shakes continuously when it runs. The mounting is loose."
+
+msgid "空港站房"
+msgstr "Skyport Terminal"
+
+msgid "站房早间记录"
+msgstr "Morning Terminal Records"
+
+msgid "站房的晚钟"
+msgstr "Evening Bell at the Terminal"
+
+msgid "第二次相见"
+msgstr "Meeting Again"
+
+msgid "红茶"
+msgstr "Black Tea"
+
+msgid "结束今天的工作"
+msgstr "Finish Work for Today"
+
+msgid "结束对话"
+msgstr "End Conversation"
+
+msgid "给船员上菜"
+msgstr "Serve the Crew"
+
+msgid "继续"
+msgstr "Continue"
+
+msgid "继续和警察交谈。可准备午餐，也可直接查看押送经过。"
+msgstr "Keep talking to the officer. You can make his lunch or continue with the escort."
+
+msgid "继续对话"
+msgstr "Keep Talking"
+
+msgid "继续观看融合演出，直到结局。"
+msgstr "Watch the merger unfold."
+
+msgid "维修工具"
+msgstr "Repair Tool"
+
+msgid "维修所仓库"
+msgstr "Repair Shop Storeroom"
+
+msgid "维修手册"
+msgstr "Repair Manual"
+
+msgid "翻查维修资料"
+msgstr "Search the Manuals"
+
+msgid "翻转"
+msgstr "Flip"
+
+msgid "翻转到%s？"
+msgstr "Flip to %s?"
+
+msgid "翻转到阿美希特，前往图书馆查看镜中的异动。"
+msgstr "Flip to Amethyst and investigate the mirror at the Library."
+
+msgid "翻转（flip），快捷键 Shift"
+msgstr "Flip (Shift)"
+
+msgid "胸口总算没那么沉了。那棵树也比前些天见好了。"
+msgstr "My chest finally feels lighter. The tree looks better than it did a few days ago, too."
+
+msgid "航行人员"
+msgstr "Flight Crew"
+
+msgid "船员"
+msgstr "Crew Member"
+
+msgid "船员的点餐"
+msgstr "The Crew's Order"
+
+msgid "船员的餐食"
+msgstr "The Crew's Meal"
+
+msgid "苦胆汁"
+msgstr "Bitter Bile"
+
+msgid "茶"
+msgstr "Tea"
+
+msgid "药剂调好了。之后回站房问问农户的菜怎么样了。"
+msgstr "The potion is ready. I'll ask the farmer at the terminal how the patch is doing."
+
+msgid "药剂配方"
+msgstr "Potion Recipe"
+
+msgid "菜凉了点，倒也顶饿。啤酒先放这儿就好。"
+msgstr "A bit cold, but it'll fill me up. You can leave the beer here."
+
+msgid "菜地冻伤调和"
+msgstr "Frost in the Vegetable Patch"
+
+msgid "菜地反复结霜。参考冻伤叶样，让药剂的活性和调和度都达标。"
+msgstr "Frost keeps returning to the patch. Use the damaged leaf to tune the potion's potency and harmony."
+
+msgid "菜送出去了。"
+msgstr "The meal's served."
+
+msgid "蒸汽设备故障检修"
+msgstr "Steam Equipment Repair"
+
+msgid "蜂蜜"
+msgstr "Honey"
+
+msgid "蜜酿"
+msgstr "Mead"
+
+msgid "融合后，这枚罗盘将永久失去翻转能力。"
+msgstr "After the merger, the compass will permanently lose its power to flip."
+
+msgid "螺丝刀"
+msgstr "Screwdriver"
+
+msgid "表之质"
+msgstr "Cogwheel Sample"
+
+msgid "装置的转动结构没有卡住，震动主要来自连接处。"
+msgstr "The moving parts turn freely. Most of the shaking comes from the joints."
+
+msgid "警察"
+msgstr "Officer"
+
+msgid "警察的午餐"
+msgstr "The Officer's Lunch"
+
+msgid "警察的点餐"
+msgstr "The Officer's Order"
+
+msgid "让镜子随身携带"
+msgstr "Make the Mirror Portable"
+
+msgid "设备症状"
+msgstr "Symptoms"
+
+msgid "设备的异响仍然存在。重新检查磨损和固定处，再更换选配。"
+msgstr "The machine still makes an unusual noise. Check wear and fasteners again before changing parts."
+
+msgid "设备的异响消失了，工单可以结了。"
+msgstr "The noise is gone. I can close out this job."
+
+msgid "设备运转平稳了。"
+msgstr "The machine runs smoothly now."
+
+msgid "请给我来点顶饿的东西再配一杯啤酒谢谢"
+msgstr "Something that'll stick to my ribs and a beer, please."
+
+msgid "调制"
+msgstr "Prepare"
+
+msgid "调制菜地霜害药剂"
+msgstr "Brew a Frost Remedy"
+
+msgid "调和新样本"
+msgstr "Blend the New Sample"
+
+msgid "调和辅料"
+msgstr "Catalyst"
+
+msgid "调和铁叶和黑水"
+msgstr "Blend Iron Leaves and Black Water"
+
+msgid "谢了。飞艇到之前，至少能先填填肚子。"
+msgstr "Thanks. At least I won't go hungry while I wait for the airship."
+
+msgid "货运升降台检修"
+msgstr "Freight Lift Repair"
+
+msgid "货运升降台的传动链条疑似卡滞，设备组件已经送到机修所，希望能尽快安排检修。"
+msgstr "The freight lift's drive chain seems to be stuck. We've sent the parts to the repair shop. Could you take a look soon?"
+
+msgid "货运部门工作人员"
+msgstr "Freight Crew"
+
+msgid "跳到下一组选项，或结束当前对话"
+msgstr "Skip to the next choice or end the conversation"
+
+msgid "跳过"
+msgstr "Skip"
+
+msgid "转轴卡滞"
+msgstr "Jammed Hinge"
+
+msgid "转轴在折叠时发涩。它由六角紧固件锁在支架一端。"
+msgstr "The hinge binds when it folds. A hex fastener holds it to one end of the stand."
+
+msgid "轴上有旧油污。磨损的零件由六角螺母固定，替换时需要同型号部件。"
+msgstr "Old grease coats the shaft. A hex nut holds the worn part in place. Replace it with a matching part."
+
+msgid "轴承"
+msgstr "Bearing"
+
+msgid "辅料"
+msgstr "Addition"
+
+msgid "运输航线附近风势偏强，飞行员报告持续侧风。"
+msgstr "The wind is strong near the freight route. Pilots report persistent crosswinds."
+
+msgid "运输飞空艇的稳定装置出现松动，相关部件已经送到机修所，想请您协助检查。"
+msgstr "The cargo airship's stabilizer has come loose. We've sent the parts to the repair shop and would appreciate your help checking them."
+
+msgid "返回主地图，听完晚钟演出。"
+msgstr "Return to the map to hear the evening bell."
+
+msgid "返回对话"
+msgstr "Back to Conversation"
+
+msgid "这段对话会中断，请翻转回原世界继续。"
+msgstr "This conversation will end. Flip back to resume it."
+
+msgid "这碗吃着有些凉。不过，多谢您帮我安排午饭。"
+msgstr "This bowl's a little cold, but thanks for getting me lunch."
+
+msgid "这肉很香，今天肚子还不太舒坦。我慢慢吃。"
+msgstr "The meat smells great. My stomach's still unsettled, so I'll take my time."
+
+msgid "进行中"
+msgstr "In Progress"
+
+msgid "退出后不保留当前对话进度。"
+msgstr "Your place in this conversation will be lost."
+
+msgid "退出对话？"
+msgstr "Leave the Conversation?"
+
+msgid "选一份主菜和一种佐料。啤酒随餐供应。"
+msgstr "Choose a main dish and a seasoning. Beer comes with the meal."
+
+msgid "选一份主菜和一种佐料，然后上菜。"
+msgstr "Choose a main dish and a seasoning, then serve the meal."
+
+msgid "选一份茶叶，加水冲泡。"
+msgstr "Choose a tea and brew it with water."
+
+msgid "选一份酿料，再决定加入哪种香料。"
+msgstr "Choose a base for the brew and decide whether to add a flavoring."
+
+msgid "选好茶叶与辅料，然后冲泡。"
+msgstr "Pick a tea and an addition, then brew."
+
+msgid "选好酿料与辅料，然后调制。"
+msgstr "Pick a brew base and an addition, then prepare the drink."
+
+msgid "酒"
+msgstr "Wine"
+
+msgid "酒馆"
+msgstr "Tavern"
+
+msgid "重新认识"
+msgstr "Getting to Know You"
+
+msgid "钟楼广场上的两人"
+msgstr "The Two in the Square"
+
+msgid "钳子"
+msgstr "Pliers"
+
+msgid "铁叶与黑水"
+msgstr "Iron Leaves and Black Water"
+
+msgid "铁锈异物调和"
+msgstr "Rust Remedy"
+
+msgid "铁锈异物调和剂"
+msgstr "Rust Remedy"
+
+msgid "铁锈没有完全消退，药液的稳定程度还有变化。可以换一组材料。"
+msgstr "Some rust remains and the solution is still unstable. Try a different mix."
+
+msgid "银叶露"
+msgstr "Silverleaf Dew"
+
+msgid "锤子"
+msgstr "Hammer"
+
+msgid "镜中一瞥"
+msgstr "A Glimpse in the Mirror"
+
+msgid "镜中人"
+msgstr "The Figure in the Mirror"
+
+msgid "镜子另一端的声音"
+msgstr "A Voice Across the Glass"
+
+msgid "镜框术式维护"
+msgstr "Mirror Frame Spell"
+
+msgid "镜框检修"
+msgstr "Repair the Mirror Frame"
+
+msgid "问诊记录"
+msgstr "Case Notes"
+
+msgid "问问农户的近况"
+msgstr "Follow Up with the Farmer"
+
+msgid "问问新样本的结果"
+msgstr "Ask About the New Sample"
+
+msgid "问问猎户的近况"
+msgstr "Follow Up with the Hunter"
+
+msgid "阀座上的螺母没有松开，接口仍然漏气。"
+msgstr "The valve nut hasn't loosened, and steam still escapes at the joint."
+
+msgid "阀座震动时，接口有间歇的漏气声。连接处的紧固螺母尚未松动。"
+msgstr "The joint hisses when the valve seat vibrates. The hex nut is still tight."
+
+msgid "阿美希特图书馆"
+msgstr "Amethyst's Library"
+
+msgid "陌生的感知"
+msgstr "An Unfamiliar Feeling"
+
+msgid "雾铃花"
+msgstr "Mistbell"
+
+msgid "雾铃花茶"
+msgstr "Mistbell Tea"
+
+msgid "雾露草"
+msgstr "Mistdew"
+
+msgid "霜伤叶片"
+msgstr "Frostbitten Leaf"
+
+msgid "霜棱晶"
+msgstr "Frost Crystal"
+
+msgid "风寒缓释药剂"
+msgstr "Frost Relief Potion"
+
+msgid "飞空港的清晨"
+msgstr "Morning at the Skyport"
+
+msgid "飞空艇工作人员"
+msgstr "Airship Crew"
+
+msgid "飞空艇航行稳定性维护"
+msgstr "Airship Stability"
+
+msgid "餐厅"
+msgstr "Restaurant"
+
+msgid "餐厅备餐"
+msgstr "Restaurant Kitchen"
+
+msgid "餐厅柜台"
+msgstr "Restaurant Counter"
+
+msgid "饮品"
+msgstr "Drink"
+
+msgid "驮兽安抚"
+msgstr "Soothing the Pack Animals"
+
+msgid "驮兽已经能安静地休息了。有它们在，明早的车队就能按时出发。"
+msgstr "The pack animals are resting now. With them ready, tomorrow's convoy can leave on time."
+
+msgid "驮兽连着几晚受惊，今天还是没法安静地歇息。能请您帮我们照看一下吗？"
+msgstr "The pack animals have been spooked for several nights. They're still too restless to sleep. Could you check on them?"
+
+msgid "驿站"
+msgstr "Waystation"
+
+msgid "驿站委托记录"
+msgstr "Waystation Requests"
+
+msgid "魔力接上了一瞬，外缘还是断流。可以换一种术式再试。"
+msgstr "The flow returned briefly, but the outer runes are still losing power. Try a different spell."
+
+msgid "麦芽"
+msgstr "Malt"
+
+msgid "黑水样本"
+msgstr "Black Water Sample"
+
+msgid "齿轮的轮齿有磨损。这个型号需要查阅维修手册。"
+msgstr "The gear teeth are worn. Check the repair manual for this model."

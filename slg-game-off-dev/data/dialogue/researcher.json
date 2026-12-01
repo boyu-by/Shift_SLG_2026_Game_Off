@@ -2,7 +2,7 @@
   "id": "researcher",
   "speaker_name": {
     "zh_CN": "年轻研究者",
-    "en": ""
+    "en": "Young Researcher"
   },
   "portraits": {
     "surface": "res://assets/art/characters/operator_portrait.png",
@@ -15,7 +15,7 @@
         {
           "speaker": "npc",
           "zh_CN": "帮我按住这张纸！飞艇刚一靠站，我的铅笔就一路滚到了桌边。",
-          "en": "",
+          "en": "Hold this sheet down! The moment the airship docked, my pencil rolled right across the desk.",
           "variants": [
             {
               "when": {
@@ -23,21 +23,21 @@
                 "regulator_repaired": true
               },
               "zh_CN": "嘘，看第三圈……又暗了！空港那边已经平稳，我这张纸上却还在添点。",
-              "en": ""
+              "en": "Shh, watch the third ring… It dimmed again! Things are settled at the terminal, but I'm still adding dots here."
             },
             {
               "when": {
                 "regulator_repaired": true
               },
               "zh_CN": "今天铅笔总算能在桌上待住了。给，你修好稳流器之后的第一张记录。",
-              "en": ""
+              "en": "My pencil finally stays put today. Here. The first record since you fixed the stabilizer."
             },
             {
               "when": {
                 "world": "inner"
               },
               "zh_CN": "看第三圈阵纹。它每暗一下，我就点一笔。空港的记录也在这儿，你挑一张。",
-              "en": ""
+              "en": "Watch the third ring of the array. Every time it dims, I make a mark. I have the terminal records here, too. Pick one."
             }
           ]
         }
@@ -45,12 +45,12 @@
       "choices": [
         {
           "zh_CN": "看飞艇记录",
-          "en": "",
+          "en": "Read the Airship Record",
           "next": "airship"
         },
         {
           "zh_CN": "看法阵记录",
-          "en": "",
+          "en": "Read the Spell Array Record",
           "next": "array"
         }
       ]
@@ -60,28 +60,28 @@
         {
           "speaker": "player",
           "zh_CN": "这条抖线也是铅笔自己画的？",
-          "en": "",
+          "en": "Did the pencil draw that wavy line on its own, too?",
           "variants": [
             {
               "when": {
                 "regulator_repaired": true
               },
               "zh_CN": "这么直……铅笔睡着了？",
-              "en": ""
+              "en": "That's straight. Did the pencil fall asleep?"
             }
           ]
         },
         {
           "speaker": "npc",
           "zh_CN": "嗯，我把它绑在了仪表上。飞艇停稳了，笔还在抖。去机修所看看稳流器吧。",
-          "en": "",
+          "en": "Yes, I strapped it to the gauge. The airship stopped, and the pencil still shook. Try looking at the stabilizer in the repair shop.",
           "variants": [
             {
               "when": {
                 "regulator_repaired": true
               },
               "zh_CN": "我刚也这么想，还特意敲了一下仪表。看，就这一个小尖。飞艇一路都很稳。",
-              "en": ""
+              "en": "That's what I thought too. I tapped the gauge to check. See this one little spike? The airship was steady the whole way."
             }
           ]
         }
@@ -92,28 +92,28 @@
         {
           "speaker": "player",
           "zh_CN": "这一排黑点，你在画星座？",
-          "en": "",
+          "en": "Are you charting a constellation with those dots?",
           "variants": [
             {
               "when": {
                 "regulator_repaired": true
               },
               "zh_CN": "飞艇稳了，怎么还有黑点？",
-              "en": ""
+              "en": "Why are there still dots after the airship stabilized?"
             }
           ]
         },
         {
           "speaker": "npc",
           "zh_CN": "阵纹每暗一次，我就点一下。把两张纸叠起来看，每个点都落在一道抖线上。",
-          "en": "",
+          "en": "I mark a dot whenever the runes fade. Layer the sheets and each dot lines up with a wobble.",
           "variants": [
             {
               "when": {
                 "regulator_repaired": true
               },
               "zh_CN": "你也看到了？阵纹还在闪。看来明天我还得来这儿蹲一趟。",
-              "en": ""
+              "en": "You saw it too? The runes are still flickering. Looks like I'll be back here again tomorrow."
             }
           ]
         }

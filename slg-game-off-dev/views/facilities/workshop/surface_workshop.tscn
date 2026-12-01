@@ -87,17 +87,31 @@ libraries = {&"": SubResource("RepairAnimations")}
 script = ExtResource("indoor_nav")
 floor = PackedVector2Array(150, 251, 222, 202, 298, 193, 383, 214, 467, 258, 463, 288, 396, 324, 240, 326, 153, 288)
 footprints = Array[PackedVector2Array]([
-PackedVector2Array(251, 247, 272, 230, 289, 228, 314, 236, 345, 246, 374, 250, 380, 267, 345, 284, 322, 295, 301, 285, 271, 273, 251, 263),
-PackedVector2Array(176, 274, 202, 267, 225, 282, 231, 305, 214, 316, 190, 305, 175, 293),
-PackedVector2Array(381, 301, 393, 280, 415, 272, 446, 284, 453, 297, 434, 310, 412, 319, 393, 318)
+PackedVector2Array(250, 247, 271, 232, 290, 226, 314, 237, 345, 246, 371, 250, 378, 269, 347, 284, 323, 294, 300, 285, 269, 271, 251, 259),
+PackedVector2Array(193, 279, 207, 273, 228, 279, 263, 289, 260, 313, 239, 318, 218, 309, 193, 295),
+PackedVector2Array(339, 285, 360, 278, 381, 289, 380, 300, 370, 309, 347, 300),
+PackedVector2Array(380, 307, 388, 284, 408, 273, 429, 264, 449, 272, 449, 288, 433, 304, 401, 323, 389, 319),
+PackedVector2Array(174, 250, 188, 244, 195, 251, 194, 268, 180, 275, 174, 269),
+PackedVector2Array(184, 235, 226, 211, 294, 187, 298, 213, 260, 234, 202, 265, 187, 261),
+PackedVector2Array(334, 188, 363, 194, 397, 211, 461, 228, 461, 250, 426, 241, 379, 224, 334, 205)
 ])
 occluders = Array[Dictionary]([
+{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(182, 168, 225, 168, 225, 268, 182, 268), "depth": 263.0 },
+{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(225, 154, 264, 154, 264, 253, 225, 253), "depth": 243.0 },
+{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(264, 154, 305, 154, 305, 238, 264, 238), "depth": 229.0 },
+{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(331, 115, 389, 115, 389, 233, 331, 233), "depth": 222.0 },
+{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(389, 115, 428, 115, 428, 244, 389, 244), "depth": 238.0 },
+{ "sprite": NodePath("RoomArt/WallTools"), "polygon": PackedVector2Array(428, 120, 463, 120, 463, 254, 428, 254), "depth": 248.0 },
+{ "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(170, 228, 198, 228, 198, 276, 170, 276), "depth": 272.0 },
 { "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(243, 192, 275, 192, 275, 271, 243, 271), "depth": 264.0 },
 { "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(275, 192, 302, 192, 302, 284, 275, 284), "depth": 278.0 },
 { "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(302, 192, 345, 192, 345, 297, 302, 297), "depth": 293.0 },
 { "sprite": NodePath("RoomArt/Equipment"), "polygon": PackedVector2Array(345, 206, 383, 206, 383, 285, 345, 285), "depth": 276.0 },
-{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(170, 252, 239, 252, 239, 320, 170, 320), "depth": 312.0 },
-{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(378, 244, 456, 244, 456, 320, 378, 320), "depth": 316.0 }
+{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(190, 254, 220, 254, 220, 322, 190, 322), "depth": 301.0 },
+{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(220, 254, 266, 254, 266, 322, 220, 322), "depth": 316.0 },
+{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(337, 230, 381, 230, 381, 310, 337, 310), "depth": 305.0 },
+{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(381, 230, 411, 230, 411, 326, 381, 326), "depth": 322.0 },
+{ "sprite": NodePath("RoomArt/Workbenches"), "polygon": PackedVector2Array(411, 230, 455, 230, 455, 322, 411, 322), "depth": 309.0 }
 ])
 
 [node name="Interface" type="CanvasLayer" parent="."]
@@ -151,7 +165,7 @@ offset_right = 347.0
 offset_bottom = 311.0
 texture = ExtResource("maiden")
 display_name = "机械姬"
-patrol_offsets = PackedVector2Array(0, 0, -24, 8, -48, 2, -19, 11, 33, 6)
+patrol_offsets = PackedVector2Array(0, 0, -19, 8, -41, 6, -18, -1)
 patrol_speed = 20.0
 patrol_start_delay = 0.35
 
@@ -168,7 +182,7 @@ offset_bottom = 316.0
 texture = ExtResource("patrol_ambient_texture")
 display_name = "机修工"
 decorative = true
-patrol_offsets = PackedVector2Array(0, 0, -26, 2, -36, -5, 6, 4, 38, 1)
+patrol_offsets = PackedVector2Array(0, 0, -21, 2, -38, -5, -16, -8, 23, -2)
 patrol_speed = 20.0
 patrol_start_delay = 0.36
 

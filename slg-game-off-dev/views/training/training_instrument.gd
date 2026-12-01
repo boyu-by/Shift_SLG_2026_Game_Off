@@ -263,7 +263,7 @@ func _draw_spectrum() -> void:
 	if _spectrum_ready:
 		draw_circle(point, 2.25, SPECTRUM_OUTLINE)
 		draw_circle(point, 1.25, tint)
-	_draw_spectrum_readout("活性→", _spectrum_target.x, offsets.x, size.x * 0.24)
+	_draw_spectrum_readout("活性→", _spectrum_target.x, offsets.x, size.x * 0.25)
 	_draw_spectrum_readout("调和度↑", _spectrum_target.y, offsets.y, size.x * 0.75)
 
 
@@ -281,8 +281,10 @@ func _draw_spectrum_readout(axis: String, value: float, offset: int, center_x: f
 			_:
 				status = " 合格"
 				ink = SPECTRUM_PASS
-	_draw_centered_text(get_theme_default_font(), Vector2(center_x, size.y + 8.0),
-		"%s %.2f%s" % [axis, value, status], 9, ink)
+	var font := get_theme_default_font()
+	_draw_centered_text(font, Vector2(center_x, size.y + 9.0), "%s %.2f" % [tr(axis), value], 9, Art.INNER_LIGHT)
+	if not status.is_empty():
+		_draw_centered_text(font, Vector2(center_x, size.y + 19.0), tr(status).strip_edges(), 8, ink)
 
 
 func _spectrum_target_rect() -> Rect2:
@@ -357,7 +359,7 @@ func _draw_ritual() -> void:
 	var progress_text := "%d / %d" % [ritual_progress, Rules.RUNES]
 	_draw_centered_text(font, center + Vector2(0, radius * 0.63), progress_text, 12, VELLUM)
 	if ritual_armed:
-		_draw_centered_text(font, center + Vector2(0, radius * 0.84), "时机已到", 10, RUNE_LIT)
+		_draw_centered_text(font, center + Vector2(0, radius * 0.84), tr("时机已到"), 10, RUNE_LIT)
 
 
 func _draw_centered_text(font: Font, baseline: Vector2, text: String, font_size: int, color: Color) -> void:

@@ -1,8 +1,8 @@
 extends "res://views/facilities/facility_room.gd"
 
 const ChapterThree := preload("res://app/story/chapter_three.gd")
-const LIBRARY_MIRROR_FEET := Vector2(439, 274)
-const RESIDENCE_MIRROR_FEET := Vector2(451, 265)
+const LIBRARY_MIRROR_FEET := Vector2(434, 267)
+const RESIDENCE_MIRROR_FEET := Vector2(454, 265)
 
 @export var opposite_portrait: Texture2D
 
@@ -11,6 +11,7 @@ const RESIDENCE_MIRROR_FEET := Vector2(451, 265)
 @onready var _portrait: TextureRect = $Interface/PortraitMirror/Glass/Portrait
 var _at_mirror := false
 var _patrol_placed := false
+var _reflection_motion: Tween
 
 @onready var _actor: FacilityActor = $Interface/Resident
 @onready var _mirror_hotspot: SpriteHotspot = $Interface/InspectMirror
@@ -19,7 +20,6 @@ var _patrol_placed := false
 func _ready() -> void:
 	super._ready()
 	(_glass.material as ShaderMaterial).set_shader_parameter(&"mirror_size", _glass.size)
-	(_glass.material as ShaderMaterial).set_shader_parameter(&"actor_offset", 0.0)
 	_portrait.texture = opposite_portrait
 	_actor.activated.connect(GameSession.open_mirror_interaction)
 	_mirror_hotspot.activated.connect(GameSession.open_mirror_interaction)
@@ -51,7 +51,10 @@ func _refresh_room() -> void:
 
 
 func _refresh_portrait_mirror() -> void:
-	_portrait_mirror.visible = _portrait.visible and DialogueSystem.is_open_for(facility_id)
+	var speaking := DialogueSystem.is_open_for(facility_id)
+	_portrait_mirror.visible = _portrait.visible and speaking
+	if speaking:
+		_actor.stand_at_facing(_mirror_feet(), _glass.get_rect().get_center())
 
 
 func mirror_counterpart_portrait() -> Texture2D:
@@ -59,19 +62,19 @@ func mirror_counterpart_portrait() -> Texture2D:
 
 
 func start_glimpse_approach() -> void:
-	_actor.walk_cinematic_to(_actor.position_for_feet(_mirror_feet()))
+	_actor.approach_and_face(_mirror_feet(), _glass.get_rect().get_center())
 
 
 func play_glimpse_reaction() -> void:
-	var start := _actor.position
-	_actor.walk_cinematic_to(start + Vector2(-4, 5))
-	var motion := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	if world == SceneRouter.World.SURFACE:
-		motion.tween_property(_glass.material, "shader_parameter/actor_offset", -0.12, 0.32)
-		motion.tween_property(_glass.material, "shader_parameter/actor_offset", 0.0, 0.26)
-	else:
-		motion.tween_interval(0.50)
-	motion.tween_callback(_actor.walk_cinematic_to.bind(start))
+	if _reflection_motion != null:
+		_reflection_motion.kill()
+	_reflection_motion = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_reflection_motion.tween_method(_set_reflection_glow, 0.0, 0.65, 0.28)
+	_reflection_motion.tween_method(_set_reflection_glow, 0.65, 0.0, 0.52)
+
+
+func _set_reflection_glow(value: float) -> void:
+	(_glass.material as ShaderMaterial).set_shader_parameter(&"reaction_glow", value)
 
 
 func _mirror_feet() -> Vector2:
@@ -87,8 +90,12 @@ func _place_actor() -> void:
 	var origin: Vector2
 	var offsets: PackedVector2Array
 	if _at_mirror:
-		origin = _actor.position_for_feet(_mirror_feet())
-		offsets = PackedVector2Array([Vector2.ZERO, Vector2(7, 0), Vector2(-5, 6)])
+		if _patrol_placed:
+			_actor.approach_and_face(_mirror_feet(), _glass.get_rect().get_center())
+		else:
+			_actor.stand_at_facing(_mirror_feet(), _glass.get_rect().get_center())
+		_patrol_placed = true
+		return
 	elif world == SceneRouter.World.INNER:
 		origin = _actor.position_for_feet(Vector2(211, 282.5))
 		offsets = PackedVector2Array([Vector2.ZERO, Vector2(17, 4), Vector2(28, 13), Vector2(38, -2)])

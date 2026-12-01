@@ -15,7 +15,9 @@ const FUSION := &"fusion"
 const MIRROR_SHARED_START := 4
 const MIRROR_SHARED_END := 38
 const VISIT_SHARED_START := 1
-const VISIT_SHARED_END := 13
+const VISIT_SHARED_END := 14
+const INNER_VISIT_OLD_CURSORS := [14, 20, 24, 25, 26, 27, 28, 31]
+const BELL_CUES := {SURFACE: 3, INNER: 10}
 const TOWER_PARALLEL_SCENES := ["v2_4_03", "v2_4_04", "v2_4_05"]
 
 const MIRROR_FAULTS := [
@@ -191,19 +193,18 @@ static func _open_mirror_work(story: Dictionary, world: int, selected_fault := "
 		config["fault_cards"] = fault_cards
 		config["draft"] = local.get(id, {})
 		config["on_draft"] = func(draft: Dictionary) -> void: local[id] = draft
-		return GameSession.open_story_exercise(&"repair", config, func(_draft: Dictionary) -> void:
+		var finish_fault := func(_draft: Dictionary) -> void:
 			local.erase(id)
 			repairs[id] = true
 			if repairs.size() == MIRROR_FAULTS.size():
 				_mirror_repaired(story)
 			else:
 				_open_mirror_work(story, world)
-		)
+		return GameSession.open_story_exercise(&"repair", config, finish_fault, not selected_fault.is_empty())
 	return false
 
 
 static func _switch_mirror_fault(story: Dictionary, world: int, id: String) -> void:
-	GameSession.close_story_exercise()
 	_open_mirror_work(story, world, id)
 
 
@@ -221,12 +222,26 @@ static func _finish_visit(story: Dictionary) -> void:
 
 
 static func _finish_bell(story: Dictionary) -> void:
+	var worlds: Dictionary = story["local"]
+	var local: Dictionary = worlds[_world_key(SceneRouter.current_world)]
+	if not local.get("bell_cutaway_played", false):
+		await _play_bell_cutaway(local)
+	while local.get("bell_cutaway_active", false):
+		await GameSession.get_tree().process_frame
+	for world_key in worlds:
+		worlds[world_key].erase("bell_cutaway_played")
+	_advance(story, "rest", &"EV3-001")
+
+
+static func _play_bell_cutaway(local: Dictionary) -> void:
+	local["bell_cutaway_played"] = true
+	local["bell_cutaway_active"] = true
 	var cutaway: Control = CLOCK_CUTAWAY.new()
 	UIManager.mount_modal(cutaway, func(_event: InputEvent) -> bool: return true)
 	await cutaway.play(false)
 	UIManager.unmount_modal(cutaway)
 	cutaway.queue_free()
-	_advance(story, "rest", &"EV3-001")
+	local.erase("bell_cutaway_active")
 
 
 static func _confirm_compass(story: Dictionary) -> void:
@@ -321,6 +336,7 @@ static func _show(story: Dictionary, name: String, facility: StringName, done: C
 	var world := SceneRouter.current_world
 	var key := _world_key(world)
 	var local: Dictionary = story["local"][key]
+	_migrate_dialogue_cursors(local, world)
 	var cursor_key := name + suffix
 	var first_line := VISIT_SHARED_START if name == "v2_3_visit" and story.get("visit_prompted", false) else 0
 	var on_shift := Callable()
@@ -341,6 +357,7 @@ static func _show(story: Dictionary, name: String, facility: StringName, done: C
 			else:
 				var line := int(local.get(cursor_key, 0))
 				var target_local: Dictionary = story["local"][_world_key(target)]
+				_migrate_dialogue_cursors(target_local, target)
 				if name in TOWER_PARALLEL_SCENES:
 					target_local[cursor_key] = line
 				elif name == "v2_3_mirror" and line >= MIRROR_SHARED_START:
@@ -358,9 +375,35 @@ static func _show(story: Dictionary, name: String, facility: StringName, done: C
 		"line": maxi(int(local.get(cursor_key, 0)), first_line),
 		"on_line": func(_world: int, index: int) -> void:
 			local[cursor_key] = index
+			if name == "v2_3_bell" and index == BELL_CUES[world] and not local.get("bell_cutaway_played", false):
+				_play_bell_cutaway(local)
 			_present_story_line(name, facility, index, world),
 		"on_shift": on_shift,
 	})
+
+
+static func _migrate_dialogue_cursors(local: Dictionary, world: int) -> void:
+	if world == SURFACE and not local.get("portable_dialogue_revised", false):
+		local["portable_dialogue_revised"] = true
+		if local.has("v2_3_portable"):
+			var former_line := clampi(int(local["v2_3_portable"]), 0, 2)
+			local["v2_3_portable"] = [4, 9, 12][former_line]
+	if local.get("dialogue_cursors_revised", false):
+		return
+	local["dialogue_cursors_revised"] = true
+	# Older saves used the shorter drafts of the visit, repair discussion and evening bell.
+	var visit := int(local.get("v2_3_visit", 0))
+	if visit >= 13:
+		local["v2_3_visit"] = (
+			INNER_VISIT_OLD_CURSORS[mini(visit - 13, INNER_VISIT_OLD_CURSORS.size() - 1)] if world == INNER else visit + 1
+		)
+	if world == INNER:
+		var work := int(local.get("v2_3_work", 0))
+		if work >= 7:
+			local["v2_3_work"] = work + 2
+		var bell := int(local.get("v2_3_bell", 0))
+		if bell >= 2:
+			local["v2_3_bell"] = BELL_CUES[INNER] if bell == 2 else 18
 
 
 static func _present_story_line(name: String, facility: StringName, index: int, world: int) -> void:

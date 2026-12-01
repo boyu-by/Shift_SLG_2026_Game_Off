@@ -1,18 +1,21 @@
 {
   "id": "v2_4_06_inner",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "automaton": {
       "name": {
-        "zh_CN": "炼金人偶"
+        "zh_CN": "炼金人偶",
+        "en": "Homunculus"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_inner_cloak_portrait.png",
@@ -21,7 +24,8 @@
     },
     "apprentice": {
       "name": {
-        "zh_CN": "术式学徒"
+        "zh_CN": "术式学徒",
+        "en": "Spellcraft Apprentice"
       },
       "portraits": {
         "surface": "res://assets/art/characters/apprentice_portrait.png",
@@ -34,63 +38,78 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角走到钟楼核心的中央，将那枚陪伴自己一路走来的罗盘取出。黄铜外壳上仍然留着最初发现它时的灰尘与划痕，表盘中的指针也仍然保持着原本的模样。"
+          "zh_CN": "主角走到钟楼核心的中央，将那枚陪伴自己一路走来的罗盘取出。黄铜外壳上仍然留着最初发现它时的灰尘与划痕，表盘中的指针也仍然保持着原本的模样。",
+          "en": "The protagonist walks to the center of the clock tower's core and takes out the compass that's been with him the whole way. The brass case still bears the dust and scratches it had when he found it, and the needle looks just the same."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "它曾经带领主角穿梭于两个世界之间，让他见识了许多从未想象过的事物，也让原本互不相识的人们有了重新相遇的机会。"
+          "zh_CN": "它曾经带领主角穿梭于两个世界之间，让他见识了许多从未想象过的事物，也让原本互不相识的人们有了相遇的机会。",
+          "en": "It carried him between worlds, showed him things he'd never imagined, and gave people who'd never met a chance to find one another."
         },
         {
           "speaker": "player",
-          "zh_CN": "真没想到，最后还是要用到你。"
+          "zh_CN": "真没想到，最后还是要用到你。",
+          "en": "Never thought I'd need you one last time."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "前辈，您似乎对这枚罗盘有些不舍。"
+          "zh_CN": "前辈，您似乎对这枚罗盘有些不舍。",
+          "en": "Sir, you seem reluctant to let the compass go."
         },
         {
           "speaker": "player",
-          "zh_CN": "毕竟是我最开始发现的东西啊。"
+          "zh_CN": "毕竟是我最开始发现的东西啊。",
+          "en": "It was the first thing I found, after all."
         },
         {
           "speaker": "player",
-          "zh_CN": "要不是它，我大概还在维修所里过着每天修齿轮的日子。"
+          "zh_CN": "要不是它，我大概还在机修所里过着每天处理委托的日子。",
+          "en": "If it weren't for this thing, I'd probably still be at the repair shop handling requests day in, day out."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "从结果来看，它确实改变了您的生活。"
+          "zh_CN": "从结果来看，它确实改变了您的生活。",
+          "en": "It certainly changed your life."
         },
         {
           "speaker": "player",
-          "zh_CN": "是啊。"
+          "zh_CN": "是啊。",
+          "en": "It did."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角将罗盘放在钟楼核心的中央。两套原本互相排斥的结构同时出现了反应，罗盘的指针开始缓慢转动，随后逐渐停在了一个方向上。"
+          "zh_CN": "主角将罗盘放在钟楼核心的中央。两套原本互相排斥的结构同时出现了反应，罗盘的指针开始缓慢转动，随后逐渐停在了一个方向上。",
+          "en": "He sets the compass at the center of the core. Both mechanisms, which had been pushing against each other, respond at once. The needle turns slowly, then comes to rest on a single bearing."
         },
         {
           "speaker_id": "apprentice",
-          "zh_CN": "就是现在！"
+          "zh_CN": "就是现在！",
+          "en": "Now!"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "炼金人偶协助稳定周围的术式结构，侦探则扶住一旁正在剧烈震动的支撑装置。术式学徒紧盯着两套结构的变化，直到原本彼此冲突的运转声逐渐合为一种节奏。"
+          "zh_CN": "炼金人偶协助稳定周围的术式结构，侦探则扶住一旁正在剧烈震动的支撑装置。术式学徒紧盯着两套结构的变化，直到原本彼此冲突的运转声逐渐合为一种节奏。",
+          "en": "The homunculus steadies the spell structures around them while the detective braces a support that's shaking violently. The apprentice watches the two mechanisms closely until their clashing sounds fall into a single rhythm."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "前辈，结构正在发生变化！"
+          "zh_CN": "前辈，结构正在发生变化！",
+          "en": "Sir, the structure is changing!"
         },
         {
           "speaker": "player",
-          "zh_CN": "坚持住！"
+          "zh_CN": "坚持住！",
+          "en": "Hold on!"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "钟楼的钟摆开始缓慢摆动。原本各自显示不同时间的钟面逐渐同步，巨大的齿轮不再彼此排斥，术式纹路也沿着机械结构延伸开来。"
+          "zh_CN": "钟楼的钟摆开始缓慢摆动。原本各自显示不同时间的钟面逐渐同步，巨大的齿轮不再彼此排斥，术式纹路也沿着机械结构延伸开来。",
+          "en": "The tower's pendulum begins to swing slowly. The clock faces, once all out of step, come into sync. The great gears stop grinding against one another, and spell patterns spread along the machinery."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "罗盘表面的光泽逐渐暗淡，指针停止了转动。它没有碎裂，也没有消失，只是失去了原本切换世界的能力，变成了一枚普通的旧罗盘。"
+          "zh_CN": "罗盘表面的光泽逐渐暗淡，指针停止了转动。它没有碎裂，也没有消失，只是失去了原本切换世界的能力，变成了一枚普通的旧罗盘。",
+          "en": "The compass loses its sheen and the needle stops turning. It doesn't break or vanish. Its power to flip between worlds is gone, and all that's left is an ordinary old compass."
         }
       ]
     }

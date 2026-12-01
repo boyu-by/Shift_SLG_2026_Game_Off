@@ -13,6 +13,7 @@ var _facility_id: StringName
 var _world: int
 var _dialogue_id: StringName
 var _facts: Dictionary
+var _definition: Dictionary
 var _locale: String
 var _on_finished: Callable
 var _shift_ends_dialogue := false
@@ -50,12 +51,13 @@ func start_definition(
 	var session := DialogueData.create_session(definition, world, {}, locale)
 	if session == null:
 		return false
-	return _mount_dialogue(session, &"", facility_id, world, {}, locale, on_finished, true, options)
+	return _mount_dialogue(session, &"", facility_id, world, {}, locale, on_finished, true, options, definition)
 
 
 func _mount_dialogue(
 	session: DialogueSession, dialogue_id: StringName, facility_id: StringName, world: int,
 	facts: Dictionary, locale: String, on_finished: Callable, shift_ends_dialogue: bool, options: Dictionary,
+	definition: Dictionary = {},
 ) -> bool:
 	var box_scene := load(BOX_SCENE_PATH) as PackedScene
 	if box_scene == null:
@@ -66,6 +68,7 @@ func _mount_dialogue(
 	_world = world
 	_dialogue_id = dialogue_id
 	_facts = facts.duplicate(true)
+	_definition = definition.duplicate(true)
 	_locale = locale
 	_on_finished = on_finished
 	_shift_ends_dialogue = shift_ends_dialogue
@@ -85,8 +88,10 @@ func _mount_dialogue(
 	_box.close_requested.connect(_cancel_dialogue)
 	UIManager.mount_modal(_box, _handle_modal_input)
 	_box.set_shift_ends_dialogue(_shift_ends_dialogue)
-	_box.set_shift_available(_allow_shift)
+	_box.set_shift_available(_allow_shift, dialogue_id == &"v2_p_controls")
 	_box.set_cancel_available(options.get("allow_cancel", true))
+	if facility_id == &"fusion":
+		_box.use_cinematic_layout()
 	if facility_id == &"mirror":
 		var scene := get_tree().current_scene
 		var counterpart: Texture2D
@@ -97,6 +102,30 @@ func _mount_dialogue(
 	_show_line()
 	dialogue_visibility_changed.emit()
 	return true
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_open():
+		_refresh_locale.call_deferred()
+
+
+func _refresh_locale() -> void:
+	var locale := TranslationServer.get_locale()
+	if not is_open() or locale == _locale:
+		return
+	var session: DialogueSession
+	if not _definition.is_empty():
+		session = DialogueData.create_session(_definition, _world, _facts, locale)
+	else:
+		session = DialogueData.load_session(_dialogue_id, _world, _facts, locale)
+	if session == null:
+		return
+	session.resume_at(_session)
+	_session = session
+	_locale = locale
+	_box.refresh_language()
+	_restore_player_background()
+	_show_line(true, false)
 
 
 func is_open() -> bool:
@@ -119,6 +148,7 @@ func close() -> void:
 	_box = null
 	_session = null
 	_facts = {}
+	_definition = {}
 	_on_finished = Callable()
 	_on_line = Callable()
 	_on_cancel = Callable()
@@ -136,8 +166,8 @@ func _cancel_dialogue() -> void:
 		cancelled.call()
 
 
-func _show_line(refresh_current := false) -> void:
-	if _on_line.is_valid():
+func _show_line(refresh_current := false, call_line_hook := true) -> void:
+	if call_line_hook and _on_line.is_valid():
 		_on_line.call(_world, _session.current_line_index())
 	var player_line := _session.is_player_line()
 	if not player_line:
@@ -186,7 +216,12 @@ func _restore_player_background() -> void:
 
 
 func _with_player_name(authored_text: String) -> String:
-	return authored_text.replace(GameSession.DEFAULT_PLAYER_NAME, GameSession.player_name())
+	var player_name := GameSession.player_name()
+	if player_name == GameSession.DEFAULT_PLAYER_NAME:
+		return authored_text
+	if _locale.begins_with("en"):
+		return authored_text.replace("The protagonist", player_name).replace("the protagonist", player_name)
+	return authored_text.replace(GameSession.DEFAULT_PLAYER_NAME, player_name)
 
 
 func _finish_dialogue() -> void:

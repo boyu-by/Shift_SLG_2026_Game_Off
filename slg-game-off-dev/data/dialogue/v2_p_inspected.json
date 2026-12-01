@@ -1,13 +1,15 @@
 {
   "id": "v2_p_inspected",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     }
   },
@@ -16,19 +18,23 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "看起来坏的没那么严重，只是这个齿轮坏掉了。"
+          "zh_CN": "看起来坏的没那么严重，只是这个齿轮坏掉了。",
+          "en": "Doesn't look too bad. Just this gear."
         },
         {
           "speaker": "player",
-          "zh_CN": "但是这种型号的我好像没怎么见过。"
+          "zh_CN": "但是这种型号的我好像没怎么见过。",
+          "en": "Don't see many of this model, though."
         },
         {
           "speaker": "player",
-          "zh_CN": "还是先找本维修手册确认一下吧，免得装错了。"
+          "zh_CN": "还是先找本维修手册确认一下吧，免得装错了。",
+          "en": "Better check a manual first, or I'll fit it back in wrong."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角简单整理了一下拆下来的零件，随后离开维修区域，朝着存放维修资料和旧设备的仓库走去。"
+          "zh_CN": "主角简单整理了一下拆下来的零件，随后离开维修区域，朝着存放维修资料和旧设备的仓库走去。",
+          "en": "He gathers up the parts he removed and leaves the repair bay for the storeroom, where the manuals and old equipment are kept."
         }
       ]
     }

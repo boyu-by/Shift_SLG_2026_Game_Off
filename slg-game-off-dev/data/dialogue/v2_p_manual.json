@@ -1,13 +1,15 @@
 {
   "id": "v2_p_manual",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     }
   },
@@ -16,91 +18,113 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "仓库位于维修所的后方，平时主要用来存放备用零件、维修工具以及一些旧设备的技术资料。由于无人专门整理，书架上乱七八糟的摆放着各种书籍。"
+          "zh_CN": "仓库位于机修所的后方，平时主要用来存放备用零件、维修工具以及一些旧设备的技术资料。由于无人专门整理，书架上乱七八糟的摆放着各种书籍。",
+          "en": "The storeroom behind the repair shop holds spare parts, tools, and technical manuals for old equipment. Nobody keeps the shelves in order, and books lie every which way."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "架子和书上落满了灰尘，主角按照仓库的分类标记，在几个存放技术手册的书架间翻找起来。"
+          "zh_CN": "架子和书上落满了灰尘，主角按照仓库的分类标记，在几个存放技术手册的书架间翻找起来。",
+          "en": "Dust blankets every shelf and book as he follows the labels and rummages through the technical manuals."
         },
         {
           "speaker": "player",
-          "zh_CN": "咳咳咳，这么大灰尘……"
+          "zh_CN": "咳咳咳，这么大灰尘……",
+          "en": "(Coughs.) All this dust…"
         },
         {
           "speaker": "player",
-          "zh_CN": "蒸汽传动机构……应该在这一排吧。"
+          "zh_CN": "蒸汽传动机构……应该在这一排吧。",
+          "en": "Steam transmission… should be on this shelf."
         },
         {
           "speaker": "player",
-          "zh_CN": "《基础蒸汽机械维护手册》……不是这个。"
+          "zh_CN": "《基础蒸汽机械维护手册》……不是这个。",
+          "en": "Basic Steam Machinery Maintenance… wrong one."
         },
         {
           "speaker": "player",
-          "zh_CN": "《飞空艇动力系统检修指南》……也不是。"
+          "zh_CN": "《飞空艇动力系统检修指南》……也不是。",
+          "en": "A Guide to Servicing Airship Power Systems… no, not that either."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "（主角从书架上抽出几本厚重的手册，尘土飞扬地翻看了一阵，却始终没有找到对应的型号。）"
+          "zh_CN": "（主角从书架上抽出几本厚重的手册，尘土飞扬地翻看了一阵，却始终没有找到对应的型号。）",
+          "en": "(The protagonist pulls a few weighty manuals off the shelf and leafs through them in a cloud of dust, but the right model is nowhere to be found.)"
         },
         {
           "speaker": "player",
-          "zh_CN": "奇怪，明明记得这里有一本来着。"
+          "zh_CN": "奇怪，明明记得这里有一本来着。",
+          "en": "Odd. Could've sworn there was a copy here."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "正当主角准备换个地方继续寻找时，书架最下层的一只旧木箱引起了他的注意。木箱被塞在货架的角落里，外面还压着几本已经泛黄的旧登记簿。"
+          "zh_CN": "正当主角准备换个地方继续寻找时，书架最下层的一只旧木箱引起了他的注意。木箱被塞在货架的角落里，外面还压着几本已经泛黄的旧登记簿。",
+          "en": "Just as he's about to look elsewhere, an old wooden crate on the bottom shelf catches his eye. It's wedged into a corner under a few yellowed ledgers."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角蹲下身，将木箱拖了出来，掀开盖子。"
+          "zh_CN": "主角蹲下身，将木箱拖了出来，掀开盖子。",
+          "en": "He crouches, drags the crate out, and lifts the lid."
         },
         {
           "speaker": "player",
-          "zh_CN": "嗯？这里还有一箱？"
+          "zh_CN": "嗯？这里还有一箱？",
+          "en": "Huh? Another crate?"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "箱子里堆放着几本旧手册和一些不知用途的金属零件。主角随手翻了翻，终于找到了一本封面上标注着传动机构型号的维修手册。"
+          "zh_CN": "箱子里堆放着几本旧手册和一些不知用途的金属零件。主角随手翻了翻，终于找到了一本封面上标注着传动机构型号的维修手册。",
+          "en": "Inside are old manuals and pieces of metal whose purpose he can't guess. He leafs through the pile and finally finds a repair manual with the transmission model printed on the cover."
         },
         {
           "speaker": "player",
-          "zh_CN": "找到了！应该就是这本。"
+          "zh_CN": "找到了！应该就是这本。",
+          "en": "Found it! This should be the one."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "（主角将手册放到一旁，准备合上木箱，却注意到箱子底部还有一个被旧布包裹着的物件。）"
+          "zh_CN": "（主角将手册放到一旁，准备合上木箱，却注意到箱子底部还有一个被旧布包裹着的物件。）",
+          "en": "(He sets the manual aside and is about to shut the lid when he notices something wrapped in old cloth at the bottom.)"
         },
         {
           "speaker": "player",
-          "zh_CN": "……这又是什么？"
+          "zh_CN": "……这又是什么？",
+          "en": "…And what's this?"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角伸手将它取出，抖落上面的灰尘，发现那是一枚外观古旧的黄铜罗盘。外壳锈迹斑斑，玻璃表盘上也留下了几道细小的划痕。"
+          "zh_CN": "主角伸手将它取出，抖落上面的灰尘，发现那是一枚外观古旧的黄铜罗盘。外壳锈迹斑斑，玻璃表盘上也留下了几道细小的划痕。",
+          "en": "He reaches in, shakes off the dust, and finds an old brass compass. Rust mottles the case, and fine scratches mark the glass face."
         },
         {
           "speaker": "player",
-          "zh_CN": "罗盘？"
+          "zh_CN": "罗盘？",
+          "en": "A compass?"
         },
         {
           "speaker": "player",
-          "zh_CN": "这种东西为什么不在飞空艇上而在仓库里？"
+          "zh_CN": "这种东西为什么不在飞空艇上而在仓库里？",
+          "en": "What's it doing in a storeroom? Shouldn't it be on an airship?"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角翻过罗盘，试着寻找上面的铭文，却没有发现什么有用的信息。表盘中的指针静静地停在某个方向，看起来与普通的罗盘并没有什么区别。"
+          "zh_CN": "主角翻过罗盘，试着寻找上面的铭文，却没有发现什么有用的信息。表盘中的指针静静地停在某个方向，看起来与普通的罗盘并没有什么区别。",
+          "en": "He turns it over looking for an inscription, but nothing on it tells him much. The needle holds steady in one direction, no different from any ordinary compass."
         },
         {
           "speaker": "player",
-          "zh_CN": "看起来有些年头了啊。"
+          "zh_CN": "看起来有些年头了啊。",
+          "en": "It's been around a while, by the look of it."
         },
         {
           "speaker": "player",
-          "zh_CN": "算了，先拿着吧。说不定是哪位工人以前落下的，之后再问问有没有人认识。"
+          "zh_CN": "算了，先拿着吧。说不定是哪位工人以前落下的，之后再问问有没有人认识。",
+          "en": "Well, I'll hang on to it. Maybe someone left it here years ago. I'll ask around later."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角将维修手册夹在腋下，又把罗盘拿在手中，准备离开仓库。"
+          "zh_CN": "主角将维修手册夹在腋下，又把罗盘拿在手中，准备离开仓库。",
+          "en": "He tucks the manual under his arm and takes the compass in hand, ready to leave the storeroom."
         }
       ]
     }

@@ -1,18 +1,21 @@
 {
   "id": "v2_3_work_surface",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "wife": {
       "name": {
-        "zh_CN": "妻子"
+        "zh_CN": "妇人",
+        "en": "Homemaker"
       },
       "portraits": {
         "surface": "res://assets/art/characters/resident_portrait.png",
@@ -21,7 +24,8 @@
     },
     "husband": {
       "name": {
-        "zh_CN": "丈夫"
+        "zh_CN": "图书馆管理员",
+        "en": "Librarian"
       },
       "portraits": {
         "surface": "res://assets/art/characters/librarian_portrait.png",
@@ -34,43 +38,53 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "镜面能够传递声音后，两人开始尝试在不同时间联系彼此。但镜子仍固定在原来的位置，交流受到地点限制。主角了解到这一情况后，提出先检查镜框的固定结构。"
+          "zh_CN": "镜面能够传递声音后，两人开始尝试在不同时间联系彼此。但镜子仍固定在原来的位置，交流受到地点限制。主角了解到这一情况后，提出先检查镜框的固定结构。",
+          "en": "Once sound can pass through the mirror, they start trying to reach each other at different times of day. The mirror is still fixed in place, though, so they can only speak from there. When the protagonist hears about it, he offers to first check what's holding the frame in place."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "妻子使用的镜子原本带有可折叠支架，但支架转轴已经卡滞，固定扣也有些松动；如果能修好这两处，镜子就可以从原来的位置取下并安全携带。"
+          "zh_CN": "妇人使用的镜子原本带有可折叠支架，但支架转轴已经卡滞，固定扣也有些松动；如果能修好这两处，镜子就可以从原来的位置取下并安全携带。",
+          "en": "The homemaker's mirror has a folding stand, but its hinge has seized and the latch is loose. Fix both and the mirror should come away safely and be easy to carry."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "维修所里，主角检查镜框与周围结构，准备检修镜框原有的折叠支架与固定扣。"
+          "zh_CN": "在妇人家中，主角检查镜框与周围结构，准备到机修所检修折叠支架与固定扣。",
+          "en": "At the homemaker's house, the protagonist checks the frame and its fittings before heading to the repair shop to fix the folding stand and latch."
         },
         {
           "speaker": "player",
-          "zh_CN": "镜框本身带有折叠支架，只是转轴卡住了，固定扣也松了。我去维修所把这两处修好，应该就能安全拿取。"
+          "zh_CN": "镜框本身带有折叠支架，只是转轴卡住了，固定扣也松了。我去机修所把这两处修好，应该就能安全拿取。",
+          "en": "The frame already has a folding stand. The hinge is stuck and the latch has come loose, that's all. I'll fix both at the repair shop. Then it should be safe to pick up."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "我只是想带着它在屋子里走动，不想每次都坐在原来的位置。"
+          "zh_CN": "我只是想带着它在屋子里走动，不想每次都坐在原来的位置。",
+          "en": "I just want to carry it around the house. I'd rather not have to sit in the same spot every time."
         },
         {
           "speaker": "player",
-          "zh_CN": "我去维修所把支架和固定扣修好，修好以后再试。"
+          "zh_CN": "我去机修所把支架和固定扣修好，修好以后再试。",
+          "en": "I'll fix the stand and latch at the repair shop. Then we can try it again."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "这样我在图书馆里也能带着镜子走动？"
+          "zh_CN": "这样我在图书馆里也能带着镜子走动？",
+          "en": "So I'd be able to carry mine around the library too?"
         },
         {
           "speaker": "player",
-          "zh_CN": "至少可以先朝这个方向试试。具体能不能稳定连接，还得测试。"
+          "zh_CN": "至少可以先朝这个方向试试。具体能不能稳定连接，还得测试。",
+          "en": "It's worth trying in this direction, at least. We'll have to see if the connection holds."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "那就麻烦你了。"
+          "zh_CN": "那就麻烦你了。",
+          "en": "Thanks for doing this."
         },
         {
           "speaker": "player",
-          "zh_CN": "小事。等修好再试。"
+          "zh_CN": "小事。等修好再试。",
+          "en": "It's no trouble. We'll try it once it's fixed."
         }
       ]
     }

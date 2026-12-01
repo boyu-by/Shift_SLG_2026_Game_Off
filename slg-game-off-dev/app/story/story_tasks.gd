@@ -2,7 +2,7 @@ extends RefCounted
 
 const TITLES := {
 	&"T0-001": "一项普通的维修工作",
-	&"ST1-001": "了解研究者",
+	&"ST1-001": "了解研究员",
 	&"ST2-001": "陌生的感知",
 	&"EV2-001": "镜中一瞥",
 	&"ST3-001": "一杯茶",
@@ -30,7 +30,7 @@ static func _current_objective(state: Dictionary, world: int) -> Dictionary:
 	var phase := "%d:%s" % [story["chapter"], story["stage"]]
 	var inner := world == SceneRouter.World.INNER
 	var station := "驿站" if inner else "空港站房"
-	var restaurant := "魔药房" if inner else "餐馆"
+	var restaurant := "酒馆" if inner else "餐厅"
 	var mirror := "图书馆" if inner else "住宅"
 	var assistant := "炼金人偶" if inner else "机械姬"
 	match phase:
@@ -39,7 +39,7 @@ static func _current_objective(state: Dictionary, world: int) -> Dictionary:
 		"0:inspected":
 			return _entry(&"T0-001", "leave_workshop", "查看机修所里的仓库入口，跟随提示去拿维修手册。", &"workshop")
 		"0:manual":
-			return _entry(&"T0-001", "manual", "在维修所仓库翻查传动机构的维修资料。", &"warehouse")
+			return _entry(&"T0-001", "manual", "在机修所仓库翻查传动机构的维修资料。", &"warehouse")
 		"0:compass":
 			return _entry(&"T0-001", "compass", "查看仓库里发出异动的罗盘。", &"warehouse")
 		"0:arrival":
@@ -58,7 +58,7 @@ static func _current_objective(state: Dictionary, world: int) -> Dictionary:
 					"offer":
 						return _entry(&"ST1-001", "escort", "继续和警察交谈。可准备午餐，也可直接查看押送经过。", SceneRouter.RESTAURANT)
 					"served", "escort":
-						return _entry(&"ST1-001", "escort", "回到餐馆，继续查看研究记录和押送经过。", SceneRouter.RESTAURANT)
+						return _entry(&"ST1-001", "escort", "回到餐厅，继续查看研究记录和押送经过。", SceneRouter.RESTAURANT)
 			return _entry(&"ST1-001", "escort", "到%s与%s交谈，查看研究记录并看完押送经过。" % [restaurant, people], SceneRouter.RESTAURANT)
 		"2:briefing":
 			return _entry(&"ST2-001", "briefing", "前往%s，查看早间异常报告。" % station, SceneRouter.STATION)
@@ -67,14 +67,14 @@ static func _current_objective(state: Dictionary, world: int) -> Dictionary:
 			var local: Dictionary = state.get("early", {}).get(world_key, {})
 			if not local.get("briefed", false) and not local.get("work_intro", false):
 				return _entry(&"ST2-001", "work", "先在%s查看本世界的早间异常报告，再去工作台。" % station, SceneRouter.STATION)
-			var summary := "到炼金工坊检查法阵。读完异常提示后，继续完成维护。" if inner else "到机修所检查蒸汽设备。读完异常提示后，继续完成检修。"
+			var summary := "到术式工坊检查法阵。读完异常提示后，继续完成维护。" if inner else "到机修所检查蒸汽设备。读完异常提示后，继续完成检修。"
 			if local.get("work_interrupted", false):
-				summary = "回炼金工坊继续维护法阵。术式选择和符文进度会保留。" if inner else "回机修所继续检修蒸汽设备。零件和工具选择会保留。"
+				summary = "回术式工坊继续维护法阵。术式选择和符文进度会保留。" if inner else "回机修所继续检修蒸汽设备。零件和工具选择会保留。"
 			return _entry(&"ST2-001", "work", summary, &"workshop")
 		"2:followup":
 			return _entry(&"ST2-001", "followup", "到%s与%s谈谈刚才的异常。" % [restaurant, assistant], SceneRouter.RESTAURANT)
 		"2:glimpse":
-			var summary := "前往图书馆，查看镜中的异动。" if inner else "翻转到里世界，前往图书馆查看镜中的异动。"
+			var summary := "前往图书馆，查看镜中的异动。" if inner else "翻转到阿美希特，前往图书馆查看镜中的异动。"
 			var glimpse := _entry(&"EV2-001", "glimpse", summary, &"mirror")
 			glimpse["destination_world"] = SceneRouter.World.INNER
 			return glimpse
@@ -83,7 +83,7 @@ static func _current_objective(state: Dictionary, world: int) -> Dictionary:
 		"3:mirror":
 			return _entry(&"ST3-002", "mirror", "前往%s，听完镜子两端的对话。" % mirror, &"mirror")
 		"3:work":
-			var summary := "到炼金工坊用加固术式稳住镜框。" if inner else "到机修所修好镜框支架和固定扣。两处故障都要检修。"
+			var summary := "到术式工坊用加固术式稳住镜框。" if inner else "到机修所修好镜框支架和固定扣。两处故障都要检修。"
 			return _entry(&"M3-001", "work", summary, &"workshop")
 		"3:portable":
 			return _entry(&"M3-001-confirmation", "portable", "回%s，在镜前确认两侧的镜框都能随身携带。" % mirror, &"mirror")
@@ -96,7 +96,7 @@ static func _current_objective(state: Dictionary, world: int) -> Dictionary:
 		"4:plaza":
 			return _entry(&"ST4-001", "plaza", "前往钟楼广场，与前来帮忙的两人会合。", SceneRouter.TOWER)
 		"4:interior":
-			return _entry(&"ST4-001", "interior", "登上钟楼，了解研究者发现的异变。", SceneRouter.TOWER)
+			return _entry(&"ST4-001", "interior", "登上钟楼，了解研究员发现的异变。", SceneRouter.TOWER)
 		"4:couple":
 			return _entry(&"ST4-001", "couple", "在钟楼广场查看便携镜，听完镜中的对话。", SceneRouter.TOWER)
 		"4:core":

@@ -1,18 +1,21 @@
 {
   "id": "v2_3_visit_surface",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "wife": {
       "name": {
-        "zh_CN": "妻子"
+        "zh_CN": "妇人",
+        "en": "Homemaker"
       },
       "portraits": {
         "surface": "res://assets/art/characters/resident_portrait.png",
@@ -21,7 +24,8 @@
     },
     "husband": {
       "name": {
-        "zh_CN": "丈夫"
+        "zh_CN": "图书馆管理员",
+        "en": "Librarian"
       },
       "portraits": {
         "surface": "res://assets/art/characters/librarian_portrait.png",
@@ -34,83 +38,108 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "昨天修好的镜框，也不知道用起来怎么样。去住宅看看吧。"
+          "zh_CN": "昨天修好的镜框，也不知道用起来怎么样。去住宅看看吧。",
+          "en": "I wonder how the frame I repaired yesterday is holding up. I'd better stop by the house."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "镜框修复完成后，镜子不再只能留在原来的位置。夫妻二人可以在各自的日常生活中带着镜子，抽空与对方说上几句话。"
+          "zh_CN": "镜框修复完成后，镜子不再只能留在原来的位置。夫妻二人可以在各自的日常生活中带着镜子，抽空与对方说上几句话。",
+          "en": "With the frame repaired, the mirror no longer has to stay in its old spot. Both can carry their mirrors as they go about their day and talk whenever they have a minute."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "今天图书馆忙不忙？"
+          "zh_CN": "今天图书馆忙不忙？",
+          "en": "Busy at the library today?"
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "还好。就是有几个人借了卷轴一直没还。"
+          "zh_CN": "还好。就是有几个人借了卷轴一直没还。",
+          "en": "Not too bad. A few people still haven't returned their scrolls."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "你以前也这样，借了东西就忘。"
+          "zh_CN": "你以前也这样，借了东西就忘。",
+          "en": "You used to do that. Borrow things and forget all about them."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "那都是多久以前的事了。"
+          "zh_CN": "那都是多久以前的事了。",
+          "en": "That was ages ago."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "我可记得清清楚楚。"
+          "zh_CN": "我可记得清清楚楚。",
+          "en": "I remember it perfectly."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "好吧。"
+          "zh_CN": "好吧，这点我认。",
+          "en": "All right, fair enough."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "他们也会聊起过去。某些共同的记忆能够对上，另一些却完全不同。两人慢慢明白，镜子另一端的人与自己有着相似的生活，却并不是原来记忆中的那一个人。"
+          "zh_CN": "他们也会聊起过去。某些共同的记忆能够对上，另一些却完全不同。两人慢慢明白，镜子另一端的人与自己有着相似的生活，却并不是原来记忆中的那一个人。",
+          "en": "They talk about the past too. Some of their memories match. Others are entirely different. They come to understand that the person across the glass has lived a similar kind of life, but is someone other than the person they remember."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "有些事情，你记得，我却完全没有印象。"
+          "zh_CN": "有些事情，你记得，我却完全没有印象。",
+          "en": "There are things you remember that I can't remember at all."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "我也是。"
+          "zh_CN": "我也是。",
+          "en": "Me too."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "不过，能这样说说话也很好。"
+          "zh_CN": "不过，能这样说说话也很好。",
+          "en": "Still, it's good to talk like this."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "嗯。"
+          "zh_CN": "嗯。",
+          "en": "Mm."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角再次见到妻子时，她正通过便携镜与镜子另一端的丈夫交谈。主角没有打断他们，只在一旁确认装置是否运行稳定。"
+          "zh_CN": "他们没有要求对方成为记忆中的旧人，而是开始了解镜子另一端这个仍然活着、也正在认真生活的人。",
+          "en": "Neither asks the other to be the person in their old memories. They are getting to know the one on the other side of the glass — alive, and getting on with a life of their own."
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角再次见到妇人时，她正通过便携镜与镜子另一端的图书馆管理员交谈。主角在一旁等两人话音停下来，顺便观察镜面是否稳定。",
+          "en": "When the protagonist sees the homemaker again, she's talking to the librarian through the portable mirror. He watches to see if the mirror holds steady and waits for a lull in the conversation."
         },
         {
           "speaker": "player",
-          "zh_CN": "连接还稳定吗？"
+          "zh_CN": "连接还稳定吗？",
+          "en": "Is the connection still holding?"
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "目前挺好的。带着它走动也没有问题。"
+          "zh_CN": "目前挺好的。带着它走动也没有问题。",
+          "en": "It's fine so far. I can walk around with it without any trouble."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "比之前方便多了。"
+          "zh_CN": "比之前方便多了。",
+          "en": "It's much easier than it used to be."
         },
         {
           "speaker": "player",
-          "zh_CN": "那就好。要是出现异常，再告诉我。"
+          "zh_CN": "那就好。要是出现异常，再告诉我。",
+          "en": "Good. Let me know if anything odd happens."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "知道了，谢谢你。"
+          "zh_CN": "知道了，谢谢你。",
+          "en": "I will. Thank you."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角没有继续追问两人的过去。他看得出来，这段联系对他们而言十分珍贵。对他来说，自己只是帮忙解决了一个装置上的问题。"
+          "zh_CN": "主角没有继续追问两人的过去。他看得出来，这段联系对他们而言十分珍贵。对他来说，自己只是帮忙解决了一个装置上的问题。",
+          "en": "He asks no more about their past. He leaves them to it. As far as he's concerned, all he did was to fix a piece of equipment."
         }
       ]
     }

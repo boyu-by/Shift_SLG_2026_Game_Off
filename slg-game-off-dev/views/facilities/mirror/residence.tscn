@@ -80,17 +80,17 @@ centered = false
 texture = ExtResource("table_dining")
 centered = false
 
+[node name="DiningFurniture" type="Sprite2D" parent="RoomArt"]
+visible = false
+texture = ExtResource("table_dining_depth")
+centered = false
+
 [node name="TeaTable" type="Sprite2D" parent="RoomArt"]
 texture = ExtResource("table_tea")
 centered = false
 
 [node name="Armchair" type="Sprite2D" parent="RoomArt"]
 texture = ExtResource("armchair")
-centered = false
-
-[node name="DiningFurniture" type="Sprite2D" parent="RoomArt"]
-visible = false
-texture = ExtResource("table_dining_depth")
 centered = false
 
 [node name="IndoorNavigation" type="Node2D" parent="."]
@@ -105,6 +105,9 @@ PackedVector2Array(374.5, 279.5, 392.5, 261.5, 418, 267.5, 440.5, 278, 439, 294.
 PackedVector2Array(409, 220, 426, 223, 468, 240, 475, 249, 468, 255, 453, 249, 420, 235)
 ])
 occluders = Array[Dictionary]([
+{ "sprite": NodePath("RoomArt/Bookshelf"), "polygon": PackedVector2Array(300, 68, 358, 68, 358, 208, 300, 208), "depth": 196.0 },
+{ "sprite": NodePath("RoomArt/Bookshelf"), "polygon": PackedVector2Array(358, 68, 413, 68, 413, 224, 358, 224), "depth": 218.0 },
+{ "sprite": NodePath("RoomArt/MirrorFrame"), "polygon": PackedVector2Array(407, 120, 477, 120, 477, 256, 407, 256), "depth": 253.0 },
 { "sprite": NodePath("RoomArt/WritingDesk"), "polygon": PackedVector2Array(256, 164, 296.5, 164, 296.5, 321, 256, 321), "depth": 240.5 },
 { "sprite": NodePath("RoomArt/WritingDesk"), "polygon": PackedVector2Array(296.5, 164, 337, 164, 337, 321, 296.5, 321), "depth": 255.5 },
 { "sprite": NodePath("RoomArt/WritingDesk"), "polygon": PackedVector2Array(337, 164, 379, 164, 379, 321, 337, 321), "depth": 248.0 },
@@ -120,7 +123,7 @@ occluders = Array[Dictionary]([
 
 [node name="MirrorGlass" type="ColorRect" parent="Interface"]
 visible = false
-z_index = -259
+z_index = -260
 material = SubResource("MirrorMaterial")
 offset_left = 424.0
 offset_top = 147.5

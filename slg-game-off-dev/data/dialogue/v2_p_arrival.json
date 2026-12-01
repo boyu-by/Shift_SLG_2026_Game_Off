@@ -1,13 +1,15 @@
 {
   "id": "v2_p_arrival",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     }
   },
@@ -16,31 +18,38 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "原本摆放维修零件的货架变成了存放炼金材料与魔法器具的木柜，墙壁上多出了几道陌生的纹路，空气中也弥漫着淡淡的草药与木材气味。"
+          "zh_CN": "原本摆放维修零件的货架变成了存放炼金材料与魔法器具的木柜，墙壁上多出了几道陌生的纹路，空气中也弥漫着淡淡的草药与木材气味。",
+          "en": "Wooden cabinets of alchemical ingredients and magical apparatus stand where the parts racks used to be. Strange markings run along the walls, and the air smells faintly of herbs and timber."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角愣愣地站在原地。维修手册和罗盘都还在手上，可是周围的一切仿佛都来自于另一个世界。"
+          "zh_CN": "主角愣愣地站在原地。维修手册和罗盘都还在手上，可是周围的一切仿佛都来自于另一个世界。",
+          "en": "The protagonist stares, rooted to the spot. The manual and compass are still in his hands, but everything around him seems to belong to another world."
         },
         {
           "speaker": "player",
-          "zh_CN": "……"
+          "zh_CN": "……",
+          "en": "…"
         },
         {
           "speaker": "player",
-          "zh_CN": "这……什么情况，我到哪来了？"
+          "zh_CN": "这……什么情况，我到哪来了？",
+          "en": "What… what just happened? Where am I?"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角低头看向手中的罗盘。指针已经停止转动，安静地停在表盘的另一侧。"
+          "zh_CN": "主角低头看向手中的罗盘。指针已经停止转动，安静地停在表盘的另一侧。",
+          "en": "He looks down at the compass. The needle has stopped spinning and rests quietly on the other side of the dial."
         },
         {
           "speaker": "player",
-          "zh_CN": "是这东西把我带过来的？"
+          "zh_CN": "是这东西把我带过来的？",
+          "en": "Did this thing bring me here?"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角握着罗盘，重新观察起表盘。指针似乎感应到他的想法，再次轻轻颤动，周围的景象也随之发生变化。"
+          "zh_CN": "主角握着罗盘，重新观察起表盘。指针似乎感应到他的想法，再次轻轻颤动，周围的景象也随之发生变化。",
+          "en": "Still clutching the compass, he studies the dial again. As though it can feel what he's thinking, the needle gives another twitch and the room changes around him."
         }
       ]
     }

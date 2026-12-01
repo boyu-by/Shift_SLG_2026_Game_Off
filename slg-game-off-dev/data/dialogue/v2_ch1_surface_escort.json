@@ -1,7 +1,8 @@
 {
   "id": "v2_ch1_surface_escort",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -23,7 +24,7 @@
     "escort": {
       "name": {
         "zh_CN": "警察",
-        "en": "Police Officer"
+        "en": "Officer"
       },
       "portraits": {
         "surface": "res://assets/art/characters/police_portrait.png"
@@ -32,7 +33,7 @@
     "maiden": {
       "name": {
         "zh_CN": "机械姬",
-        "en": "Mechanical Maiden"
+        "en": "Mechanical Assistant"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
@@ -44,331 +45,413 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角对年轻人所说的“另一个世界”产生了兴趣。警察虽然不太愿意继续听他解释，但也没有阻止主角询问。"
-        },
-        {
-          "speaker_id": "narrator",
-          "zh_CN": "年轻人终于找到一个愿意听自己说话的人，情绪稍微平复了一些，连忙拿出自己的研究记录。"
-        },
-        {
-          "speaker_id": "operator",
-          "zh_CN": "你难道也对我的研究感兴趣？"
+          "zh_CN": "主角对年轻人所说的“另一个世界”产生了兴趣。警察虽然不太愿意继续听他解释，但也没有阻止主角询问。年轻人终于找到一个愿意听自己说话的人，情绪稍微平复了一些，连忙拿出自己的研究记录。",
+          "en": "The young man's talk of “another world” piques the protagonist's interest. The officer would rather not hear the explanation again, but he doesn't stop the protagonist from asking. The young man has finally found someone willing to listen. He settles down a little and pulls out his research notes."
         },
         {
           "speaker": "player",
-          "zh_CN": "只是有点好奇。"
+          "zh_CN": "你说的另一个世界，究竟是什么？",
+          "en": "What exactly do you mean by another world?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "那你听我说！我一直在操作差分机，研究一些无法解释的运算结果。"
+          "zh_CN": "你也对这个感兴趣？",
+          "en": "You're interested too?"
         },
         {
           "speaker": "player",
-          "zh_CN": "运算结果？"
+          "zh_CN": "只是有点好奇。",
+          "en": "Just curious."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "对！最开始我以为是机器的误差，但是后来我发现，有些偏差会反复出现，而且有着固定的规律。"
-        },
-        {
-          "speaker_id": "operator",
-          "zh_CN": "我尝试了很多种计算方式，甚至重新检查了机器的每一个零件，可那些结果依然存在。"
+          "zh_CN": "那你听我说！我一直在操作差分机，研究一些无法解释的运算结果。",
+          "en": "Then hear me out! I've been running the difference engine, looking into results I can't explain."
         },
         {
           "speaker": "player",
-          "zh_CN": "所以你认为……"
+          "zh_CN": "运算结果？",
+          "en": "Results?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "我认为，这些结果并不是机器本身产生的！"
+          "zh_CN": "对！最开始我以为是机器的误差，但是后来我发现，有些偏差会反复出现，而且有着固定的规律。我尝试了很多种计算方式，甚至重新检查了机器的每一个零件，可那些结果依然存在。",
+          "en": "Exactly! At first I put it down to machine error. Then I noticed the same discrepancies cropping up over and over, always in a pattern. I tried doing the calculations several different ways. I even rechecked every part of the machine. I still got the same results."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "所以你认为……",
+          "en": "So you think…"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "它们可能来自另一个地方，一个与我们所处的世界相互对应的地方，那里的波动导致了误差！"
+          "zh_CN": "我认为，这些结果并不是机器本身产生的！它们可能来自另一个地方，一个与我们所处的世界相互对应的地方！",
+          "en": "I think something other than the engine is producing those results! They could be coming from another place, a place that mirrors our world!"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "又来了……"
+          "zh_CN": "又来了……",
+          "en": "Here we go again…"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "你这家伙先别打断我！"
+          "zh_CN": "你先别打断我！",
+          "en": "Let me finish!"
         },
         {
           "speaker": "player",
-          "zh_CN": "你有办法证明吗？"
+          "zh_CN": "你有办法证明吗？",
+          "en": "Can you prove it?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "还没有完全证明，但是我已经找到了一些规律。我正在继续研究，只要再给我一点时间……"
+          "zh_CN": "还没有完全证明，但是我已经找到了一些规律。我正在继续研究，只要再给我一点时间……",
+          "en": "I don't have conclusive proof yet, but I've found some patterns. I'm still working on it. If I just had a little more time…"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "你什么都还没证明就敢宣扬有另一个世界吗？我只觉得你是个不能接受现实的疯子。"
+          "zh_CN": "你看，这就是问题所在。",
+          "en": "See? There's your problem."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "什么问题？",
+          "en": "What problem?"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "他什么都还没证明，就已经开始到处宣扬另一个世界存在了。上面不允许这种未经许可的研究，我也只是负责把人带走。",
+          "en": "He's already telling anyone who'll listen there's another world, and he hasn't proved a thing. The higher-ups don't allow this kind of research without authorization. I'm just here to bring him in."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "那为什么不能让我证明我自己？！我只是还需要时间。"
+          "zh_CN": "那你们为什么不让我继续研究？！",
+          "en": "Then why won't you let me keep working on it?"
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "根据目前的对话内容，我推测该研究尚未获得完整验证。"
+          "zh_CN": "根据目前的对话内容，该研究尚未获得完整验证。",
+          "en": "Based on the conversation so far, his findings are not yet verified."
         },
         {
           "speaker": "player",
-          "zh_CN": "嗯，看起来是这样的。"
+          "zh_CN": "嗯，他自己也承认了。",
+          "en": "Mm. He said as much himself."
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "我只是还需要时间！",
+          "en": "I just need time!"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "年轻人显然不愿意就这样放弃自己的研究。他认为，如果两个世界真的存在联系，那么这项发现将远远超出个人学术成果的意义。"
+          "zh_CN": "年轻人显然不愿意就这样放弃自己的研究。他认为，如果两个世界真的存在联系，那么这项发现将远远超出个人学术成果的意义。蒸汽机推动了帝国的发展，但蒸汽技术也有自身的局限；如果另一个世界拥有不同的技术体系，双方完全有可能互相补充。警察对此并不感兴趣，他只想完成押送任务，但年轻人的热情仍然没有减弱。",
+          "en": "The young man refuses to give up his research. If the worlds really are linked, he believes the discovery will matter far beyond his own academic work. Steam built the Empire, but steam technology can only do so much. If the other world has a different technological system, each could make up for what the other lacks. The officer couldn't care less and just wants the escort over with, but the young man still has plenty to say."
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "你们难道不明白吗？如果两个世界真的存在联系，那会意味着什么？",
+          "en": "Don't you understand? If the two worlds really are linked, do you know what that would mean?"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "意味着什么？",
+          "en": "What would it mean?"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "意味着我们可以利用另一个世界的技术！你想想看，我们现在依靠蒸汽机驱动整个国家，可蒸汽机也有自己的局限。如果另一个世界拥有完全不同的技术体系，我们为什么不能把它们结合起来？生产、运输、医疗，甚至整个国家的工业体系，都有可能因此得到改善！我们明明可以让所有人的生活变得更好，为什么不配合研究，反而要把我抓起来？",
+          "en": "We could use the other world's technology! Think about it. Steam runs the whole country, but it can only do so much. If the other world has a completely different technological system, why shouldn't we combine the two? Manufacturing, transport, medicine—even the country's entire industrial system could benefit! We could make life better for everyone. So why arrest me instead of helping with the research?"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "你的意思是，双界交融能够提高生产力？",
+          "en": "You're saying convergence could raise productivity?"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "没错！这才是最重要的事情！",
+          "en": "Exactly! That's what matters!"
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "我不是为了证明什么神秘的传说，也不是为了满足自己的好奇心。我只是觉得，如果真的存在这样的机会，我们就不应该放弃！",
+          "en": "I'm not chasing some old legend or trying to satisfy my own curiosity. I just think if we really have a chance like this, we can't let it go!"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "……行了。",
+          "en": "…That's enough."
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "你根本不懂！",
+          "en": "You don't understand a thing!"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "我是不懂。我既不懂你的差分机，也不懂什么双界研究。",
+          "en": "I don't. I don't know the first thing about your difference engine or your research into the two worlds."
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "但你要我说，事情没你想得那么简单。",
+          "en": "But if you ask me, it's a good deal messier than you think."
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "可是……",
+          "en": "But…"
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "我只是负责把你送到地方。研究有没有价值，轮不到我来决定。",
+          "en": "My job is to get you there. Someone else can decide what your research is worth."
+        },
+        {
+          "speaker_id": "operator",
+          "zh_CN": "如果研究成功了，所有人都能过上更好的生活，包括你和你的家人！",
+          "en": "If it works, life gets better for everyone. You and your family too!"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "蒸汽机推动了帝国的发展，但蒸汽技术也有自身的局限；如果另一个世界拥有不同的技术体系，双方完全有可能互相补充。"
-        },
-        {
-          "speaker_id": "narrator",
-          "zh_CN": "警察对此并不感兴趣，他只想完成押送任务，但年轻人的热情仍然没有减弱。"
-        },
-        {
-          "speaker_id": "operator",
-          "zh_CN": "你们难道不明白吗？如果两个世界真的存在联系，那会意味着什么？意味着我们可以利用另一个世界的技术！"
-        },
-        {
-          "speaker_id": "operator",
-          "zh_CN": "你想想看，我们现在依靠蒸汽机驱动整个国家，可蒸汽机也有自己的局限。如果另一个世界拥有完全不同的技术体系，我们为什么不能把它们结合起来？"
-        },
-        {
-          "speaker_id": "operator",
-          "zh_CN": "生产、运输、医疗，甚至整个国家的工业体系，都有可能因此得到改善！"
-        },
-        {
-          "speaker_id": "operator",
-          "zh_CN": "我们本可以让大家过得更好的。"
-        },
-        {
-          "speaker_id": "operator",
-          "zh_CN": "我不是为了证明什么神秘的传说，也不是为了满足自己的好奇心。我只是觉得，如果真的存在这样的机会，我们就不应该放弃！"
+          "zh_CN": "警察原本漫不经心的表情稍微收敛了一些。",
+          "en": "The officer's casual expression hardens a little."
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "……行了，不切实际的幻想也该到此为止。"
+          "zh_CN": "……别把我的家人扯进来。",
+          "en": "…Leave my family out of it."
+        },
+        {
+          "speaker_id": "escort",
+          "zh_CN": "你想让别人相信你的理论，就拿出证据来。别拿别人的家人替你的研究做担保。",
+          "en": "You want people to believe your theory? Show them evidence. Don't stake your research on somebody else's family."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "你根本不懂！"
+          "zh_CN": "我……",
+          "en": "I…"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "我是不懂。我既不懂你的差分机，也不懂什么双界研究。"
-        },
-        {
-          "speaker_id": "escort",
-          "zh_CN": "但你要我说，事情没你想得那么简单。"
-        },
-        {
-          "speaker_id": "operator",
-          "zh_CN": "可是……"
-        },
-        {
-          "speaker_id": "escort",
-          "zh_CN": "我只是负责把你送到地方。研究有没有价值，轮不到我来决定。"
-        },
-        {
-          "speaker_id": "operator",
-          "zh_CN": "如果研究成功了，所有人都能过上更好的生活，包括你和你的家人！"
-        },
-        {
-          "speaker_id": "narrator",
-          "zh_CN": "警察原本漫不经心的表情稍微收敛了一些。"
-        },
-        {
-          "speaker_id": "escort",
-          "zh_CN": "……别把我的家人扯进来。"
-        },
-        {
-          "speaker_id": "escort",
-          "zh_CN": "你想让别人相信你的理论，就拿出证据来。别拿别人的家人替你的研究做担保。"
-        },
-        {
-          "speaker_id": "operator",
-          "zh_CN": "我……"
-        },
-        {
-          "speaker_id": "escort",
-          "zh_CN": "走吧。别再让我多写一份报告了。"
+          "zh_CN": "走吧。别再让我多写一份报告了。",
+          "en": "Come on. Don't make me write another report."
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "前辈，您的饮品已经冷却到适宜饮用的温度。"
+          "zh_CN": "前辈，您的饮品已经冷却到适宜饮用的温度。",
+          "en": "Sir, your drink has cooled to a drinkable temperature."
         },
         {
           "speaker": "player",
-          "zh_CN": "……谢谢提醒。"
+          "zh_CN": "……谢谢提醒。",
+          "en": "…Thanks for the reminder."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角看向年轻人手中的研究记录。与其说他已经相信了对方，不如说他对那些反复出现的规律产生了兴趣。年轻人连忙翻开记录本，指向其中几组计算数据，试图让主角理解自己的发现。"
+          "zh_CN": "主角看向年轻人手中的研究记录。与其说他已经相信了对方，不如说他对那些反复出现的规律产生了兴趣。年轻人连忙翻开记录本，指向其中几组计算数据，试图让主角理解自己的发现。",
+          "en": "The protagonist glances at the notes in the young man's hands. He isn't convinced yet, but the recurring patterns intrigue him. The young man flips open his notebook and points out several sets of results, eager to show what he's found."
         },
         {
           "speaker": "player",
-          "zh_CN": "等一下。你刚才说，你发现了一些反复出现的规律？"
+          "zh_CN": "等一下。你刚才说，你发现了一些反复出现的规律？",
+          "en": "Wait. You said you found patterns that keep repeating?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "对！你想看吗？"
+          "zh_CN": "对！你想看吗？",
+          "en": "Yes! Want to see?"
         },
         {
           "speaker": "player",
-          "zh_CN": "可以给我看看吗？"
+          "zh_CN": "可以给我看看吗？",
+          "en": "May I?"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "年轻人连忙翻开自己的记录本，指向其中几组计算数据。"
+          "zh_CN": "年轻人连忙翻开自己的记录本，指向其中几组计算数据。",
+          "en": "The young man quickly opens his notebook and points to several sets of calculations."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "你看，这几组结果虽然来自不同的计算条件，但是它们之间存在相似的排列关系。"
+          "zh_CN": "你看，这几组结果虽然来自不同的计算条件，但是它们之间存在相似的排列关系。",
+          "en": "Look. These came from different runs, but the results line up in similar ways."
         },
         {
           "speaker": "player",
-          "zh_CN": "这些数据……"
+          "zh_CN": "这些数据……",
+          "en": "These figures…"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "我怀疑它们对应着另一个世界的某种规律。"
+          "zh_CN": "我怀疑它们对应着另一个世界的某种规律。",
+          "en": "I think they reflect some kind of pattern in the other world."
         },
         {
           "speaker": "player",
-          "zh_CN": "所以你想通过这些数据，找到两个世界之间的联系？"
+          "zh_CN": "所以你想通过这些数据，找到两个世界之间的联系？",
+          "en": "So you want to use these figures to find a link between the worlds?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "没错！"
+          "zh_CN": "没错！",
+          "en": "Exactly!"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "只要找到足够多的对应关系，就有机会证明另一个世界确实存在！"
+          "zh_CN": "只要找到足够多的对应关系，就有机会证明另一个世界确实存在！",
+          "en": "If I find enough matches, I might be able to prove the other world exists!"
         },
         {
           "speaker": "player",
-          "zh_CN": "我大概明白你的意思了。"
+          "zh_CN": "我大概明白你的意思了。",
+          "en": "I think I see where you're going."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "真的？"
+          "zh_CN": "真的？",
+          "en": "You do?"
         },
         {
           "speaker": "player",
-          "zh_CN": "你还没有真正证明另一个世界存在，但你已经发现了一些无法用现有理论解释的规律。你想继续研究，并且认为两个世界如果能够互相利用技术，就能改善现在的生活。"
+          "zh_CN": "你还没有真正证明另一个世界存在，但你已经发现了一些无法用现有理论解释的规律。你想继续研究，并且认为两个世界如果能够互相利用技术，就能改善现在的生活。",
+          "en": "You haven't actually proved there's another world, but you've found patterns current theory can't explain. You want to keep looking, and you think life could be better if both worlds shared their technology."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "对！就是这样！"
+          "zh_CN": "对！就是这样！",
+          "en": "Yes! That's it!"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "你终于听明白了！"
+          "zh_CN": "你终于听明白了！",
+          "en": "Someone finally gets it!"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "好了，交流时间结束。"
+          "zh_CN": "好了，交流时间结束。",
+          "en": "Right, that's enough talk."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "等等！我还有很多东西没讲完！"
+          "zh_CN": "等等！我还有很多东西没讲完！",
+          "en": "Wait! I've still got so much to tell you!"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "留着以后再说。走吧，飞空艇可不会一直等着我们。"
+          "zh_CN": "留着以后再说。走吧，飞空艇可不会一直等着我们。",
+          "en": "Save it for later. Come on. The airship won't wait forever."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "警察拉了拉手中的押送链，示意年轻人继续前进。年轻人仍然有些不甘心，但也知道自己无法改变眼下的结果。警察带着他离开餐厅，走向停靠在港口的押送飞艇。"
+          "zh_CN": "警察拉了拉手中的押送链，示意年轻人继续前进。",
+          "en": "The officer gives the escort chain a tug to get the young man moving."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角没有阻拦，只是看着他们逐渐远去。"
+          "zh_CN": "年轻人仍然有些不甘心，但也知道自己无法改变眼下的结果。警察带着他离开餐厅，走向停靠在港口的押送飞空艇。主角没有阻拦，只是看着他们逐渐远去。",
+          "en": "The young man is still unwilling, but he knows he can't change the outcome now. The officer leads him out of the restaurant and toward the transport airship at the dock. The protagonist just watches them go."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "至少你现在应该明白了吧？我不是在胡说八道！"
+          "zh_CN": "至少你现在应该明白了吧？我不是在胡说八道！",
+          "en": "At least you see what I mean now, right? I'm not making this up!"
         },
         {
           "speaker": "player",
-          "zh_CN": "我明白你想研究什么了。"
+          "zh_CN": "我明白你想研究什么了。",
+          "en": "I understand what you want to look into."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "那你相信我吗？"
+          "zh_CN": "那你相信我吗？",
+          "en": "So do you believe me?"
         },
         {
           "speaker": "player",
-          "zh_CN": "……我还不知道。"
+          "zh_CN": "……我还不知道。",
+          "en": "…I don't know yet."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "好吧。至少你愿意听我说完。"
+          "zh_CN": "好吧。至少你愿意听我说完。",
+          "en": "All right. At least you heard me out."
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "行了，别磨蹭了。"
+          "zh_CN": "行了，别磨蹭了。",
+          "en": "Come on. Stop dawdling."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "你们最好别把我的研究记录弄丢了！"
+          "zh_CN": "你们最好别把我的研究记录弄丢了！",
+          "en": "You'd better not lose my research notes!"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "知道了知道了，已经登记过了。"
+          "zh_CN": "知道了知道了，已经登记过了。",
+          "en": "Yes, yes. They've been logged."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "还有我的差分机……"
+          "zh_CN": "还有我的差分机……",
+          "en": "And my difference engine…"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "……你怎么这么多事？"
+          "zh_CN": "……你怎么这么多事？",
+          "en": "…Do you ever stop?"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "警察带着年轻人登上停靠在港口的押送飞艇。舱门缓缓关闭，蒸汽从推进装置中喷涌而出。片刻之后，飞艇离开港口，消失在远处的云层之间。"
+          "zh_CN": "警察带着年轻人登上停靠在港口的押送飞空艇。舱门缓缓关闭，蒸汽从推进装置中喷涌而出。",
+          "en": "The officer leads the young man aboard the ship. The hatch eases shut and steam gushes from the propulsion units."
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "片刻之后，飞空艇离开港口，消失在远处的云层之间。",
+          "en": "Moments later, the airship clears the port and vanishes into distant clouds."
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "押送任务已经完成。"
+          "zh_CN": "押送任务已经完成。",
+          "en": "The escort is complete."
         },
         {
           "speaker": "player",
-          "zh_CN": "嗯。"
+          "zh_CN": "嗯。",
+          "en": "Mm."
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "您似乎对刚才那名研究者的说法很感兴趣。"
+          "zh_CN": "您似乎对刚才那名研究员的说法很感兴趣。",
+          "en": "You seemed interested in what the researcher had to say."
         },
         {
           "speaker": "player",
-          "zh_CN": "只是觉得他说的东西有点意思。"
+          "zh_CN": "只是觉得他说的东西有点意思。",
+          "en": "I just thought he had an interesting idea."
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "目前尚无足够证据证明其理论成立。"
+          "zh_CN": "目前尚无足够证据证明其理论成立。",
+          "en": "There is currently insufficient evidence to support his theory."
         },
         {
           "speaker": "player",
-          "zh_CN": "我知道。"
+          "zh_CN": "我知道。",
+          "en": "I know."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角站在原地，看着逐渐远去的飞艇。一个尚未得到证实的研究，一个急于证明自己的年轻人，以及一个只想早点结束工作的警察。这件事情似乎并没有什么特别之处。"
-        },
-        {
-          "speaker_id": "narrator",
-          "zh_CN": "但主角第一次听到有人系统地研究两个世界之间的联系。"
+          "zh_CN": "主角站在原地，看着逐渐远去的飞空艇。一个尚未得到证实的研究，一个急于证明自己的年轻人，以及一个只想早点结束工作的警察。这件事情似乎并没有什么特别之处。但主角第一次听到有人系统地研究两个世界之间的联系。",
+          "en": "The protagonist stands watching the airship recede. An unproven theory, a young man desperate to prove himself, and an officer who just wants to finish his shift. There doesn't seem to be anything remarkable about it. But it is the first time anyone has treated the link between the worlds as something worth studying."
         },
         {
           "speaker": "player",
-          "zh_CN": "虽然还没有得到证明，不过确实是个有意思的想法。先回站房看看吧。"
+          "zh_CN": "虽然还没有得到证明，不过确实是个有意思的想法。先回空港站房看看吧。",
+          "en": "He hasn't proved it, but it's certainly an interesting idea. I'd better head back to the Skyport Terminal."
         }
       ]
     }

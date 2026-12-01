@@ -1,18 +1,21 @@
 {
   "id": "v2_4_01_surface",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "assistant": {
       "name": {
-        "zh_CN": "机械姬"
+        "zh_CN": "机械姬",
+        "en": "Mechanical Assistant"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_surface_portrait.png",
@@ -25,83 +28,103 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "曾经繁忙的空港如今已经失去了往日的秩序。"
+          "zh_CN": "曾经繁忙的空港如今已经失去了往日的秩序。",
+          "en": "The once-busy skyport has lost its familiar order."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "天空中，两种截然不同的景象相互交叠，蒸汽驱动的飞空艇从古老的魔法建筑之间穿过，黄铜管道与陌生的术式纹路在同一面墙壁上延伸。"
+          "zh_CN": "天空中，两种截然不同的景象相互交叠，蒸汽驱动的飞空艇从古老的魔法建筑之间穿过，黄铜管道与陌生的术式纹路在同一面墙壁上延伸。",
+          "en": "Two utterly different skies overlap: steam-powered airships pass between ancient magical buildings, and brass pipes run alongside unfamiliar spell patterns on the same wall."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "街道的边界变得模糊，原本属于两个世界的建筑有时会重合，有时又会彼此错开。人们已经无法分辨自己熟悉的道路为何发生变化，两个世界的空间正在大范围重叠。"
+          "zh_CN": "街道的边界变得模糊，原本属于两个世界的建筑有时会重合，有时又会彼此错开。人们已经无法分辨自己熟悉的道路为何发生变化，两个世界的空间正在大范围重叠。",
+          "en": "The edges of streets blur as buildings from the two worlds slide into alignment and drift apart again. People can't make sense of the changes in streets they've always known. Whole stretches of the two worlds are beginning to overlap."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角站在街道中央，手中的罗盘指针不断摇摆。机械姬站在他身旁，正观察着周围不断变化的环境。"
+          "zh_CN": "主角站在街道中央，手中的罗盘指针不断摇摆。机械姬站在他身旁，正观察着周围不断变化的环境。",
+          "en": "The protagonist stands in the middle of the street, the compass needle swinging in his hand. Beside him, the mechanical assistant watches the surroundings shift."
         },
         {
           "speaker": "player",
-          "zh_CN": "……情况比我想象的还要糟糕。"
+          "zh_CN": "……情况比我想象的还要糟糕。",
+          "en": "…It's worse than I thought."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "前辈，周围的空间结构正在发生大范围变化。部分建筑同时出现了两种不同的形态。"
+          "zh_CN": "前辈，周围的空间结构正在发生大范围变化。部分建筑同时出现了两种不同的形态。",
+          "en": "Sir, the space around us is changing on a large scale. Some buildings are taking two forms at once."
         },
         {
           "speaker": "player",
-          "zh_CN": "也就是说，两个世界已经开始重叠了？"
+          "zh_CN": "也就是说，两个世界已经开始重叠了？",
+          "en": "So the two worlds are already overlapping?"
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "是的。并且变化仍在持续。"
+          "zh_CN": "是的。并且变化仍在持续。",
+          "en": "Yes. The changes are still in progress."
         },
         {
           "speaker": "player",
-          "zh_CN": "罗盘也不太对劲……"
+          "zh_CN": "罗盘也不太对劲……",
+          "en": "Something's wrong with the compass, too…"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "（主角低头看向手中的罗盘，指针正在两个方向之间反复摆动。）"
+          "zh_CN": "（主角低头看向手中的罗盘，指针正在两个方向之间反复摆动。）",
+          "en": "(He looks down at the compass. The needle swings back and forth between two directions.)"
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "罗盘的指向似乎也受到了影响。"
+          "zh_CN": "罗盘的指向似乎也受到了影响。",
+          "en": "The compass seems to have lost its bearing as well."
         },
         {
           "speaker": "player",
-          "zh_CN": "以前还能靠它判断自己在哪个世界，现在连方向都分不清了。"
+          "zh_CN": "以前还能靠它判断自己在哪个世界，现在连方向都分不清了。",
+          "en": "It used to tell me which world I was in. Now it can't even settle on a direction."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "前辈，或许我们应该先找到一个相对稳定的位置。"
+          "zh_CN": "前辈，或许我们应该先找到一个相对稳定的位置。",
+          "en": "Sir, perhaps we should find somewhere more stable."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角抬起头，望向远处的钟楼。那座高耸的建筑仍然矗立在城市中央，只是它的轮廓也开始与另一个世界中的建筑重叠。"
+          "zh_CN": "主角抬起头，望向远处的钟楼。那座高耸的建筑仍然矗立在城市中央，只是它的轮廓也开始与另一个世界中的建筑重叠。",
+          "en": "The protagonist looks up at the distant clock tower. It still looms over the center of town, but even its outline is starting to overlap a building from the other world."
         },
         {
           "speaker": "player",
-          "zh_CN": "……钟楼。"
+          "zh_CN": "……钟楼。",
+          "en": "…The clock tower."
         },
         {
           "speaker": "player",
-          "zh_CN": "不管怎么说，那里应该是最显眼的地方。"
+          "zh_CN": "不管怎么说，那里应该是最显眼的地方。",
+          "en": "Whatever else, it's the one place you can't miss."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "您打算去那里吗？"
+          "zh_CN": "您打算去那里吗？",
+          "en": "Do you intend to go there?"
         },
         {
           "speaker": "player",
-          "zh_CN": "嗯。既然现在整个城市都乱成这样了，总得有人弄清楚发生了什么。"
+          "zh_CN": "嗯。既然现在整个城市都乱成这样了，总得有人弄清楚发生了什么。",
+          "en": "Yes. With the whole town in this state, someone has to find out what's happening."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "明白。我会跟着您。"
+          "zh_CN": "明白。我会跟着您。",
+          "en": "Understood. I'll come with you."
         },
         {
           "speaker": "player",
-          "zh_CN": "先去钟楼看看吧。"
+          "zh_CN": "先去钟楼看看吧。",
+          "en": "Let's head to the clock tower."
         }
       ]
     }

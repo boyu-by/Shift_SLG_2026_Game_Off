@@ -15,6 +15,7 @@ var _name_panel: PlayerNamePanel
 
 func _ready() -> void:
 	GameAudio.update_music(scene_file_path, false)
+	_refresh_title()
 	_light_preview($Layout/WorldPreview/Surface, false)
 	_light_preview($Layout/WorldPreview/Inner, true)
 	for button: Button in [_new_game, _continue_game, %Settings]:
@@ -28,6 +29,21 @@ func _ready() -> void:
 	_continue_game.disabled = not GameSession.has_save()
 	var initial_button := _new_game if _continue_game.disabled else _continue_game
 	initial_button.grab_focus()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_refresh_title()
+
+
+func _refresh_title() -> void:
+	var english := TranslationServer.get_locale().begins_with("en")
+	$Layout/MenuFrame/Title.visible = not english
+	var title: TextureRect = $Layout/MenuFrame/TitleEnglish
+	title.offset_left = 26.0 if english else 39.0
+	title.offset_top = 41.0 if english else 97.0
+	title.offset_right = 201.0 if english else 189.0
+	title.offset_bottom = 123.0 if english else 139.0
 
 
 func _light_preview(preview: TextureRect, inner: bool) -> void:

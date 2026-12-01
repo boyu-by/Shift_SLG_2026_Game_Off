@@ -21,7 +21,7 @@ func _ready() -> void:
 	_hud.set_inner_world(world == SceneRouter.World.INNER)
 	_hud.back_requested.connect(_return_to_map)
 	_hud.shift_requested.connect(_shift_world)
-	InteractionGuide.attach(self, $Interface, _interaction_target)
+	InteractionGuide.attach(self, $Interface, _operation_target)
 	if facility_id == SceneRouter.TOWER:
 		_story_control = Button.new()
 		_story_control.name = "LocalInteraction"
@@ -97,6 +97,14 @@ func _interaction_target() -> Control:
 		for actor: Control in guests.get_children():
 			if actor.is_visible_in_tree():
 				return actor
+	return null
+
+
+func _operation_target() -> Control:
+	for path in ["TrainingDevice", "InspectMirror", "TowerBell", "LocalInteraction"]:
+		var control := get_node_or_null("Interface/" + path) as Control
+		if control != null and control.is_visible_in_tree() and control.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+			return control
 	return null
 
 

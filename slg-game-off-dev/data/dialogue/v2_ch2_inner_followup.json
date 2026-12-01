@@ -1,7 +1,8 @@
 {
   "id": "v2_ch2_inner_followup",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -14,7 +15,7 @@
     "automaton": {
       "name": {
         "zh_CN": "炼金人偶",
-        "en": "Alchemical Automaton"
+        "en": "Homunculus"
       },
       "portraits": {
         "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
@@ -26,63 +27,98 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "离开术式工坊后，两人来到驿站附近的炼药工坊。主角找了一个相对安静的位置坐下，炼金人偶仍在回顾刚才发生的事情。窗外，运输车队正缓缓驶过街道。"
+          "zh_CN": "离开术式工坊后，两人来到驿站附近的酒馆。主角找了一个相对安静的位置坐下，炼金人偶仍在回顾刚才发生的事情。窗外，运输车队正缓缓驶过街道。",
+          "en": "They leave the spellcraft workshop and head to the tavern near the waystation. The protagonist finds a quiet spot to sit while the assistant goes over what happened. Outside, a line of freight wagons rolls slowly past."
         },
         {
           "speaker": "player",
-          "zh_CN": "现在还有刚才那种感觉吗？"
+          "zh_CN": "现在还有刚才那种感觉吗？",
+          "en": "Can you still feel what you felt back there?"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "已经感觉不到了。不过，我还记得手缩回来的那一瞬间。"
+          "zh_CN": "没有。不过，我仍然无法解释刚才的行为。",
+          "en": "No. But I still can't explain what I did."
         },
         {
           "speaker": "player",
-          "zh_CN": "检查出什么了吗？"
+          "zh_CN": "身体里的术式呢？",
+          "en": "What about the spells that keep you going?"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "手臂没有受损，维持身体运转的术式也一切正常。"
+          "zh_CN": "已经检查过了，没有发现异常。",
+          "en": "I've checked them. Everything is in order."
         },
         {
           "speaker": "player",
-          "zh_CN": "那你能从自己的行动规则里找到原因吗？"
+          "zh_CN": "那你当时为什么会把手收回来？",
+          "en": "Why did you pull your hand back, then?"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "找不到。我把规则逐条核对过了，还是说不清那时为什么会躲。"
+          "zh_CN": "我不知道。",
+          "en": "I don't know."
         },
         {
           "speaker": "player",
-          "zh_CN": "那还真是奇怪。"
+          "zh_CN": "连一点想法都没有？",
+          "en": "No idea at all?"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "前辈，您觉得还有别的原因吗？"
+          "zh_CN": "……我似乎不希望自己的手继续接触那股魔力。",
+          "en": "…It seems I didn't want my hand to keep touching that magic."
         },
         {
           "speaker": "player",
-          "zh_CN": "说不准。就是这几件怪事凑在一起，让我想起之前听过的双界理论。"
+          "zh_CN": "不希望？",
+          "en": "You didn't want to?"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "您认为我的变化可能与双界交融有关？"
+          "zh_CN": "是的。但这并不是基于预先设定的行动要求。",
+          "en": "Correct. But there was no rule telling me to do that."
         },
         {
           "speaker": "player",
-          "zh_CN": "有这个可能，可还没有证据。先记下来，看看还会不会再发生。"
+          "zh_CN": "那还真是奇怪。",
+          "en": "Now that's strange."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "明白。"
+          "zh_CN": "前辈，您认为这是某种故障吗？",
+          "en": "Sir, do you think it's some kind of fault?"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "现在还不能确定。只是最近发生的事情，让我想起了之前听过的双界理论。",
+          "en": "I can't say yet. What's been happening lately just reminds me of that theory about the two worlds."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "您认为我的变化可能与双界交融有关？",
+          "en": "Do you think this change in me might be related to the convergence?"
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "有这个可能。不过现在没有足够的证据，还是先记录下来吧。",
+          "en": "It's possible. We don't have much to go on yet, so let's write it down for now."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "明白。",
+          "en": "Understood."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角暂时收起工作记录。炼金人偶低头观察着自己的手掌，缓缓张开手指，又重新握紧。她似乎第一次对自己为什么会做出一个动作产生疑问。"
+          "zh_CN": "主角暂时收起工作记录。炼金人偶低头观察着自己的手掌，缓缓张开手指，又重新握紧。她似乎第一次对自己为什么会做出一个动作产生疑问。",
+          "en": "The protagonist puts the records away for now. The assistant looks down at her palm, slowly spreads her fingers, and closes them again. For the first time, she seems to wonder why she moved at all."
         },
         {
           "speaker": "player",
-          "zh_CN": "也许图书馆有相关的旧记录。先回地图，再去图书馆看看。"
+          "zh_CN": "也许图书馆有相关的旧记录。先回地图，再去图书馆看看。",
+          "en": "The library might have old records about this. Let's go back to the map and head there."
         }
       ]
     }

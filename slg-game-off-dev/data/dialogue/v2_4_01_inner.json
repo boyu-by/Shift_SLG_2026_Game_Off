@@ -1,18 +1,21 @@
 {
   "id": "v2_4_01_inner",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "automaton": {
       "name": {
-        "zh_CN": "炼金人偶"
+        "zh_CN": "炼金人偶",
+        "en": "Homunculus"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_inner_cloak_portrait.png",
@@ -25,75 +28,78 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "曾经热闹的驿站已经失去了往日的秩序。黄铜管道从古老的石制建筑中延伸出来，蒸汽驱动的飞空艇穿过魔法塔楼之间的天空。"
+          "zh_CN": "曾经热闹的驿站已经失去了往日的秩序。黄铜管道从古老的石制建筑中延伸出来，蒸汽驱动的飞空艇穿过魔法塔楼之间的天空。街道上的术式纹路与陌生的机械结构交错在一起，建筑物时而重合，时而彼此错开。行人只能小心避开那些不断变化的区域。主角站在街道中央，手中的罗盘指针不断摇摆，炼金人偶正观察周围的变化。",
+          "en": "The once-busy waystation has lost its familiar order. Brass pipes jut out of ancient stone buildings, and steam-powered airships pass between towers of magic. Spell patterns on the street tangle with unfamiliar machinery, and buildings slide into alignment and drift apart again. Pedestrians pick their way around the shifting patches. The protagonist stands in the middle of the street, the compass needle swinging in his hand as the homunculus watches the changes around them."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……情况比我想象的还要糟糕。",
+          "en": "…It's worse than I thought."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，周围的空间正在发生大范围变化。",
+          "en": "Sir, the space around us is changing on a large scale."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "已经不是普通的术式异常了啊。",
+          "en": "We're well past a spell going wrong."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "是的。原本独立的建筑结构正在彼此重叠。",
+          "en": "Yes. Buildings that used to stand apart are overlapping."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "连罗盘也变成这样了……",
+          "en": "Even the compass is doing this now…"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "街道上的术式纹路与陌生的机械结构交错在一起，建筑物时而重合，时而彼此错开。行人只能小心避开那些不断变化的区域。"
+          "zh_CN": "主角低头看向罗盘，指针在两个方向之间反复摆动。",
+          "en": "He looks down at the compass. The needle swings back and forth between two directions."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "它似乎已经无法稳定地辨认方向。",
+          "en": "It seems unable to hold a steady bearing."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "看来两个世界之间的界限已经快要消失了。",
+          "en": "Looks like there's hardly anything left between the two worlds."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "前辈，或许我们应该先找到一个相对稳定的位置。",
+          "en": "Sir, perhaps we should find somewhere more stable."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角站在街道中央，手中的罗盘指针不断摇摆，炼金人偶正观察周围的变化。"
+          "zh_CN": "主角抬头望向远处的钟楼。熟悉的建筑仍然矗立在城市中央，只是原本的石制外墙上已经浮现陌生的机械结构。",
+          "en": "He looks up at the distant clock tower. It still stands at the center of town, familiar as ever, but strange machinery has begun to show through its stone walls."
         },
         {
           "speaker": "player",
-          "zh_CN": "……情况比我想象的还要糟糕。"
+          "zh_CN": "……钟楼。",
+          "en": "…The clock tower."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "前辈，您看那座塔楼。石墙还在，另一栋楼的轮廓也显出来了。"
+          "zh_CN": "您打算去那里吗？",
+          "en": "Do you intend to go there?"
         },
         {
           "speaker": "player",
-          "zh_CN": "你是说，两个世界已经叠到一块儿了？"
+          "zh_CN": "嗯。总得先弄清楚发生了什么。",
+          "en": "Yes. We've got to find out what's happening first."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "是的。旁边几栋房子也开始重叠了。"
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "罗盘也不太对劲……"
-        },
-        {
-          "speaker_id": "narrator",
-          "zh_CN": "主角低头看向罗盘，指针在两个方向之间反复摆动。"
-        },
-        {
-          "speaker_id": "automaton",
-          "zh_CN": "指针一直在两个方向之间来回摆。"
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "以前看它指向哪边，就知道自己在哪个世界。现在可好，两边都指。"
-        },
-        {
-          "speaker_id": "automaton",
-          "zh_CN": "前辈，或许我们应该先找到一个相对稳定的位置。"
-        },
-        {
-          "speaker_id": "narrator",
-          "zh_CN": "主角抬头望向远处的钟楼。熟悉的建筑仍然矗立在城市中央，只是原本的石制外墙上已经浮现陌生的机械结构。"
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "……钟楼。街道变成这样，倒是还能一眼认出它来。"
-        },
-        {
-          "speaker_id": "automaton",
-          "zh_CN": "您打算去那里吗？"
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "嗯。驿站都乱成这样了，总得有人弄清楚出了什么事。"
-        },
-        {
-          "speaker_id": "automaton",
-          "zh_CN": "明白。我会跟着您。"
-        },
-        {
-          "speaker": "player",
-          "zh_CN": "先去钟楼看看吧。"
+          "zh_CN": "明白。我会跟着您。",
+          "en": "Understood. I'll come with you."
         }
       ]
     }

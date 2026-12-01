@@ -1,13 +1,15 @@
 {
   "id": "v2_p_repaired",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     }
   },
@@ -16,43 +18,53 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "回到维修区域后，主角按照手册上的说明重新检查了传动机构。他先拆下磨损的齿轮，清理齿轮轴上的油污，再将备用齿轮安装到对应的位置。"
+          "zh_CN": "回到维修区域后，主角按照手册上的说明重新检查了传动机构。他先拆下磨损的齿轮，清理齿轮轴上的油污，再将备用齿轮安装到对应的位置。",
+          "en": "Back in the repair bay, he follows the manual's instructions and checks the transmission again. He removes the worn gear, wipes the grease off its shaft, and fits the spare in place."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "经过一番调整，原本有些卡顿的传动机构终于重新运转起来，金属摩擦声也逐渐消失。"
+          "zh_CN": "经过一番调整，原本有些卡顿的传动机构终于重新运转起来，金属摩擦声也逐渐消失。",
+          "en": "A few adjustments later, the transmission turns freely again and the grinding dies away."
         },
         {
           "speaker": "player",
-          "zh_CN": "呼……总算是修好了。"
+          "zh_CN": "呼……总算是修好了。",
+          "en": "Whew… that did it."
         },
         {
           "speaker": "player",
-          "zh_CN": "果然还是得先找手册，不然光凭印象还真不一定能装对。"
+          "zh_CN": "果然还是得先找手册，不然光凭印象还真不一定能装对。",
+          "en": "Good thing I found that manual. I might've fitted the gear wrong if I'd worked from memory."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角合上设备的防护盖板，简单收拾了一下工具。随后，他下意识地摸了摸工具包，确认那枚罗盘还在里面。"
+          "zh_CN": "主角合上设备的防护盖板，简单收拾了一下工具。随后，他下意识地摸了摸工具包，确认那枚罗盘还在里面。",
+          "en": "He closes the machine's guard and puts his tools away. Without thinking, he pats his tool bag to make sure the compass is still there."
         },
         {
           "speaker": "player",
-          "zh_CN": "……那东西到底是做什么的，为什么会出现在仓库里面？"
+          "zh_CN": "……那东西到底是做什么的，为什么会出现在仓库里面？",
+          "en": "…What is that thing for, anyway? Why was it in the storeroom?"
         },
         {
           "speaker": "player",
-          "zh_CN": "算了，今天先到这里吧。等有空再研究。"
+          "zh_CN": "算了，今天先到这里吧。等有空再研究。",
+          "en": "Well, that's enough for today. I'll look into it when I get a chance."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "午后的阳光已经渐渐偏向西侧，飞空港仍然像往常一样运转着。"
+          "zh_CN": "午后的阳光已经渐渐偏向西侧，飞空港仍然像往常一样运转着。",
+          "en": "The afternoon sun has begun to slant westward, and the skyport carries on as usual."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "旅客们在站台间来来往往，飞空艇的汽笛声此起彼伏，没有人注意到一枚被遗忘多年的罗盘，刚刚让某个人窥见了另一个世界。"
+          "zh_CN": "旅客们在站台间来来往往，飞空艇的汽笛声此起彼伏，没有人注意到一枚被遗忘多年的罗盘，刚刚让某个人窥见了另一个世界。",
+          "en": "Travelers come and go between the platforms, airship whistles rise and fall, and no one notices that a compass forgotten for years has just given someone a glimpse of another world."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角收拾好东西，准备前往附近的餐厅吃点东西。"
+          "zh_CN": "主角收拾好东西，准备前往附近的餐厅吃点东西。",
+          "en": "He gathers his things and heads to the nearby restaurant for a bite."
         }
       ]
     }

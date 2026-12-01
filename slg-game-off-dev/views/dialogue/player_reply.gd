@@ -21,7 +21,11 @@ func _ready() -> void:
 	_bubble.gui_input.connect(_on_bubble_input)
 	_bubble.mouse_entered.connect(_highlight_bubble.bind(true))
 	_bubble.mouse_exited.connect(_highlight_bubble.bind(false))
-	_player_name.text = GameSession.player_name()
+	refresh_player_name()
+
+
+func refresh_player_name() -> void:
+	_player_name.text = display_player_name()
 	_player_name.tooltip_text = _player_name.text
 	var font := _player_name.get_theme_font(&"font")
 	var name_width := ceilf(font.get_string_size(_player_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x)
@@ -86,6 +90,11 @@ func present(line: String, can_advance: bool) -> void:
 	_entrance.tween_property(_bubble, "position", _bubble_home, 0.16)
 	_entrance.tween_property(self, "modulate:a", 1.0, 0.13)
 	_entrance.finished.connect(func() -> void: _entrance = null)
+
+
+static func display_player_name() -> String:
+	var player_name := GameSession.player_name()
+	return String(TranslationServer.translate(player_name)) if player_name == GameSession.DEFAULT_PLAYER_NAME else player_name
 
 
 func pages_for(line: String) -> PackedStringArray:

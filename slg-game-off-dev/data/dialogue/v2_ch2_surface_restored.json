@@ -1,7 +1,8 @@
 {
   "id": "v2_ch2_surface_restored",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -17,11 +18,13 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角确认机械姬没有明显结构损伤后，重新回到设备前，继续检修阀门接口。更换密封件后，压力读数终于恢复稳定。"
+          "zh_CN": "确认机械姬没有明显结构损伤后，主角重新回到设备前继续检修。设备压力恢复稳定。",
+          "en": "Once he's satisfied there's no obvious damage, he goes back to the repair. The pressure steadies."
         },
         {
           "speaker": "player",
-          "zh_CN": "设备已经修好了。去餐馆坐一会儿吧。"
+          "zh_CN": "设备已经修好了。去餐厅坐一会儿吧。",
+          "en": "The equipment's fixed. Let's sit in the restaurant for a while."
         }
       ]
     }

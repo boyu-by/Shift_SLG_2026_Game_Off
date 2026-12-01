@@ -1,6 +1,8 @@
 extends RefCounted
 
 const SETTINGS_PATH := "user://settings.cfg"
+const DEFAULT_LOCALE := "zh_CN"
+const LANGUAGES := [DEFAULT_LOCALE, "en"]
 const MINIMUM_WINDOW_SIZE := Vector2i(640, 360)
 const WINDOW_SIZES := [
 	Vector2i(640, 360),
@@ -20,6 +22,7 @@ var _window: Window
 var _windowed_size: Vector2i
 var _window_decorations := Vector2i.ZERO
 var _saved_fullscreen := false
+var language := DEFAULT_LOCALE
 
 
 func restore(window: Window) -> void:
@@ -36,7 +39,10 @@ func restore(window: Window) -> void:
 
 	var file := ConfigFile.new()
 	if file.load(SETTINGS_PATH) != OK:
+		set_language(DEFAULT_LOCALE)
 		return
+	var locale: Variant = file.get_value("general", "language", DEFAULT_LOCALE)
+	set_language(locale if locale is String else DEFAULT_LOCALE)
 
 	var volume: Variant = file.get_value("audio", "master_volume", 100.0)
 	if (volume is float or volume is int) and is_finite(float(volume)):
@@ -63,12 +69,20 @@ func save() -> void:
 		_saved_fullscreen = is_fullscreen()
 		_windowed_size = windowed_size()
 	var file := ConfigFile.new()
+	file.set_value("general", "language", language)
 	file.set_value("audio", "master_volume", master_volume)
 	file.set_value("display", "fullscreen", _saved_fullscreen)
 	file.set_value("display", "windowed_size", _windowed_size)
 	var result := file.save(SETTINGS_PATH)
 	if result != OK:
 		push_warning("Could not save the settings: %s" % error_string(result))
+
+
+func set_language(locale: String) -> void:
+	language = locale if locale in LANGUAGES else DEFAULT_LOCALE
+	TranslationServer.set_locale(language)
+	if is_instance_valid(_window):
+		_window.title = tr("交界异站")
 
 
 func can_change_display() -> bool:

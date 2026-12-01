@@ -1,7 +1,8 @@
 {
   "id": "v2_ch2_inner_followup_remote",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -14,7 +15,7 @@
     "automaton": {
       "name": {
         "zh_CN": "炼金人偶",
-        "en": "Alchemical Automaton"
+        "en": "Homunculus"
       },
       "portraits": {
         "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
@@ -26,35 +27,43 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角在魔药房找了个相对安静的位置，请炼金人偶坐下。"
+          "zh_CN": "主角在酒馆找了个安静的位置，请炼金人偶坐下。",
+          "en": "The protagonist finds a quiet spot in the tavern and asks the homunculus to sit."
         },
         {
           "speaker": "player",
-          "zh_CN": "刚才在另一边，蒸汽擦过机械姬的手臂。她说那一下很像疼，但和她平时的温度警报不同。"
+          "zh_CN": "刚才在另一边，蒸汽擦过机械姬的手臂。她说那一下很像疼，但和她平时的温度警报不同。",
+          "en": "On the other side, a jet of steam brushed the mechanical assistant's arm. She said it almost hurt, and felt different from a temperature alarm."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "她的手臂受损了吗？"
+          "zh_CN": "她的手臂受损了吗？",
+          "en": "Was her arm damaged?"
         },
         {
           "speaker": "player",
-          "zh_CN": "我们检查过，没发现损伤。她也说不清那种感觉从哪儿来。"
+          "zh_CN": "我们检查过，没发现损伤。她也说不清那种感觉从哪儿来。",
+          "en": "We checked and found no damage. She couldn't tell where the feeling came from, either."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "前辈，您认为她的变化可能与双界交融有关？"
+          "zh_CN": "前辈，您认为她的变化可能与双界交融有关？",
+          "en": "Sir, do you think the change in her might be related to the convergence?"
         },
         {
           "speaker": "player",
-          "zh_CN": "有这个可能，可还没有证据。先记下来，看看还会不会再发生。"
+          "zh_CN": "有这个可能。不过现在没有足够的证据，还是先记录下来吧。",
+          "en": "It's possible. We don't have much to go on yet, so let's write it down for now."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "明白。"
+          "zh_CN": "明白。",
+          "en": "Understood."
         },
         {
           "speaker": "player",
-          "zh_CN": "也许图书馆有相关的旧记录。先回地图，再去图书馆看看。"
+          "zh_CN": "也许图书馆有相关的旧记录。先回地图，再去图书馆看看。",
+          "en": "The library might have old records about this. Let's go back to the map and head there."
         }
       ]
     }

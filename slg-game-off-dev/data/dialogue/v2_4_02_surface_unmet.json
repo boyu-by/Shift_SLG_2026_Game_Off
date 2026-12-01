@@ -1,18 +1,21 @@
 {
   "id": "v2_4_02_surface_unmet",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "police": {
       "name": {
-        "zh_CN": "警察"
+        "zh_CN": "警察",
+        "en": "Officer"
       },
       "portraits": {
         "surface": "res://assets/art/characters/police_portrait.png",
@@ -21,7 +24,8 @@
     },
     "operator": {
       "name": {
-        "zh_CN": "差分机操作员"
+        "zh_CN": "差分机操作员",
+        "en": "Difference Engine Operator"
       },
       "portraits": {
         "surface": "res://assets/art/characters/operator_portrait.png",
@@ -34,95 +38,118 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "钟楼广场早已失去原本的模样。两侧的建筑彼此交错，石砖路面浮现陌生的纹路，钟声断断续续。主角与机械姬来到广场附近，发现警察与差分机操作员正站在钟楼入口处。"
+          "zh_CN": "钟楼广场早已失去原本的模样。两侧的建筑彼此交错，石砖路面浮现陌生的纹路，钟声断断续续。主角与机械姬来到广场附近，发现警察与差分机操作员正站在钟楼入口处。",
+          "en": "Clock Tower Square is barely recognizable. Buildings on either side intersect, strange markings creep across the paving stones, and the bell rings in fits and starts. As the protagonist and the mechanical assistant approach the square, they find the officer and the difference engine operator at the tower entrance."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "警察衣服上沾满灰尘，差分机操作员抱着一叠凌乱的研究记录，仔细观察钟楼的变化。"
+          "zh_CN": "警察衣服上沾满灰尘，差分机操作员抱着一叠凌乱的研究记录，仔细观察钟楼的变化。",
+          "en": "The officer's clothes are covered in dust. The operator clutches a messy sheaf of notes and watches the tower change."
         },
         {
           "speaker_id": "police",
-          "zh_CN": "你是这里的管理人员吧？"
+          "zh_CN": "你是这里的管理人员吧？",
+          "en": "You're in charge here, right?"
         },
         {
           "speaker": "player",
-          "zh_CN": "是我，你们是？"
+          "zh_CN": "是我，你们是？",
+          "en": "I am. And you are?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "我一直在研究这种异常。发现异变后，我执意赶回这里，想找管理人员一起解决问题。"
+          "zh_CN": "我一直在研究这种异常。发现异变后，我执意赶回这里，想找管理人员一起解决问题。",
+          "en": "I've been studying this kind of anomaly. When I noticed the changes, I insisted on coming back to find whoever was in charge and work out what to do."
         },
         {
           "speaker_id": "police",
-          "zh_CN": "还不是因为这家伙，非得回来帮忙。"
+          "zh_CN": "还不是因为这家伙，非得回来帮忙。",
+          "en": "This fellow insisted on coming back to help."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "最近的异常和我之前记录的差分机异常运算结果高度吻合，而且规模还在扩大。"
+          "zh_CN": "最近的异常和我之前记录的差分机异常运算结果高度吻合，而且规模还在扩大。",
+          "en": "The recent anomalies are a close match for those strange difference engine results I logged, and they're spreading."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "而且……既然我研究的东西真的发生了，总不能装作什么都不知道吧？"
+          "zh_CN": "而且……既然我研究的东西真的发生了，总不能装作什么都不知道吧？",
+          "en": "And… now that the thing I've been studying is really happening, I can't very well pretend I know nothing about it, can I?"
         },
         {
           "speaker_id": "police",
-          "zh_CN": "说得倒是挺好听，回来的路上差点没把我累死。"
+          "zh_CN": "说得倒是挺好听，回来的路上差点没把我累死。",
+          "en": "Fine words. You nearly wore me out getting back here."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "现在不是说这个的时候！"
+          "zh_CN": "现在不是说这个的时候！",
+          "en": "This is no time for your jokes!"
         },
         {
           "speaker_id": "police",
-          "zh_CN": "是是是。你最好真能找到解决办法，我还想早点回家吃饭呢。"
+          "zh_CN": "是是是。你最好真能找到解决办法，我还想早点回家吃饭呢。",
+          "en": "Yes, yes. You'd better find a way to fix it. I'd still like to get home in time for dinner."
         },
         {
           "speaker": "player",
-          "zh_CN": "那么，你已经有什么发现了吗？"
+          "zh_CN": "那么，你已经有什么发现了吗？",
+          "en": "Have you found anything yet, then?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "两个世界之间的边界正在消失。最初只是微小的异常，现在已经发展到了整个区域都在重叠的程度。如果继续下去，原本的空间和秩序都会彻底混乱。"
+          "zh_CN": "两个世界之间的边界正在消失。最初只是微小的异常，现在已经发展到了整个区域都在重叠的程度。如果继续下去，原本的空间和秩序都会彻底混乱。",
+          "en": "The boundary between the worlds is disappearing. It started with tiny anomalies, and now whole districts are overlapping. If it carries on, space and order will collapse entirely."
         },
         {
           "speaker_id": "police",
-          "zh_CN": "简单来说，就是再不想办法，大家连自己的家在哪儿都不知道了。"
+          "zh_CN": "简单来说，就是再不想办法，大家连自己的家在哪儿都不知道了。",
+          "en": "Put plainly, if we don't do something soon, nobody will be able to find their way home."
         },
         {
           "speaker": "player",
-          "zh_CN": "那有什么办法？"
+          "zh_CN": "那有什么办法？",
+          "en": "What can we do?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "我怀疑，问题的关键就在这座钟楼里。"
+          "zh_CN": "我怀疑，问题的关键就在这座钟楼里。",
+          "en": "I think the answer is somewhere in this clock tower."
         },
         {
           "speaker": "player",
-          "zh_CN": "钟楼？"
+          "zh_CN": "钟楼？",
+          "en": "The clock tower?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "钟楼是人们共同确认时间的地方。无论在城市哪个角落，只要听见钟声，就能知道此刻是什么时候。"
+          "zh_CN": "钟楼是人们共同确认时间的地方。无论在城市哪个角落，只要听见钟声，就能知道此刻是什么时候。",
+          "en": "It's where everyone takes their time from. Wherever you are in town, the bells tell you the hour."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "它代表一种共同的参照，一种秩序。"
+          "zh_CN": "它代表一种共同的参照，一种秩序。",
+          "en": "It's a point of reference we all share. It keeps things in order."
         },
         {
           "speaker_id": "police",
-          "zh_CN": "所以你想说，现在两个世界连时间都对不上了？"
+          "zh_CN": "所以你想说，现在两个世界连时间都对不上了？",
+          "en": "Are you saying the two worlds can't even agree on the time anymore?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "不完全是。但如果连共同的参照都失去了，两个世界就会继续无序地重叠下去。"
+          "zh_CN": "不完全是。但如果连共同的参照都失去了，两个世界就会继续无序地重叠下去。",
+          "en": "Not quite. But if we lose the reference point they share, the two worlds will keep overlapping at random."
         },
         {
           "speaker": "player",
-          "zh_CN": "那就进去看看吧。"
+          "zh_CN": "那就进去看看吧。",
+          "en": "Then let's look inside."
         },
         {
           "speaker_id": "police",
-          "zh_CN": "行，可别给我添麻烦了。"
+          "zh_CN": "行，可别给我添麻烦了。",
+          "en": "Fine. Just stay out of trouble."
         }
       ]
     }

@@ -1,7 +1,8 @@
 {
   "id": "v2_ch2_inner_restored",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -17,11 +18,13 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角重新引导中央法阵，逐段检查法阵外缘的纹路。逸散的魔力慢慢收拢，法阵逐渐恢复稳定。"
+          "zh_CN": "主角重新引导中央法阵，逐段检查法阵外缘的纹路。逸散的魔力慢慢收拢，法阵逐渐恢复稳定。",
+          "en": "The protagonist works through the outer runes of the central array. Stray magic flows back into the pattern, and the array gradually steadies."
         },
         {
           "speaker": "player",
-          "zh_CN": "法阵已经稳住了。去魔药房坐一会儿吧。"
+          "zh_CN": "法阵已经稳住了。去酒馆坐一会儿吧。",
+          "en": "The array is stable. Let's go sit in the tavern for a while."
         }
       ]
     }

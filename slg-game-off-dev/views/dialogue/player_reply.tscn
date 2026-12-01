@@ -101,6 +101,7 @@ offset_top = 8.0
 offset_right = -10.0
 offset_bottom = -8.0
 mouse_filter = 2
+clip_contents = true
 
 [node name="Text" type="Label" parent="Bubble/TextArea" unique_id=759001341]
 layout_mode = 1

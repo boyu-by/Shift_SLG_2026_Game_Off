@@ -1,14 +1,15 @@
 {
   "id": "v2_ch2_surface_rest",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
     "maiden": {
       "name": {
         "zh_CN": "机械姬",
-        "en": "Mechanical Maiden"
+        "en": "Mechanical Assistant"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
@@ -20,26 +21,31 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "你的身体还有异常吗？"
+          "zh_CN": "你的身体还有异常吗？",
+          "en": "Anything else off? Any more strange symptoms?"
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "暂未发现新的异常反馈。"
+          "zh_CN": "暂未发现新的异常反馈。",
+          "en": "No new abnormalities detected."
         },
         {
           "speaker": "player",
-          "zh_CN": "那就好。今天先休息吧，明天再观察。"
+          "zh_CN": "那就好。今天先休息吧，明天再观察。",
+          "en": "Good. Let's call it a day. We'll see how you're doing in the morning."
         }
       ],
       "choices": [
         {
           "zh_CN": "休息",
-          "next": "answer"
+          "next": "answer",
+          "en": "Rest"
         },
         {
           "zh_CN": "稍后再说",
           "next": "answer",
-          "refusal": true
+          "refusal": true,
+          "en": "Maybe later"
         }
       ]
     },
@@ -47,7 +53,8 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "好。"
+          "zh_CN": "好。",
+          "en": "All right."
         }
       ]
     }

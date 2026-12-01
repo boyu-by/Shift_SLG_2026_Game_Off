@@ -1,18 +1,21 @@
 {
   "id": "v2_4_09_surface",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "assistant": {
       "name": {
-        "zh_CN": "机械姬"
+        "zh_CN": "助手",
+        "en": "Assistant"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_living_portrait.png",
@@ -25,67 +28,83 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "远处的钟楼再次响起钟声。这一次，所有人听见的都是同一个声音。主角低头看着手中的旧罗盘，指针已经不再转动。"
+          "zh_CN": "远处的钟楼再次响起钟声。这一次，所有人听见的都是同一个声音。主角低头看着手中的旧罗盘，指针已经不再转动。",
+          "en": "The clock tower rings again in the distance. This time everyone hears the same sound. The protagonist looks down at the old compass in his hand. The needle no longer turns."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "曾经让他穿梭于两个世界之间的道具，如今安静地躺在掌心。"
+          "zh_CN": "曾经让他穿梭于两个世界之间的道具，如今安静地躺在掌心。",
+          "en": "The thing that once carried him between worlds lies quiet in his palm."
         },
         {
           "speaker": "player",
-          "zh_CN": "……这次是真的结束了啊。"
+          "zh_CN": "……这次是真的结束了啊。",
+          "en": "…It really is over this time."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "是的，前辈。不过，接下来还有很多事情需要处理。"
+          "zh_CN": "是的，前辈。不过，接下来还有很多事情需要处理。",
+          "en": "Yes, Sir. Though there is still a great deal to do."
         },
         {
           "speaker": "player",
-          "zh_CN": "哈哈，我就知道你会这么说。"
+          "zh_CN": "哈哈，我就知道你会这么说。",
+          "en": "Ha! I knew you'd say that."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "根据目前的情况，新的交通路线、设备维护与人员安排都需要重新整理。"
+          "zh_CN": "根据目前的情况，新的交通路线、设备维护与人员安排都需要重新整理。",
+          "en": "The new transport routes, equipment maintenance, and staffing will all need to be planned again."
         },
         {
           "speaker": "player",
-          "zh_CN": "世界都变成这样了，你还是先想着工作啊。"
+          "zh_CN": "世界都变成这样了，你还是先想着工作啊。",
+          "en": "The whole world's changed, and you're still thinking about work first."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "这是我的职责。"
+          "zh_CN": "这是我的职责。",
+          "en": "It's my duty."
         },
         {
           "speaker": "player",
-          "zh_CN": "是吗？"
+          "zh_CN": "是吗？",
+          "en": "Is that so?"
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "……也是我自己的想法。"
+          "zh_CN": "……也是我自己的想法。",
+          "en": "…It's also what I want to do."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角看了她一眼，笑了笑。"
+          "zh_CN": "主角看了她一眼，笑了笑。",
+          "en": "The protagonist glances at her and smiles."
         },
         {
           "speaker": "player",
-          "zh_CN": "那就一起慢慢来吧。"
+          "zh_CN": "那就一起慢慢来吧。",
+          "en": "Then we'll take it one thing at a time. Together."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "新的世界里，飞空艇驶过魔法塔楼，熟悉的蒸汽声与陌生的魔法光芒交织在一起。人们开始走上街道，重新认识这座既熟悉又陌生的城市。"
+          "zh_CN": "新的世界里，飞空艇驶过魔法塔楼，熟悉的蒸汽声与陌生的魔法光芒交织在一起。人们开始走上街道，重新认识这座既熟悉又陌生的城市。",
+          "en": "In the new world, airships sail past towers of magic. The familiar hiss of steam mingles with an unfamiliar magical glow. People venture into the streets and get to know a city that feels both familiar and strange."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "两个世界曾经拥有的文明、生活与记忆并没有消失，而是在融合之后成为了新世界的一部分。"
+          "zh_CN": "两个世界曾经拥有的文明、生活与记忆并没有消失，而是在融合之后成为了新世界的一部分。",
+          "en": "The civilizations, lives and memories of both worlds are still here, woven into the new world."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "罗盘完成了自己的使命。它不再能够让主角切换世界，却仍然作为一枚普通的旧罗盘留在主角手中。"
+          "zh_CN": "罗盘完成了自己的使命。它不再能够让主角切换世界，却仍然作为一枚普通的旧罗盘留在主角手中。",
+          "en": "The compass has done its work. It can no longer take the protagonist between worlds, but he still holds it in his hand, an ordinary old compass."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "两个世界的故事结束了，而属于新世界的生活，才刚刚开始。"
+          "zh_CN": "两个世界的故事结束了，而属于新世界的生活，才刚刚开始。",
+          "en": "The two worlds are over. The new one has not been mapped yet."
         }
       ]
     }

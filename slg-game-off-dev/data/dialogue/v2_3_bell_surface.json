@@ -1,13 +1,15 @@
 {
   "id": "v2_3_bell_surface",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     }
   },
@@ -16,27 +18,31 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "傍晚，飞空港依旧照常运转。飞空艇陆续返航，黄铜管道中的蒸汽声渐渐低了下来。"
+          "zh_CN": "傍晚，飞空港依旧照常运转。飞空艇陆续返航，黄铜管道中的蒸汽声渐渐低了下来。",
+          "en": "Evening settles in, and the skyport goes on as usual. Airships return one by one, and the sound of steam in the brass pipes grows quieter."
         },
         {
           "speaker_id": "narrator",
           "zh_CN": "主角经过餐厅时，想起午后与机械姬喝茶的情景。她似乎已经开始理解，生活并不总是由任务和结果组成。",
-          "variants": [
-            {
-              "zh_CN": "主角经过餐厅时，听见里面的人们低声交谈。",
-              "when": {
-                "had_tea_here": false
-              }
-            }
-          ]
+          "en": "Passing the restaurant, the protagonist remembers having tea with the mechanical assistant that afternoon. She has begun to see that a life is more than tasks and results.",
+          "when": {
+            "had_tea_here": true
+          }
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "另一边，夫妻二人仍隔着镜子分享着各自平凡的一天。镜面联系已经成为他们生活中的一部分，但两人仍无法真正触碰彼此。"
+          "zh_CN": "另一边，夫妻二人仍隔着镜子分享着各自平凡的一天。镜面联系已经成为他们生活中的一部分，但两人仍无法真正触碰彼此。",
+          "en": "Elsewhere, the pair are still sharing the details of their day through the mirror. They have learned to live around the glass; neither of them can reach through it."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "远处的钟楼敲响晚钟。指针短暂地停顿了一瞬，随后继续向前。没有引起人群注意，也没有造成任何明显影响。"
+          "zh_CN": "远处的钟楼敲响晚钟。指针短暂地停顿了一瞬，随后继续向前。没有引起人群注意，也没有造成任何明显影响。",
+          "en": "The clock tower sounds the evening bell in the distance. Its hands pause for a fraction of a second, then move on. No one notices, and nothing seems to come of it."
+        },
+        {
+          "speaker_id": "narrator",
+          "zh_CN": "主角抬头看了一眼钟楼，没有停下脚步。两个世界的异常仍在缓慢加深，只是眼下的生活还没有被彻底打乱。",
+          "en": "The protagonist glances up at the tower and keeps walking. In both worlds the wrongness spreads a little further each day. So far, the streets still look the same."
         }
       ]
     }

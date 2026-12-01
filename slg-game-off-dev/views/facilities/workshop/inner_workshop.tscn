@@ -64,18 +64,25 @@ floor = PackedVector2Array(152, 253, 223, 215, 299, 184, 386, 213, 467, 257, 468
 footprints = Array[PackedVector2Array]([
 PackedVector2Array(252, 273, 263, 267, 271, 272, 272, 281, 263, 285, 252, 282),
 PackedVector2Array(277, 255, 299, 239, 332, 235, 355, 228, 377, 226, 397, 239, 411, 258, 410, 266, 389, 271, 364, 281, 337, 290, 304, 289, 285, 280),
-PackedVector2Array(172, 267, 194, 256, 223, 261, 249, 283, 235, 309, 218, 319, 186, 306, 171, 287),
-PackedVector2Array(400, 307, 418, 275, 438, 265, 458, 270, 465, 289, 446, 310, 420, 322),
-PackedVector2Array(394, 220, 396, 194, 423, 192, 451, 210, 465, 234, 450, 244, 428, 239)
+PackedVector2Array(193, 279, 207, 273, 228, 279, 263, 289, 260, 313, 239, 318, 218, 309, 193, 295),
+PackedVector2Array(380, 307, 388, 284, 408, 273, 429, 264, 449, 272, 449, 288, 433, 304, 401, 323, 389, 319),
+PackedVector2Array(394, 220, 396, 194, 423, 192, 451, 210, 465, 234, 450, 244, 428, 239),
+PackedVector2Array(175, 257, 209, 235, 271, 193, 301, 185, 300, 209, 273, 224, 242, 241, 216, 273, 191, 291, 176, 287)
 ])
 occluders = Array[Dictionary]([
+{ "sprite": NodePath("RoomArt/HearthAndShelves"), "polygon": PackedVector2Array(174, 150, 211, 150, 211, 293, 174, 293), "depth": 288.0 },
+{ "sprite": NodePath("RoomArt/HearthAndShelves"), "polygon": PackedVector2Array(211, 150, 245, 150, 245, 279, 211, 279), "depth": 263.0 },
+{ "sprite": NodePath("RoomArt/HearthAndShelves"), "polygon": PackedVector2Array(245, 115, 314, 115, 314, 242, 245, 242), "depth": 227.0 },
 { "sprite": NodePath("RoomArt/RitualArch"), "polygon": PackedVector2Array(247, 134, 273, 134, 273, 285, 247, 285), "depth": 282.0 },
 { "sprite": NodePath("RoomArt/RitualArch"), "polygon": PackedVector2Array(273, 155, 336, 155, 336, 291, 273, 291), "depth": 285.0 },
 { "sprite": NodePath("RoomArt/RitualArch"), "polygon": PackedVector2Array(336, 153, 366, 153, 366, 280, 336, 280), "depth": 274.0 },
 { "sprite": NodePath("RoomArt/RitualArch"), "polygon": PackedVector2Array(366, 142, 415, 142, 415, 271, 366, 271), "depth": 266.0 },
-{ "sprite": NodePath("RoomArt/ForegroundTables"), "polygon": PackedVector2Array(165, 240, 255, 240, 255, 322, 165, 322), "depth": 316.0 },
-{ "sprite": NodePath("RoomArt/ForegroundTables"), "polygon": PackedVector2Array(398, 244, 470, 244, 470, 324, 398, 324), "depth": 317.0 },
-{ "sprite": NodePath("RoomArt/EastWorkbench"), "polygon": PackedVector2Array(394, 143, 469, 143, 469, 248, 394, 248), "depth": 241.0 }
+{ "sprite": NodePath("RoomArt/ForegroundTables"), "polygon": PackedVector2Array(190, 254, 220, 254, 220, 322, 190, 322), "depth": 301.0 },
+{ "sprite": NodePath("RoomArt/ForegroundTables"), "polygon": PackedVector2Array(220, 254, 266, 254, 266, 322, 220, 322), "depth": 316.0 },
+{ "sprite": NodePath("RoomArt/ForegroundTables"), "polygon": PackedVector2Array(382, 253, 411, 253, 411, 326, 382, 326), "depth": 323.0 },
+{ "sprite": NodePath("RoomArt/ForegroundTables"), "polygon": PackedVector2Array(411, 253, 455, 253, 455, 322, 411, 322), "depth": 309.0 },
+{ "sprite": NodePath("RoomArt/EastWorkbench"), "polygon": PackedVector2Array(308, 115, 394, 115, 394, 230, 308, 230), "depth": 221.0 },
+{ "sprite": NodePath("RoomArt/EastWorkbench"), "polygon": PackedVector2Array(394, 115, 464, 115, 464, 254, 394, 254), "depth": 246.0 }
 ])
 
 [node name="Interface" type="CanvasLayer" parent="."]
@@ -113,7 +120,7 @@ offset_right = 347.0
 offset_bottom = 299.0
 texture = ExtResource("6_maiden")
 display_name = "机械姬（人造人）"
-patrol_offsets = PackedVector2Array(0, 0, -13, 7, 11, 13, 28, 8, 19, -4)
+patrol_offsets = PackedVector2Array(0, 0, -17, 7, 11, 13, 28, 8, 13, 1)
 patrol_speed = 19.0
 patrol_start_delay = 0.35
 
@@ -135,6 +142,6 @@ patrol_speed = 22.0
 patrol_start_delay = 0.4
 
 [node name="FacilityHUD" parent="Interface" instance=ExtResource("3_hud")]
-facility_title = "炼金工坊"
+facility_title = "术式工坊"
 title_color = Color(0.88235, 0.81569, 1.0, 1)
 detail_color = Color(0.66275, 0.62745, 0.8, 1)

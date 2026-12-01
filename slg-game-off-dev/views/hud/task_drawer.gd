@@ -149,6 +149,10 @@ func set_entries(entries: Array[Dictionary]) -> void:
 	_render_entries()
 
 
+func refresh_language() -> void:
+	_render_entries()
+
+
 func _render_entries() -> void:
 	var position_before := _scroll.scroll_vertical
 	for section in [_required, _optional]:

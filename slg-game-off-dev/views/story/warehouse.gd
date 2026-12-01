@@ -21,6 +21,7 @@ func _ready() -> void:
 		5.0, Vector4(12, 3, 12, 3)
 	)
 	Art.button_text(_prompt, Art.INNER_LIGHT if inner else Art.INK)
+	Art.button_focus(_prompt, inner)
 	_prompt.pressed.connect(_interact)
 	GameSession.state_changed.connect(_refresh)
 	_refresh()
@@ -29,6 +30,8 @@ func _ready() -> void:
 
 func _refresh() -> void:
 	_prompt.text = GameSession.facility_prompt(WAREHOUSE)
+	_prompt.size = Vector2(0.0, 27.0)
+	_prompt.position.x = floorf((640.0 - _prompt.size.x) * 0.5)
 	_prompt.visible = not _prompt.text.is_empty()
 	var stage := GameSession.story_stage()
 	_needle.rotation = 2.1 if stage == "arrival" else -0.65

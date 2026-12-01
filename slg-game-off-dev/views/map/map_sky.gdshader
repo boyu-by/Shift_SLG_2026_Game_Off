@@ -5,6 +5,7 @@ uniform bool inner_world = false;
 uniform sampler2D cloud_atlas : filter_linear, repeat_disable;
 uniform sampler2D moon_atlas : filter_nearest, repeat_disable;
 uniform vec2 cloud_scroll = vec2(0.0);
+uniform float weather_strength : hint_range(0.0, 1.0) = 0.0;
 
 const vec2 SOURCE_SIZE = vec2(1280.0, 720.0);
 const float CLOUD_TRACK_WIDTH = 1.5;
@@ -66,9 +67,15 @@ void fragment() {
 	vec4 distant = cloud(UV, vec2(0.14, 0.26), vec2(0.17, 0.10), cloud_scroll.x, SMALL_CLOUD, 670.0, true);
 	vec4 low_left = cloud(UV, vec2(-0.04, 0.62), vec2(0.33, 0.18), cloud_scroll.y, LARGE_CLOUD, 606.0, true);
 	vec4 low_right = cloud(UV, vec2(0.82, 0.68), vec2(0.20, 0.13), cloud_scroll.y, SMALL_CLOUD, 670.0, false);
-	sky = mix(sky, rising.rgb, rising.a * 0.57);
-	sky = mix(sky, distant.rgb, distant.a * 0.52);
-	sky = mix(sky, low_left.rgb, low_left.a * 0.59);
-	sky = mix(sky, low_right.rgb, low_right.a * 0.56);
+	float cloud_cover = mix(0.67, 1.12, weather_strength);
+	sky = mix(sky, rising.rgb, rising.a * 0.57 * cloud_cover);
+	sky = mix(sky, distant.rgb, distant.a * 0.52 * cloud_cover);
+	sky = mix(sky, low_left.rgb, low_left.a * 0.59 * cloud_cover);
+	sky = mix(sky, low_right.rgb, low_right.a * 0.56 * cloud_cover);
+	if (inner_world) {
+		float lane = UV.y + sin((UV.x + cloud_scroll.x) * 18.849556) * 0.032;
+		float mist = smoothstep(0.48, 0.66, lane) * (1.0 - smoothstep(0.70, 0.98, lane));
+		sky = mix(sky, vec3(0.58, 0.59, 0.78), mist * weather_strength * 0.30);
+	}
 	COLOR = vec4(sky, 1.0);
 }

@@ -33,6 +33,9 @@ var _has_next := false
 var _is_narration := false
 var _player_line := false
 var _shift_available := true
+var _shift_preview := false
+var _shift_ends_dialogue := false
+var _cinematic := false
 var _inner_art := false
 var _recorded_line_variants: Array[String] = []
 
@@ -97,6 +100,11 @@ func _exit_tree() -> void:
 	get_tree().call_group(&"game_hud", &"set_dialogue_open", false)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_UNPAUSED and is_node_ready() and get_viewport().gui_get_focus_owner() == null:
+		_focus_first_action()
+
+
 func set_speaker(display_name: String) -> void:
 	_speaker.text = display_name
 	_speaker.tooltip_text = display_name
@@ -126,7 +134,7 @@ func restore_previous_line(display_name: String, portrait: Texture2D, text: Stri
 
 
 func set_portrait(portrait: Texture2D) -> void:
-	if portrait != null and portrait == _mirror_counterpart:
+	if _cinematic or (portrait != null and portrait == _mirror_counterpart):
 		portrait = null
 	if _portrait.texture == portrait:
 		return
@@ -190,11 +198,13 @@ func _fit_texture(view: TextureRect, lift: float) -> void:
 	view.offset_bottom = lift
 
 
-func set_shift_available(available: bool) -> void:
+func set_shift_available(available: bool, preview := false) -> void:
 	_shift_available = available
+	_shift_preview = preview
 	if not is_node_ready():
 		return
-	_shift_button.visible = available
+	_shift_button.visible = available or preview
+	_shift_button.disabled = not available
 	if not available and _shift_prompt.visible:
 		dismiss_shift_prompt()
 
@@ -210,6 +220,27 @@ func reserve_mirror_space(counterpart: Texture2D = null) -> void:
 	_portrait_slot.offset_left = 2.0
 	_portrait_slot.offset_right = 94.0
 	_portrait_slot.offset_top = -144.0
+
+
+func use_cinematic_layout() -> void:
+	_cinematic = true
+	_portrait_slot.hide()
+	_panel.offset_left = 132.0
+	_panel.offset_right = 508.0
+	_panel.offset_bottom = -14.0
+	var text_area: Control = $Panel/TextArea
+	text_area.offset_left = 14.0
+	text_area.offset_top = 7.0
+	text_area.offset_right = -14.0
+	text_area.offset_bottom = -21.0
+	_toolbar.offset_left = 132.0
+	_speaker_plate.offset_right = 508.0
+	_next_home = Vector2(482, size.y - 31.0)
+	_skin_world(SceneRouter.current_world)
+
+
+func _uses_reply_bubble() -> bool:
+	return _player_line and not _cinematic
 
 
 func _skin_world(world: int) -> void:
@@ -240,7 +271,7 @@ func _skin_world(world: int) -> void:
 	Art.button_family(_cancel_shift, info + "button_")
 	var shift_text := Art.INNER_LIGHT if _inner_art else Art.INK
 	var target_world := SceneRouter.World.SURFACE if _inner_art else SceneRouter.World.INNER
-	$ShiftPrompt/PromptPanel/Content/Title.text = "翻转到%s？" % SceneRouter.world_name(target_world)
+	$ShiftPrompt/PromptPanel/Content/Title.text = tr("翻转到%s？") % tr(SceneRouter.world_name(target_world))
 	for button: Button in [_confirm_shift, _cancel_shift]:
 		Art.button_text(button, shift_text)
 		Art.button_focus(button, _inner_art)
@@ -248,23 +279,35 @@ func _skin_world(world: int) -> void:
 		label.add_theme_color_override(&"font_color", shift_text)
 	var art := "new_hud/" + folder + "/"
 	var backdrop := Art.frame(art + "dialogue_panel", 0, Vector4.ZERO)
-	_panel.add_theme_stylebox_override(&"panel", backdrop)
 	var source := backdrop.texture.get_size()
 	var height := (_panel.offset_right - _panel.offset_left) * source.y / source.x
+	if _cinematic:
+		height = 62.0
+		var strip := StyleBoxFlat.new()
+		strip.bg_color = Color("#242139ed")
+		strip.border_color = Color("#7b7390")
+		strip.set_border_width_all(1)
+		strip.set_corner_radius_all(3)
+		strip.anti_aliasing = false
+		_panel.add_theme_stylebox_override(&"panel", strip)
+	else:
+		_panel.add_theme_stylebox_override(&"panel", backdrop)
 	_panel.offset_top = _panel.offset_bottom - height
 	var lift := _panel_top - _panel.offset_top
 	_speaker_plate.offset_top = _plate_top - lift
 	_speaker_plate.offset_bottom = _plate_bottom - lift
 	_layout_actions(_actions.get_child_count(), _panel.visible)
 	Art.panel($SpeakerPlate, art + "dialogue_name", 0, Vector4(6, 8, 7, 3))
-	Art.badge(_shift_button, art + "shift", _inner_art)
+	Art.button_family(_shift_button, info + "button_", 4, Vector4(5, 1, 5, 1))
+	Art.button_text(_shift_button, shift_text)
+	Art.button_focus(_shift_button, _inner_art)
 	Art.badge(_history_button, art + "dialogue_history", _inner_art)
 	Art.badge(_close_button, art + "dialogue_close", _inner_art)
 	Art.button_family(_skip_button, info + "button_", 4, Vector4(4, 1, 4, 1))
 	Art.button_text(_skip_button, shift_text)
 	Art.button_focus(_skip_button, _inner_art)
 	$Shade.color = Color(0.09, 0.075, 0.16, 0.23) if _inner_art else Color(0.1, 0.066, 0.039, 0.19)
-	_line.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#20150f"))
+	_line.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art or _cinematic else Color("#20150f"))
 	_speaker.add_theme_color_override(&"font_color", Art.INNER_LIGHT if _inner_art else Color("#fff0cf"))
 	_player_reply.skin_world(_inner_art)
 	var next_art := art + "dialogue_next_"
@@ -274,8 +317,17 @@ func _skin_world(world: int) -> void:
 		_skin_action(action, action.get_meta(&"refusal", false))
 
 func set_shift_ends_dialogue(ends_dialogue: bool) -> void:
+	_shift_ends_dialogue = ends_dialogue
 	if ends_dialogue:
-		%ShiftMessage.text += "\n这段对话会中断，请翻转回原世界继续。"
+		%ShiftMessage.text = "%s\n%s" % [tr("两个世界里的说法可能不同。"), tr("这段对话会中断，请翻转回原世界继续。")]
+	else:
+		%ShiftMessage.text = "两个世界里的说法可能不同。"
+
+
+func refresh_language() -> void:
+	_skin_world(SceneRouter.current_world)
+	_player_reply.refresh_player_name()
+	set_shift_ends_dialogue(_shift_ends_dialogue)
 
 
 func show_line(
@@ -303,13 +355,15 @@ func show_line(
 		_actions.remove_child(action)
 		action.queue_free()
 
-	if player_line:
+	if _uses_reply_bubble():
 		_pages = _player_reply.pages_for(text)
 	else:
 		_player_reply.dismiss()
+		if player_line:
+			set_speaker(PlayerReply.display_player_name())
 		_pages = PlayerReply.paginate(_line, text)
 
-	var has_background := not player_line or not _line.text.is_empty()
+	var has_background := not _uses_reply_bubble() or not _line.text.is_empty()
 	_panel.visible = has_background
 	_layout_actions(choices.size(), has_background)
 	for index in choices.size():
@@ -334,9 +388,9 @@ func _show_page() -> void:
 	_actions.hide()
 	_next_button.show()
 	_next_button.modulate = Color(1.0, 1.0, 1.0, 0.54)
-	_next_button.tooltip_text = "显示全文"
+	_next_button.tooltip_text = tr("显示全文")
 	var text := _pages[_page]
-	if _player_line:
+	if _uses_reply_bubble():
 		_player_reply.present(text, not _last_page() or not _has_choices)
 		_complete_page()
 		return
@@ -371,7 +425,7 @@ func reveal_current_line() -> void:
 		_typing = null
 	if not _last_page():
 		_page = _pages.size() - 1
-		if _player_line:
+		if _uses_reply_bubble():
 			_player_reply.present(_pages[_page], not _has_choices)
 		else:
 			_line.text = _pages[_page]
@@ -447,14 +501,14 @@ func _complete_page() -> void:
 	_typing = null
 	_line.visible_characters = -1
 	if _last_page() and _full_text not in _recorded_line_variants:
-		var author := GameSession.player_name() if _player_line else _speaker.text
+		var author := PlayerReply.display_player_name() if _player_line else _speaker.text
 		_append_history(author, _full_text)
 		_recorded_line_variants.append(_full_text)
 	var show_choices := _last_page() and _has_choices
 	_actions.visible = show_choices
 	_next_button.visible = not show_choices
 	if not show_choices:
-		_next_button.tooltip_text = "下一页" if not _last_page() else ("继续" if _has_next else "结束对话")
+		_next_button.tooltip_text = tr("下一页") if not _last_page() else tr("继续" if _has_next else "结束对话")
 	if not _actions_revealed:
 		_actions_revealed = true
 		_action_motion = create_tween().set_trans(Tween.TRANS_SINE)
@@ -469,7 +523,7 @@ func _complete_page() -> void:
 
 func _select_choice(index: int, caption: String) -> void:
 	GameAudio.play(&"confirm")
-	_append_history(GameSession.player_name(), caption)
+	_append_history(PlayerReply.display_player_name(), caption)
 	choice_selected.emit(index)
 
 
@@ -513,7 +567,7 @@ func _hide_history() -> void:
 
 func _show_exit_prompt() -> void:
 	_begin_overlay()
-	_exit_prompt.present(_inner_art, "退出对话？", "退出后不保留当前对话进度。", "确认退出", "继续对话")
+	_exit_prompt.present(_inner_art, tr("退出对话？"), tr("退出后不保留当前对话进度。"), tr("确认退出"), tr("继续对话"))
 
 
 func _hide_exit_prompt() -> void:
@@ -546,7 +600,7 @@ func _end_overlay() -> void:
 
 
 func _set_controls_disabled(disabled: bool) -> void:
-	_shift_button.disabled = disabled
+	_shift_button.disabled = disabled or _shift_preview
 	_history_button.disabled = disabled
 	_close_button.disabled = disabled
 	_skip_button.disabled = disabled
@@ -571,17 +625,19 @@ func _layout_actions(choice_count: int, has_background: bool) -> void:
 	_toolbar.offset_bottom = _toolbar.offset_top + _toolbar_bottom - _toolbar_top
 	_actions.columns = 1 if choice_count <= 5 else 2
 	# Keep NPC choices beside the portrait and player choices beside the speech bubble.
-	_actions.offset_left = 285.0 if _player_line else 134.0
-	_actions.offset_right = _actions.offset_left + 334.0
+	var beside_reply := _uses_reply_bubble() and choice_count <= 5
+	_actions.offset_left = 292.0 if beside_reply else 134.0
+	_actions.offset_right = 472.0
 	var choice_floor := minf(-147.0, _panel.offset_top - 18.0) if has_background else -146.0
 	_actions.offset_top = choice_floor
 	_actions.offset_bottom = choice_floor
-	_next_button.position = Vector2(_player_reply.continue_x(), size.y - 164.0) if _player_line else _next_home
+	_next_button.position = Vector2(_player_reply.continue_x(), size.y - 164.0) if _uses_reply_bubble() else _next_home
 
 
 func _add_choice(caption: String, callback: Callable, refusal: bool) -> void:
 	var button := Button.new()
 	button.text = caption
+	button.tooltip_text = caption
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.custom_minimum_size.y = 23.0

@@ -10,6 +10,7 @@ extends TextureButton
 
 func _ready() -> void:
 	_name_tag.text = display_name
+	_name_tag.self_modulate.a = 0.0
 	_name_tag.position += name_offset
 	mouse_entered.connect(_refresh_highlight.bind(true))
 	mouse_exited.connect(_refresh_highlight)
@@ -17,6 +18,10 @@ func _ready() -> void:
 	focus_exited.connect(_refresh_highlight)
 	visibility_changed.connect(_refresh_highlight)
 	_refresh_highlight()
+
+
+func shows_name() -> bool:
+	return _name_tag.visible
 
 
 func _has_point(point: Vector2) -> bool:

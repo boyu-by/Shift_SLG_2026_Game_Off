@@ -1,14 +1,15 @@
 {
   "id": "v2_ch2_surface_interrupt",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
     "maiden": {
       "name": {
         "zh_CN": "机械姬",
-        "en": "Mechanical Maiden"
+        "en": "Mechanical Assistant"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
@@ -26,67 +27,83 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "先把旁边的传动齿轮固定住，我去关阀门。"
+          "zh_CN": "先把旁边的传动齿轮固定住，我去关阀门。",
+          "en": "Hold that transmission gear steady. I'll shut the valve."
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "明白。"
+          "zh_CN": "明白。",
+          "en": "Understood."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角转身检查阀门时，管道接口突然发出一声短促的嘶响。一股蒸汽从缝隙中喷出，擦过机械姬的手臂。她的动作停顿了一瞬，随后迅速收回手。"
+          "zh_CN": "主角转身检查阀门时，管道接口突然发出一声尖锐的爆鸣。一股蒸汽从缝隙中喷出，擦过机械姬的手臂。她的动作停顿了一瞬，随后迅速收回手。",
+          "en": "As he turns to check the valve, the pipe joint gives a sharp pop. A jet of steam escapes and grazes the assistant's arm. She freezes for a beat, then snatches her hand back."
         },
         {
           "speaker": "player",
-          "zh_CN": "怎么了？烫到了？"
+          "zh_CN": "怎么了？烫到了？",
+          "en": "What's wrong? Did that burn you?"
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "前辈，我检测到一项异常反馈。"
+          "zh_CN": "前辈，我检测到一项异常反馈。",
+          "en": "Sir, I detected an unusual response."
         },
         {
           "speaker": "player",
-          "zh_CN": "哪里不对？"
+          "zh_CN": "哪里不对？",
+          "en": "What kind of response?"
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "刚才接触蒸汽时，我的手臂出现了持续时间很短的异常感知。"
+          "zh_CN": "刚才接触蒸汽时，我的手臂出现了持续时间很短的异常感知。",
+          "en": "When the steam touched my arm, I experienced a brief, unfamiliar sensation."
         },
         {
           "speaker": "player",
-          "zh_CN": "是温度警报？"
+          "zh_CN": "是温度警报？",
+          "en": "A temperature warning?"
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "不是。它与常规温度警报不同，也没有触发原有的损伤提示。"
+          "zh_CN": "不是。它与常规温度警报不同，也没有触发原有的损伤提示。",
+          "en": "No. It differed from a standard temperature warning, and none of my damage alerts went off."
         },
         {
           "speaker": "player",
-          "zh_CN": "那是什么感觉？"
+          "zh_CN": "那是什么感觉？",
+          "en": "What did it feel like, then?"
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "我无法准确描述。它很微弱，但足以让我注意到手臂出现了变化。"
+          "zh_CN": "我无法准确描述。它很微弱，但足以让我注意到手臂出现了变化。",
+          "en": "I can't describe it precisely. It was faint, but enough for me to notice a change in my arm."
         },
         {
           "speaker": "player",
-          "zh_CN": "像是烫伤后的疼痛？"
+          "zh_CN": "像是烫伤后的疼痛？",
+          "en": "Like the pain from a burn?"
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "我查阅过人类对疼痛的描述。刚才的反馈与其中一部分特征相似，但我不能确认。"
+          "zh_CN": "我查阅过人类对疼痛的描述。刚才的反馈与其中一部分特征相似，但我不能确认。",
+          "en": "I've read human accounts of pain. What I felt had some of the same characteristics, but I can't confirm that it was pain."
         },
         {
           "speaker": "player",
-          "zh_CN": "先别继续工作了。把阀门关好，我们检查一下。"
+          "zh_CN": "先别继续工作了。把阀门关好，我们检查一下。",
+          "en": "Let's pause our work for a moment. Shut the valve and let's have a look."
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "明白，前辈。"
+          "zh_CN": "明白，前辈。",
+          "en": "Understood, Sir."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "两人先关闭了蒸汽阀，再检查机械姬的手臂。外部结构没有明显破损，常规检测也没有发现故障。那种陌生的感觉逐渐减弱。"
+          "zh_CN": "两人先关闭了蒸汽阀，再检查机械姬的手臂。外部结构没有明显破损，常规检测也没有发现故障。那种陌生的感觉逐渐减弱，却没有被现有系统解释。",
+          "en": "They shut the steam valve and check her arm. There's no visible damage, and the routine diagnostics turn up nothing. The strange sensation fades, though her systems still can't explain it."
         }
       ]
     }

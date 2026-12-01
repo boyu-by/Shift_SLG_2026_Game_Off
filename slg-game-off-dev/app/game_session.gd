@@ -28,7 +28,10 @@ const INITIAL_STATE := {
 	"day_id": "day_01",
 	"player_name": DEFAULT_PLAYER_NAME,
 	"facilities": {"surface": {"workshop": {"regulator_repaired": false}}},
-	"environment": {"surface": {"airport": {"weather": "windy"}}},
+	"environment": {
+		"surface": {"airport": {"weather": "windy"}},
+		"inner": {"airport": {"weather": "mist"}},
+	},
 	"quests": {"safe_flight": {"phase": "offered"}},
 	"inventory": {"flight_token": 0},
 	"gold": 0,
@@ -57,10 +60,13 @@ var _resting := false
 var _ending_save_error: Error = OK
 var _training_panel: Control
 var _training_room: Node
+var _training_draft: Dictionary
+var _training_on_draft: Callable
+var _training_on_solved: Callable
 var _task_keys: Dictionary = {}
 var _unread_tasks: Dictionary = {}
 var _task_notice_revision := 0
-var _task_completion_notice: Dictionary = {}
+var _latest_task_notice: Dictionary = {}
 
 
 func _ready() -> void:
@@ -80,6 +86,12 @@ func regulator_repaired() -> bool:
 
 func airport_weather() -> String:
 	return _state["environment"]["surface"]["airport"]["weather"]
+
+
+func map_weather(world: int) -> String:
+	if world == SceneRouter.World.INNER:
+		return _state["environment"]["inner"]["airport"]["weather"]
+	return airport_weather()
 
 
 func flight_token_count() -> int:
@@ -243,49 +255,52 @@ func main_objective() -> Dictionary:
 
 func task_action_label(entry: Dictionary) -> String:
 	if entry["id"] == &"rest":
-		return "休息到明天"
+		return tr("休息到明天")
 	var destination: StringName = entry["destination"]
 	var world: int = entry["destination_world"]
-	var place := SceneRouter.location_name(destination, world)
+	var place := tr(SceneRouter.location_name(destination, world))
 	if world != SceneRouter.current_world and not is_shift_enabled():
-		return "查看前往条件"
+		return tr("查看前往条件")
 	if destination == &"map" and SceneRouter.is_on_map() and world == SceneRouter.current_world:
-		return "继续剧情"
+		return tr("继续剧情")
 	if SceneRouter.is_at_location(destination, world):
 		if destination == SceneRouter.STATION:
-			return "查看" + place
+			return tr("查看%s") % place
 		if entry["id"] == &"EV2-001":
-			return "查看镜子"
-		return "继续剧情" if entry["required"] else "查看现场指引"
+			return tr("查看镜子")
+		return tr("继续剧情") if entry["required"] else tr("查看现场指引")
 	if world != SceneRouter.current_world:
-		return "翻转并前往" + place
-	return "返回主地图" if destination == &"map" else "前往" + place
+		return tr("翻转并前往%s") % place
+	return tr("返回主地图") if destination == &"map" else tr("前往%s") % place
 
 
 func task_notice() -> Dictionary:
 	if _resting or not SceneRouter.is_in_game():
 		return {}
-	if not _task_completion_notice.is_empty():
-		var completion := _task_completion_notice.duplicate()
-		completion["count"] = _unread_tasks.size()
-		return completion
-	if _unread_tasks.is_empty():
+	if _latest_task_notice.is_empty() and _unread_tasks.is_empty():
 		return {}
-	var key: String = _unread_tasks.keys()[0]
-	var first: Dictionary = _unread_tasks[key]
-	return {"key": first["key"], "title": first["title"], "message": first["message"], "count": _unread_tasks.size()}
+	var notice := _latest_task_notice.duplicate()
+	notice["count"] = _unread_tasks.size()
+	if notice.has("prefix"):
+		notice["title"] = "%s · %s" % [tr(notice["prefix"]), tr(notice["task_title"])]
+	return notice
 
 
 func acknowledge_task_notice() -> void:
-	if not _unread_tasks.is_empty() or not _task_completion_notice.is_empty():
+	if not _unread_tasks.is_empty() or not _latest_task_notice.is_empty():
 		_unread_tasks.clear()
-		_task_completion_notice.clear()
+		_latest_task_notice.clear()
 		task_notice_changed.emit()
 
 
-func expire_task_completion(key: String) -> void:
-	if key == _task_completion_notice.get("key"):
-		_task_completion_notice.clear()
+func expire_task_notice(key: String) -> void:
+	if key == _latest_task_notice.get("key"):
+		dismiss_task_popup()
+
+
+func dismiss_task_popup() -> void:
+	if not _latest_task_notice.is_empty():
+		_latest_task_notice.clear()
 		task_notice_changed.emit()
 
 
@@ -293,7 +308,7 @@ func _refresh_task_notices(publish := true) -> void:
 	var present: Dictionary = {}
 	var updates: Dictionary = {}
 	var existing: Dictionary = {}
-	var before := _task_completion_notice.duplicate()
+	var before := _latest_task_notice.duplicate()
 	for entry: Dictionary in task_entries():
 		var key: String = entry["notification_key"]
 		var id: StringName = entry["id"]
@@ -324,23 +339,27 @@ func _refresh_task_notices(publish := true) -> void:
 			queue[notice_key] = {
 				"key": revision,
 				"prefix": prefix,
-				"title": "%s · %s" % [prefix, entry["title"]],
+				"task_title": entry["title"],
 				"message": entry["summary"],
 			}
-	if not publish or not updates.is_empty():
-		_task_completion_notice = {}
-	if publish and updates.is_empty():
+	if not publish:
+		_latest_task_notice.clear()
+	elif not updates.is_empty():
+		# Entries are ordered with the next required objective first.
+		_latest_task_notice = updates.values()[0].duplicate()
+	else:
 		for id: StringName in _task_keys:
 			if not present.has(id) and (is_story_node_complete(id) or DayWork.is_task_completed(_state, id)):
 				_task_notice_revision += 1
-				_task_completion_notice = {
+				_latest_task_notice = {
 					"key": "completed|%d" % _task_notice_revision,
 					"title": "任务完成",
 					"message": _task_keys[id]["title"],
 				}
+				break
 	_task_keys = present
 	updates.merge(existing)
-	if _unread_tasks != updates or before != _task_completion_notice:
+	if _unread_tasks != updates or before != _latest_task_notice:
 		_unread_tasks = updates
 		task_notice_changed.emit()
 
@@ -373,7 +392,7 @@ func _travel_to_task(entry: Dictionary) -> void:
 	var world: int = entry["destination_world"]
 	var summary: String = entry["summary"]
 	if world != SceneRouter.current_world and not is_shift_enabled():
-		_show_task_hint(entry, "暂时无法翻转到%s。%s" % [SceneRouter.world_name(world), summary])
+		_show_task_hint(entry, tr("暂时无法翻转到%s。%s") % [tr(SceneRouter.world_name(world)), tr(summary)])
 		return
 	if destination == &"mirror" and not is_mirror_entrance_open():
 		_show_task_hint(entry, summary)
@@ -463,6 +482,7 @@ func rest() -> void:
 				story["chapter"] = 3
 				story["stage"] = "tea"
 				story["convergence"] = 60
+				_state["environment"]["inner"]["airport"]["weather"] = "clear"
 			3:
 				story["chapter"] = 4
 				story["stage"] = "street"
@@ -473,7 +493,7 @@ func rest() -> void:
 	var world := SceneRouter.current_world
 	await SceneRouter.return_to_map(world)
 	state_changed.emit()
-	await MenuSystem.show_day_titles(["第 %d 天" % day_number()])
+	await MenuSystem.show_day_titles([tr("第 %d 天") % day_number()])
 	_resting = false
 	state_changed.emit()
 	story_checkpoint()
@@ -526,7 +546,7 @@ func _refresh_scene_presentation() -> void:
 		if hud != null:
 			parent.move_child(atmosphere, hud.get_index())
 	var evening := chapter_number() == 3 and story_stage() in ["bell", "rest"]
-	atmosphere.call(&"update_view", site, inner, evening, not inner and airport_weather() == "windy", outdoor_tower)
+	atmosphere.call(&"update_view", site, inner, evening, map_weather(world), outdoor_tower)
 
 	var veil := parent.get_node_or_null("ConvergenceVeil") as Node2D
 	if convergence() != 90 or site not in [&"map", &"tower"]:
@@ -570,37 +590,48 @@ func show_feedback(message: String, opens_tasks := false) -> void:
 	get_tree().call_group(&"game_hud", &"show_feedback", message, opens_tasks)
 
 
-func open_story_exercise(mode: StringName, config: Dictionary, on_solved: Callable) -> bool:
-	if UIManager.has_modal() or is_instance_valid(_training_panel):
+func open_story_exercise(mode: StringName, config: Dictionary, on_solved: Callable, switch_fault := false) -> bool:
+	var has_panel := is_instance_valid(_training_panel)
+	if has_panel:
+		if not switch_fault or get_tree().current_scene != _training_room or UIManager.has_modal(_training_panel):
+			return false
+	elif switch_fault or UIManager.has_modal():
 		return false
 	if mode == &"ritual" and not is_story_node_complete(&"M3-001") and config.get("spell_key", "").is_empty():
 		config = config.duplicate()
 		var spells := TrainingRules.SPELLS.duplicate()
 		spells.erase(TrainingRules.REINFORCEMENT_SPELL)
 		config["options"] = [{"id": "spell", "label": "术式", "choices": spells}]
-	var scene := load(TRAINING_PANEL_PATH) as PackedScene
-	if scene == null:
-		return false
-	var panel := scene.instantiate() as Control
-	_training_panel = panel
-	_training_room = get_tree().current_scene
-	_training_room.tree_exiting.connect(close_story_exercise)
-	var latest: Dictionary = config.get("draft", {}).duplicate(true)
-	var on_draft: Callable = config.get("on_draft", Callable())
-	panel.connect(&"draft_changed", func(next: Dictionary) -> void:
-		latest.assign(next)
-		if on_draft.is_valid():
-			on_draft.call(latest.duplicate(true))
-	)
-	panel.connect(&"exited", close_story_exercise)
-	panel.connect(&"solved", func() -> void:
-		close_story_exercise()
-		if on_solved.is_valid():
-			on_solved.call(latest.duplicate(true))
-	)
-	UIManager.mount_modal(panel, Callable(panel, &"handle_input"))
-	panel.call(&"setup", mode, latest.duplicate(true), config)
+	if not has_panel:
+		var scene := load(TRAINING_PANEL_PATH) as PackedScene
+		if scene == null:
+			return false
+		_training_panel = scene.instantiate()
+		_training_room = get_tree().current_scene
+		_training_room.tree_exiting.connect(close_story_exercise)
+		_training_panel.connect(&"draft_changed", _update_training_draft)
+		_training_panel.connect(&"exited", close_story_exercise)
+		_training_panel.connect(&"solved", _finish_story_exercise)
+		UIManager.mount_modal(_training_panel, Callable(_training_panel, &"handle_input"))
+	_training_draft = config.get("draft", {}).duplicate(true)
+	_training_on_draft = config.get("on_draft", Callable())
+	_training_on_solved = on_solved
+	_training_panel.call(&"setup", mode, _training_draft.duplicate(true), config, not has_panel)
 	return true
+
+
+func _update_training_draft(draft: Dictionary) -> void:
+	_training_draft.assign(draft)
+	if _training_on_draft.is_valid():
+		_training_on_draft.call(_training_draft.duplicate(true))
+
+
+func _finish_story_exercise() -> void:
+	var on_solved := _training_on_solved
+	var draft := _training_draft.duplicate(true)
+	close_story_exercise()
+	if on_solved.is_valid():
+		on_solved.call(draft)
 
 
 func close_story_exercise() -> void:
@@ -612,6 +643,9 @@ func close_story_exercise() -> void:
 	UIManager.unmount_modal(_training_panel)
 	_training_panel.queue_free()
 	_training_panel = null
+	_training_draft.clear()
+	_training_on_draft = Callable()
+	_training_on_solved = Callable()
 
 
 
@@ -770,6 +804,9 @@ func _state_from_snapshot(snapshot: Dictionary) -> Dictionary:
 		state["chapter1"] = {"phase": "offered"}
 	if not state.has("story"):
 		_migrate_legacy_story(state)
+	if not state["environment"].has("inner"):
+		var saved_day := String(state["day_id"]).trim_prefix("day_").to_int()
+		state["environment"]["inner"] = {"airport": {"weather": "clear" if saved_day >= 3 else "mist"}}
 	var story: Dictionary = state["story"]
 	story["chapter"] = int(story["chapter"])
 	story["convergence"] = int(story["convergence"])
@@ -854,6 +891,10 @@ func _valid_snapshot(snapshot: Dictionary) -> bool:
 	var weather: Variant = QuestSystem.fact_value(snapshot, "environment.surface.airport.weather")
 	if not repaired is bool or weather not in ["windy", "clear"]:
 		return false
+	if snapshot["environment"].has("inner"):
+		var inner_weather: Variant = QuestSystem.fact_value(snapshot, "environment.inner.airport.weather")
+		if inner_weather not in ["mist", "clear"]:
+			return false
 	var tokens: Variant = QuestSystem.fact_value(snapshot, "inventory.flight_token")
 	if not (tokens is int or tokens is float) or tokens < 0 or tokens > 2147483647 or tokens != floor(tokens):
 		return false

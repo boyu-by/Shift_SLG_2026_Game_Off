@@ -1,7 +1,8 @@
 {
   "id": "v2_ch1_surface_intro",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -23,7 +24,7 @@
     "escort": {
       "name": {
         "zh_CN": "警察",
-        "en": "Police Officer"
+        "en": "Officer"
       },
       "portraits": {
         "surface": "res://assets/art/characters/police_portrait.png"
@@ -32,7 +33,7 @@
     "maiden": {
       "name": {
         "zh_CN": "机械姬",
-        "en": "Mechanical Maiden"
+        "en": "Mechanical Assistant"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
@@ -44,95 +45,118 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "午后的餐厅位于飞空港候船区附近，窗外可以看见停靠在港口的飞空艇。主角刚刚完成维修工作，正端着一杯红茶慢慢地抿着。"
+          "zh_CN": "午后的餐厅位于飞空港候船区附近，窗外可以看见停靠在港口的飞空艇。主角刚刚完成维修工作，正端着一杯红茶慢慢地抿着。",
+          "en": "The restaurant sits near the skyport's passenger waiting area, the moored airships visible through its windows. Fresh from his repairs, the protagonist is sipping a cup of black tea."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "餐厅里的人声忽然热闹起来，一名警察正押着一个年轻人走进来。押送飞艇尚未到港，警察决定暂时在餐厅等候。"
+          "zh_CN": "餐厅里的人声忽然热闹起来，一名警察正押着一个年轻人走进来。押送飞空艇尚未到港，警察决定暂时在餐厅等候。",
+          "en": "Voices rise as an officer escorts a young man into the restaurant. The transport airship hasn't docked yet, so the officer decides to wait here."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "被押送的年轻人显然十分不满，一路上一直在絮絮叨叨地说着什么。"
+          "zh_CN": "被押送的年轻人显然十分不满，一路上一直在絮絮叨叨地说着什么。",
+          "en": "The young man is plainly unhappy and has been grumbling the whole way."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "我已经说了！我的研究不是胡闹，你非要我带你去一趟你才能信我的话吗？！"
+          "zh_CN": "我已经说了！我的研究不是胡闹，你非要我带你去一趟你才能信我的话吗？！",
+          "en": "I told you! This is real research! Do I have to take you there myself before you'll believe me?"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "行了行了，别嚷嚷了。现在大家都知道有另一个世界了，你满意了吗？"
+          "zh_CN": "行了行了，别嚷嚷了。现在所有人都知道有另一个世界了，你满意了吗？",
+          "en": "All right, all right. Pipe down. The whole room knows there's another world now. Happy?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "你根本不知道这意味着什么，你这政府的鹰犬！"
+          "zh_CN": "你根本不知道这意味着什么，你这政府的鹰犬！",
+          "en": "You have no idea what this means, you government lapdog!"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "孩子，如果做鹰犬能让我的孩子有钱读书，家人有饭吃的话我愿意去做。"
+          "zh_CN": "孩子，当鹰犬能养活全家老小有什么不好的。",
+          "en": "Kid, if being a lapdog puts food on the table for the whole family, where's the harm?"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "难道一定要像你一样研究和这个世界没关系的东西，被押进监狱才算成功吗？"
+          "zh_CN": "一定要像你一样研究和这个世界没关系的东西，被押进监狱才算成功吗？",
+          "en": "So that's your idea of success? Study something that has nothing to do with this world and get hauled off to prison?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "那根本不是无关的的研究！我是真的发现了另一个世界！"
+          "zh_CN": "那根本不是无关的烂大街的的研究！我真的发现了另一个世界存在的迹象！",
+          "en": "This isn't some pointless, run-of-the-mill study! I've found actual signs that another world exists!"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "（掏了掏耳朵）知道了知道了。然而它看起来并不能给我今天晚上多加一道菜。"
+          "zh_CN": "（掏了掏耳朵）知道了知道了。然而它并不能给我今天晚上多加一道菜。",
+          "en": "(Picks at his ear.) Yes, yes, I heard you. Still won't put anything extra on my plate tonight, will it?"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "（向小二招了招手）请给我来点顶饿的东西再配一杯啤酒，谢谢。"
+          "zh_CN": "（向小二招了招手）请给我来点顶饿的东西再配一杯啤酒谢谢。",
+          "en": "(Waves over a waiter.) Something that'll stick to my ribs and a beer, please."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "你能不能认真听我说完！"
+          "zh_CN": "你能不能认真听我说话！",
+          "en": "Will you listen to me for once?"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "小子，你要吃什么？"
+          "zh_CN": "你要吃什么？",
+          "en": "What do you want to eat?"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角注意到两人，放下手中的餐具。"
+          "zh_CN": "主角注意到两人，放下手中的餐具。",
+          "en": "The protagonist notices the pair and sets down his cutlery."
         },
         {
           "speaker": "player",
-          "zh_CN": "你好，我是这座飞空港的管理人员，请问你们之间发生什么了？"
+          "zh_CN": "你好我是这座飞空港的法定管理人员，请问这是怎么回事？",
+          "en": "Hello. I'm the appointed manager of this skyport. May I ask what's going on?"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "没什么，只是上面让我带个人回去接受调查。"
+          "zh_CN": "没什么，只是带个人回去接受调查。",
+          "en": "Nothing much. Just taking him in for questioning."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "这根本不是调查，是软禁！只是因为我在研究划时代的东西，他就把我抓起来了！"
+          "zh_CN": "不是普通的调查！他们因为我研究双界，就把我抓起来了！",
+          "en": "This isn't ordinary questioning! They arrested me for studying the two worlds!"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "好好好，你在拯救世界，我把你抓起来，满意了吗？"
+          "zh_CN": "好好好，你研究双界，你发现了另一个世界。说完了吗？",
+          "en": "All right, all right. You study the two worlds, and you've discovered another one. Are you done?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "你！"
+          "zh_CN": "你！",
+          "en": "You!"
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "……唉，真是麻烦。"
+          "zh_CN": "……唉，真麻烦。",
+          "en": "(Sighs.) What a headache."
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "前辈，需要我查询这两名人员的登记信息吗？"
+          "zh_CN": "前辈，需要我查询这名人员的登记信息吗？",
+          "en": "Sir, shall I look up this individual's registration details?"
         },
         {
           "speaker": "player",
-          "zh_CN": "不用，我只是有点好奇发生什么了。"
+          "zh_CN": "不用，我只是有点好奇。",
+          "en": "No need. I was just curious."
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "明白了。"
+          "zh_CN": "明白。",
+          "en": "Understood."
         }
       ]
     }

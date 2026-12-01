@@ -1,7 +1,8 @@
 {
   "id": "v2_ch2_inner_briefing",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -14,7 +15,7 @@
     "automaton": {
       "name": {
         "zh_CN": "炼金人偶",
-        "en": "Alchemical Automaton"
+        "en": "Homunculus"
       },
       "portraits": {
         "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
@@ -26,51 +27,73 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "清晨的驿站逐渐热闹起来，运输货物的车队沿着石板道路缓缓驶入，商贩正在清点货物。墙壁上的魔法灯随着天色渐亮而逐一熄灭。"
+          "zh_CN": "清晨的驿站逐渐热闹起来，运输货物的车队沿着石板道路缓缓驶入，商贩正在清点货物。墙壁上的魔法灯随着天色渐亮而逐一熄灭。",
+          "en": "The waystation stirs to life in the early morning as freight wagons roll in along the cobblestones and traders count their goods. The spell-lamps on the walls go out one by one as the sky brightens."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角推开驿站的门，炼金人偶已经将委托记录整齐地摆在桌面上。"
+          "zh_CN": "主角推开驿站的门，炼金人偶已经将委托记录整齐地摆在桌面上。",
+          "en": "The protagonist pushes open the door, and the homunculus has already arranged the requests neatly on the desk."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "早上好，前辈。"
+          "zh_CN": "早上好，前辈。",
+          "en": "Good morning, Sir."
         },
         {
           "speaker": "player",
-          "zh_CN": "早上好。今天有什么事情？"
+          "zh_CN": "早上好。今天有什么事情？",
+          "en": "Morning. What have we got today?"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "今天有两份术式维护委托，还有一份货运清单等您签收。"
+          "zh_CN": "今日共有三项待处理事务，两份术式维护委托，以及一份尚未确认的货运记录。",
+          "en": "Three items today: two spell-maintenance requests and an unconfirmed freight record."
         },
         {
           "speaker": "player",
-          "zh_CN": "怎么还是这么多……"
+          "zh_CN": "怎么每天都有这么多事情……",
+          "en": "And there's this much every day…"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "我核对过近三十天的委托记录。今天的工作量和平时相当。"
+          "zh_CN": "根据近三十日的委托记录，今日的工作量处于正常范围。",
+          "en": "According to the last thirty days of requests, today's workload is within the normal range."
         },
         {
           "speaker": "player",
-          "zh_CN": "我不是在问统计结果。"
+          "zh_CN": "我不是在问这个。",
+          "en": "That isn't what I meant."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "那么，您希望得到一些鼓励吗？"
+          "zh_CN": "那么，您希望得到一些鼓励吗？",
+          "en": "Would you like some encouragement, then?"
         },
         {
           "speaker": "player",
-          "zh_CN": "倒也不用。先去术式工坊看看那份维护委托吧。"
+          "zh_CN": "你还会鼓励人？",
+          "en": "You know how to encourage people?"
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "明白，前辈。"
+          "zh_CN": "我可以尝试。",
+          "en": "I can try."
+        },
+        {
+          "speaker": "player",
+          "zh_CN": "……还是算了吧。先去术式工坊看看那份委托。",
+          "en": "…Never mind. We'll check that request at the spellcraft workshop first."
+        },
+        {
+          "speaker_id": "automaton",
+          "zh_CN": "明白，前辈。",
+          "en": "Understood, Sir."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "炼金人偶收好记录，跟随主角离开驿站。她的步伐平稳，动作准确，仿佛每一次抬手与迈步都经过事先安排。"
+          "zh_CN": "炼金人偶收好记录，跟随主角离开驿站。她的步伐平稳，动作准确，仿佛每一次抬手与迈步都经过事先安排。",
+          "en": "She gathers the records and follows him out of the waystation. Her steps are steady and her movements precise, as though every lift of a hand had been planned in advance."
         }
       ]
     }

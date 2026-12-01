@@ -1,14 +1,15 @@
 {
   "id": "v2_ch1_inner_rest",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
     "automaton": {
       "name": {
         "zh_CN": "炼金人偶",
-        "en": "Alchemical Automaton"
+        "en": "Homunculus"
       },
       "portraits": {
         "inner": "res://assets/art/characters/mechanical_inner_portrait.png"
@@ -20,26 +21,31 @@
       "lines": [
         {
           "speaker_id": "automaton",
-          "zh_CN": "前辈，今天要紧的事都办完了。"
+          "zh_CN": "前辈，今日的事务已经整理完毕。",
+          "en": "Sir, today's work has been logged."
         },
         {
           "speaker": "player",
-          "zh_CN": "今天遇见的怪事还真不少。先别安排别的活儿了。"
+          "zh_CN": "今天就先到这里吧。",
+          "en": "Let's call it a day."
         },
         {
           "speaker_id": "automaton",
-          "zh_CN": "明白。您随时可以休息。"
+          "zh_CN": "明白。若有新的委托，我会为您记录。",
+          "en": "Understood. I'll log any new requests that come in."
         }
       ],
       "choices": [
         {
           "zh_CN": "休息",
-          "next": "answer"
+          "next": "answer",
+          "en": "Rest"
         },
         {
           "zh_CN": "稍后再说",
           "next": "answer",
-          "refusal": true
+          "refusal": true,
+          "en": "Maybe later"
         }
       ]
     },
@@ -47,7 +53,8 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "好。"
+          "zh_CN": "好。",
+          "en": "All right."
         }
       ]
     }

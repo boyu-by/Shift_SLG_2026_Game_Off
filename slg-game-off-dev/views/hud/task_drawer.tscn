@@ -65,6 +65,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
 text = "暂无必做任务。"
+autowrap_mode = 3
 
 [node name="OptionalTasks" type="VBoxContainer" parent="Contents/TaskScroll/TaskList"]
 layout_mode = 2
@@ -86,6 +87,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
 text = "暂无选做任务。"
+autowrap_mode = 3
 
 [node name="RestHint" type="Label" parent="Contents"]
 unique_name_in_owner = true
@@ -94,6 +96,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 11
 text = "完成主线后即可休息。"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="RestAction" type="Button" parent="Contents"]
 unique_name_in_owner = true

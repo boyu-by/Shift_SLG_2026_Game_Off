@@ -1,6 +1,9 @@
 {
   "id": "safe_flight_engineering",
-  "speaker_name": { "zh_CN": "年轻研究者", "en": "Young Researcher" },
+  "speaker_name": {
+    "zh_CN": "年轻研究者",
+    "en": "Young Researcher"
+  },
   "portraits": {
     "surface": "res://assets/art/characters/operator_portrait.png",
     "inner": "res://assets/art/characters/apprentice_portrait.png"
@@ -12,7 +15,7 @@
         {
           "speaker": "npc",
           "zh_CN": "刚才还有阵风，修好的稳流器把飞艇稳住了。航线可以恢复，这张通行凭证给你。",
-          "en": ""
+          "en": "There was still one gust, but the repaired stabilizer held the airship steady. The route can reopen. Here's your clearance."
         }
       ]
     }

@@ -63,7 +63,6 @@ const GUIDE := {
 }
 const COMPLETION_BEATS := {&"repair": 0.48, &"meal": 0.55, &"ritual": 0.56, &"alchemy": 0.70}
 const FIRST_HINT_DELAY := 10.0
-const REPEAT_HINT_DELAY := FIRST_HINT_DELAY
 const HINT_ERROR_LIMIT := 3
 
 @export var ritual_ready_style: StyleBox
@@ -102,6 +101,7 @@ var _completion_beat: Tween
 var _hint_time := FIRST_HINT_DELAY
 var _hint_errors := 0
 var _hint_overlay: Panel
+var _hint_active := false
 
 
 func _ready() -> void:
@@ -113,7 +113,7 @@ func _ready() -> void:
 	_change_recipe.pressed.connect(_browse_ritual_recipes)
 
 
-func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> void:
+func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}, animate_open := true) -> void:
 	if _stamp_tween != null:
 		_stamp_tween.kill()
 	if _completion_beat != null:
@@ -132,6 +132,7 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 	_clear_hint()
 	_hint_time = FIRST_HINT_DELAY
 	_hint_errors = 0
+	_hint_active = false
 	set_process(false)
 	if is_instance_valid(_preview_button):
 		_preview_button.get_parent().remove_child(_preview_button)
@@ -165,25 +166,16 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 	_instrument.inspected = false
 	_feedback.text = ""
 	_case_text.text = _lesson["brief"]
-	var extended_note := exercise == &"alchemy" and _case_text.text.length() > 48
-	if exercise == &"alchemy":
-		_case_text.add_theme_font_size_override(&"font_size", 8 if extended_note else 10)
-		_case_text.add_theme_constant_override(&"line_spacing", -2 if extended_note else -1)
+	var extended_note := exercise == &"alchemy" and tr(_case_text.text).length() > 48
 	_skin_training()
-	_title.text = _lesson["title"]
-	_case_title.text = _lesson["case"]
-	_case_text.tooltip_text = _lesson["brief"]
+	Layout.fit_copy(_title, _lesson["title"], 15, 10)
+	Layout.fit_copy(_case_title, _lesson["case"], 12, 9)
 	if exercise == &"ritual":
-		_title.text = "法术配方"
-		_case_text.add_theme_font_size_override(&"font_size", 11)
-		%CaseContextTitle.text = _lesson["title"]
-		%CaseContextText.text = _lesson["brief"]
-		%CaseContextText.tooltip_text = _lesson["brief"]
+		Layout.fit_copy(_title, "法术配方", 15)
+		_set_ritual_context()
 	elif exercise == &"repair":
-		_title.text = "维修工单 · " + String(_lesson["title"])
-		_case_title.text = "当前故障"
-	elif exercise == &"meal":
-		_case_title.text = _lesson["case"]
+		Layout.fit_copy(_title, tr("维修工单 · ") + tr(_lesson["title"]), 15, 10)
+		Layout.fit_copy(_case_title, "当前故障", 12)
 	elif exercise == &"alchemy":
 		var has_sample: bool = _lesson["options"].any(func(row: Dictionary) -> bool: return row["id"] == "sample")
 		var drawing := _consultation_art()
@@ -197,11 +189,14 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 		_lesson["options"] = ordered
 		_guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_guide.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		Layout.fit_copy(_case_title, _lesson["case"], 12, 9)
+	_set_case_copy(_lesson["brief"])
 	_primary.text = _lesson["action"]
 	var default_guide := "选好基底和辅料，再开始调制。" if _is_drink() else GUIDE[exercise] as String
-	_guide.text = _lesson.get("guide", default_guide)
+	Layout.fit_copy(_guide, _lesson.get("guide", default_guide), 11)
 	_inspect.visible = exercise == &"repair"
 	_inspect.text = "观察设备"
+	_inspect.tooltip_text = _inspect.text
 	_fault_caption = ""
 	_setup_fault_cards()
 	if exercise == &"repair" and draft.get("inspected") == true:
@@ -228,6 +223,9 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 		else:
 			_draft["ritual_hits"] = 0
 		_refresh_spell_description()
+	Layout.fit_button(_primary, 13)
+	Layout.fit_button(_exit_button, 11)
+	Layout.fit_button(_change_recipe, 11)
 	_refresh_instrument(false)
 	_set_feedback("")
 	set_process(true)
@@ -242,8 +240,9 @@ func setup(exercise: StringName, draft: Dictionary, config: Dictionary = {}) -> 
 		else:
 			_primary.grab_focus()
 
-	modulate.a = 0.0
-	create_tween().tween_property(self, "modulate:a", 1.0, 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if animate_open:
+		modulate.a = 0.0
+		create_tween().tween_property(self, "modulate:a", 1.0, 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func _is_drink() -> bool:
@@ -283,19 +282,23 @@ func _process(delta: float) -> void:
 			_miss_rune("光标已经掠过符文。")
 		_refresh_instrument()
 		return
-	_hint_time -= delta
-	if _hint_time <= 0.0:
-		_show_operation_hint()
+	if not _hint_active:
+		_hint_time -= delta
+		if _hint_time <= 0.0:
+			_show_operation_hint()
 
 
 func _show_operation_hint() -> void:
 	_hint_errors = 0
-	_hint_time = REPEAT_HINT_DELAY
-	_flash_hint(_hint_target())
+	_hint_active = true
+	_refresh_operation_hint()
 
 
 func _register_mistake(message: String) -> void:
 	_set_feedback(message, true)
+	if _hint_active:
+		_refresh_operation_hint()
+		return
 	_hint_errors += 1
 	if _hint_errors >= HINT_ERROR_LIMIT:
 		_show_operation_hint()
@@ -314,7 +317,12 @@ func _hint_target() -> Button:
 	return _primary
 
 
-func _flash_hint(button: Button) -> void:
+func _refresh_operation_hint() -> void:
+	if not _hint_active or _ritual_running:
+		return
+	var button := _hint_target()
+	if is_instance_valid(_hint_overlay) and _hint_overlay.get_parent() == button:
+		return
 	_clear_hint()
 	if not is_instance_valid(button) or not button.is_visible_in_tree() or button.disabled:
 		return
@@ -326,15 +334,14 @@ func _flash_hint(button: Button) -> void:
 	var overlay := Panel.new()
 	overlay.name = "OperationHint"
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	overlay.modulate.a = 0.0
+	overlay.modulate.a = 0.28
 	overlay.add_theme_stylebox_override(&"panel", outline)
 	button.add_child(overlay)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_hint_overlay = overlay
-	var flash := overlay.create_tween()
-	for peak: float in [1.0, 0.0, 1.0, 0.0]:
-		flash.tween_property(overlay, "modulate:a", peak, 0.23).set_trans(Tween.TRANS_SINE)
-	flash.tween_callback(overlay.queue_free)
+	var flash := overlay.create_tween().set_loops().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	flash.tween_property(overlay, "modulate:a", 1.0, 0.50)
+	flash.tween_property(overlay, "modulate:a", 0.28, 0.50)
 
 
 func _clear_hint() -> void:
@@ -414,19 +421,19 @@ func _setup_fault_cards() -> void:
 		if card["current"]:
 			_inspect.position = position_at
 			_inspect.text = label
-			_inspect.tooltip_text = "观察" + label
+			_inspect.tooltip_text = tr("观察%s") % tr(label)
 			_fault_caption = label
 			_skin_fault_button(_inspect, _repair_fault_art(label))
 		else:
 			var button := Button.new()
 			button.position = position_at
 			button.size = card_size
-			button.text = label + (" · 已修" if card["solved"] else "")
+			button.text = tr(label) + (tr(" · 已修") if card["solved"] else "")
 			button.tooltip_text = button.text
 			button.disabled = card["solved"]
 			_inspect.get_parent().add_child(button)
 			_skin_fault_button(button, _repair_fault_art(label))
-			button.pressed.connect(card["activate"])
+			button.pressed.connect(card["activate"], CONNECT_DEFERRED)
 			_fault_buttons.append(button)
 
 
@@ -437,7 +444,10 @@ func _skin_fault_button(button: Button, icon_key: String) -> void:
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.icon = Art.texture("repair/" + icon_key)
 	button.expand_icon = true
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	button.add_theme_constant_override(&"icon_max_width", 42)
+	button.add_theme_font_size_override(&"font_size", 10)
 
 
 func _add_alchemy_preview() -> void:
@@ -445,11 +455,10 @@ func _add_alchemy_preview() -> void:
 	_preview_button.name = "SpectrumPreview"
 	_preview_button.tooltip_text = "横轴是活性，纵轴是调和度。框出的范围是合格区。"
 	_preview_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var skin := "alchemy/spectrum_button_"
-	Art.button(_preview_button, [skin + "normal", skin + "hover", skin + "pressed"], 0, Vector4.ZERO)
-	var disabled := Art.frame(skin + "normal", 0, Vector4.ZERO).duplicate() as StyleBoxTexture
-	disabled.modulate_color = Color("#b5acc9")
-	_preview_button.add_theme_stylebox_override(&"disabled", disabled)
+	_preview_button.text = "光谱"
+	_preview_button.add_theme_font_size_override(&"font_size", 9)
+	Art.button_family(_preview_button, "info/inner/button_", 4, Vector4(3, 0, 3, 0))
+	Art.button_text(_preview_button, Art.INNER_LIGHT)
 	Art.button_focus(_preview_button, true)
 	_preview_button.pressed.connect(_preview_spectrum)
 	_primary.get_parent().add_child(_preview_button)
@@ -462,11 +471,11 @@ func _preview_spectrum() -> void:
 	var offset := Rules.spectrum_offset(Rules.spectrum(_draft, _lesson))
 	var directions: PackedStringArray = []
 	if offset.x != 0:
-		directions.append("活性偏低" if offset.x < 0 else "活性偏高")
+		directions.append(tr("活性偏低") if offset.x < 0 else tr("活性偏高"))
 	if offset.y != 0:
-		directions.append("调和度偏低" if offset.y < 0 else "调和度偏高")
+		directions.append(tr("调和度偏低") if offset.y < 0 else tr("调和度偏高"))
 	if not directions.is_empty():
-		_set_feedback("%s。\n换一种材料后再检查光谱。" % "、".join(directions), true)
+		_set_feedback(tr("%s。\n换一种材料后再检查光谱。") % tr("、").join(directions), true)
 	elif Rules.evaluate(_exercise, _draft, _lesson).is_empty():
 		_set_feedback("光谱已达标，可以炼成。")
 	else:
@@ -491,8 +500,8 @@ func _build_choice_row(row: Dictionary, selected: int) -> void:
 		&"repair":
 			var title_key := "training/repair-part-title" if field == "part" else "training/repair-tool-title"
 			_add_texture(row_control, title_key, Rect2(0, 0, 75, 26))
-			_add_caption(row_control, row["label"], Rect2(25, 4, 43, 18), Art.TEXT_LIGHT, 10)
-			tile_size = Vector2(45, 61)
+			_add_caption(row_control, _tile_caption(row["label"]), Rect2(25, 4, 43, 18), Art.TEXT_LIGHT, 10)
+			tile_size = Vector2(47, 61)
 			stride = Vector2(48, 0)
 			space.y = 28
 		&"meal":
@@ -504,10 +513,13 @@ func _build_choice_row(row: Dictionary, selected: int) -> void:
 		&"alchemy":
 			var tray_art: String = TRAY_EMBLEMS[field]
 			_add_texture(row_control, "alchemy/material_tray", Rect2(Vector2.ZERO, bounds.size))
-			_add_texture(row_control, "alchemy/nameplate_" + tray_art, Rect2(0, -18, 72, 15))
+			if TranslationServer.get_locale().begins_with("en"):
+				_add_caption(row_control, row["label"], Rect2(0, -16, 136, 14), Art.INNER_LIGHT, 9).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			else:
+				_add_texture(row_control, "alchemy/nameplate_" + tray_art, Rect2(0, -18, 72, 15))
 			_add_texture(row_control, "alchemy/tray_label_plate", Rect2(3, 1, 46, 46))
 			_add_texture(row_control, "alchemy/titles/" + tray_art + "_emblem", Rect2(11, 8, 30, 30))
-			tile_size = Vector2(40, 40)
+			tile_size = Vector2(46, 43)
 			stride = Vector2(52, 0)
 			space = Vector2(62, 4)
 	var group := ButtonGroup.new()
@@ -546,6 +558,7 @@ func _skin_choice(button: Button, tile_size: Vector2, icon: String) -> void:
 	var selected := ""
 	var ink := Layout.DAY_INK
 	var caption := button.tooltip_text
+	button.accessibility_name = tr(caption)
 	var caption_box := Rect2(0, tile_size.y - 17, tile_size.x, 15)
 	var icon_box := Rect2(4, 4, tile_size.x - 8, tile_size.y - 22)
 	match _exercise:
@@ -555,12 +568,14 @@ func _skin_choice(button: Button, tile_size: Vector2, icon: String) -> void:
 			if icon.is_empty():
 				caption_box = Rect2(Vector2.ZERO, tile_size)
 			else:
-				caption_box.size.y = 13
+				caption_box = Rect2(2, 33, tile_size.x - 4, 27)
+				icon_box.size.y = 29
 		&"meal":
 			var prefix := "training/meal-slot-" if tile_size.x > 55 else "training/seasoning-slot-"
 			normal = prefix + "idle"
 			selected = prefix + "selected"
 			ink = Art.TEXT_LIGHT
+			caption_box = Rect2(3, tile_size.y - 22, tile_size.x - 6, 19)
 		&"ritual":
 			normal = "recipe/recipe_normal"
 			selected = "recipe/recipe_selected"
@@ -572,8 +587,8 @@ func _skin_choice(button: Button, tile_size: Vector2, icon: String) -> void:
 			selected = "alchemy/material_selected"
 			ink = Art.INNER_LIGHT
 			if not icon.is_empty():
-				caption_box = Rect2(0, 25, 40, 12)
-				icon_box = Rect2(7, 3, 26, 23)
+				caption_box = Rect2(2, 18, 42, 24)
+				icon_box = Rect2(12, 2, 22, 16)
 			else:
 				caption_box = Rect2(Vector2.ZERO, tile_size)
 	var subtle_hover := _exercise in [&"alchemy", &"ritual"]
@@ -586,14 +601,20 @@ func _skin_choice(button: Button, tile_size: Vector2, icon: String) -> void:
 	if _exercise == &"ritual":
 		font_size = 13
 	elif _exercise == &"alchemy":
-		font_size = 8 if caption.length() >= 5 else 9
-	var label := _add_caption(button, caption, caption_box, ink, font_size)
+		font_size = 9
+	var tile_copy := caption if _exercise == &"ritual" else _tile_caption(caption)
+	var label := _add_caption(button, tile_copy, caption_box, ink, font_size, _exercise != &"ritual")
 	if _exercise == &"ritual":
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.tooltip_text = Rules.SPELL_DESCRIPTIONS.get(caption, "")
 	elif _exercise == &"alchemy":
 		label.add_theme_color_override(&"font_outline_color", Color("#201a36"))
 		label.add_theme_constant_override(&"outline_size", 2)
+
+
+func _tile_caption(text: String) -> String:
+	var compact := tr(text, &"training tile")
+	return tr(text) if compact == text else compact
 
 
 func _add_texture(parent: Control, key: String, bounds: Rect2) -> void:
@@ -610,25 +631,23 @@ func _add_texture(parent: Control, key: String, bounds: Rect2) -> void:
 	image.size = bounds.size
 
 
-func _add_caption(parent: Control, text: String, bounds: Rect2, color: Color, font_size: int) -> Label:
+func _add_caption(parent: Control, text: String, bounds: Rect2, color: Color, font_size: int, wrap := false) -> Label:
 	var label := Label.new()
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.clip_text = true
-	label.add_theme_font_size_override(&"font_size", font_size)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
 	label.add_theme_color_override(&"font_color", color)
 	parent.add_child(label)
 	label.position = bounds.position
 	label.size = bounds.size
+	Layout.fit_copy(label, text, font_size)
 	return label
 
 
 func _select(field: String, index: int) -> void:
 	if _done or _draft.get(field) == index:
 		return
-	_clear_hint()
 	match _exercise:
 		&"repair":
 			GameAudio.play(&"metal")
@@ -646,6 +665,7 @@ func _select(field: String, index: int) -> void:
 		_refresh_spell_description()
 	_publish_draft()
 	_refresh_instrument()
+	_refresh_operation_hint()
 	if _exercise != &"alchemy":
 		_pulse_choice(field, index)
 	if not _ritual_running:
@@ -672,12 +692,12 @@ func _pulse_choice(field: String, index: int) -> void:
 func _inspect_fan() -> void:
 	if _done:
 		return
-	_clear_hint()
 	var already_inspected: bool = _draft.get("inspected", false)
 	_draft["inspected"] = true
 	_show_observation()
 	_publish_draft()
 	_refresh_instrument()
+	_refresh_operation_hint()
 	_set_feedback("")
 	if not already_inspected:
 		GameAudio.play(&"click")
@@ -685,8 +705,7 @@ func _inspect_fan() -> void:
 
 
 func _show_observation() -> void:
-	_case_text.text = _lesson["inspect"]
-	_case_text.tooltip_text = _case_text.text
+	_set_case_copy(_lesson["inspect"])
 	_inspect.text = "查看故障" if _fault_caption.is_empty() else _fault_caption
 	_instrument.inspected = true
 
@@ -720,7 +739,7 @@ func _missing_requirement() -> String:
 		return "请先观察设备的故障症状。"
 	for row: Dictionary in _lesson.get("options", []):
 		if not _draft.has(row["id"]):
-			return "请选择%s。" % row["label"]
+			return tr("请选择%s。") % tr(row["label"])
 	return ""
 
 
@@ -737,10 +756,10 @@ func _start_ritual() -> void:
 
 
 func _browse_ritual_recipes() -> void:
-	_clear_hint()
 	_browsing_ritual_recipes = true
 	_primary.text = _ritual_start_text()
 	_refresh_instrument()
+	_refresh_operation_hint()
 	var spell := _choices.find_child("Choice_spell_%d" % _draft.get("spell", 0), true, false) as Button
 	if spell != null:
 		spell.grab_focus()
@@ -754,14 +773,33 @@ func _ritual_start_text() -> String:
 func _refresh_spell_description() -> void:
 	var selected: int = _draft.get("spell", -1)
 	if selected < 0:
-		_case_title.text = "选择术式"
-		_case_text.text = "从配方簿选择一种术式，查看它的作用。"
+		Layout.fit_copy(_case_title, "选择术式", 12, 9)
+		_set_case_copy("从配方簿选择一种术式，查看它的作用。")
 	else:
 		var options: Array = _lesson["options"]
 		var label: String = options[0]["choices"][selected]
-		_case_title.text = label
-		_case_text.text = Rules.SPELL_DESCRIPTIONS.get(label, "")
-	_case_text.tooltip_text = _case_text.text
+		Layout.fit_copy(_case_title, label, 12, 9)
+		_set_case_copy(Rules.SPELL_DESCRIPTIONS.get(label, ""))
+
+
+func _set_case_copy(text: String) -> void:
+	Layout.fit_copy(_case_text, text, 10 if _exercise == &"alchemy" else 11)
+	_case_text.tooltip_text = text
+
+
+func _set_ritual_context() -> void:
+	var expected: String = _lesson.get("spell_key", "")
+	var choices: Array = _lesson["options"][0]["choices"]
+	var answer: int = _lesson.get("correct", {}).get("spell", -1)
+	if expected.is_empty() and answer >= 0 and answer < choices.size():
+		expected = choices[answer]
+	var title: String = _lesson["title"] if expected.is_empty() else "推荐术式"
+	var context := tr(_lesson["brief"])
+	if not expected.is_empty():
+		context = "%s\n%s" % [tr(expected), context]
+	Layout.fit_copy(%CaseContextTitle, title, 10)
+	Layout.fit_copy(%CaseContextText, context, 10)
+	%CaseContextText.tooltip_text = context
 
 
 func _strike_rune() -> void:
@@ -795,7 +833,7 @@ func _miss_rune(message: String) -> void:
 	_primary.text = "继续引导" if _ritual_hits() > 0 else "重新引导"
 	_instrument.pulse_rune(_ritual_slots[_ritual_hits()], false)
 	_refresh_instrument()
-	_register_mistake(message + (" 已点亮的符文会保留。" if _ritual_hits() > 0 else " 可以重试。"))
+	_register_mistake(tr(message) + (tr(" 已点亮的符文会保留。") if _ritual_hits() > 0 else tr(" 可以重试。")))
 
 
 func _next_beat() -> float:
@@ -871,7 +909,8 @@ func _set_feedback(message: String, warning := false, success := false) -> void:
 	_status.add_theme_color_override(&"font_color", color)
 	_feedback.add_theme_color_override(&"font_color", color)
 	if message != _feedback.text:
-		_feedback.text = message
+		Layout.fit_copy(_feedback, message, 10 if _exercise == &"alchemy" else 11)
+		_feedback.tooltip_text = message
 		if _feedback_tween:
 			_feedback_tween.kill()
 		_feedback.modulate.a = 0.76
@@ -901,7 +940,7 @@ func _success_feedback() -> String:
 		&"ritual":
 			return "术式已生效。"
 		&"alchemy":
-			return "%s完成。" % _lesson["action"] if _is_drink() else "药剂已炼成。"
+			return tr("%s完成。") % tr(_lesson["action"]) if _is_drink() else "药剂已炼成。"
 	return "操作成功。"
 
 

@@ -1,18 +1,21 @@
 {
   "id": "v2_4_05_surface",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "operator": {
       "name": {
-        "zh_CN": "差分机操作员"
+        "zh_CN": "差分机操作员",
+        "en": "Difference Engine Operator"
       },
       "portraits": {
         "surface": "res://assets/art/characters/operator_portrait.png",
@@ -21,7 +24,8 @@
     },
     "police": {
       "name": {
-        "zh_CN": "警察"
+        "zh_CN": "警察",
+        "en": "Officer"
       },
       "portraits": {
         "surface": "res://assets/art/characters/police_portrait.png",
@@ -30,7 +34,8 @@
     },
     "assistant": {
       "name": {
-        "zh_CN": "机械姬"
+        "zh_CN": "机械姬",
+        "en": "Mechanical Assistant"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_surface_portrait.png",
@@ -43,123 +48,153 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "钟楼最深处是一座巨大的机械结构。两套原本独立的装置在这里交汇，一侧是熟悉的黄铜齿轮与传动轴，另一侧则是布满术式纹路的魔法构造。"
+          "zh_CN": "钟楼最深处是一座巨大的机械结构。两套原本独立的装置在这里交汇，一侧是熟悉的黄铜齿轮与传动轴，另一侧则是布满术式纹路的魔法构造。",
+          "en": "A vast mechanism fills the innermost part of the tower. Two once-separate devices meet here: on one side, familiar brass gears and drive shafts, and on the other, a magical structure covered in spell patterns."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "它们都在试图维持自己的运转，却无法形成统一的节奏。巨大的钟摆在两套结构之间来回摇晃，仿佛整个世界都在等待一个最终的答案。"
+          "zh_CN": "它们都在试图维持自己的运转，却无法形成统一的节奏。巨大的钟摆在两套结构之间来回摇晃，仿佛整个世界都在等待一个最终的答案。",
+          "en": "Each tries to keep running, but they can't find a common rhythm. The great pendulum swings back and forth between them, as if the whole world were waiting for one final answer."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "如果把罗盘放在这里……"
+          "zh_CN": "如果把罗盘放在这里……",
+          "en": "If we put the compass here…"
         },
         {
           "speaker": "player",
-          "zh_CN": "会怎么样？"
+          "zh_CN": "会怎么样？",
+          "en": "What will happen?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "它就无法再像以前那样区分两个世界了。它将成为两套结构共同的参照。"
+          "zh_CN": "它就无法再像以前那样区分两个世界了。它将成为两套结构共同的参照。",
+          "en": "It won't be able to tell the two worlds apart the way it used to. Both mechanisms will take their bearings from it."
         },
         {
           "speaker_id": "police",
-          "zh_CN": "说得简单点。"
+          "zh_CN": "说得简单点。",
+          "en": "Keep it simple."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "罗盘会失去原本的功能。两个世界之间的界限也会随之消失。"
+          "zh_CN": "罗盘会失去原本的功能。两个世界之间的界限也会随之消失。",
+          "en": "The compass will lose its old power. And the boundary between the worlds will disappear with it."
         },
         {
           "speaker": "player",
-          "zh_CN": "也就是说，之后就不能再通过它切换世界了？"
+          "zh_CN": "也就是说，之后就不能再通过它切换世界了？",
+          "en": "So I won't be able to flip between worlds anymore?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "是的。"
+          "zh_CN": "是的。",
+          "en": "Yes."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "一旦完成，原本独立的两套空间结构将不再分离。"
+          "zh_CN": "一旦完成，原本独立的两套空间结构将不再分离。",
+          "en": "Once this is complete, the two spaces will remain joined."
         },
         {
           "speaker_id": "police",
-          "zh_CN": "那之后会变成什么样？"
+          "zh_CN": "那之后会变成什么样？",
+          "en": "And what will it look like after that?"
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "我不知道。"
+          "zh_CN": "我不知道。",
+          "en": "I don't know."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "差分机操作员低下头，看着手中的研究记录。那些曾经让他兴奋不已的理论，如今终于来到了必须面对结果的时候。"
+          "zh_CN": "差分机操作员低下头，看着手中的研究记录。那些曾经让他兴奋不已的理论，如今终于来到了必须面对结果的时候。",
+          "en": "The operator lowers his head to look at his notes. The theories that once thrilled him now have consequences he has to face."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "我曾经以为，只要能够证明两个世界的存在，就能找到让它们互相帮助的办法。"
+          "zh_CN": "我曾经以为，只要能够证明两个世界的存在，就能找到让它们互相帮助的办法。",
+          "en": "I used to think if I could just prove both worlds existed, we'd find a way for them to help each other."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "现在看来，我还是想得太简单了。"
+          "zh_CN": "现在看来，我还是想得太简单了。",
+          "en": "Now I see how naive I was."
         },
         {
           "speaker_id": "police",
-          "zh_CN": "……至少你现在还知道自己想得太简单。"
+          "zh_CN": "……至少你现在还知道自己想得太简单。",
+          "en": "…At least you can see that now."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "是啊。"
+          "zh_CN": "是啊。",
+          "en": "Yes."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "主角握着罗盘，沉默了片刻。"
+          "zh_CN": "主角握着罗盘，沉默了片刻。",
+          "en": "The protagonist grips the compass and says nothing for a moment."
         },
         {
           "speaker": "player",
-          "zh_CN": "如果这样做，两个世界就真的会融合在一起。"
+          "zh_CN": "如果这样做，两个世界就真的会融合在一起。",
+          "en": "If we do this, the two worlds really will become one."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "是的。"
+          "zh_CN": "是的。",
+          "en": "Yes."
         },
         {
           "speaker": "player",
-          "zh_CN": "不会再有表世界和里世界，也不会再有通过罗盘来回切换的机会。"
+          "zh_CN": "不会再有卡格维尔和阿美希特，也不会再有通过罗盘来回切换的机会。",
+          "en": "There won't be a separate Cogwheel and Amethyst anymore. The compass won't take me back and forth again."
         },
         {
           "speaker_id": "operator",
-          "zh_CN": "是的。"
+          "zh_CN": "是的。",
+          "en": "Yes."
         },
         {
           "speaker": "player",
-          "zh_CN": "那就这么办吧。"
+          "zh_CN": "那就这么办吧。",
+          "en": "Let's do it, then."
         },
         {
           "speaker_id": "police",
-          "zh_CN": "你决定好了？"
+          "zh_CN": "你决定好了？",
+          "en": "You're sure?"
         },
         {
           "speaker": "player",
-          "zh_CN": "嗯。我们一路走到这里，不就是为了让这一切有个结果吗？"
+          "zh_CN": "嗯。我们一路走到这里，不就是为了让这一切有个结果吗？",
+          "en": "Yes. We came all this way to see this through, didn't we?"
         },
         {
           "speaker": "player",
-          "zh_CN": "而且，我觉得两个世界也不一定非要彼此分开。"
+          "zh_CN": "而且，我觉得两个世界也不一定非要彼此分开。",
+          "en": "And I don't think the worlds have to stay apart."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "机械姬看向主角。"
+          "zh_CN": "机械姬看向主角。",
+          "en": "The mechanical assistant looks at the protagonist."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "前辈，这是您经过考虑后作出的决定吗？"
+          "zh_CN": "前辈，这是您经过考虑后作出的决定吗？",
+          "en": "Sir, have you thought this decision through?"
         },
         {
           "speaker": "player",
-          "zh_CN": "算是吧。"
+          "zh_CN": "算是吧。",
+          "en": "More or less."
         },
         {
           "speaker_id": "assistant",
-          "zh_CN": "那么，我会协助您完成它。"
+          "zh_CN": "那么，我会协助您完成它。",
+          "en": "Then I'll help you see it through."
         }
       ]
     }

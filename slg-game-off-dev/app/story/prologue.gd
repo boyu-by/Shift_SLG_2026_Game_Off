@@ -37,7 +37,7 @@ static func prompt(stage: String, facility: StringName) -> String:
 		"opening", "inspect":
 			return "故障传动机构"
 		"inspected":
-			return "维修所仓库"
+			return "机修所仓库"
 		"manual":
 			return "翻查维修资料"
 		"compass", "arrival":

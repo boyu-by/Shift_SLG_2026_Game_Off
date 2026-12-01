@@ -121,7 +121,15 @@ static func _prepare_block(block: Variant, blocks: Dictionary, conditions: Dicti
 		if not speaker_id is String or (not speaker_id.is_empty() and not speakers.has(speaker_id)):
 			push_error("%s.speaker_id must name an existing speaker." % line_location)
 			return {}
-		lines.append({"text": text, "player": speaker == "player", "speaker_id": speaker_id})
+		var required: Variant = line.get("when", {})
+		if not required is Dictionary:
+			push_error("%s.when must be an object of required facts." % line_location)
+			return {}
+		if _matches(required, conditions):
+			lines.append({"text": text, "player": speaker == "player", "speaker_id": speaker_id, "source_index": index})
+	if lines.is_empty():
+		push_error("%s has no dialogue lines for the selected facts." % location)
+		return {}
 
 	var choices: Array[Dictionary] = []
 	for index in authored_choices.size():
@@ -167,8 +175,11 @@ static func _resolve_text(value: Variant, conditions: Dictionary, english: bool,
 			selected = variant
 			matched = true
 
+	var chinese: String = selected["zh_CN"]
+	if not english:
+		return chinese
 	var translated: String = selected.get("en", "")
-	return translated if english and not translated.strip_edges().is_empty() else selected["zh_CN"]
+	return translated if not translated.strip_edges().is_empty() else String(TranslationServer.translate(chinese))
 
 
 static func _has_valid_text(value: Variant) -> bool:
@@ -217,7 +228,7 @@ static func _load_portraits(paths: Variant, identity: String, id: String, locati
 
 
 static func _is_assistant(identity: String) -> bool:
-	return identity in ["机械姬", "机械姬（人造人）", "炼金人偶"]
+	return identity in ["机械姬", "机械姬（人造人）", "炼金人偶", "助手"]
 
 
 static func _portrait_character(identity: String, id: String, world: int, former_art: String) -> String:
@@ -247,7 +258,7 @@ static func _portrait_character(identity: String, id: String, world: int, former
 			return "chapter1_inner_operator"
 		"妇人", "妻子":
 			return "chapter3_surface_wife"
-		"图书管理员", "丈夫":
+		"图书馆管理员", "图书管理员", "丈夫":
 			return "chapter3_inner_husband"
 		_:
 			return "npc_female"

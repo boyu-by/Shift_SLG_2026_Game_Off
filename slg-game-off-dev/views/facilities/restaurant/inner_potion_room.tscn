@@ -76,8 +76,11 @@ occluders = Array[Dictionary]([
 { "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(365, 211, 422, 211, 422, 286, 365, 286), "depth": 281.0 },
 { "sprite": NodePath("RoomArt/Counter"), "polygon": PackedVector2Array(422, 215, 439, 215, 439, 279, 422, 279), "depth": 265.0 },
 { "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(156, 222, 185, 222, 185, 276, 156, 276), "depth": 271.0 },
-{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(187, 221, 266, 221, 266, 281, 187, 281), "depth": 275.0 },
-{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(272, 242, 367, 242, 367, 315, 272, 315), "depth": 308.0 }
+{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(211, 221, 274, 221, 274, 283, 211, 283), "depth": 278.0 },
+{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(280, 245, 318, 245, 318, 313, 280, 313), "depth": 307.0 },
+{ "sprite": NodePath("RoomArt/Tables"), "polygon": PackedVector2Array(318, 245, 354, 245, 354, 313, 318, 313), "depth": 303.0 },
+{ "sprite": NodePath("RoomArt/HerbShelves"), "polygon": PackedVector2Array(424, 143, 460, 143, 460, 268, 424, 268), "depth": 254.0 },
+{ "sprite": NodePath("RoomArt/HerbShelves"), "polygon": PackedVector2Array(460, 143, 487, 143, 487, 270, 460, 270), "depth": 263.0 }
 ])
 
 [node name="Interface" type="CanvasLayer" parent="."]
@@ -123,7 +126,7 @@ offset_right = 223.0
 offset_bottom = 257.0
 texture = ExtResource("maiden")
 display_name = "机械姬（人造人）"
-patrol_offsets = PackedVector2Array(0, 0, -5, 11, 0, 18, 14, 25, 21, 22)
+patrol_offsets = PackedVector2Array(0, 0, -5, 11, 0, 26, 12, 32, 11, 29)
 patrol_speed = 19.0
 patrol_start_delay = 0.35
 
@@ -157,6 +160,6 @@ patrol_speed = 19.0
 patrol_start_delay = 0.38
 
 [node name="FacilityHUD" parent="Interface" instance=ExtResource("hud")]
-facility_title = "魔药房"
+facility_title = "酒馆与炼药房"
 title_color = Color(0.9059, 0.7961, 0.9922, 1)
 detail_color = Color(0.7608, 0.6902, 0.8588, 1)

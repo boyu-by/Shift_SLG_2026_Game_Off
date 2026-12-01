@@ -1,7 +1,8 @@
 {
   "id": "v2_ch2_surface_followup",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
@@ -14,7 +15,7 @@
     "maiden": {
       "name": {
         "zh_CN": "机械姬",
-        "en": "Mechanical Maiden"
+        "en": "Mechanical Assistant"
       },
       "portraits": {
         "surface": "res://assets/art/characters/mechanical_surface_portrait.png"
@@ -26,63 +27,78 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "离开维修所后，主角带机械姬来到附近的餐厅。两人找了个靠窗的位置坐下。机械姬仍在整理刚才记录下来的反馈数据。"
+          "zh_CN": "离开机修所后，主角带机械姬来到附近的餐厅。两人找了个靠窗的位置坐下。机械姬仍在整理刚才记录下来的反馈数据。",
+          "en": "After leaving the repair shop, he takes her to the nearby restaurant. They sit by the window. The assistant is still sorting through the readings she logged earlier."
         },
         {
           "speaker": "player",
-          "zh_CN": "现在还有那种感觉吗？"
+          "zh_CN": "现在还有那种感觉吗？",
+          "en": "Can you still feel it?"
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "已经减弱，但我仍然记得它出现时的状态。"
+          "zh_CN": "已经减弱，但我仍然记得它出现时的状态。",
+          "en": "It's faded, but I still remember how it felt when it started."
         },
         {
           "speaker": "player",
-          "zh_CN": "检查结果呢？"
+          "zh_CN": "检查结果呢？",
+          "en": "What did the checks show?"
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "没有发现结构损坏，也没有找到对应的故障原因。"
+          "zh_CN": "没有发现结构损坏，也没有找到对应的故障原因。",
+          "en": "No structural damage and no identifiable fault."
         },
         {
           "speaker": "player",
-          "zh_CN": "连你自己的系统都解释不了？"
+          "zh_CN": "连你自己的系统都解释不了？",
+          "en": "Even your own systems can't explain it?"
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "是的。现有的机械知识与我的原始结构记录，都无法解释这项反馈。"
+          "zh_CN": "是的。现有的机械知识与我的原始结构记录，都无法解释这项反馈。",
+          "en": "Correct. Neither my knowledge of machinery nor my original schematics can account for the response."
         },
         {
           "speaker": "player",
-          "zh_CN": "这就奇怪了……"
+          "zh_CN": "这就奇怪了……",
+          "en": "That's strange…"
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "前辈，您认为这不是普通故障吗？"
+          "zh_CN": "前辈，您认为这不是普通故障吗？",
+          "en": "Sir, do you think it's something other than a routine fault?"
         },
         {
           "speaker": "player",
-          "zh_CN": "我还不能确定。只是最近发生的事情，让我想起了之前听说过的双界理论。"
+          "zh_CN": "我还不能确定。只是最近发生的事情，让我想起了之前听说过的双界理论。",
+          "en": "I can't say yet. What's been happening lately just reminds me of that theory about the two worlds."
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "您认为这次变化可能与双界交融有关？"
+          "zh_CN": "您认为这次变化可能与双界交融有关？",
+          "en": "Do you think this change might be related to the convergence?"
         },
         {
           "speaker": "player",
-          "zh_CN": "有这个可能。但目前没有证据，先把情况记录下来，之后再观察。"
+          "zh_CN": "有这个可能。但目前没有证据，先把情况记录下来，之后再观察。",
+          "en": "It might. We don't have any proof yet, so let's write it down and keep an eye on it."
         },
         {
           "speaker_id": "maiden",
-          "zh_CN": "明白。"
+          "zh_CN": "明白。",
+          "en": "Understood."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "餐厅里人声嘈杂，邻桌的客人正在谈论飞空艇的航线。机械姬默默地盯着自己的手臂。"
+          "zh_CN": "餐厅里人声嘈杂，邻桌的客人正在谈论飞空艇的航线。主角暂时收起了记录，机械姬则继续观察自己的手臂。她没有表现出恐惧，只是对那种陌生的感知感到疑惑。",
+          "en": "The restaurant hums with conversation. The next table over is talking about airship routes. The protagonist puts the records away for now, while the assistant keeps studying her arm. She seems more puzzled by the unfamiliar sensation than afraid."
         },
         {
           "speaker": "player",
-          "zh_CN": "也许里世界的图书馆有相关的旧记录。先回地图，翻转过去，再到图书馆看看。"
+          "zh_CN": "也许阿美希特的图书馆有相关的旧记录。先回地图，翻转过去，再到图书馆看看。",
+          "en": "Amethyst's library might have old records about this. Let's return to the map, flip, and head there."
         }
       ]
     }

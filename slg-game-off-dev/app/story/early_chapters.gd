@@ -28,10 +28,10 @@ static func facility_prompt(state: Dictionary, facility: StringName) -> String:
 			return "和炼金人偶交谈" if inner else "和机械姬交谈"
 	if facility == SceneRouter.RESTAURANT:
 		if chapter == 1 and stage == "escort":
-			return "与等车的客人交谈" if inner else "与等候飞艇的客人交谈"
+			return "与等候飞空艇的客人交谈" if inner else "与等候飞空艇的客人交谈"
 		if chapter == 2 and stage == "followup":
 			return "和炼金人偶交谈" if inner else "和机械姬交谈"
-		return "炼药台" if inner else "餐馆柜台"
+		return "炼药台" if inner else "餐厅柜台"
 	if facility == WORKSHOP:
 		return "法阵台" if inner else "检修台"
 	return ""
@@ -509,9 +509,16 @@ static func _read(
 			finished.call()
 	var callbacks := options.duplicate()
 	var after_line: Callable = options.get("after_line", Callable())
-	callbacks["line"] = int(lines.get(key, 0))
+	var cursor := int(lines.get(key, 0))
+	var revised_briefing := id == &"v2_ch2_inner_briefing"
+	# The final briefing adds two lines before the work order.
+	if revised_briefing and cursor >= 9 and not local.get("briefing_dialogue_revised", false):
+		cursor += 2
+	callbacks["line"] = cursor
 	callbacks["on_line"] = func(_world: int, index: int) -> void:
 		lines[key] = index
+		if revised_briefing:
+			local["briefing_dialogue_revised"] = true
 		if after_line.is_valid():
 			after_line.call(index)
 	return DialogueSystem.start(id, facility, world, {}, complete, true, callbacks)

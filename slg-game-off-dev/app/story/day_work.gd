@@ -24,7 +24,7 @@ const TITLES := {
 	POLICE_LUNCH: "警察的午餐",
 	CROP: "菜地冻伤调和",
 	IRON: "铁叶与黑水",
-	FLIGHT: "飞艇航行稳定性维护",
+	FLIGHT: "飞空艇航行稳定性维护",
 	CARGO: "货运升降台检修",
 	FARM: "农田灌溉",
 	STORAGE: "受潮货物处理",
@@ -33,25 +33,25 @@ const TITLES := {
 	IRON_REPEAT: "新的铁叶异变",
 }
 const TAKE_TASK := {
-	POLICE_LUNCH: "在卡格维尔的餐馆与警察交谈，接下他的点餐。",
+	POLICE_LUNCH: "在卡格维尔的餐厅与警察交谈，接下他的点餐。",
 	CROP: "到卡格维尔的空港站房，听农户说明菜地的情况。",
-	FLIGHT: "到卡格维尔的空港站房查看飞艇工作报告。",
+	FLIGHT: "到卡格维尔的空港站房查看飞空艇工作报告。",
 	CARGO: "到卡格维尔的空港站房查看货运部门的报告。",
 	FARM: "到卡格维尔的空港站房听农户说明农田的情况。",
 	STORAGE: "到卡格维尔的空港站房查看仓储部门的报告。",
 	ANIMAL: "到卡格维尔的空港站房听兽栏管理员说明情况。",
-	MEAL: "到卡格维尔的餐馆听船员点餐。",
+	MEAL: "到卡格维尔的餐厅听船员点餐。",
 }
 const DO_TASK := {
-	POLICE_LUNCH: "在卡格维尔的餐馆为警察选配主菜和佐料，然后上菜。",
-	CROP: "到阿美希特的魔药房，在炼药台调制菜地霜害药剂。",
-	IRON: "到阿美希特的魔药房，在炼药台调和铁叶和黑水。",
-	IRON_REPEAT: "到阿美希特的魔药房，在炼药台调和新样本。",
+	POLICE_LUNCH: "在卡格维尔的餐厅为警察选配主菜和佐料，然后上菜。",
+	CROP: "到阿美希特的炼药房，在炼药台调制菜地霜害药剂。",
+	IRON: "到阿美希特的炼药房，在炼药台调和铁叶和黑水。",
+	IRON_REPEAT: "到阿美希特的炼药房，在炼药台调和新样本。",
 	CARGO: "到卡格维尔的机修所检修货运升降台。",
-	FARM: "到阿美希特的炼金工坊处理农田灌溉委托。",
-	STORAGE: "到阿美希特的炼金工坊处理仓储区域的湿气。",
-	ANIMAL: "到阿美希特的炼金工坊处理驮兽安抚委托。",
-	MEAL: "在卡格维尔的餐馆为船员选配主菜和佐料，然后上菜。",
+	FARM: "到阿美希特的术式工坊处理农田灌溉委托。",
+	STORAGE: "到阿美希特的术式工坊处理仓储区域的湿气。",
+	ANIMAL: "到阿美希特的术式工坊处理驮兽安抚委托。",
+	MEAL: "在卡格维尔的餐厅为船员选配主菜和佐料，然后上菜。",
 }
 const HUNTER_CLUE_SURFACE := "最近林地里有棵老树，叶子变得像铁片一样，树根还渗出黑水。我把一小瓶样本带来了。最近我自己也总觉得胸口发沉，像有块铁压着。"
 const HUNTER_CLUE_INNER := "林子里那棵老树，叶子硬得像铁片，树根还往外渗黑水。我装了一小瓶，您看看。还有件怪事，这几天我总觉得胸口发沉，像压了块铁。"
@@ -117,18 +117,18 @@ static func _task_summary(task: String, phase: String, entry: Dictionary, world:
 	if phase == "OFFERED":
 		if task in [IRON, IRON_REPEAT]:
 			if world == INNER:
-				return "到魔药房和守林人交谈，接下他带来的样本。"
-			return "到餐馆和猎户交谈，接下他带来的样本。"
+				return "到炼药房和守林人交谈，接下他带来的样本。"
+			return "到餐厅和猎户交谈，接下他带来的样本。"
 		return TAKE_TASK[task]
 	if task == FLIGHT:
 		match entry.get("variant"):
 			"WEATHER":
-				return "到阿美希特的炼金工坊处理航线风场。"
+				return "到阿美希特的术式工坊处理航线风场。"
 			"COMBINED":
 				if entry.get("repair_done", false):
-					return "稳定装置已修好。到阿美希特的炼金工坊处理航线风场。"
-				return "先到卡格维尔的机修所检修稳定装置，再到阿美希特的炼金工坊处理航线风场。"
-		return "到卡格维尔的机修所检修飞艇稳定装置。"
+					return "稳定装置已修好。到阿美希特的术式工坊处理航线风场。"
+				return "先到卡格维尔的机修所检修稳定装置，再到阿美希特的术式工坊处理航线风场。"
+		return "到卡格维尔的机修所检修飞空艇稳定装置。"
 	return DO_TASK[task]
 
 
@@ -238,7 +238,7 @@ static func _station_actions(state: Dictionary, entries: Array[Dictionary], work
 		if phase == "OFFERED":
 			entries.append(_action(TITLES[task], _show_report.bind(state, task)))
 		elif phase == "COOLDOWN" and not work[task].get("reported", false):
-			entries.append(_action("查看%s的回执" % TITLES[task], _report_resolved.bind(state, task)))
+			entries.append(_action(String(TranslationServer.translate("查看%s的回执")) % TranslationServer.translate(TITLES[task]), _report_resolved.bind(state, task)))
 
 
 static func _workshop_actions(state: Dictionary, entries: Array[Dictionary], world: int, work: Dictionary) -> void:
@@ -246,7 +246,7 @@ static func _workshop_actions(state: Dictionary, entries: Array[Dictionary], wor
 		var flight: Dictionary = work[FLIGHT]
 		var variant: String = flight["variant"]
 		if world == SURFACE and variant in ["MECHANICAL", "COMBINED"] and not flight.get("repair_done", false):
-			entries.append(_action("检修飞艇稳定装置", _open_repair.bind(state, FLIGHT)))
+			entries.append(_action("检修飞空艇稳定装置", _open_repair.bind(state, FLIGHT)))
 		if world == INNER and _flight_weather_due(flight):
 			entries.append(_action("处理航线风场", _open_spell.bind(state, FLIGHT)))
 	if world == SURFACE and _phase(state, CARGO) == "ACTIVE":
@@ -353,7 +353,8 @@ static func _offer_iron(state: Dictionary, task: String, world: int) -> void:
 		entry["sample_status"] = "PROVIDED"
 		GameSession.state_changed.emit()
 		var giver := "猎户" if world == SURFACE else "守林人"
-		say("旁白", "%s将密封的黑水样本交给主角。" % giver, RESTAURANT, world)
+		say("旁白", "%s将密封的黑水样本交给主角。" % giver, RESTAURANT, world, Callable(), {},
+			"The %s hands the sealed black water sample to the protagonist." % ("hunter" if world == SURFACE else "forester"))
 	if task == IRON:
 		var id := &"v2_ch2_surface_hunter" if world == SURFACE else &"v2_ch2_inner_hunter"
 		_choose_authored(id, RESTAURANT, world, accepted)
@@ -420,10 +421,10 @@ static func _show_report(state: Dictionary, task: String) -> void:
 	var assistant_summary := ""
 	match task:
 		FLIGHT:
-			voice = "飞艇工作人员"
+			voice = "飞空艇工作人员"
 			match String(_book(state)[task]["variant"]):
 				"MECHANICAL":
-					message = "运输飞艇的稳定装置出现松动，相关部件已经送到机修所，想请您协助检查。"
+					message = "运输飞空艇的稳定装置出现松动，相关部件已经送到机修所，想请您协助检查。"
 					reply = "我会去机修所看看，先把稳定装置的问题处理好。"
 				"WEATHER":
 					voice = "航行人员"
@@ -471,7 +472,7 @@ static func _report_resolved(state: Dictionary, task: String) -> void:
 	if task == FLIGHT:
 		match _book(state)[task]["variant"]:
 			"MECHANICAL":
-				lines[FLIGHT] = "前辈，飞艇工作人员来信确认，稳定装置已经恢复正常。"
+				lines[FLIGHT] = "前辈，飞空艇工作人员来信确认，稳定装置已经恢复正常。"
 			"WEATHER":
 				lines[FLIGHT] = "前辈，航行人员来信确认，航线风势已经缓和。"
 			"COMBINED":
@@ -574,7 +575,7 @@ static func _offer_meal(state: Dictionary) -> void:
 
 static func _serve_lunch(state: Dictionary, task: String) -> void:
 	var config := {
-		"case": "餐馆备餐",
+		"case": "餐厅备餐",
 		"brief": "选一份主菜和一种佐料，然后上菜。",
 		"accept_any": true,
 	}
@@ -672,7 +673,8 @@ static func _brew_free(recipe: String, label: String) -> void:
 			}
 	config["title"] = label
 	GameSession.open_story_exercise(&"alchemy", config, func(_draft: Dictionary) -> void:
-		say("主角", "这份%s调好了。" % label, RESTAURANT, INNER),
+		say("主角", "这份%s调好了。" % label, RESTAURANT, INNER, Callable(), {},
+			"The %s is ready." % String(TranslationServer.translate(label)).to_lower()),
 	)
 
 
@@ -745,14 +747,14 @@ static func _choose_authored(id: StringName, facility: StringName, world: int, a
 
 static func say(
 	speaker: String, line: String, facility: StringName, world: int,
-	finished := Callable(), options := {},
+	finished := Callable(), options := {}, line_en := "",
 ) -> void:
 	DialogueSystem.start_definition({
 		"id": "world_conversation",
 		"speaker_name": {"zh_CN": "旁白" if speaker == "主角" else speaker},
 		"entry": "line",
 		"blocks": {
-			"line": {"lines": [{"zh_CN": line, "speaker": "player" if speaker == "主角" else "npc"}]},
+			"line": {"lines": [{"zh_CN": line, "en": line_en, "speaker": "player" if speaker == "主角" else "npc"}]},
 		},
 	}, facility, world, finished, options)
 

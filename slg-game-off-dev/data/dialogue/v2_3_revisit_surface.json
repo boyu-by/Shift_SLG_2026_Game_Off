@@ -1,7 +1,8 @@
 {
   "id": "v2_3_revisit_surface",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "blocks": {
@@ -9,7 +10,8 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "镜框修好了，去她家看看两边还能不能说话。"
+          "zh_CN": "镜框修好了，去她家看看两边还能不能说话。",
+          "en": "The mirror frame is fixed. I'll stop by her house and see if they can still hear each other."
         }
       ]
     }

@@ -27,9 +27,9 @@ mouse_filter = 2
 
 [node name="Panel" type="Panel" parent="Center"]
 offset_left = -177.0
-offset_top = -118.0
+offset_top = -134.0
 offset_right = 177.0
-offset_bottom = 118.0
+offset_bottom = 134.0
 mouse_filter = 2
 
 [node name="Contents" type="Control" parent="Center/Panel"]
@@ -37,13 +37,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Title" type="TextureRect" parent="Center/Panel/Contents"]
+[node name="Title" type="Label" parent="Center/Panel/Contents"]
 offset_left = 25.0
 offset_top = 16.0
-offset_right = 80.0
+offset_right = 306.0
 offset_bottom = 44.0
 mouse_filter = 2
-expand_mode = 1
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 24
+text = "设置"
+vertical_alignment = 1
 
 [node name="Rule" type="ColorRect" parent="Center/Panel/Contents"]
 offset_left = 20.0
@@ -53,20 +56,22 @@ offset_bottom = 60.0
 mouse_filter = 2
 color = Color(0.62, 0.45, 0.29, 1)
 
-[node name="VolumeLabel" type="TextureRect" parent="Center/Panel/Contents"]
+[node name="VolumeLabel" type="Label" parent="Center/Panel/Contents"]
 offset_left = 23.0
-offset_top = 73.0
-offset_right = 71.0
-offset_bottom = 88.0
+offset_top = 69.0
+offset_right = 235.0
+offset_bottom = 84.0
 mouse_filter = 2
-expand_mode = 1
+theme_override_font_sizes/font_size = 13
+text = "主音量"
+vertical_alignment = 1
 
 [node name="VolumeValue" type="Label" parent="Center/Panel/Contents"]
 unique_name_in_owner = true
 offset_left = 279.0
-offset_top = 70.0
+offset_top = 66.0
 offset_right = 332.0
-offset_bottom = 93.0
+offset_bottom = 89.0
 mouse_filter = 2
 theme_override_font_sizes/font_size = 15
 text = "100%"
@@ -76,36 +81,65 @@ horizontal_alignment = 2
 [node name="MasterVolume" type="HSlider" parent="Center/Panel/Contents"]
 unique_name_in_owner = true
 offset_left = 20.0
-offset_top = 97.0
+offset_top = 87.0
 offset_right = 335.0
-offset_bottom = 121.0
+offset_bottom = 109.0
 mouse_default_cursor_shape = 2
 value = 100.0
 
 [node name="Fullscreen" type="CheckButton" parent="Center/Panel/Contents"]
 unique_name_in_owner = true
 offset_left = 20.0
-offset_top = 129.0
+offset_top = 149.0
 offset_right = 335.0
-offset_bottom = 166.0
+offset_bottom = 181.0
 mouse_default_cursor_shape = 2
 text = "全屏显示"
+
+[node name="LanguageLabel" type="Label" parent="Center/Panel/Contents"]
+offset_left = 23.0
+offset_top = 116.0
+offset_right = 144.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+text = "语言"
+vertical_alignment = 1
+
+[node name="Language" type="OptionButton" parent="Center/Panel/Contents"]
+unique_name_in_owner = true
+offset_left = 157.0
+offset_top = 116.0
+offset_right = 335.0
+offset_bottom = 142.0
+mouse_default_cursor_shape = 2
+tooltip_text = "语言"
+
+[node name="ResolutionLabel" type="Label" parent="Center/Panel/Contents"]
+offset_left = 23.0
+offset_top = 188.0
+offset_right = 152.0
+offset_bottom = 214.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "窗口分辨率"
+vertical_alignment = 1
 
 [node name="Back" type="Button" parent="Center/Panel/Contents"]
 unique_name_in_owner = true
 offset_left = 223.0
-offset_top = 180.0
+offset_top = 221.0
 offset_right = 335.0
-offset_bottom = 221.0
+offset_bottom = 255.0
 mouse_default_cursor_shape = 2
 text = "返回"
 
 [node name="WindowResolution" type="OptionButton" parent="Center/Panel/Contents"]
 unique_name_in_owner = true
-offset_left = 20.0
-offset_top = 186.0
-offset_right = 125.0
-offset_bottom = 210.0
+offset_left = 157.0
+offset_top = 188.0
+offset_right = 335.0
+offset_bottom = 214.0
 mouse_default_cursor_shape = 2
 text = ""
 theme_override_font_sizes/font_size = 11
@@ -114,9 +148,9 @@ tooltip_text = "窗口分辨率"
 [node name="DisplayHint" type="Label" parent="Center"]
 unique_name_in_owner = true
 offset_left = -177.0
-offset_top = 124.0
+offset_top = 139.0
 offset_right = 177.0
-offset_bottom = 148.0
+offset_bottom = 160.0
 mouse_filter = 2
 theme_override_font_sizes/font_size = 11
 text = "窗口分辨率由 Godot 编辑器控制。"

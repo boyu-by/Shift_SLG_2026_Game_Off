@@ -1,0 +1,946 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SHIFTING at CrossWorlds\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "交界异站"
+msgstr "SHIFTING at CrossWorlds"
+
+msgid "今天的主线已完成。可以继续做选做任务，或休息到明天。"
+msgstr "Today's story is complete. Take on optional tasks or rest until tomorrow."
+
+msgid "休息到明天"
+msgstr "Rest until tomorrow"
+
+msgid "查看前往条件"
+msgstr "View travel requirements"
+
+msgid "继续剧情"
+msgstr "Continue the story"
+
+msgid "查看%s"
+msgstr "Check %s"
+
+msgid "查看镜子"
+msgstr "Examine the mirror"
+
+msgid "查看现场指引"
+msgstr "View local instructions"
+
+msgid "翻转并前往%s"
+msgstr "Flip and go to %s"
+
+msgid "返回主地图"
+msgstr "Return to the map"
+
+msgid "前往%s"
+msgstr "Go to %s"
+
+msgid "新任务"
+msgstr "New task"
+
+msgid "任务更新"
+msgstr "Task updated"
+
+msgid "任务完成"
+msgstr "Task complete"
+
+msgid "暂时无法翻转到%s。%s"
+msgstr "You can't flip to %s yet. %s"
+
+msgid "第 %d 天"
+msgstr "Day %d"
+
+msgid "第%d天"
+msgstr "Day %d"
+
+msgid "第1天"
+msgstr "Day 1"
+
+msgid "自动保存失败，可在聚落地图的暂停菜单手动保存。"
+msgstr "Autosave failed. You can save from the pause menu on the map."
+
+msgid "术式"
+msgstr "Spell"
+
+msgid "已读取备份存档。"
+msgstr "Backup save loaded."
+
+msgid "已恢复存档进度。"
+msgstr "Saved progress restored."
+
+msgid "右键拖动  ·  Home 复位"
+msgstr "Right-drag to pan  ·  Home to reset"
+
+msgid "休息到明天？"
+msgstr "Rest until tomorrow?"
+
+msgid "今天的主线已完成。还想做选做任务的话，可以留在今天。"
+msgstr "Today's story is complete. You can stay to finish optional tasks."
+
+msgid "继续今天"
+msgstr "Stay today"
+
+msgid "返回主地图后可保存或读取进度。"
+msgstr "Return to the map to save or load."
+
+msgid "请先关闭当前窗口。"
+msgstr "Close the current panel first."
+
+msgid "已保存进度"
+msgstr "Progress saved"
+
+msgid "当前无法保存进度"
+msgstr "Unable to save progress"
+
+msgid "还没有存档"
+msgstr "No saved game"
+
+msgid "存档损坏或版本不兼容"
+msgstr "The save is damaged or incompatible."
+
+msgid "当前无法读取进度"
+msgstr "Unable to load progress"
+
+msgid "返回首页"
+msgstr "Main Menu"
+
+msgid "未保存的进度将丢失。可在聚落地图的暂停菜单保存。"
+msgstr "Unsaved progress will be lost. You can save from the pause menu on the map."
+
+msgid "继续游戏"
+msgstr "Continue"
+
+msgid "主地图"
+msgstr "Map"
+
+msgid "钟楼"
+msgstr "Clock Tower"
+
+msgid "餐馆"
+msgstr "Restaurant"
+
+msgid "魔药房"
+msgstr "Alchemy Workshop"
+
+msgid "炼药房"
+msgstr "Alchemy Workshop"
+
+msgid "机修所"
+msgstr "Repair Shop"
+
+msgid "炼金工坊"
+msgstr "Spellcraft Workshop"
+
+msgid "融合演出"
+msgstr "Convergence"
+
+msgid "阿美希特"
+msgstr "Amethyst"
+
+msgid "卡格维尔"
+msgstr "Cogwheel"
+
+msgid "目的地"
+msgstr "Destination"
+
+msgid "早班交接"
+msgstr "Morning Handover"
+
+msgid "机械姬（人造人）"
+msgstr "Homunculus"
+
+msgid "前往空港站房，听取今天的站务安排。"
+msgstr "Head to the Skyport Terminal for today's assignments."
+
+msgid "检修通风机"
+msgstr "Repair the Ventilation Fan"
+
+msgid "检查扇叶的损伤，选用零件和工具完成检修。"
+msgstr "Inspect the damaged blade and choose the right part and tool."
+
+msgid "接待午间船员"
+msgstr "Serve the Crew at Lunch"
+
+msgid "听取船员的要求，准备热乎而清淡的餐食。"
+msgstr "Listen to the crew member and prepare a warm, light meal."
+
+msgid "引导平风术式"
+msgstr "Cast the Wind-Calming Spell"
+
+msgid "施放止风术"
+msgstr "Cast the Wind-Calming Spell"
+
+msgid "到炼金工坊尝试引导魔力，平息附近的风。"
+msgstr "Guide the magic at the Spellcraft Workshop to calm the wind."
+
+msgid "调和锈蚀样本"
+msgstr "Treat the Rusted Sample"
+
+msgid "到魔药房调配药剂，使锈化的叶片恢复正常。"
+msgstr "Brew a potion at the Alchemy Workshop to restore the rusted leaf."
+
+msgid "回站房复命"
+msgstr "Report to the Terminal"
+
+msgid "回卡格维尔空港站房，结束今日站务。"
+msgstr "Return to Cogwheel's Skyport Terminal to finish today's shift."
+
+msgid "设施"
+msgstr "Facility"
+
+msgid "调和样本的炼药台"
+msgstr "Bench for treating the sample"
+
+msgid "魔药房学员"
+msgstr "Alchemy Apprentice"
+
+msgid "柜台 · 上菜"
+msgstr "Counter · Serve"
+
+msgid "餐馆客人"
+msgstr "Restaurant Patron"
+
+msgid "敲钟"
+msgstr "Ring the Bell"
+
+msgid "钟楼值勤员"
+msgstr "Clock Tower Attendant"
+
+msgid "差分机操作员"
+msgstr "Difference Engine Operator"
+
+msgid "侦探"
+msgstr "Detective"
+
+msgid "术式学徒"
+msgstr "Spellcraft Apprentice"
+
+msgid "环形法阵"
+msgstr "Spell Circle"
+
+msgid "工坊学员"
+msgstr "Workshop Apprentice"
+
+msgid "机修师 · 稳流器已修复"
+msgstr "Mechanic · Stabilizer Repaired"
+
+msgid "机修师 · 检修稳流器"
+msgstr "Mechanic · Stabilizer Repair"
+
+msgid "通风机"
+msgstr "Ventilation Fan"
+
+msgid "机修工"
+msgstr "Mechanic"
+
+msgid "卡格维尔空港 · 晴朗"
+msgstr "Cogwheel Skyport · Clear"
+
+msgid "卡格维尔空港 · 强风"
+msgstr "Cogwheel Skyport · High Winds"
+
+msgid "解除术式"
+msgstr "Dispel"
+
+msgid "施术放晴"
+msgstr "Cast a Clearing Spell"
+
+msgid "关闭任务簿"
+msgstr "Close the task journal"
+
+msgid "查看任务簿"
+msgstr "View the task journal"
+
+msgid "（%d 条更新）"
+msgstr " (%d updates)"
+
+msgid "打开任务簿"
+msgstr "Open the task journal"
+
+msgid "点击此卡片"
+msgstr "Select this card"
+
+msgid "强风"
+msgstr "High Winds"
+
+msgid "夜雾"
+msgstr "Night Mist"
+
+msgid "星夜"
+msgstr "Starry Night"
+
+msgid "晴朗"
+msgstr "Clear"
+
+msgid "翻转世界（Shift）"
+msgstr "Flip worlds (Shift)"
+
+msgid "任务簿"
+msgstr "Tasks"
+
+msgid "暂停菜单（Esc）"
+msgstr "Pause menu (Esc)"
+
+msgid "返回地图"
+msgstr "Back to Map"
+
+msgid "结束当天"
+msgstr "Rest"
+
+msgid "今日主线已完成。"
+msgstr "Today's story is complete."
+
+msgid "暂无必做任务。"
+msgstr "No required tasks."
+
+msgid "必做任务"
+msgstr "Required"
+
+msgid "选做任务"
+msgstr "Optional"
+
+msgid "暂无选做任务。"
+msgstr "No optional tasks."
+
+msgid "完成主线后即可休息。"
+msgstr "Complete today's story to rest."
+
+msgid "%s的门暂时关着。"
+msgstr "%s is closed for now."
+
+msgid "%s目前没有新消息。可在任务簿查看下一步。"
+msgstr "Nothing new at %s. Check your tasks for the next step."
+
+msgid "通关进度已保存"
+msgstr "Ending saved"
+
+msgid "通关进度保存失败"
+msgstr "Unable to save the ending"
+
+msgid "第四章完"
+msgstr "End of Chapter Four"
+
+msgid "新世界"
+msgstr "A New World"
+
+msgid "钟楼下"
+msgstr "Beneath the Clock Tower"
+
+msgid "他们终于站在同一片土地上。"
+msgstr "At last, they stood on the same ground."
+
+msgid "空港与驿站"
+msgstr "Skyport and Waystation"
+
+msgid "新的世界里，两种文明共同生活。"
+msgstr "Two civilizations share a new world."
+
+msgid "罗盘完成了自己的使命。接下来的路，一起慢慢走。"
+msgstr "The compass has done its work. From here, we'll walk together."
+
+msgid "可以开始新游戏，走另一个世界的故事线。"
+msgstr "Start a new game to explore the other world's story."
+
+msgid "重试保存"
+msgstr "Retry Save"
+
+msgid "退出游戏"
+msgstr "Quit"
+
+msgid "开始新游戏"
+msgstr "Start a New Game"
+
+msgid "新游戏的手动存档和章节存档会覆盖原有进度。"
+msgstr "Saving a new game will overwrite your existing progress."
+
+msgid "取消"
+msgstr "Cancel"
+
+msgid "当前无法读取存档，请重试。"
+msgstr "Unable to load the save. Please try again."
+
+msgid "没有可用存档。"
+msgstr "No save available."
+
+msgid "新游戏"
+msgstr "New Game"
+
+msgid "设置"
+msgstr "Settings"
+
+msgid "空港聚落"
+msgstr "Skyport Settlement"
+
+msgid "暂停"
+msgstr "Paused"
+
+msgid "保存"
+msgstr "Save"
+
+msgid "读取"
+msgstr "Load"
+
+msgid "无法返回首页，请重试。"
+msgstr "Unable to return to the main menu. Please try again."
+
+msgid "请输入 1–%d 个字符。"
+msgstr "Enter 1–%d characters."
+
+msgid "请输入有效的名字，避免使用空白或控制字符。"
+msgstr "Enter a valid name without blank or control characters."
+
+msgid "输入主角的名字"
+msgstr "Name your character"
+
+msgid "关闭"
+msgstr "Close"
+
+msgid "主角名字"
+msgstr "Character name"
+
+msgid "开始游戏"
+msgstr "Start Game"
+
+msgid "主音量"
+msgstr "Master Volume"
+
+msgid "全屏显示"
+msgstr "Fullscreen"
+
+msgid "语言"
+msgstr "Language"
+
+msgid "返回"
+msgstr "Back"
+
+msgid "窗口分辨率"
+msgstr "Window resolution"
+
+msgid "窗口分辨率（当前 %d × %d）"
+msgstr "Window resolution (currently %d × %d)"
+
+msgid "窗口分辨率由 Godot 编辑器控制。"
+msgstr "The Godot editor controls the window resolution."
+
+msgid "可交付"
+msgstr "Ready to turn in"
+
+msgid "已结算"
+msgstr "Complete"
+
+msgid "请回卡格维尔办理这份委托。"
+msgstr "Return to Cogwheel to handle this request."
+
+msgid "请找发布委托的人办理。"
+msgstr "Speak to the person who posted the request."
+
+msgid "这份委托已经接取。"
+msgstr "You have already accepted this request."
+
+msgid "请先接取委托。"
+msgstr "Accept the request first."
+
+msgid "当前条件已经改变，请重新查看委托。"
+msgstr "The requirements changed. Check the request again."
+
+msgid "这份委托已经结算。"
+msgstr "This request is complete."
+
+msgid "这份委托暂不可用。"
+msgstr "This request is unavailable right now."
+
+msgid "请等待当前操作完成。"
+msgstr "Wait for the current action to finish."
+
+msgid "委托暂不可用"
+msgstr "Request unavailable"
+
+msgid "通行凭证 × %d"
+msgstr "Travel passes × %d"
+
+msgid "接取委托"
+msgstr "Accept Request"
+
+msgid "提交委托"
+msgstr "Turn In"
+
+msgid "委托操作未完成。"
+msgstr "The request could not be updated."
+
+msgid "活性→"
+msgstr "Activity →"
+
+msgid "调和度↑"
+msgstr "Balance ↑"
+
+msgid " 偏低"
+msgstr " Low"
+
+msgid " 偏高"
+msgstr " High"
+
+msgid " 合格"
+msgstr " Good"
+
+msgid "时机已到"
+msgstr "Now!"
+
+msgid "新扇叶"
+msgstr "New Blade"
+
+msgid "齿轮"
+msgstr "Gear"
+
+msgid "垫圈"
+msgstr "Washer"
+
+msgid "开口扳手"
+msgstr "Open-End Wrench"
+
+msgid "起子"
+msgstr "Screwdriver"
+
+msgid "木槌"
+msgstr "Mallet"
+
+msgid "根据新的症状调整零件与工具，然后再次检修。"
+msgstr "Choose a part and tool for the new symptoms, then try the repair again."
+
+msgid "听听船员怎么说，根据他的反馈调整餐食。"
+msgstr "Listen to the crew member and adjust the meal."
+
+msgid "光标进入亮弧时，\n按空格或点击下方按钮。\n重试保留已点亮的符文。"
+msgstr "Press Space or click below when the cursor enters the lit arc.\nLit runes carry over when you retry."
+
+msgid "暂离"
+msgstr "Step Away"
+
+msgid "离开"
+msgstr "Leave"
+
+msgid "暂离操作并保留当前选择"
+msgstr "Step away and keep your selections"
+
+msgid "结束本次操作"
+msgstr "End this attempt"
+
+msgid "现在还不能这样做。"
+msgstr "You can't do that yet."
+
+msgid "法术配方"
+msgstr "Spell Recipes"
+
+msgid "维修工单 · "
+msgstr "Repair Order · "
+
+msgid "当前故障"
+msgstr "Current Fault"
+
+msgid "选好基底和辅料，再开始调制。"
+msgstr "Choose a base and an additive, then begin brewing."
+
+msgid "观察设备"
+msgstr "Inspect"
+
+msgid "样本与光谱"
+msgstr "Sample and Spectrum"
+
+msgid "请先离开当前操作，再切换世界。"
+msgstr "Leave the current operation before flipping worlds."
+
+msgid "光标已经掠过符文。"
+msgstr "The cursor passed the rune."
+
+msgid "飞艇航行稳定性维护"
+msgstr "Airship Stabilizer Service"
+
+msgid "观察"
+msgstr "Inspect "
+
+msgid "观察%s"
+msgstr "Inspect %s"
+
+msgid " · 已修"
+msgstr " · Fixed"
+
+msgid "横轴是活性，纵轴是调和度。框出的范围是合格区。"
+msgstr "Activity is horizontal and balance is vertical. Aim for the outlined area."
+
+msgid "活性偏低"
+msgstr "Low activity"
+
+msgid "活性偏高"
+msgstr "High activity"
+
+msgid "调和度偏低"
+msgstr "Low balance"
+
+msgid "调和度偏高"
+msgstr "High balance"
+
+msgid "%s。\n换一种材料后再检查光谱。"
+msgstr "%s.\nChange an ingredient and check again."
+
+msgid "光谱已达标，可以炼成。"
+msgstr "The readings are in range. You can brew the potion."
+
+msgid "光谱已达标。\n再核对问诊记录中的材料要求。"
+msgstr "The readings are in range.\nCheck the ingredient requirements in the case notes."
+
+msgid "查看故障"
+msgstr "Inspect Fault"
+
+msgid "请先观察设备的故障症状。"
+msgstr "Inspect the fault first."
+
+msgid "请选择%s。"
+msgstr "Select %s."
+
+msgid "引导符文"
+msgstr "Channel"
+
+msgid "光标进入标亮的弧段时引导魔力。"
+msgstr "Channel magic as the cursor enters the lit arc."
+
+msgid "继续当前术式可保留进度。更换后重新引导。"
+msgstr "Resume this spell to keep your progress. Changing spells resets the runes."
+
+msgid "选择术式后启动法阵。"
+msgstr "Choose a spell, then activate the circle."
+
+msgid "继续引导"
+msgstr "Resume Channeling"
+
+msgid "选择术式"
+msgstr "Select a Spell"
+
+msgid "从配方簿选择一种术式，查看它的作用。"
+msgstr "Choose a spell from the recipe book to see its effect."
+
+msgid "建议使用 %s"
+msgstr "Suggested spell: %s"
+
+msgid "当前术式"
+msgstr "Selected Spell"
+
+msgid "推荐术式"
+msgstr "Suggested Spell"
+
+msgid "魔力没有对准符文。"
+msgstr "The magic missed the rune."
+
+msgid "符文已点亮。跟随光标移向下一枚。"
+msgstr "The rune is lit. Follow the cursor to the next one."
+
+msgid "重新引导"
+msgstr "Retry Channeling"
+
+msgid " 已点亮的符文会保留。"
+msgstr " Lit runes carry over."
+
+msgid " 可以重试。"
+msgstr " You can try again."
+
+msgid "请调整"
+msgstr "Adjust"
+
+msgid "完成"
+msgstr "Complete"
+
+msgid "可操作"
+msgstr "Ready"
+
+msgid "待准备"
+msgstr "Preparing"
+
+msgid "操作反馈"
+msgstr "Feedback"
+
+msgid "餐食已选好，可以上菜。"
+msgstr "The meal is ready to serve."
+
+msgid "选材已齐，点击「光谱」查看结果。"
+msgstr "The ingredients are ready. Select Spectrum to check the readings."
+
+msgid "已点亮的符文会保留，可以继续引导。"
+msgstr "Lit runes carry over. You can resume channeling."
+
+msgid "检查完成。"
+msgstr "Inspection complete."
+
+msgid "检修完成。"
+msgstr "Repair complete."
+
+msgid "餐食已送出。"
+msgstr "Meal served."
+
+msgid "术式已生效。"
+msgstr "Spell cast."
+
+msgid "%s完成。"
+msgstr "%s complete."
+
+msgid "药剂已炼成。"
+msgstr "Potion brewed."
+
+msgid "操作成功。"
+msgstr "Success."
+
+msgid "更换术式"
+msgstr "Change Spell"
+
+msgid "止风术"
+msgstr "Wind-Calming Spell"
+
+msgid "加固术式"
+msgstr "Reinforcement Spell"
+
+msgid "催长术"
+msgstr "Growth Spell"
+
+msgid "安眠术"
+msgstr "Sleep Spell"
+
+msgid "放晴术"
+msgstr "Clearing Spell"
+
+msgid "甘霖术"
+msgstr "Rain Spell"
+
+msgid "引导紊乱的气流改道，减弱航线和设备周围的强风。"
+msgstr "Redirects unstable air currents to calm strong winds around equipment and flight paths."
+
+msgid "激发植物的生机，促进植物萌发和生长。"
+msgstr "Encourages plants to sprout and grow."
+
+msgid "安抚附近躁动的生物，帮助它们安静入睡。"
+msgstr "Soothes nearby creatures and helps them fall asleep."
+
+msgid "驱散阴云和湿气，让周围恢复晴朗、干燥。"
+msgstr "Disperses clouds and dampness to bring back clear, dry skies."
+
+msgid "在缺水区域降下温和的雨，为土壤和作物补水。"
+msgstr "Brings gentle rain to water dry soil and crops."
+
+msgid "固定便携镜框的术式连接，让镜子在移动时仍能映出另一侧。"
+msgstr "Stabilizes the link so the portable mirror can show the other side while moving."
+
+msgid "零件与故障不符。请对照观察记录，更换零件。"
+msgstr "The part doesn't match the fault. Check your notes and choose another."
+
+msgid "工具与固定方式不符。请对照观察记录，更换工具。"
+msgstr "The tool doesn't fit the fastener. Check your notes and choose another."
+
+msgid "通风机检修"
+msgstr "Ventilation Fan Repair"
+
+msgid "通风机停转。先观察风机，再选择替换件与工具。"
+msgstr "The ventilation fan has stopped. Inspect it, then choose a replacement part and a tool."
+
+msgid "扇叶有一道凹痕，转起来会撞击外壳。扇叶由六角螺母固定。"
+msgstr "A dented blade hits the casing when it turns. Hex nuts hold the blade in place."
+
+msgid "餐馆上菜"
+msgstr "Restaurant Service"
+
+msgid "船员的要求"
+msgstr "Crew Member's Request"
+
+msgid "“船上颠了一路，胃里难受得很。有没有什么热乎又清淡的东西？”"
+msgstr "“It was a rough flight and my stomach's still turning. Got anything warm and light?”"
+
+msgid "上菜"
+msgstr "Serve"
+
+msgid "主菜"
+msgstr "Main Dish"
+
+msgid "清炖热汤"
+msgstr "Hot Clear Soup"
+
+msgid "炙烤"
+msgstr "Grilled Dish"
+
+msgid "凉拌"
+msgstr "Cold Salad"
+
+msgid "热汤面"
+msgstr "Hot Noodle Soup"
+
+msgid "佐料"
+msgstr "Seasoning"
+
+msgid "海盐"
+msgstr "Sea Salt"
+
+msgid "辣油"
+msgstr "Chili Oil"
+
+msgid "香醋"
+msgstr "Vinegar"
+
+msgid "不加佐料"
+msgstr "No Seasoning"
+
+msgid "术式练习"
+msgstr "Spellcraft Practice"
+
+msgid "符文法阵"
+msgstr "Rune Circle"
+
+msgid "跟随光标的节奏。光标靠近亮起的符文时引导魔力。"
+msgstr "Follow the cursor and channel magic as it nears the lit rune."
+
+msgid "调和异常植物"
+msgstr "Treat the Affected Plant"
+
+msgid "叶片沾满铁锈。搭配材料，观察光谱的变化。"
+msgstr "The leaf is covered in rust. Combine ingredients and watch the spectrum."
+
+msgid "炼成"
+msgstr "Brew"
+
+msgid "这组术式没有稳住镜框。可以换一种术式再试。"
+msgstr "This spell didn't stabilize the mirror frame. Try another spell."
+
+msgid "效果与委托要求不同。可以调整后重试。"
+msgstr "The result doesn't match the request. Adjust your choices and try again."
+
+msgid "齿轮咬合正常，但风机仍有撞击声，扇叶边缘的凹痕还在。"
+msgstr "The gears mesh, but the fan still knocks. The blade is still dented."
+
+msgid "垫圈装稳了，扇叶每转一圈仍会刮到外壳。"
+msgstr "The washer sits tight, but the blade still scrapes the casing every turn."
+
+msgid "敲击后机壳发出闷响，固定扇叶的六角螺母没有松动。"
+msgstr "The casing gives a dull thud. The hex nuts holding the blade haven't moved."
+
+msgid "起子拧不开固定扇叶的六角螺母，变形的扇叶仍然卡在原处。"
+msgstr "A screwdriver can't loosen the hex nuts. The warped blade is still stuck."
+
+msgid "船员：这肉倒是热的，可有些油腻。能来点清淡的吗？"
+msgstr "Crew Member: The meat's hot, but it's a bit greasy. Anything lighter?"
+
+msgid "船员：这碗太凉了。我的胃不太舒服，想吃点热的。"
+msgstr "Crew Member: This is too cold. My stomach's off and I need something warm."
+
+msgid "船员：汤是热的，可这个味道太重了。清淡一些就好。"
+msgstr "Crew Member: The soup's hot, but it's too strong. Something milder would do."
+
+msgid "药液仍然浑浊。调和度偏%s，可以调整样本或辅料。"
+msgstr "The potion is still cloudy. Balance is too %s. Adjust the sample or additive."
+
+msgid "低"
+msgstr "low"
+
+msgid "高"
+msgstr "high"
+
+msgid "叶片的锈斑没有完全消退。药剂活性偏%s，试着换一种配料。"
+msgstr "Rust remains on the leaf. Activity is too %s. Try a different ingredient."
+
+msgid "光谱"
+msgstr "Spectrum"
+
+msgid "查看光谱"
+msgstr "Check Spectrum"
+
+msgid "完成品"
+msgstr "Finished Item"
+
+msgid "诊断"
+msgstr "Diagnosis"
+
+msgid "最新进度"
+msgstr "Latest Progress"
+
+
+msgid "术式工坊"
+msgstr "Spellcraft Workshop"
+
+msgid "酒馆与炼药房"
+msgstr "Tavern & Alchemy"
+
+msgid "、"
+msgstr ", "
+
+msgctxt "training tile"
+msgid "替换零件"
+msgstr "Parts"
+
+msgctxt "training tile"
+msgid "新扇叶"
+msgstr "Fan Blade"
+
+msgctxt "training tile"
+msgid "开口扳手"
+msgstr "Wrench"
+
+msgctxt "training tile"
+msgid "起子"
+msgstr "Driver"
+
+msgctxt "training tile"
+msgid "螺丝刀"
+msgstr "Driver"
+
+msgctxt "training tile"
+msgid "不加佐料"
+msgstr "Plain"
+
+msgctxt "training tile"
+msgid "雾露草"
+msgstr "Mistdew"
+
+msgctxt "training tile"
+msgid "黑水样本"
+msgstr "Black Water"
+
+msgctxt "training tile"
+msgid "星莓样本"
+msgstr "Star\nBerry"
+
+msgctxt "training tile"
+msgid "苦胆汁"
+msgstr "Gall"
+
+msgctxt "training tile"
+msgid "密封垫圈"
+msgstr "Seal"
+
+msgctxt "training tile"
+msgid "传动齿轮"
+msgstr "Drive Gear"
+
+msgctxt "training tile"
+msgid "固定螺栓"
+msgstr "Bolt"
+
+msgctxt "training tile"
+msgid "传动链条"
+msgstr "Chain"
+
+msgctxt "training tile"
+msgid "固定卡扣"
+msgstr "Clip"
+
+msgctxt "training tile"
+msgid "支架转轴"
+msgstr "Hinge Pin"
+
+msgctxt "training tile"
+msgid "维修工具"
+msgstr "Tools"
+
+msgctxt "training tile"
+msgid "安神草"
+msgstr "Calm\nGrass"
+
+msgctxt "training tile"
+msgid "不添加"
+msgstr "None"

@@ -1,14 +1,15 @@
 {
   "id": "v2_ch1_surface_lunch",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "scene",
   "speakers": {
     "escort": {
       "name": {
         "zh_CN": "警察",
-        "en": "Police Officer"
+        "en": "Officer"
       },
       "portraits": {
         "surface": "res://assets/art/characters/police_portrait.png"
@@ -20,22 +21,26 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "押送飞艇还没到港，先吃点东西吧。我来帮你安排。"
+          "zh_CN": "押送飞空艇还没到港，先吃点东西吧。我来帮你安排。",
+          "en": "The transport isn't in yet. Have a bite while you wait. I'll take care of it."
         },
         {
           "speaker_id": "escort",
-          "zh_CN": "请给我来点顶饿的东西再配一杯啤酒谢谢"
+          "zh_CN": "请给我来点顶饿的东西再配一杯啤酒谢谢",
+          "en": "Something that'll stick to my ribs and a beer, please."
         }
       ],
       "choices": [
         {
           "zh_CN": "安排午餐",
-          "next": "answer"
+          "next": "answer",
+          "en": "Prepare lunch"
         },
         {
           "zh_CN": "继续交谈",
           "next": "answer",
-          "refusal": true
+          "refusal": true,
+          "en": "Keep talking"
         }
       ]
     },
@@ -43,7 +48,8 @@
       "lines": [
         {
           "speaker": "player",
-          "zh_CN": "好。"
+          "zh_CN": "好。",
+          "en": "All right."
         }
       ]
     }

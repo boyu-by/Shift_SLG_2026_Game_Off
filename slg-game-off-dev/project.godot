@@ -57,6 +57,11 @@ shift_world={
 ]
 }
 
+[internationalization]
+
+locale/fallback="zh_CN"
+locale/translations=PackedStringArray("res://data/i18n/ui.en.po", "res://data/i18n/story.en.po")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

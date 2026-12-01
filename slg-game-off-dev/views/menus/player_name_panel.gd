@@ -32,6 +32,11 @@ func _ready() -> void:
 	_update_name("")
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_update_name(_name_input.text)
+
+
 func present() -> void:
 	Motion.reveal(_panel)
 	_name_input.grab_focus()
@@ -48,7 +53,7 @@ func handle_input(event: InputEvent) -> bool:
 
 func _update_name(raw_name: String) -> void:
 	_confirm.disabled = GameSession.normalized_player_name(raw_name).is_empty()
-	_message.text = "请输入 1–%d 个字符。" % GameSession.MAX_PLAYER_NAME_LENGTH
+	_message.text = tr("请输入 1–%d 个字符。") % GameSession.MAX_PLAYER_NAME_LENGTH
 	if _confirm.disabled and not raw_name.is_empty():
 		_message.text = "请输入有效的名字，避免使用空白或控制字符。"
 

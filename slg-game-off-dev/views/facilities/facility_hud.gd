@@ -25,8 +25,6 @@ var _inner_world := false
 
 func _ready() -> void:
 	super._ready()
-	$EndDay.offset_top = -86.0
-	$EndDay.offset_bottom = -29.0
 	set_location(facility_title, _inner_world)
 	set_location_colors(title_color, detail_color)
 

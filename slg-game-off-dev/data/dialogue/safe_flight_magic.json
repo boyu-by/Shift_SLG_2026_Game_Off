@@ -1,6 +1,9 @@
 {
   "id": "safe_flight_magic",
-  "speaker_name": { "zh_CN": "年轻研究者", "en": "Young Researcher" },
+  "speaker_name": {
+    "zh_CN": "年轻研究者",
+    "en": "Young Researcher"
+  },
   "portraits": {
     "surface": "res://assets/art/characters/operator_portrait.png",
     "inner": "res://assets/art/characters/apprentice_portrait.png"
@@ -12,7 +15,7 @@
         {
           "speaker": "npc",
           "zh_CN": "云一散，飞艇就顺着航线稳稳进港了。这张通行凭证给你。",
-          "en": ""
+          "en": "Once the clouds cleared, the airship followed the route straight into the docks. Here's your clearance."
         }
       ]
     }

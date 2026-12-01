@@ -6,6 +6,8 @@ func _ready() -> void:
 	var navigation := get_parent().get_parent().get_node_or_null("IndoorNavigation")
 	if navigation != null:
 		z_index = navigation.draw_depth(0.0) - 1
+	name_tag.z_as_relative = false
+	name_tag.z_index = 2
 
 
 func _rebuild_hotspot_mask() -> void:

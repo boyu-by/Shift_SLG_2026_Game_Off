@@ -1,18 +1,21 @@
 {
   "id": "v2_4_08_inner",
   "speaker_name": {
-    "zh_CN": "旁白"
+    "zh_CN": "旁白",
+    "en": "Narrator"
   },
   "entry": "start",
   "speakers": {
     "narrator": {
       "name": {
-        "zh_CN": "旁白"
+        "zh_CN": "旁白",
+        "en": "Narrator"
       }
     },
     "husband": {
       "name": {
-        "zh_CN": "丈夫"
+        "zh_CN": "图书馆管理员",
+        "en": "Librarian"
       },
       "portraits": {
         "surface": "res://assets/art/characters/librarian_portrait.png",
@@ -21,7 +24,8 @@
     },
     "wife": {
       "name": {
-        "zh_CN": "妻子"
+        "zh_CN": "妇人",
+        "en": "Homemaker"
       },
       "portraits": {
         "surface": "res://assets/art/characters/resident_portrait.png",
@@ -34,47 +38,58 @@
       "lines": [
         {
           "speaker_id": "narrator",
-          "zh_CN": "钟声结束后，城市终于恢复了平静。原本分属两个世界的街道与建筑如今融为一体，曾经只能通过镜子交谈的两个人，也终于站在了同一片土地上。"
+          "zh_CN": "钟声结束后，城市终于恢复了平静。原本分属两个世界的街道与建筑如今融为一体，曾经只能通过镜子交谈的两个人，也终于站在了同一片土地上。",
+          "en": "When the last bell falls silent, the city is finally at peace. Streets and buildings that once belonged to separate worlds are part of the same city now, and two people who could only talk through a mirror finally stand on the same ground."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "妻子站在钟楼附近，手里仍然拿着那面便携镜。她环顾四周，似乎还没有完全适应眼前的变化。"
+          "zh_CN": "妻子站在钟楼附近，手里仍然拿着那面便携镜。她环顾四周，似乎还没有完全适应眼前的变化。",
+          "en": "The homemaker stands near the tower, still holding the portable mirror. She looks around, as if she hasn't quite taken it all in."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "……你在这里啊。"
+          "zh_CN": "……你在这里啊。",
+          "en": "…There you are."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "妻子转过身，看见了那个熟悉的身影。"
+          "zh_CN": "妻子转过身，看见了那个熟悉的身影。",
+          "en": "The homemaker turns and sees the familiar figure."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "你……"
+          "zh_CN": "你……",
+          "en": "You…"
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "怎么了？不认识我了？"
+          "zh_CN": "怎么了？不认识我了？",
+          "en": "What is it? Don't you recognize me?"
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "不是，只是……"
+          "zh_CN": "不是，只是……",
+          "en": "I do. It's just…"
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "她走上前，伸手碰了碰丈夫的脸，确认眼前的人并不是镜中的幻影。"
+          "zh_CN": "她走上前，伸手碰了碰丈夫的脸，确认眼前的人并不是镜中的幻影。",
+          "en": "She steps closer and touches his face to make sure there's more than a reflection in front of her."
         },
         {
           "speaker_id": "wife",
-          "zh_CN": "这次是真的了。"
+          "zh_CN": "这次是真的了。",
+          "en": "It's real this time."
         },
         {
           "speaker_id": "husband",
-          "zh_CN": "嗯，这次是真的。"
+          "zh_CN": "嗯，这次是真的。",
+          "en": "Mm. It's real this time."
         },
         {
           "speaker_id": "narrator",
-          "zh_CN": "两人相视而笑。"
+          "zh_CN": "两人相视而笑。",
+          "en": "They look at each other. Then she laughs — and after a moment, so does he."
         }
       ]
     }
